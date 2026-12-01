@@ -764,7 +764,7 @@ $(FLASH_BIN): $(ELF_FILE)
 $(QSPI_BIN): $(ELF_FILE) | $(LOGS).mkdir $(CRCFIX) $(CRC32)
 	$(PRINT_GENERATE) $(OBJCOPY) --only-section .qspi -O binary   $< $@
 	$(PRINT_COMMAND) $(INFO) "[PATCH CRC]" "$(QSPI_BIN)"; $(TOP)tools/adjust_crc $(CRCFIX) $(QSPI_BIN) > $(MIQ_BUILDLOG).crc
-	$(PRINT_COMMAND) $(INFO) "[CHECK CRC]" "$(QSPI_CRC)"; $(TOP)tools/check_qspi_crc "$(NAME)" "$@" "$(QSPI_CRC)" || ( echo "QSPI CRC changed, rebuilding" && $(MAKE) .postbuild )
+	$(PRINT_COMMAND) $(INFO) "[CHECK CRC]" "$(QSPI_CRC)"; $(TOP)tools/check_qspi_crc "$(NAME)" "$@" "$(QSPI_CRC)" || ( echo "QSPI CRC changed, rebuilding required" && find "$(MIQ_OBJDIR)" -name 'pgm_syscalls.c.o' -delete && exit 1 )
 
 $(FLASH_HEX): $(ELF_FILE)
 	$(PRINT_GENERATE) $(OBJCOPY) --remove-section .qspi -O ihex   $< $@
@@ -810,7 +810,8 @@ do-fwinstall: $(TAR_FILES)
 	$(PRINT_COMMAND) $(INFO) "[INSTALLED]" "$(VERSION)"          $(COLOR_FILTER)
 
 fwdist:
-	$(PRINT_COMMAND) $(MAKE) MAKEFLAGS=-Onone RECURSE=.build do-fwdist $(COLOR_FILTER)
+	$(PRINT_COMMAND) $(MAKE) MAKEFLAGS=-Onone RECURSE=.build do-fwdist $(COLOR_FILTER) || \
+	$(MAKE) MAKEFLAGS=-Onone RECURSE=.build do-fwdist $(COLOR_FILTER)
 do-fwdist: $(TAR_FILES)
 	$(PRINT_PACKAGE) tar cvfz $(NAME)-v$(VERSION).tgz $(TAR_OPTS) $(TAR_FILES)
 	$(PRINT_COMMAND) $(INFO) "[PACKAGED]" "$(NAME)-$(VERSION)" $(COLOR_FILTER)
