@@ -57,135 +57,135 @@ static const cstring basic_equations[] =
 {
 
     // ------------------------------------------------------------------------
-    "Columns and Beams", nullptr,
+    "Beam&Col", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 21 vars 14 eqns 10 sims 10 secs
-    "Elastic Buckling",  "{ "
+    "ElastBukl",  "{ "
     "  '(Pcr_kN)=(Ⓒπ²*(E_kPa)*(A_cm²))/sq((K*(L_m))/(r_cm))' "
     "  '(Pcr_kN)=(Ⓒπ²*(E_kPa)*(I_mm^4))/sq(K*(L_m))' "
     "  '(σcr_kPa)=(Pcr_kN)/(A_cm²)' "
     "  '(r_cm)²=(I_mm^4)/(A_cm²)' "
     "}",
 
-    "Eccentric Columns", "{"
+    "EccCol", "{"
     "  '(σmax_kPa)=((P_kN)/(A_cm²))*(1+((ε_cm)*(c_cm))/sq(r_cm)*inv(cos(K/2*((L_m)/(r_cm))*sqrt((P_kN)/((E_kPa)*(A_cm²)))*1_r)))'"
     "  '(r_cm)²=(I_mm^4)/(A_cm²)'"
     "}",
 
-    "Simple Deflection", "{"
+    "SimDefl", "{"
     "  '(y_cm)=((P_kN)*((L_m)-(a_m)))*(x_m)/(6*(L_m)*(E_kPa)*(I_mm^4))*(x²+(L-a)²-L²)-((M_N*m)*x)/(E*I)*((c_m)-x²/(6*L)-L/3-c²/(2*L))-((w_N/m)*x)/(24*E*I)*(L³+x²*(x-2*L))'"
     "}",
 
-    "Simple Slope", "{"
+    "SimSlope", "{"
     "  '(θ_°)=(1_r)*(((P_N)*((L_m)-(a_m)))/(6*L*(E_kPa)*(I_mm^4))*(3*(x_m)²+(L-a)²-L²)-(M_N*m)/(E*I)*(c-(x²+c²)/(2*L)-L/3)-(w_N/m)/(24*E*I)*(L³+x²*(4*x-6*L)))'"
     "}",
 
-    "Simple Moment", "{"
+    "SimMom", "{"
     "  '(Mx_N*m)=(P_N)*IFTE((x_m)≤(a_m);((L_m)-(a_m))*(x_m);(L-x)*a)/L+(M_N*m)*IFTE(x≤(c_m);x;x-L)/L+((w_N/m)*x*(L-x))/2'"
     "}",
 
-    "Simple Shear", "{"
+    "SimShear", "{"
     "  '(V_N)=((P_N)*((L_m)-(a_m)))/L+(M_N*m)/L+((w_N/m)*(L-2*(x_m)))/2'"
     "}",
 
-    "Cantilever Deflection", "{"
+    "CantDefl", "{"
     "  '(y_m)=((P_N)*IFTE((x_m)≤(a_m);x;a)²)/(6*(E_kPa)*(I_mm^4))*IFTE(x≤a;x-3*a;a-3*x)+(M_N*m)*IFTE(x≤(c_m);x²;c*(2*x-c))/(2*E*I)-((w_N/m)*x²)/(24*E*I)*(6*L²-4*L*x+x²)'"
     "}",
 
-    "Cantilever Slope", "{"
+    "CantSlope", "{"
     "  '(θ_°)=(1_r)*((P_N)*IFTE((x_m)≤(a_m);x*(x-2*a);-a²)/(2*(E_kPa)*(I_mm^4))+(M_N*m)*IFTE(x≤(c_m);x;c)/(E*I)-((w_N/m)*x)/(6*E*I)*(3*L²-3*L*x+x²))'"
     "}",
 
-    "Cantilever Moment", "{"
+    "CantMom", "{"
     "  '(Mx_N*m)=IFTE((x_m)≤(a_m);1;0)*(P_N)*((x_m)-(a_m))+IFTE(x≤(c_m);1;0)*(M_N*m)-(w_N/m)/2*(L²-2*L*x+x²)'"
     "}",
 
 
-    "Cantilever Shear", "{"
+    "CantShear", "{"
     "  '(V_N)=IFTE((x_m)≤(a_m);1;0)*(P_N)+(w_N/m)*((L_m)-(x_m))'"
     "}",
 
 
 
     // ------------------------------------------------------------------------
-    "Electricity", nullptr,
+    "Electric", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 78 vars 67 eqns 32 sims 30 secs
 
-    "Coulomb’s Law & E Field",  "{ "
+    "Coulomb",  "{ "
     "  '(F_N)=1/(4*Ⓒπ*Ⓒε₀*εr)*((q1_C)*(q2_C)/(r_m)²)' "
     "  '(Er_(N/C))=(F_N)/(qtest_C)' "
     "}",
 
-    "E Field Infinite Line",  "{ "
+    "E-InfLine",  "{ "
     "  '(Er_(N/C))=1/(2*Ⓒπ*Ⓒε₀*εr)*((λ_(C/m))/(r_m))' "
     "  '(λ_(C/m))=(Q_C)/(L_m)' "
     "}",
 
-    "E Field Finite Line",  "{ "
+    "E-FinLine",  "{ "
     "  '(Er_(N/C))=1/(4*Ⓒπ*Ⓒε₀*εr)*((λ_(C/m))/(r_m)*(SIN(θ₁_r)-SIN(θ₂_r)))' "
     "  '(λ_(C/m))=(Q_C)/(L_m)' "
     "}",
 
-    "E Field Infinite Plate",  "{ "
+    "E-InfPlt",  "{ "
     "  '(Ep_(N/C))=(σ_(μC/cm²))/(2*Ⓒε₀*εr)' "
     "  '(σ_(μC/cm²))=(Q_μC)/(A_(cm²))' "
     "}",
 
-    "Ohm’s Law & Power",  "{ "
+    "Ohm&Pwr",  "{ "
     "  '(V_V)=(I_A)*(R_Ω)' "
     "  '(P_W)=(V_V)*(I_A)' "
     "  '(P_W)=(I_A)²*(R_Ω)' "
     "  '(P_W)=(V_V)²/(R_Ω)' "
     "}",
 
-    "Volt Divider",  "{ "
+    "VoltDiv",  "{ "
     "  '(V1_V)=(V_V)*((R1_Ω)/((R1_Ω)+(R2_Ω)))' "
     "}",
 
-    "Current Divider",  "{ "
+    "CurrDiv",  "{ "
     "  '(I1_A)=(I_A)*((R2_Ω)/((R1_Ω)+(R2_Ω)))' "
     "}",
 
-    "Wire Resistance",  "{ "
+    "WireRes",  "{ "
     "  '(R_Ω)=(ρ_(Ω*m))*(L_m)/(A_(m²))' "
     "}",
 
-    "Resistivity & Conductivity",  "{ "
+    "Res&Cond",  "{ "
     "  '(ρ_(Ω*m))=(ρ0_(Ω*m))*(1+UBASE(αT_K^-1)*(UBASE(T_K)-UBASE(T0_K)))' "
     "  '(σ_(S/m))=1/(ρ_(Ω*m))' "
     "}",
 
-    "Series & Parallel R",  "{ "
+    "Ser/Par R",  "{ "
     "  '(Rs_Ω)=(R1_Ω)+(R2_Ω)'"
     "  '1/(Rp_Ω)=1/(R1_Ω)+1/(R2_Ω)' "
     "}",
 
-    "Series & Parallel C",  "{ "
+    "Ser/Par C",  "{ "
     "  '1/(Cs_μF)=1/(C1_μF)+1/(C2_μF)' "
     "  '(Cp_μF)=(C1_μF)+(C2_μF)' "
     "}",
 
-    "Series & Parallel L",  "{ "
+    "Ser/Par L",  "{ "
     "  '(Ls_mH)=(L1_mH)+(L2_mH)' "
     "  '1/(Lp_mH)=1/(L1_mH)+1/(L2_mH)' "
     "}",
 
-    "Capacitive Energy",  "{ "
+    "CapEnrg",  "{ "
     "  '(E_J)=(1/2)*(C_μF)*(V_V)²' "
     "  '(E_J)=(1/2)*(q_μC)*(V_V)' "
     "  '(E_J)=(q_μC)²/(2*(C_μF))' "
     "}",
 
-    "Volumic Density Electric Energy",  "{ "
+    "E-Density",  "{ "
     "  '(uE_(J/m^3))=(1/2)*Ⓒε₀*εr*(E_(V/m))²' "
     "}",
 
-    "Inductive Energy",  "{ "
+    "IndEnrg",  "{ "
     "  '(E_J)=(1/2)*(L_mH)*(I_A)²' "
     "}",
 
-    "RLC Current Delay",  "{ "
+    "RLCdelay",  "{ "
     "  'TAN(φs_°)=((XL_Ω)-(XC_Ω))/(R_Ω)' "
     "  'TAN(φp_°)=(1/(XC_Ω)-1/(XL_Ω))*(R_Ω)' "
     "  '(XC_Ω)=1/(((ω_(r/s))/(1_r))*(C_μF))' "
@@ -193,72 +193,72 @@ static const cstring basic_equations[] =
     "  '(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 
-    "DC Capacitor Current",  "{ "
+    "DCcapI",  "{ "
     "  '(I_A)=(C_μF)*((ΔV_V)/(Δt_s))' "
     "  '(ΔV_V)=(Vf_V)-(Vi_V)' "
     "  '(Δt_μs)=(tf_μs)-(ti_μs)' "
     "}",
 
-    "Capacitor Charge",  "{ "
+    "CapChrg",  "{ "
     "  '(q_C)=(C_μF)*(V_V)' "
     "}",
 
-    "DC Inductor Voltage",  "{ "
+    "DCindV",  "{ "
     "  '(V_V)=-(L_mH)*((ΔIL_A)/(Δt_μs))' "
     "  '(ΔIL_A)=(ILf_A)-(ILi_A)' "
     "  '(Δt_μs)=(tf_μs)-(ti_μs)' "
     "}",
 
-    "RC Transient",  "{ "
+    "RCtrans",  "{ "
     "  '(V_V)=(Vf_V)-((Vf_V)-(Vi_V))*EXP((-(t_ms))/((R_Ω)*(C_F)))' "
     "}",
 // Error in the placing of (R_Ω) that should be in the numerator
-    "RL Transient",  "{ "
+    "RLtrans",  "{ "
 //    "  '(I_A)=1/(R_Ω)*((Vf_V)-((Vf_V)-(Vi_V))*EXP((-(t_μs))/((R_Ω)*(L_mH))))' "
     "  '(I_A)=1/(R_Ω)*((Vf_V)-((Vf_V)-(Vi_V))*EXP((-(t_μs)*(R_Ω))/(L_mH)))' "
 
     "}",
     // Modif of radian in eqn (4)
-    "Resonant Frequency",  "{ "
+    "ResFreq",  "{ "
     "  'Qs=1/(R_Ω)*√((L_mH)/(C_μF))' "
     "  'Qp=(R_Ω)*√((C_μF)/(L_mH))' "
     "  '(ω₀_(r/s))=2*(Ⓒπ_r)*(f0_Hz)' "
     "  '(ω₀_(r/s))=(1_r)/√((L_mH)*(C_μF))' "
     "}",
 
-    "Plate Capacitor",  "{ "
+    "PlateCap",  "{ "
     "  '(C_μF)=Ⓒε₀*εr*(A_(cm²))/(d_cm)' "
     "  '(ΔV_V)=(Ein_(V/m))*(d_cm)' "
     "  '(Ein_(N/C))=(σ_(μC/cm²))/(Ⓒε₀*εr)' "
     "  '(σ_(μC/m²))=(Q_μC)/(A_(cm²))' "
     "}",
 
-    "Cylindrical Capacitor",  "{ "
+    "CylCap",  "{ "
     "  '(C_μF)=2*Ⓒπ*Ⓒε₀*εr*(L_cm)/(LN((ro_cm)/(ri_cm)))' "
     "  '(ΔV_V)=(Q_μC)*(LN((ro_cm)/(ri_cm)))/(2*Ⓒπ*Ⓒε₀*εr*(L_cm))' "
     "}",
 
-    "Solenoid Inductance",  "{ "
+    "SolInd",  "{ "
     "  '(L_mH)=Ⓒμ₀*μr*(n_cm^-1)²*(A_(cm²))*(h_cm)' "
     "}",
 
-    "Toroid Inductance",  "{ "
+    "TorInd",  "{ "
     "  '(L_mH)=Ⓒμ₀*μr*N²*(h_cm)/(2*Ⓒπ)*LN((ro_cm)/(ri_cm))' "
     "}",
 
-    "Sinusoidal Voltage",  "{ "
+    "SinVolt",  "{ "
     "  '(V_V)=(Vmax_V)*SIN((ω_(r/s))*(t_μs)+(φ_°))' "
     "  '(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 
-    "Sinusoidal Current",  "{ "
+    "SinCurr",  "{ "
     "  '(I_A)=(Imax_A)*SIN((ω_(r/s))*(t_s)+(φ_°))' "
     "  '(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 
     // Example of the following in
     // https://en.wikipedia.org/wiki/Drift_velocity#Numerical_example
-    "Drift Speed & Current Density",  "{ "
+    "DriftSpd",  "{ "
     "  '(vd_(m/s))=(I_A)/((n_(m^-3))*Ⓒqe*(A_(cm²)))' "
     "  '(J_(A/m²))=(vd_(m/s))*(ρ_(C/m^3))' "
     "  '(J_(A/m²))=(σ_(S/m))*(E_(V/m))' "
@@ -268,7 +268,7 @@ static const cstring basic_equations[] =
     // https://en.wikipedia.org/wiki/Electron_mobility#Examples
     // In Ge typical values can be μe=500_(cm²/(V*s)) μh=200_(cm²/(V*s)) meeff_kg='0.12*Ⓒme'
     // mheff_kg='0.5*Ⓒme'  ne=1.04e19_(cm^-3)  nh=6.0e18_(m^-3) E=6.0e-9_V/m
-    "Electron & Hole Mobilities",  "{ "
+    "Mobility",  "{ "
     "  '(J_(A/m²))=(Je_(A/m²))+(Jh_(A/m²))' "
     "  '(Je_(A/m²))=Ⓒqe*(ne_(m^-3))*(μe_(cm²/(V*s)))*(E_(V/m))' "
     "  '(Jh_(A/m²))=Ⓒqe*(nh_(m^-3))*(μh_(cm²/(V*s)))*(E_(V/m))' "
@@ -281,14 +281,14 @@ static const cstring basic_equations[] =
     "Fluids", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 30 vars 30 eqns 4 sims 4 secs in Fluids
-    "Pressure at Depth",  "{ "
+    "PresDepth",  "{ "
     "  '(P_kPa)=(P0_atm)+(ρ_(kg/m^3))*Ⓒg*(h_m)' "
     "}",
 
     // WARNING Errors in HP50G_AUR.pdf for eqns 7 & 8
     // ("*" instead of"-") but not in HP50G
     // WARNING doesn't work on the native HP50G
-    "Bernoulli Equation",  "{ "
+    "Bernoulli",  "{ "
     "  '(ΔP_Pa)/(ρ_(kg/m^3))+((v2_(m/s))²-(v1_(m/s))²)/2+Ⓒg*(Δy_m)' "
     "  '(ΔP_Pa)/(ρ_(kg/m^3))+((v2_(m/s))²)*(1-((A2_(m²))/(A1_(m²)))²)/2+Ⓒg*(Δy_m)' "
     "  '(ΔP_Pa)/(ρ_(kg/m^3))+((v1_(m/s))²)*(((A1_(m²))/(A2_(m²)))²-1)/2+Ⓒg*(Δy_m)' "
@@ -302,7 +302,7 @@ static const cstring basic_equations[] =
     "}",
 
     // WARNING doesn't work on the native HP50G
-    "Flow with Losses",  "{ "
+    "FlowLoss",  "{ "
     "  '(M_(kg/s))*((ΔP_Pa)/(ρ_(kg/m^3))+((v2_(m/s))²-(v1_(m/s))²)/2+Ⓒg*(Δy_m)+(hL_((m/s)²)))=(W_W)' "
     "  '(M_(kg/s))*((ΔP_Pa)/(ρ_(kg/m^3))+(((v2_(m/s))²)*(1-((A2_(m²))/(A1_(m²)))²))/2+Ⓒg*(Δy_m)+(hL_((m/s)²)))=(W_W)' "
     "  '(M_(kg/s))*((ΔP_Pa)/(ρ_(kg/m^3))+(((v1_(m/s))²)*(((A1_(m²))/(A2_(m²)))²-1))/2+Ⓒg*(Δy_m)+(hL_((m/s)²)))=(W_W)' "
@@ -322,7 +322,7 @@ static const cstring basic_equations[] =
    // is defined as a variable in both the HP50G and the manual but here it is
    // absent of all actual eqns
    //24-11-12 I replace the call for FANNING by the corresponding calculation in eqn (2). Error in last eqn
-    "Flow In Full Pipes",  "{ "
+    "PipeFlow",  "{ "
     "  '(ρ_(kg/m^3))*((Ⓒπ*(D_m)²)/4)*(vavg_(m/s))*((ΔP_Pa)/(ρ_(kg/m^3))+Ⓒg*(Δy_m)+(vavg_(m/s))²*(2*f*((L_m)/(D_m))+ΣK/2))=(W_W)' "
   //"  'f=FANNING((ε_m)/(D_m);Reynolds)' "
     "  'f=IFTE(Reynolds ≤ 2100;16/Reynolds;(4.781-((-2*log(((ϵ_m)/(D_m))/3.7+12/Reynolds)-4.781)²/((-2*log(((ϵ_m)/(D_m))/3.7+2.51*(-2*log(((ϵ_m)/(D_m))/3.7+12/Reynolds))/Reynolds))-2*(-2*log(((ϵ_m)/(D_m))/3.7+12/Reynolds))+4.781)))^-2)' "
@@ -336,11 +336,11 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Forces And Energy", nullptr,
+    "Force&E", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 37 vars 34 eqs 8 sims 8 secs
 
-    "Linear Mechanics",  "{ "
+    "LinMech",  "{ "
     "'(F_N)=(m_kg)*(a_(m/s²))' "
     "'(Ki_J)=1/2*(m_kg)*(vi_(m/s))²' "
     "'(Kf_J)=1/2*(m_kg)*(vf_(m/s))²' "
@@ -352,7 +352,7 @@ static const cstring basic_equations[] =
     "}",
 // Problems of radians units in eqns (2), (3) & (4) and remove radians from eqns (10), (11) & (12)
 // And in eqns (10), (11) & (12 change units of N from HZ to rpm)
-    "Angular Mechanics",  "{ "
+    "AngMech",  "{ "
     "'(τ_(N*m))=(I_(kg*m²))*(α_(r/s²))/(1_r)' "
     "'(Ki_J)=1/2*(I_(kg*m²))*((ωi_(r/s))²)/(1_r)²' "
     "'(Kf_J)=1/2*(I_(kg*m²))*((ωf_(r/s))²)/(1_r)²' "
@@ -367,72 +367,72 @@ static const cstring basic_equations[] =
     "'(ωf_(r/s))=2*(Ⓒπ)*(Nf_rpm)' "
     "}",
 
-    "Centripetal Force",  "{ "
+    "CentForce",  "{ "
     "'(F_N)=(m_kg)*((ω_(r/s))/(1_r))²*(r_m)' "
     "'(ω_(r/s))=(v_(m/s))*(1_r)/(r_m)' "
     "'(ar_(m/s²))=(v_(m/s))²/(r_m)' "
     "'(ω_(r/s))=2*(Ⓒπ_r)*(N_Hz)' "
     "}",
 
-    "Hooke’s Law",  "{ "
+    "Hooke",  "{ "
     "'(F_N)=-(k_(N/m))*(x_m)' "
     "'(W_J)=-1/2*(k_(N/m))*(x_m)²' "
     "}",
 
-    "1D Elastic Collisions",  "{ "
+    "1D Elast",  "{ "
     "'(v1f_(m/s))=(((m1_kg)-(m2_kg))/((m1_kg)+(m2_kg)))*(v1i_(m/s))' "
     "'(v2f_(m/s))=((2*(m1_kg))/((m1_kg)+(m2_kg)))*(v1i_(m/s))' "
     "}",
     // The following sub-section was missing from v8.2
-    "Drag Force",  "{ "
+    "Drag",  "{ "
     "'(F_N)=Cd*((ρ_kg/m^3)*(v_m/s)²/2)*(A_cm²)' "
     "}",
     // Formulas 3 & 4 corrected: (m1_kg)*(m2_kg) in the numerator instead of (m_kg) alone in the gravitational potential
-    "Gravitation Law",  "{ "
+    "Gravity",  "{ "
     "'(F_N)=ⒸG*((m1_kg)*(m2_kg))/(r_m)²' "
     "'(W_J)=(UGf_J)-(UGi_J)' "
     "'(UGf_J)=-ⒸG*((m1_kg)*(m2_kg))/(rf_m)' "
     "'(UGi_J)=-ⒸG*((m1_kg)*(m2_kg))/(ri_m)' "
     "}",
 
-    "Relativity Mass Energy",  "{ "
+    "E=mc²",  "{ "
     "'(E_J)=(m_kg)*Ⓒc²' "
     "}",
 
 
     // ------------------------------------------------------------------------
-    "Gases", nullptr,
+    "Gas", nullptr,
     // ------------------------------------------------------------------------
     //t#*: 38 vars 21 eqns 8 sims 8 secs
     // Change all occurrences of gmol by mol
     // In eq (1) units of T should be K instead of °C
-    "Ideal Gas",  "{ "
+    "Ideal Gas",  "{ "
     "'(P_atm)*(V_l)=(n_mol)*ⒸR*UBASE(T_K)' "
     "'(m_kg)=(n_mol)*(MW_(g/mol))' "
     "}",
 
-    "Ideal Gas Law Change",  "{ "
+    "IdealChg",  "{ "
     "'((Pf_Pa)*(Vf_l))/UBASE(Tf_K)=((Pin_Pa)*(Vi_l))/UBASE(Ti_K)' "
     "}",
     // Change all occurrences of gmol by mol
-    "Isothermal Expansion",  "{ "
+    "IsoTherm",  "{ "
     "'(W_J)=(n_mol)*ⒸR*(T_°C)*LN((Vf_l)/(Vi_l))' "
     "'(m_kg)=(n_mol)*(MW_(g/mol))' "
     "}",
 
-    "Polytropic Processes",  "{ "
+    "Polytrop",  "{ "
     "'(Pf_atm)/(Pin_atm)=((Vf_(ft^3))/(Vi_(ft^3)))^(-n)' "
     "'(Tf_°C)/(Ti_°C)=((Pf_atm)/(Pin_atm))^((n-1)/n)' "
     "}",
 
-    "Isentropic Flow",  "{ "
+    "Isentrop",  "{ "
     "'UBASE(T_K)/UBASE(T0_K)=2/(2+(k-1)*M²)' "
     "'(P_kPa)/(P0_kPa)=((T_°C)/(T0_°C))^(k/(k-1))' "
     "'(ρ_(kg/m^3))/(ρ0_(kg/m^3))=(UBASE(T_K)/UBASE(T0_K))^(1/(k-1))' "
     "'(A_(cm²))/(At_(cm²))=(1/M)*(2/(k+1)*(1+(k-1)/2*M²))^((k+1)/(2*(k-1)))' "
     "}",
     // Change all occurrences of gmol by mol : Change °C for K in eqn 1
-    "Real Gas Law",  "{ "
+    "RealGas",  "{ "
     "'(P_atm)*(V_l)=(n_mol)*Z*ⒸR*UBASE(T_K)' "
     "'(m_kg)=(n_mol)*(MW_(g/mol))' "
     //"'Tr=UBASE(T_K)/UBASE(Tc_K)' " These 3 eqns will be substitute in a closed form for Z
@@ -443,7 +443,7 @@ static const cstring basic_equations[] =
       "'Z=1+(0.31506237-1.04670990/(UBASE(T_K)/UBASE(Tc_K))-0.57832729/(UBASE(T_K)/UBASE(Tc_K))^3)*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))+(0.53530771-0.61232032/(UBASE(T_K)/UBASE(Tc_K)))*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))²+0.61232032*0.10488813*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))^5/(UBASE(T_K)/UBASE(Tc_K))+0.68157001*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))²/(UBASE(T_K)/UBASE(Tc_K))^3*(1+0.68446549*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))²)*exp(-0.68446549*(0.27*(((P_Pa)/(Pc_Pa))/(Z*(UBASE(T_K)/UBASE(Tc_K)))))²)' "
     "}",
     // Change all °C for K in eqn 1
-    "Real Gas State Change",  "{ "
+    "RealChg",  "{ "
     "'((Pf_atm)*(Vf_l))/(Zf*UBASE(Tf_K))=((Pin_atm)*(Vi_l))/(Zi*UBASE(Ti_K))' "
     //"'Tri=UBASE(Ti_K)/UBASE(Tc_K)' " These 3 eqns will be substitute in a closed form for Zi
     //"'Pri=(Pin_Pa)/(Pc_Pa)' "
@@ -457,7 +457,7 @@ static const cstring basic_equations[] =
     "'Zf=1+(0.31506237-1.04670990/(UBASE(Tf_K)/UBASE(Tc_K))-0.57832729/(UBASE(Tf_K)/UBASE(Tc_K))^3)*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))+(0.53530771-0.61232032/(UBASE(Tf_K)/UBASE(Tc_K)))*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))²+0.61232032*0.10488813*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))^5/(UBASE(Tf_K)/UBASE(Tc_K))+0.68157001*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))²/(UBASE(Tf_K)/UBASE(Tc_K))^3*(1+0.68446549*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))²)*exp(-0.68446549*(0.27*(((Pf_Pa)/(Pc_Pa))/(Zf*(UBASE(Tf_K)/UBASE(Tc_K)))))²)' "
     "}",
     // Change all occurrences of gmol by mol
-    "Kinetic Theory",  "{ "
+    "KinTheory",  "{ "
     "'(P_kPa)=((n_mol)*(MW_(g/mol))*(vrms_(m/s))²)/(3*(V_l))' "
     "'(vrms_(m/s))=√((3*ⒸR*(T_°C))/(MW_(g/mol)))' "
     "'(λ_nm)=1/(√(2)*Ⓒπ*((n_mol)*ⒸNA)/(V_l)*(d_nm)²)' "
@@ -465,30 +465,30 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Heat Transfer", nullptr,
+    "HeatTr", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 31 vars 17 eqns 6 sims 6 secs
-    "Heat Capacity",  "{ "
+    "HeatCap",  "{ "
     "'(Q_kJ)=(m_kg)*(c_(kJ/(kg*K)))*(UBASE(Tf_°C)-UBASE(Ti_°C))' "
     "'(ΔT_°C)=(Tf_°C)-(Ti_°C)' "
     "}",
 
-    "Thermal Expansion",  "{ "
+    "ThermExp",  "{ "
     "'(δ_cm)=(α_(1/K))*(L_m)*(UBASE(Tf_°C)-UBASE(Ti_°C))' "
     "'(ΔT_°C)=(Tf_°C)-(Ti_°C)' "
     "}",
 
-    "Conduction",  "{ "
+    "Conduct",  "{ "
     "'(qr_W)=((k_(W/(m*K)))*(A_(m²))/(L_m))*(UBASE(Th_°C)-UBASE(Tc_°C))' "
     "'(ΔT_°C)=(Th_°C)-(Tc_°C)' "
     "}",
 
-    "Convection",  "{ "
+    "Convect",  "{ "
     "'(qr_W)=(h_(W/(m²*K)))*(A_(m²))*(UBASE(Th_°C)-UBASE(Tc_°C))' "
     "'(ΔT_°C)=(Th_°C)-(Tc_°C)' "
     "}",
 
-    "Conduction & Convection",  "{ "
+    "CondConv",  "{ "
     "'(qr_W)=(A_(m²))*(UBASE(Th_°C)-UBASE(Tc_°C))/(1/(h1_(W/(m²*K)))+(L1_cm)/(k1_(W/(m*K)))+(L2_cm)/(k2_(W/(m*K)))+(L3_cm)/(k3_(W/(m*K)))+1/(h3_(W/(m²*K))))' "
     "'(qr_W)=(A_(m²))*((Th_°C)-(Tc_°C))/(1/(h1_(W/(m²*K)))+(L1_cm)/(k1_(W/(m*K)))+(L2_cm)/(k2_(W/(m*K)))+(L3_cm)/(k3_(W/(m*K)))+1/(h3_(W/(m²*K))))' "
     "'(U_(W/(m²*K)))=(qr_W)/((A_(m²))*(UBASE(Th_°C)-UBASE(Tc_°C)))' "
@@ -499,7 +499,7 @@ static const cstring basic_equations[] =
     // defined in the HP50G (SP50G_AUR 3-82, 5-31)
     // In eqn 1, change °C for K
     // In eqn 2, change the calls for F0λ to explicit integral where the integration limits are from x1 to x2 with xi,j=Ⓒh*Ⓒc/((λi,j_nm)*Ⓒk*UBASE(T_K))
-    "Black Body Radiation",  "{ "
+    "BlackBody",  "{ "
     "'(eb_(W/m²))=Ⓒσ*UBASE(T_K)^4' "
     //"'f=F0λ((λ2_nm);(T_°C))-F0λ((λ1_nm);(T_°C))' "
     "'f=15/Ⓒπ^4*∫(UBASE(Ⓒh*Ⓒc/((λ1_nm)*Ⓒk*UBASE(T_K)));UBASE(Ⓒh*Ⓒc/((λ2_nm)*Ⓒk*(T_K)));X^3/expm1(X);X)' "
@@ -509,53 +509,53 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Magnetism", nullptr,
+    "Magnet", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 28 vars 14 eqns 13 sims 10 secs
     // WARNING both HP50G & HP50G_AUR.pdf used a variables rw absent from all
     // equations
-    "Straight Wire Infinite",  "{ "
+    "InfWire",  "{ "
     "'(B_T)=Ⓒμ₀*IFTE((r_m)≤(rw_m);μr*(r_m)*(I_A)/(2*Ⓒπ*(rw_cm)²);(I_A)/(2*Ⓒπ*(r_cm)))' "
     "}",
     // Correction factor 1/4 replace factor 1/2
-    "Straight Wire Finite",  "{ "
+    "FinWire",  "{ "
     "'(B_T)=Ⓒμ₀*IFTE((r_m)≤(rw_m);μr*(r_m)*(I_A)/(4*Ⓒπ*(rw_cm)²);(I_A)/(4*Ⓒπ*(r_cm)))*(COS(θ₁_r)-COS(θ₂_r))' "
     "}",
 
-    "Force Between Wires",  "{ "
+    "WireForce",  "{ "
     "'(Fba_N)=(Ⓒμ₀*μr*(Ib_A)*(Ia_A)*(L_cm))/(2*Ⓒπ*(d_m))' "
     "}",
 
-    "B Field In Infinite Solenoid",  "{ "
+    "B-InfSol",  "{ "
     "'(B_T)=Ⓒμ₀*μr*(I_A)*nl' "
     "}",
 
-    "B Field In Finite Solenoid",  "{ "
+    "B-FinSol",  "{ "
     "'(B_T)=(1/2)*Ⓒμ₀*μr*(I_A)*nl*(COS(α2_°)-COS(α1_°))' "
     "}",
 
-    "B Field In Toroid",  "{ "
+    "B-Toroid",  "{ "
     "'(B_T)=(Ⓒμ₀*μr*(I_A)*N)/(2*Ⓒπ)*(2/((ro_cm)+(ri_cm)))' "
     "}",
 
-    "Hall Effect",  "{ "
+    "Hall",  "{ "
     // Correction (24-10-05): (L_m) needs to be in the denominator and not in the numerator
     "'(VH_V)=((I_A)*(B_T))/((n_(1/m^3))*ABS(q_C)*(L_m))' "
     "}",
 
-    "Cyclotron Motion",  "{ "
+    "Cyclotron",  "{ "
     "'(Rc_m)=((m_kg)*(v_(m/s)))/(ABS(q_C)*(B_T))' "
     "'(fc_Hz)=(ABS(q_C)*(B_T))/(2*Ⓒπ*(m_kg))' "
     "'(T_s)=1/(fc_Hz)' "
     "}",
 
-    "Helicoidal Motion",  "{ "
+    "Helical",  "{ "
     "'(Rc_m)=((m_kg)*(v_(m/s))*SIN(θ_°))/(ABS(q_C)*(B_T))' "
     "'(T_s)=(2*Ⓒπ*(Rc_m))/((v_(m/s))*ABS(SIN(θ_°)))' "
     "'(Dpitch_m)=(v_(m/s))*COS(θ_°)*(T_s)' "
     "}",
 
-    "Volumic Density Magnetic Energy",  "{ "
+    "B-Energy",  "{ "
     "'(uB_(J/m^3))=(1/(2*Ⓒμ₀*μr))*(B_T)²' "
     "}",
 
@@ -563,7 +563,7 @@ static const cstring basic_equations[] =
     "Motion", nullptr,
     // ------------------------------------------------------------------------
     //T#: 38 vars 34 eqns 10 sims 7 secs
-    "Linear Motion",  "{ "
+    "LinMotion",  "{ "
     "'(x_m)=(x0_m)+(v0_(m/s))*(t_s)+1/2*(a_(m/s²))*(t_s)²' "
     "'(x_m)=(x0_m)+(v_(m/s))*(t_s)-1/2*(a_(m/s²))*(t_s)²' "
     "'(x_m)=(x0_m)+1/2*((v0_(m/s))+v_(m/s))*(t_s)' "
@@ -573,7 +573,7 @@ static const cstring basic_equations[] =
 //Ref.: https://fr.wikipedia.org/wiki/Pesanteur#cite_ref-10:~:text=sur%20les%20plantes.-,Variation%20en%20fonction%20du%20lieu,-%5Bmodifier%20%7C
 // Reference: Commissions romandes de mathématique, de physique et de chimie, Formulaires et tables : Mathématiques, Physique, Chimie, Tricorne, 2000, 278
     // Replacing φ by φ_° in eqn (6) AND rearranging units in eqn (6)
-    "Object In Free Fall",  "{ "
+    "FreeFall",  "{ "
     "'(y_m)=(y0_m)+(v0_(m/s))*(t_s)-1/2*(gloc_(m/s²))*(t_s)²' "
     "'(y_m)=(y0_m)+(v_(m/s))*(t_s)+1/2*(gloc_(m/s²))*(t_s)²' "
     "'(v_(m/s))=(v0_(m/s))-(gloc_(m/s²))*(t_s)' "
@@ -583,7 +583,7 @@ static const cstring basic_equations[] =
     "'gearth_(m/s²)=(9.780327_(m/s²))*(1+5.3024E-3*(SIN(φ_°))²-5.8E-6*(SIN(φ_°))²-3.086E-7*(h_m)/(1_m))' "
     "}",
 
-    "Projectile Motion",  "{ "
+    "Projectile",  "{ "
     "'(x_m)=(x0_m)+(v0_(m/s))*COS(θ0_°)*(t_s)' "
     "'(y_m)=(y0_m)+(v0_(m/s))*SIN(θ0_°)*(t_s)-1/2*Ⓒg*(t_s)²' "
     "'(vcx_(m/s))=(v0_(m/s))*COS(θ0_°)' "
@@ -593,7 +593,7 @@ static const cstring basic_equations[] =
     "'(tf_s)=(2*(v0_(m/s)))/Ⓒg*SIN(θ0_r)' "
     "}",
 
-    "Angular Motion",  "{ "
+    "AngMotion",  "{ "
 // Due to "Inconsistent units" I had to rewrite all angular units of ω & α
 //    "'(θ_°)=(θ0_°)+(ω₀_rpm)*(t_s)+1/2*(α_(rpm²))*(t_s)²' "
 //    "'(θ_°)=(θ0_°)+(ω_rpm)*(t_s)-1/2*(α_(rpm²))*(t_s)²' "
@@ -606,7 +606,7 @@ static const cstring basic_equations[] =
 
     "}",
     // I rewrote the angular units in eqns (1) & (3)
-    "Uniform Circular Motion",  "{ "
+    "CircMotion",  "{ "
     //"'(ω_rpm)=(v_(m/s))*(1_r)/(rc_cm)' "
     "'(ω_r/min)=(v_(m/s))*(1_r)/(rc_cm)' "
     "'(ar_(m/s²))=(v_(m/s))²/(rc_cm)' "
@@ -614,7 +614,7 @@ static const cstring basic_equations[] =
     "'(ω_r/min)=2*(Ⓒπ_r/turn)*(N_rpm)' "
     "}",
 // 2 new eqns added (3) & (4),
-    "Terminal Velocity",  "{ "
+    "TermVel",  "{ "
     "'(vt_(m/s))=√((2*(m_kg)*Ⓒg)/(Cd*(ρ_(kg/m^3))*(Ah_cm²)))' "
     "'v_(m/s)=(vt_(m/s))*TANH((t_s)*Ⓒg/ABS(vt_(m/s)))' "
     "'tfr_s=ATANH(fr)/(Ⓒg/ABS(vt_(m/s)))' "
@@ -623,38 +623,38 @@ static const cstring basic_equations[] =
 
 // New section added with new eqns (1), (3) & (4),
 //W=Fb+D <=> Vol*(ρ-ρf)*g=1/2*Cd*Ah*ρf*vt²  => vt=IFTE('ρ<ρf';-1;1)*√(2*Vol/Ah*ABS(ρ/ρf-1)*g/Cd)
-    "Buoyancy & Terminal Velocity",  "{ "
+    "Buoy&Vel",  "{ "
     "'(vt_(m/s))=IFTE((ρ_(kg/m^3))<(ρf_(kg/m^3));-1;1)*√(2*(Vol_m^3)/(Ah_m²)*ABS((ρ_(kg/m^3))/(ρf_(kg/m^3))-1)*Ⓒg/Cd)' "
     "'v_(m/s)=(vt_(m/s))*TANH((t_s)*Ⓒg/ABS(vt_(m/s)))' "
     "'tfr_s=ATANH(fr)/(Ⓒg/ABS(vt_(m/s)))' "
     "'xfr_m=(vt_(m/s))*∫(0_s;tfr_s;TANH(t*Ⓒg/ABS(vt_(m/s)));t)' "
     "}",
 
-    "Escape & Orbital Velocity",  "{ "
+    "EscOrbVel",  "{ "
     "'(ve_(m/s))=√((2*ⒸG*(Mp_kg))/(R_m))' "
     "'(vo_(m/s))=√((ⒸG*(Mp_kg))/(R_m))' "
     "}",
 
 
     // ------------------------------------------------------------------------
-    "Optics", nullptr,
+    "Optic", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 40 vars 38 eqns 11 sims 11 secs
 
-    "Refraction Law",  "{ "
+    "Snell",  "{ "
     "'n1*SIN(θ₁_°)=n2*SIN(θ₂_°)' "
     "'n1=Ⓒc/(v1_(m/s))' "
     "'n2=Ⓒc/(v2_(m/s))' "
     "}",
 
-    "Critical Angle",  "{ "
+    "CritAngle",  "{ "
     "'SIN(θc_°)=n1/n2' "
     "'n1=Ⓒc/(v1_(m/s))' "
     "'n2=Ⓒc/(v2_(m/s))' "
     "}",
 
 //Ref.: https://mppolytechnic.ac.in/mp-staff/notes_upload_photo/AS273fiberoptics.pdf
-    "Fiber Optic",  "{ "
+    "FiberOpt",  "{ "
 //    "'SIN(θc_°)=n2/n1' "
 	"'nf0=Ⓒc/(vf0_(m/s))' "
 	"'nf1=Ⓒc/(vf1_(m/s))' "
@@ -663,52 +663,52 @@ static const cstring basic_equations[] =
 	"'NA=(√(nf1²-nf2²))/nf0'"
     "}",
 
-    "Brewster’s Law",  "{ "
+    "Brewster",  "{ "
        "'TAN(θB_°)=n2/n1' "
        "'(θB_°)+(θ₂_°)=90_°' "
        "'n1=Ⓒc/(v1_(m/s))' "
        "'n2=Ⓒc/(v2_(m/s))' "
     "}",
 // Third equn missing for magnification
-    "Spherical Reflection",  "{ "
+    "SphRefl",  "{ "
     "'1/(u_cm)+1/(v_cm)=1/(f_cm)' "
     "'(f_cm)=(r_cm)/2' "
     "'m=-(v_cm)/(u_cm)' "
     "}",
 
-    "Spherical Refraction",  "{ "
+    "SphRefr",  "{ "
     "'n1/(u_cm)+n2/(v_cm)=(n2-n1)/(r_cm)' "
     "'n1=Ⓒc/(v1_(m/s))' "
     "'n2=Ⓒc/(v2_(m/s))' "
     "}",
 
-    "Thin Lens",  "{ "
+    "ThinLens",  "{ "
     "'1/(u_cm)+1/(v_cm)=1/(f_cm)' "
     "'1/(f_cm)=(n-1)*(1/(r1_cm)-1/(r2_cm))' "
     "'m=-(v_cm)/(u_cm)' "
     "'n=Ⓒc/(vn_(m/s))' "
     "}",
 
-    "Rayleigh’s Criterion",  "{ "
+    "Rayleigh",  "{ "
     "'SIN(θr_°)=UBASE(1.21966989*(λ_nm)/(d_m))' "
     "'TAN(θr_°)=UBASE((y_m)/(L_m))' "
     "}",
 // Error in second eqn last "+" to be replaced by "*"
-    "Malus Law",  "{ "
+    "Malus",  "{ "
     "'(I_(W/m²))/(I₀_(W/m²))=(COS(θ_°))²' "
     //"'(Ix_(W/m²))/I₀x_(W/m²)=((fx_Hz)/(fx₀_Hz))*(1+Ⓒλc/Ⓒc*((fx₀_Hz)-(fx_Hz)))+(COS(θ_°))²' "
     "'(Ix_(W/m²))/I₀x_(W/m²)=((fx_Hz)/(fx₀_Hz))*(1+Ⓒλc/Ⓒc*((fx₀_Hz)-(fx_Hz)))*(COS(θ_°))²' "
     "'(I₀_(W/m²))=(1/(2*Ⓒμ₀*Ⓒc))*(E₀_(V/m))²' "
     "}",
 
-    "2 Slits Young Interference",  "{ "
+    "Young",  "{ "
     "'(I_(W/m²))/(Imax_(W/m²))=4*(COS(Δφ_°)/2)²' "
     "'(Δφ_r)=(2*(Ⓒπ_r)*(d_μm)*SIN(θ_°))/(λ_nm)' "
     "'TAN(θ_°)=(y_m)/(L_m)' "
     "'(Δyint_m)=(λ_nm)*(L_m)/(d_μm)' "
     "}",
 // Impose explicit radians units to Δα_° => Δα_r & Remove radians with *(1_r²)
-    "One Slit Diffraction",  "{ "
+    "1SlitDif",  "{ "
     //"'(I_(W/m²))/(Imax_(W/m²))=(IFTE(Δα_°;SIN(Δα/2)/(Δα/2);1))²' "
     "'(I_(W/m²))/(Imax_(W/m²))=(1_r²)*(IFTE(Δα_r;SIN((Δα_r)/2)/((Δα_r)/2);1))²' "
     "'(Δα_r)=(2*(Ⓒπ_r)*(a_μm)*SIN(θ_°))/(λ_nm)' "
@@ -717,36 +717,36 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Oscillations", nullptr,
+    "Oscill", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 25 vars 37 equs 7 sims 7 secs
-    "Mass‐Spring System",  "{ "
+    "MassSprg",  "{ "
     "'(ω_(r/s))=(1_r)*√((k_(N/m))/(m_kg))' "
     "'(T_s)=2*(Ⓒπ_r)/(ω_(r/s))' "
     "'(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 // Add radians units explicitely to θmax => (θmax_°)
-    "Simple Pendulum",  "{ "
+    "SimPend",  "{ "
     "'(ω_(r/s))=(1_r)*√(Ⓒg/(L_cm))' "
     "'(Treal_s)=2*Ⓒπ*√((L_cm)/Ⓒg)*(Σ(x;0;5;((2·x)!÷((2↑x)·x!)²)²·sin((θmax_°)÷2)↑(2·x)))' "
     "'(T_s)=2*(Ⓒπ_r)/(ω_(r/s))' "
     "'(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 
-    "Conical Pendulum",  "{ "
+    "ConPend",  "{ "
     "'(ω_(r/s))=(1_r)*√(Ⓒg/(h_cm))' "
     "'(h_m)=(L_m)*COS(θ_°)' "
     "'(T_s)=2*(Ⓒπ_r)/(ω_(r/s))' "
     "'(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
 
-    "Torsional Pendulum",  "{ "
+    "TorsPend",  "{ "
     "'(ω_(r/s))=(1_r)*√(((G_kPa)*(J_(cm^4)))/((L_cm)*(I_(kg*m²))))' "
     "'(T_s)=2*(Ⓒπ_r)/(ω_(r/s))' "
     "'(ω_(r/s))=2*(Ⓒπ_r)*(f_Hz)' "
     "}",
     // Modif of radian in eqns 2, 3, 4 & 5
-    "Simple Harmonic",  "{ "
+    "SHM",  "{ "
     "'(x_cm)=(xm_cm)*COS((ω₀_(r/s))*(t_s)+(φ_°))' "
     "'(v_(m/s))=-(ω₀_(r/s))/(1_r)*(xm_m)*SIN((ω₀_(r/s))*(t_s)+(φ_°))' "
     "'(a_(m/s²))=-(ω₀_(r/s))²/(1_r)²*(xm_m)*COS((ω₀_(r/s))*(t_s)+(φ_°))' "
@@ -756,7 +756,7 @@ static const cstring basic_equations[] =
     // Modif of radian in eqns (3) & (6)
     // Add radians to eqn (2); Eliminate radians in eqn (1) & 2 times in eqn (5) & in eqn (6)
     // Ref.: https://scholar.harvard.edu/files/david-morin/files/waves_oscillations.pdf
-    "Underdamped Oscillations",  "{ "
+    "UndrDamp",  "{ "
     "'(x_m)=(xm_m)*EXP(-(γ_(r/s))*(t_s)/2/(1_r))*COS((ωu_(r/s))*(t_s)+(φ_°))' "
     "'(γ_(r/s))=(1_r)*(b_(kg/s))/(m_kg)' "
     "'(ω₀_(r/s))²=(1_r)²*((k_(N/m))/(m_kg))' "
@@ -767,7 +767,7 @@ static const cstring basic_equations[] =
     "'Q=(ω₀_(r/s))/(γ_(r/s))' "
     "}",
     // Ref.: https://scholar.harvard.edu/files/david-morin/files/waves_oscillations.pdf
-    "Driven Damped Oscillations",  "{ "
+    "DrvDamp",  "{ "
     "'(x_m)=(xp_m)*COS((ω_(r/s))*(t_s)+(φ_°))+(xh_m)*EXP(-(γ_(r/s))/(1_r)*(t_s)/2)*COS((ωu_(r/s))*(t_s)+(θ_°))' "
     "'(γ_(r/s))=(1_r)*(b_(kg/s))/(m_kg)' "
     "'(ω₀_(r/s))²=(1_r)²*((k_(N/m))/(m_kg))' "
@@ -782,7 +782,7 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Plane Geometry", nullptr,
+    "2D Geo", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 21 vars 31 eqns 6 sims 6 secs
     "Circle",  "{ "
@@ -801,7 +801,7 @@ static const cstring basic_equations[] =
     "'(Id_(cm^4))=(I_(cm^4))+(A_(cm²))*(d_cm)²' "
     "}",
 
-    "Rectangle",  "{ "
+    "Rect",  "{ "
     "'(A_(cm²))=(b_cm)*(h_cm)' "
     "'(P_cm)=2*((b_cm)+(h_cm))' "
     "'(I_(m^4))=1/12*(b_cm)*(h_cm)^3' "
@@ -809,7 +809,7 @@ static const cstring basic_equations[] =
     "'(Id_(cm^4))=(I_(cm^4))+(A_(cm²))*(d_cm)²' "
     "}",
 
-    "Regular Polygon",  "{ "
+    "RegPoly",  "{ "
     "'(A_(cm²))=(1/4*n*(L_yd)²)/TAN((180_°)/n)' "
     "'(P_cm)=n*(L_cm)' "
     "'(rs_cm)=((L_cm)/2)/TAN((180_°)/n)' "
@@ -818,7 +818,7 @@ static const cstring basic_equations[] =
     "'(β_°)=(360_°)/n' "
     "}",
 
-    "Circular Ring",  "{ "
+    "CircRing",  "{ "
     "'(A_(cm²))=Ⓒπ*((ro_cm)²-(ri_cm)²)' "
     "'(I_(cm^4))=Ⓒπ/4*((ro_cm)^4-(ri_cm)^4)' "
     "'(J_(cm^4))=Ⓒπ/2*((ro_cm)^4-(ri_cm)^4)' "
@@ -835,7 +835,7 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Solid Geometry", nullptr,
+    "3D Geo", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 12 vars 18 eqns 4 sims 4 secs
     "Cone",  "{ "
@@ -856,7 +856,7 @@ static const cstring basic_equations[] =
     "'(Id_(kg*m²))=(Ixx_(kg*m²))+(m_kg)*(d_m)²' "
     "}",
 
-    "Parallelepiped",  "{ "
+    "Parallelep",  "{ "
     "'(V_(cm^3))=(b_cm)*(h_cm)*(t_cm)' "
     "'(A_(cm²))=2*((b_cm)*(h_cm)+(b_m)*(t_cm)+(h_cm)*(t_cm))' "
     "'(I_(kg*cm²))=(1/12)*(m_kg)*((h_cm)²+(t_cm)²)' "
@@ -871,7 +871,7 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Solid State Device", nullptr,
+    "SolidSt", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 54 vars 36 eqns 4 sims 4 secs
     // **WARNING: Required function for the parameter ni_(cm^-3)=SIDENS(T_K)
@@ -879,7 +879,7 @@ static const cstring basic_equations[] =
     // ERROR in gm formula in HP50G_AUR.pdf: μm=μn (OK)
     // ERROR in 4th formula of HP50G_AUR.pdf αR=>αF
     //24-11-12 Replace the call for SIDENS by its explicit calculation in eqn (2)
-    "PN Step Junctions",  "{ "
+    "PN Jct",  "{ "
     "'(Vbi_V)=(Ⓒk*(T_°C))/Ⓒqe*LN((NA_(cm^-3))*(ND_(cm^-3))/((ni_(cm^-3))²))' "
     "'(ni_(cm^-3))=ⓁSiDensity(T_K)' "
     //"'(ni_(cm^-3))=(8.35123e20_cm^-3)*exp(-(7555.17_K)/(T_K))' "
@@ -896,7 +896,7 @@ static const cstring basic_equations[] =
     // HP50G_AUR
     //24-11-12 Replace the call for SIDENS by its explicit calculation in eqn (8) not anymore
     //Error correction negative sign missing in the calculation of (φp_V)=-...
-    "NMOS Transistor",  "{ "
+    "NMOS",  "{ "
     "'(We_μ)=(W_μ)-2*(ΔW_μ)' "
     "'(Le_μ)=(L_m)-2*(ΔL_μ)' "
     "'(Cox_(pF/cm²))=(Ⓒεox*Ⓒε₀)/(tox_nm)' "
@@ -916,7 +916,7 @@ static const cstring basic_equations[] =
     // 1st eqn (contrary to HP50G_AUR)
     // WARNING HP50G has precedence here for the presence of αF instead of αR in
     // 3rd eqn (contrary to HP50G_AUR)
-    "Bipolar Transistors",  "{ "
+    "BJT",  "{ "
     "'(IE_mA)=-(IES_nA)*(exp((Ⓒqe*(VBE_V))/(Ⓒk*UBASE(T_K)))-1)+αR*(IES_nA)*(EXP((Ⓒqe*(VBC_V))/(Ⓒk*UBASE(T_K)))-1)' "
     "'(IC_mA)=-(ICS_nA)*(exp((Ⓒqe*(VBC_V))/(Ⓒk*UBASE(T_K)))-1)+αF*(ICS_nA)*(EXP((Ⓒqe*(VBE_V))/(Ⓒk*UBASE(T_K)))-1)' "
     "'(IS_nA)=αF*(IES_nA)' "
@@ -941,24 +941,24 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Stress Analysis", nullptr,
+    "Stress", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 28 vars 16 eqns 4 sims 4 secs
     //"Inconsistent units" in eqn (2), New trial with UBASE
-    "Normal Stress",  "{ "
+    "NormStr",  "{ "
     "'(σ_atm)=(E_atm)*ε' "
     //"'ε=(δ_cm)/(L_m)' "
     "'ε=UBASE((δ_cm)/(L_m))' "
     "'(σ_Pa)=(P_N)/(A_cm²)' "
     "}",
     // ALL angles should be in radians in eqns 1 & 2, with a correction in eqn 1
-    "Shear Stress",  "{ "
+    "ShearStr",  "{ "
     "'(τ_atm)=(G_atm)*(γ_r)/(1_r)' "
     "'(γ_r)=((r_cm)*(φ_r))/(L_m)' "
     "'(τ_atm)=((T_(cm*N))*(r_cm))/(J_(cm^4))' "
     "}",
 
-    "Stress On An Element",  "{ "
+    "ElemStr",  "{ "
     //Error in eqn (3) of HP50g_AUR
     "'(σx1_kPa)=((σx_kPa)+(σy_kPa))/2+((σx_kPa)-(σy_kPa))/2*COS(2*(θ_°))+(τxy_kPa)*SIN(2*(θ_°))' "
     "'(σx1_kPa)+(σy1_kPa)=(σx_kPa)+(σy_kPa)' "
@@ -968,7 +968,7 @@ static const cstring basic_equations[] =
 
     // WARNING Error in formula 1 of HP50G_AUR square missing HP50G takes
     // precedence
-    "Mohr’s Circle",  "{ "
+    "Mohr",  "{ "
     "'(σ1_atm)=((σx_atm)+(σy_atm))/2+√((((σx_atm)-(σy_atm))²)/2+(τxy_atm)²)' "
     "'(σ1_atm)+(σ2_atm)=(σx_atm)+(σy_atm)' "
     "'(SIN(2*(θp1_°)))²=(τxy_atm)²/((((σx_atm)-(σy_atm))/2)²+(τxy_atm)²)' "
@@ -982,7 +982,7 @@ static const cstring basic_equations[] =
     "Waves", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 39 vars 49 eqns 11 sims 9 secs
-    "Transverse Waves",  "{ "
+    "TransWave",  "{ "
     "'(y_cm)=(ym_cm)*SIN((k_(r/cm))*(x_cm)-(ω_(r/s))*(t_s)+(φ_r))' "
     "'(v_(cm/s))=(λ_cm)*(f_Hz)' "
     "'(k_(r/cm))=2*(Ⓒπ_r)/(λ_cm)' "
@@ -991,7 +991,7 @@ static const cstring basic_equations[] =
     "'(ay_(cm/(s²)))=-((ω_(r/s))/(1_r))²*(ym_cm)' "
     "}",
 
-    "Longitudinal Waves",  "{ "
+    "LongWave",  "{ "
     "'(s_cm)=(sm_cm)*COS((k_(r/cm))*(x_cm)-(ω_(r/s))*(t_s)+(φ_r))' "
     "'(v_(m/s))=(λ_cm)*(f_Hz)' "
     "'(k_(r/cm))=2*(Ⓒπ_r)/(λ_cm)' "
@@ -1000,7 +1000,7 @@ static const cstring basic_equations[] =
     "'(as_(cm/(s²)))=-((ω_(r/s))/(1_r))²*(s_cm)' "
     "}",
     // Rewrite the last eqn to have explicit LOG in base 10 and with the fact that I₀ has 1_(W/m²) units
-    "Sound Waves",  "{ "
+    "SoundWave",  "{ "
     "'(s_cm)=(sm_cm)*SIN((k_(r/cm))*(x_cm)-(ω_(r/s))*(t_s)+(φ_r))' "
     "'(vs_(cm/s))=(sm_cm)*(ω_(r/s))/(1_r)*COS((k_(r/cm))*(x_cm)-(ω_(r/s))*(t_s)+(φ_r))' "
     "'(as_(cm/(s²)))=-((ω_(r/s))/(1_r))²*(s_cm)' "
@@ -1014,18 +1014,18 @@ static const cstring basic_equations[] =
     "'(β_dB)=(10_dB)*LOG10((I_(W/(m²)))/(ⒸI₀))' "
     "}",
     // Error in  eqn 1 cair => vsair
-    "Doppler Effect",  "{ "
+    "Doppler",  "{ "
     "'(f_Hz)=(f0_Hz)*(((vsair_(m/s))+(vr_(m/s)))/((vsair_(m/s))-(vs_(m/s))))' "
     "'(vsair_(m/s))²=(1.4*((8.314462618153_(J/(mol*K)))/(0.0289645_(kg/mol))*UBASE(Tair_K)))' "
     "}",
 
-    "Mach Number",  "{ "
+    "Mach",  "{ "
     "'M=(u_(m/s))/(vsair_(m/s))' "
     "'SIN(θcone_°)=(vsair_(m/s))/(u_(m/s))' "
     "'(vsair_(m/s))²=(1.4*((8.314462618153_(J/(mol*K)))/(0.0289645_(kg/mol))*UBASE(Tair_K)))' "
     "}",
 
-    "String Standing Waves",  "{ "
+    "StandWave",  "{ "
     "'(y_m)=(ym_m)*SIN((k_(r/m))*(x_m))*COS((ω_(r/s))*(t_s))' "
     "'(v_(m/s))=(λ_m)*(f_Hz)' "
     "'(k_(r/m))=2*(Ⓒπ_r)/(λ_m)' "
@@ -1035,7 +1035,7 @@ static const cstring basic_equations[] =
     "'(ffixedfree_Hz)=(nodd*(v_(m/s)))/(4*(L_m))' "
     "}",
 
-    "Sound Wave Harmonics",  "{ "
+    "SoundHarm",  "{ "
     "'(s_m)=(sm_m)*SIN((k_(r/m))*(x_m))*COS((ω_(r/s))*(t_s))' "
     "'(vsair_(m/s))=(λ_m)*(f_Hz)' "
     "'(k_(r/m))=2*(Ⓒπ_r)/(λ_m)' "
@@ -1045,13 +1045,13 @@ static const cstring basic_equations[] =
     "'(fopenclose_Hz)=(nodd*(vsair_(m/s)))/(4*(L_m))' "
     "}",
 
-    "Beat Acoustics",  "{ "
+    "BeatAcous",  "{ "
     "'(s_m)=(sm_m)*COS(2*(Ⓒπ_r)*(favg_Hz)*(t_s))*COS(2*(Ⓒπ_r)*(fbeat_Hz)/2*(t_s))' "
     "'(favg_Hz)=((f1_Hz)+(f2_Hz))/2' "
     "'(fbeat_Hz)=ABS((f1_Hz)-(f2_Hz))' "
     "}",
 
-    "Electromagnetic Waves",  "{ "
+    "EM Wave",  "{ "
     "'(E_(N/C))=(Em_(N/C))*SIN((k_(r/m))*(x_m)-(ω_(r/s))*(t_s)+(φ_r))' "
     "'(E_(N/C))/(B_T)=Ⓒc' "
     "'Ⓒc=(λ_m)*(f_Hz)' "
@@ -1060,7 +1060,7 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Relativity", nullptr,
+    "Relativ", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 110 vars 110 eqns 29 sims 17 secs
     //The primed frame is travelling with speed v in the positive x direction
@@ -1068,7 +1068,7 @@ static const cstring basic_equations[] =
     // https://galileo-unbound.blog/2021/06/03/the-transverse-doppler-effect-and-relativistic-time-dilation/
     // For circumnavigation : https://www.mathpages.com/rr/s6-06/6-06.htm
     // for time dilation at height : http://ws680.nist.gov/publication/get_pdf.cfm?pub_id=905055 & Note de cours PhyN03 J. Wilson
-    "Lorentz Transformation",  "{ "
+    "Lorentz",  "{ "
     "'(xp_m)=γ*((x_m)-β*Ⓒc*(t_s))' "
     "'Ⓒc*(tp_s)=γ*((Ⓒc*(t_s))-β*(x_m))' "
     "'(yp_m)=(y_m)' "
@@ -1077,19 +1077,19 @@ static const cstring basic_equations[] =
     "'γ²=1/(1-β²)' "
     "}",
 
-    "Time Dilation",  "{ "
+    "TimeDil",  "{ "
     "'(Δtp_s)=γ*(Δt_s)' "
     "'β=(v_(m/s))/Ⓒc' "
     "'γ²=1/(1-β²)' "
     "}",
 
-    "Space Contraction",  "{ "
+    "SpaceCon",  "{ "
     "'(Δxp_m)=(Δx_m)/γ' "
     "'β=(v_(m/s))/Ⓒc' "
     "'γ²=1/(1-β²)' "
     "}",
 
-    "Velocity Superposition",  "{ "
+    "VelSuper",  "{ "
     "'(upx_(m/s))=((ux_(m/s))-(v_(m/s)))/(1-((((v_(m/s))*(ux_(m/s))))/Ⓒc²))' "
     "'(upy_(m/s))=((uy_(m/s))/γ)/(1-((v_(m/s))*(ux_(m/s))/Ⓒc²))' "
     "'(upz_(m/s))=((uz_(m/s))/γ)/(1-((v_(m/s))*(ux_(m/s))/Ⓒc²))' "
@@ -1097,7 +1097,7 @@ static const cstring basic_equations[] =
     "'γ²=1/(1-β²)' "
     "}",
     //Error in the expression of apx the exponent 3 is misplaced. Other expressions: OK
-    "Acceleration Superposition",  "{ "
+    "AccSuper",  "{ "
     //"'(apx_(m/s²))=(ax_(m/s²))/(γ^3*(1-((((v_(m/s))*(ux_(m/s))))/Ⓒc²)^3))' "
       "'(apx_(m/s²))=(ax_(m/s²))/(γ^3*(1-((((v_(m/s))*(ux_(m/s))))/Ⓒc²))^3)' "
     "'(apy_(m/s))=(ay_(m/s))/(γ²*(1-((v_(m/s))*(ux_(m/s))/Ⓒc²))²)+((ax_(m/s))*((v_(m/s))*(uy_(m/s)))/Ⓒc²)/(γ²*(1-((v_(m/s))*(ux_(m/s))/Ⓒc²))^3)' "
@@ -1107,7 +1107,7 @@ static const cstring basic_equations[] =
     "}",
 // Reference: https://farside.ph.utexas.edu/teaching/355/Surveyhtml/node156.html
 // Errors in eqns 2, 3, 5 & 6. Now corrected, to be checked. Algebraics: "Inconsistent units"
-    "E & B Fields Transformation",  "{ "
+    "EBTrans",  "{ "
     "'(Epx_(N/C))=(Ex_(N/C))' "
     //"'(Epy_(N/C))=γ*((Ey_(N/C))-β*(Bz_T))' "
     //"'(Epz_(N/C))=γ*((Ez_(N/C))+β*(By_T))' "
@@ -1128,19 +1128,19 @@ static const cstring basic_equations[] =
     "'EpDBp=convert((Ep_(N/C))/(Bp_(T));1_m/s)' "
     "}",
 
-    "Longitudinal Doppler Effect",  "{ "
+    "LongDopp",  "{ "
     "'(frl_Hz)²=(fs_Hz)²*((1-β)/(1+β))' "
     "'β=(v_(m/s))/Ⓒc' "
     "}",
 
-    "Transverse Doppler Effect",  "{ "
+    "TransDopp",  "{ "
     "'(frt_Hz)=γ*(fs_Hz)' "
     "'β=(v_(m/s))/Ⓒc' "
     "'γ²=1/(1-β²)' "
     "}",
 // Ref.: chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://www.fisica.net/formulas/The-Cambridge-Handbook-of-Physics-Formulas.pdf
 // Name of var fp changed to fpr
-    "Light Propagation",  "{ "
+    "LightProp",  "{ "
     "'(fpr_Hz)/(f_Hz)=γ*(1+β*COS(α_°))' "
     "'COS(θp_°)=(COS(θ_°)-β)/(1-β*COS(θ_°))' "
     "'Pθ=SIN(θ_°)/(2*γ²*(1-β*COS(θ_°))²)' "
@@ -1148,7 +1148,7 @@ static const cstring basic_equations[] =
     "'γ²=1/(1-β²)' "
     "}",
 
-    "Energy & Momentum",  "{ "
+    "E&Mom",  "{ "
     "'(ppx_(kg*(m/s)))=γ*((px_(kg*(m/s)))-(v_(m/s))*(E_J)/Ⓒc²)' "
     "'(ppy_(kg*(m/s)))=(py_(kg*(m/s)))' "
     "'(ppz_(kg*(m/s)))=(pz_(kg*(m/s)))' "
@@ -1162,7 +1162,7 @@ static const cstring basic_equations[] =
     "'γ²=1/(1-β²)' "
     "}",
 
-    "Ultrarelativistic Cases",  "{ "
+    "UltraRel",  "{ "
     "'(E₀_J)=(m0_kg)*Ⓒc²' "
     "'(E_J)²=(p_(kg*(m/s)))²*Ⓒc²+(m0_kg)²*Ⓒc^4' "
     "'(K_J)=(γ-1)*(E₀_J)' "
@@ -1172,14 +1172,14 @@ static const cstring basic_equations[] =
     "'(Δxp_m)=(Δx_m)/γ' "
     "}",
 // Error in eqn (3) r(m) => (r_m)
-    "Gravitational Time Dilation",  "{ "
+    "GravTD",  "{ "
     "'(ΔtpG_s)=γG*(Δt_s)' "
     "'βe=(ve_(m/s))/Ⓒc' "
     "'γG²=1/(1-βe²)' "
     "'(ve_(m/s))²=(2*ⒸG*(M_kg)/(r_m))' "
     "}",
 // Rename "Rem" to "Remp" in eqn 2 & 4
-    "Gravitational Redshift",  "{ "
+    "GravRed",  "{ "
     "'z=(λ∞_nm)/(λe_nm)-1' "
     "'((λ∞_nm)/(λe_nm))²=1/(1-((rs_m)/(Remp_m)))' "
     "'((λ1_nm)/(λ2_nm))²=((1-(rs_m)/(R1_m))/(1-(rs_m)/(R2_m)))' "
@@ -1187,7 +1187,7 @@ static const cstring basic_equations[] =
     "'(rs_m)=2*ⒸG*(M_kg)/(Ⓒc)²' "
     "}",
 // Ref https://mathpages.com/rr/s6-06/6-06.htm; Adding ' at the end of eqn 1; Modifs to euns 5 & 6
-    "Circumnavigating Airplanes",  "{ "
+    "CircNav",  "{ "
     "'(Δt_s)=2*Ⓒπ*(R_km)*COS(φ_°)/(vp_m/s)' "
     "'(ΔτWE_ns)=(ΔτW_ns)-(ΔτE_ns)' "
     "'(ΔτE_ns)=(ΔτpE_ns)-(Δτg_ns)' "
@@ -1201,7 +1201,7 @@ static const cstring basic_equations[] =
     "'(vg_m/s)=(2*Ⓒπ*(R_km))/(Tday_s)*COS(φ_°)' "
     "}",
 // Ref: https://mathpages.com/rr/s6-06/6-06.htm
-    "Clocks at different heights",  "{ "
+    "ClockAlt",  "{ "
     "'γ21=(γv1/γv2)*(γG1/γG2)' "
     "'γv1²=1/(1-((v1_(m/s))/Ⓒc)²)' "
     "'(v1_m/s)=(ω_(r/s))/(1_r)*((R_km)+(h1_m))*COS(φ_°)' "
@@ -1213,7 +1213,7 @@ static const cstring basic_equations[] =
     "'(ω_(r/s))=(2*(Ⓒπ_r))/(Tday_s)' "
     "}",
 // Error in eqn (2) "√" missing; Scientific notations corrected in eqns 4, 6 & 7
-    "B H Schwarzschild Geometry",  "{ "
+    "Schwarz",  "{ "
     "'(rs_m)=2*ⒸG*(M_kg)/(Ⓒc)²' "
     "'(ve_(m/s))²=(2*ⒸG*(M_kg)/(rs_m))' "
     "'(Vs_(m^3))=(4/3)*Ⓒπ*(rs_m)^3' "
@@ -1223,7 +1223,7 @@ static const cstring basic_equations[] =
     "'Mxearth=(M_kg)/(5.972168e24_kg)' "
     "}",
 // ERROR: Scientific notations corrected in eqns 7, 8, 9 & 10
-    "B H Thermodynamics",  "{ "
+    "BHTherm",  "{ "
     "'UBASE(TH_K)=(Ⓒℏ*(Ⓒc)^3)/(8*Ⓒπ*ⒸG*Ⓒk*(M_kg))' "
     "'(PBH_W)=(Ⓒℏ*(Ⓒc)^6)/(15360*Ⓒπ*(ⒸG)²*(M_kg)²)' "
     "'(SBH_(J/K))=(Ⓒk*(As_(m²))*(Ⓒc)^3)/(4*ⒸG*Ⓒℏ)' "
@@ -1237,10 +1237,10 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Modern Physics", nullptr,
+    "ModPhys", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 43 vars 56 eqns 7 sims 6 secs
-    "Planck & Wien Comparison",  "{ "
+    "PlanckW",  "{ "
     // Eqns order change. Modifications to eqns 5, 6, 9, 11 & 12
     "'(fpeak_THz)=UBASE(T_K)*Ⓒc3f' "
     "'(f1_THz)=Ⓒk*4*UBASE(T_K)/Ⓒh' "
@@ -1259,7 +1259,7 @@ static const cstring basic_equations[] =
     "'(q_W)=(ebfafb_(W/m²))*(A_(cm²))' "
     "}",
 
-    "Planck & Rayleigh‐Jeans Comparison",  "{ "
+    "PlanckRJ",  "{ "
     // Eqns order change. Modifications to eqns 6, 9, 11 & 12
     "'(fpeak_THz)=UBASE(T_K)*Ⓒc3f' "
     "'(f1_THz)=Ⓒk*1.7*UBASE(T_K)/Ⓒh' "
@@ -1278,7 +1278,7 @@ static const cstring basic_equations[] =
     "'(q_W)=(ebfafb_(W/m²))*(A_(cm²))' "
     "}",
 
-    "Photoelectric Effect",  "{ "
+    "PhotoElec",  "{ "
     // All eqns modified INPUT: f_Hz;φ_eV
     "'f_Hz=Ⓒc/(λ_nm)' "
     "'Eph_eV=Ⓒh*(f_Hz)' "
@@ -1289,7 +1289,7 @@ static const cstring basic_equations[] =
     "'(vmax_m/s)²=((2*Kmax_J)/Ⓒme)' "
     "}",
     // All eqns modified INPUT: λp_nm;θ_° OUTPUT: K_J;γ;β;v_m/s;p_(kg*m/s);φ_°
-    "Compton Scattering",  "{ "
+    "Compton",  "{ "
     "'(λp_nm)-(λ_nm)=Ⓒλc*(1-COS(θ_°))' "
     "'K_eV=Ⓒh*Ⓒc/(λ_nm)-Ⓒh*Ⓒc/(λp_nm)' "
     "'K_eV=((γ-1))*Ⓒme*Ⓒc²' "
@@ -1302,14 +1302,14 @@ static const cstring basic_equations[] =
     "}",
 
      //Ref to Bragg's law  https://en.wikipedia.org/wiki/Bragg%27s_law 	http://hyperphysics.phy-astr.gsu.edu/hbase/quantum/bragg.html
-    "De Broglie Wave",  "{ "
+    "DeBroglie",  "{ "
     "'(λ_nm)=Ⓒh/(p_(kg*m/s))' "
     "'(K_eV)=(p_(kg*m/s))²/(2*(m_kg))' "
     "'(p_(kg*m/s))=(m_kg)*(v_(m/s))' "
     "'2*(d_nm)*SIN(θ_°)=n*(λ_nm)' "
     "}",
     // Modified Eph to Eph_eV; adding last eqn
-    "Bohr Atomic Model",  "{ "
+    "Bohr",  "{ "
     "'(Eph_eV)=Ⓒh*(f_Hz)' "
     "'Ⓒh*(f_Hz)=(Enp_eV)-(En_eV)' "
     "'(En_eV)=-(Ⓒme*Ⓒqe^4*Z²)/(8*Ⓒε₀²*Ⓒh²)*(1/n²)' "
@@ -1319,11 +1319,11 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Nuclear Physics", nullptr,
+    "NucPhys", nullptr,
     // ------------------------------------------------------------------------
     //T#:* 52 var 47 eqns 14 sims 7 secs
     // We need activity units : 1 Bq = 1 disintegration/s & 1 Ci = 3.7e10 Bq
-    "Radioactivity",  "{ "
+    "RadioAct",  "{ "
     "'(Thl_s)=ln(2)/(λ_s^-1)' "
     "'abtot=abparent*abdaughter' "
     "'N0=abtot*(m_kg)*ⒸNA/(MW_(g/mol))' "
@@ -1336,7 +1336,7 @@ static const cstring basic_equations[] =
     // mH = 1.007825031898 u
     // The definition of the mass unit u need to be revised:
     // u = 1.6605390689 2e-27 kg
-    "Radius & Binding Energy",  "{ "
+    "Rad&BE",  "{ "
     "'A=N+Z' "
     "'(R_m)=(1.2e-15_m)*A^(1/3)' "
     "'(V_m^3)=4/3*Ⓒπ*R^3' "
@@ -1344,7 +1344,7 @@ static const cstring basic_equations[] =
     "'(EBse_MeV)=(1_MeV)*(15.75*A-17.8*A^(2/3)-0.711*Z*(Z-1)/A^(1/3)-23.7*(A-2*Z)²/A+11.18/(A^(1/2))*IFTE((Z mod 2=0)and(N mod 2=0);1;IFTE((Z mod 2=1)and(N mod 2=1);-1;0)))' "
     "}",
     //New energy & kinematic eqns
-    "α Decay",  "{ "
+    "αDecay",  "{ "
     "'A=N+Z' "
     "'(Δm_u)=((mX_u)-(mY_u)-ⒸmHe)' "
     "'(Qα_MeV)=(Δm_u)*Ⓒc²' "
@@ -1355,7 +1355,7 @@ static const cstring basic_equations[] =
     "'(ZYα)=(ZXα)-2' "
     "}",
     //New energy & kinematic eqns
-    "β⊖ Decay",  "{ "
+    "β−Decay",  "{ "
     "'A=N+Z' "
     "'(Δm_u)=((mX_u)-(mY_u))' "
     "'(Qβ⊖_MeV)=(Δm_u)*Ⓒc²' "
@@ -1366,7 +1366,7 @@ static const cstring basic_equations[] =
     "'(ZYβ⊖)=(ZXβ⊖)+1' "
     "}",
     //New energy & kinematic eqns
-    "β⊕ Decay",  "{ "
+    "β+Decay",  "{ "
     "'A=N+Z' "
     "'(Δm_u)=((mX_u)-(mY_u)-2*Ⓒme)' "
     "'(Qβ⊕_MeV)=(Δm_u)*Ⓒc²' "
@@ -1377,7 +1377,7 @@ static const cstring basic_equations[] =
     "'(ZYβ⊕)=(ZXβ⊕)-1' "
     "}",
 
-    "General Nuclear Reaction",  "{ "
+    "NucReact",  "{ "
     "'A=N+Z' "
     "'(Δm_u)=((ma_u)+(mX_u)-(mY_u)-(mb_u))' "
     "'(Q_MeV)=(Δm_u)*Ⓒc²' "
@@ -1386,7 +1386,7 @@ static const cstring basic_equations[] =
     "'(Za)+(ZX)=(ZY)+(Zb)' "
     "}",
 
-    "Fission Reaction",  "{ "
+    "Fission",  "{ "
     "'A=N+Z' "
     "'(Δm_u)=(Ⓒmn+(mX_u)-(mY1_u)-(mY2_u)-nn*Ⓒmn)' "
     "'(Q_MeV)=(Δm_u)*Ⓒc²' "
@@ -1401,7 +1401,7 @@ static const cstring basic_equations[] =
     "TVMEnd", "'(100*PYr)/I%Yr*Pmt*(1-(1+I%Yr/(100*PYr))^(-n))+FV*(1+I%Yr/(100*PYr))^(-n)+PV'",
 
     // ------------------------------------------------------------------------
-    "Rocketry", nullptr,
+    "Rocket", nullptr,
     // ------------------------------------------------------------------------
     //T#*: 34 simulations (ROOT), 140 equations, 111 variables, 16 figures
     //1a.
@@ -1409,49 +1409,49 @@ static const cstring basic_equations[] =
     "  'Fnet=(Q_kg/s)·(Ve_m/s)+((Pe_kPa)-(Pa_kPa))·(Ae_m↑2)' "
     "}",
     //1b.
-    "Rocket ΔV",  "{ "
+    "RocketΔV",  "{ "
     "  'ΔV=(Ve_m/s)·ln((Mo_kg)/((Mo_kg)-(Q_kg/s)·(Δt_s)))' "
     "}",
     //2.
-    "Tsiolkovsky & Propellant Mass",  "{ "
+    "Tsiolk",  "{ "
     "  'Mf=(Mo_kg)·exp(-(ΔV_m/s)/(C_m/s))' "
     "  'Mp=(Mo_kg)-(Mf_kg)' "
     "}",
     //3.
-    "Burn Duration",  "{ "
+    "BurnTime",  "{ "
     "  'ΔV=(C_m/s)·ln((Mo_kg)/((Mo_kg)-(Q_kg/s)·(Δt_s)))' "
     "  'ΔV=(Vf_m/s)-(Vi_m/s)' "
     "}",
     //4.
-    "Rocket Engine Exhaust Velocity",  "{ "
+    "ExhVel",  "{ "
     "  'Ve=SQRT((2·k/(k-1))·(ⒸR·(Tc_K)/(M_(g/mol)))·(1-((Pe_atm)/(Pc_atm))↑((k-1)/k)))' "
     "}",
     //5.
-    "Rocket Engine Specific Impulse",  "{ "
+    "Isp",  "{ "
     "  'Isp=(Fnet_N)/((Q_kg/s)·Ⓒg)' "
     "}",
     //6.
-    "Exhaust Nozzle Throat Parameters",  "{ "
+    "Throat",  "{ "
     "  'Pt=(Pc_MPa)·(1+(k-1)/2)↑(-k/(k-1))' "
     "  'Tt=(Tc_K)/(1+(k-1)/2)' "
     "  'At=((Q_kg/s)/(Pt_MPa))·SQRT((ⒸR·(Tt_K))/((M_(g/mol))·k))' "
     "}",
     //7.
-    "Exhaust Nozzle Characteristic Velocity",  "{ "
+    "C*",  "{ "
     "  'Pt=(Pc_MPa)·(1+(k-1)/2)↑(-k/(k-1))' "
     "  'Tt=(Tc_K)/(1+(k-1)/2)' "
     "  'At=((Q_kg/s)/(Pt_MPa))·SQRT((ⒸR·(Tt_K))/((M_(g/mol))·k))' "
     "  'Cstar=(Pc_MPa)·(At_m↑2)/(Q_kg/s)' "
     "}",
     //8.
-    "Nozzle Mach number & Optimal Exit Area",  "{ "
+    "Mach&At",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
     "  'Pe=Pa_MPa' "
     "}",
     //9.
-    "Optimised Third Stage Rocket Nozzle",  "{ "
+    "Nozzle3",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1459,7 +1459,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //10.
-    "Optimised First Stage Rocket Nozzle",  "{ "
+    "Nozzle1",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1467,7 +1467,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //11.
-    "Optimised Second Stage Rocket Nozzle",  "{ "
+    "Nozzle2",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1475,7 +1475,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //12.
-    "Unrealistic Nozzle Optimised for Mars",  "{ "
+    "MarsIdeal",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1483,7 +1483,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //13.
-    "Mars Day Time Optimized Nozzle",  "{ "
+    "MarsDay",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1491,7 +1491,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //14.
-    "Mars Night Time Optimized Nozzle",  "{ "
+    "MarsNight",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1499,7 +1499,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //15.
-    "Venus First stage Optimized Nozzle",  "{ "
+    "Venus1",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1507,7 +1507,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //16.
-    "Venus Second Stage Optimized Nozzle",  "{ "
+    "Venus2",  "{ "
     "  'Nm=SQRT((2/(k-1))·(((Pc_MPa)/(Pe_MPa))↑((k-1)/k)-1))' "
     "  'Ae=((At_m↑2)/Nm)·((1+(k-1)/2·Nm↑2)/((k+1)/2))↑((k+1)/(2·(k-1)))' "
     "  'AeAt=(Ae_m↑2)/(At_m↑2)' "
@@ -1515,7 +1515,7 @@ static const cstring basic_equations[] =
     "  'Pe=Pa_MPa' "
     "}",
     //17.
-    "Properly Adapted Conic Nozzle",  "{ "
+    "Adapted",  "{ "
     "  'Pt=(Pc_MPa)·(1+(k-1)/2)↑(-k/(k-1))' "
     "  'Tt=(Tc_K)/(1+(k-1)/2)' "
     "  'At=((Q_kg/s)/(Pt_MPa))·SQRT((ⒸR·(Tt_K))/((M_(g/mol))·k))' "
@@ -1525,7 +1525,7 @@ static const cstring basic_equations[] =
     "  'Fnet=(Q_kg/s)·(Ve_m/s)+((Pe_MPa)-(Pa_MPa))·(Ae_m↑2)' "
     "}",
     //18.
-    "Under Extended Conic Nozzle",  "{ "
+    "UnderExp",  "{ "
     "  'Pt=(Pc_MPa)·(1+(k-1)/2)↑(-k/(k-1))' "
     "  'Tt=(Tc_K)/(1+(k-1)/2)' "
     "  'At=((Q_kg/s)/(Pt_MPa))·SQRT((ⒸR·(Tt_K))/((M_(g/mol))·k))' "
@@ -1535,7 +1535,7 @@ static const cstring basic_equations[] =
     "  'Fnet=(Q_kg/s)·(Ve_m/s)+((Pe_MPa)-(Pa_MPa))·(Ae_m↑2)' "
     "}",
     //19.
-    "Over Extended Conic Nozzle",  "{ "
+    "OverExp",  "{ "
     "  'Pt=(Pc_MPa)·(1+(k-1)/2)↑(-k/(k-1))' "
     "  'Tt=(Tc_K)/(1+(k-1)/2)' "
     "  'At=((Q_kg/s)/(Pt_MPa))·SQRT((ⒸR·(Tt_K))/((M_(g/mol))·k))' "
@@ -1545,7 +1545,7 @@ static const cstring basic_equations[] =
     "  'Fnet=(Q_kg/s)·(Ve_m/s)+((Pe_MPa)-(Pa_MPa))·(Ae_m↑2)' "
     "}",
     //20.
-    "Characteristic Nozzle Geometry",  "{ "
+    "NozGeo",  "{ "
     "  'Dt=2·SQRT((At_cm↑2)/Ⓒπ)' "
     "  'Vc=(At_cm↑2)·(Lstar_cm)' "
     "  'Lc=(1_cm)·(exp(0.029·(ln((Dt_cm)/(1_cm)))²+0.47·ln((Dt_cm)/(1_cm))+1.94))' "
@@ -1554,17 +1554,17 @@ static const cstring basic_equations[] =
     "  'CtnRatio=(Ac_cm²)/(At_cm²)' "
     "}",
     //21.
-    "Solid Rocket Burn Rate",  "{ "
+    "BurnRate",  "{ "
     "  'Ab=Ⓒπ·(L_m)·(D_m)' "
     "  'r=(1_mm/s)·a·((Pc_Pa)/(1_Pa))↑n' "
     "  'Qs=(ρp_g/ml)·(Ab_m²)·(r_mm/s)' "
     "}",
     //22.
-    "Solid Rocket Propellant Ideal Density",  "{ "
+    "PropDens",  "{ "
     "  'ρp=1/(wAl/(ρAl_g/ml)+wAP/(ρAP_g/ml)+wHTPB/(ρHTPB_g/ml))' "
     "}",
     //23.
-    "Multi Stages Rocket ΔV",  "{ "
+    "MultiΔV",  "{ "
     "  'C1=(Isp1_s)·Ⓒg' "
     "  'C2=(Isp2_s)·Ⓒg' "
     "  'Mo1=Mp1_kg+Md1_kg+Mp2_kg+Md2_kg+Mpl_kg' "
@@ -1580,12 +1580,12 @@ static const cstring basic_equations[] =
 
 // --- Complementary 9 (R25–R33) ---
     //A-1.
-    "Conical Nozzle Divergence Loss",  "{ "
+    "DivLoss",  "{ "
     "  'λ=(1+cos(α_°))/2' "
     "  'Fnet=λ·(Q_kg/s)·(Ve_m/s)+((Pe_MPa)-(Pa_MPa))·(Ae_m↑2)' "
     "}",
     //A-2.
-    "Bell Nozzle Contour",  "{ "
+    "BellNoz",  "{ "
     "  'At=Ⓒπ·(Rt_cm)↑2' "
     "  'Ae=ε·(At_cm↑2)' "
     "  'Rex=SQRT((Ae_cm↑2)/Ⓒπ)' "
@@ -1593,51 +1593,51 @@ static const cstring basic_equations[] =
     "  'Lnz=Li·(SQRT(ε)-1)·(Rt_cm)/tan(15_°)' "
     "}",
     //A-3.
-    "Combustion Chamber Stay Time",  "{ "
+    "ChambTime",  "{ "
     "  'V=ⒸR·(Tc_K)/((Pc_Pa)·(M_(g/mol)))' "
     "  'Vc=(Lstar_m)·(At_m↑2)' "
     "  'ts=(Vc_m↑3)/((V_m↑3/kg)·(Q_kg/s))' "
     "}",
     //B-1.
-    "Thrust Coefficient",  "{ "
+    "Cf",  "{ "
     "  'Cfx=SQRT((2·k↑2/(k-1))·(2/(k+1))↑((k+1)/(k-1))·(1-((Pe_MPa)/(Pc_MPa))↑((k-1)/k)))+((Pe_MPa)-(Pa_MPa))/(Pc_MPa)·(Ae_m↑2)/(At_m↑2)' "
     "  'Cstar=(Pc_MPa)·(At_m↑2)/(Q_kg/s)' "
     "  'Isp=(Pc_MPa)·(At_m↑2)/((Q_kg/s)·Ⓒg)·Cfx' "
     "  'Fnet=(Pc_MPa)·(At_m↑2)·Cfx' "
     "}",
     //B-2.
-    "Total Impulse",  "{ "
+    "TotImp",  "{ "
     "  'It=(Isp_s)·Ⓒg·(Mp_kg)' "
     "  'Fnet=(It_N·s)/(Δt_s)' "
     "}",
     //B-3.
-    "Vertical Ascent with Gravity Loss",  "{ "
+    "GravLoss",  "{ "
     "  'C=(Isp_s)·Ⓒg' "
     "  'Mf=(Mo_kg)-(Mp_kg)' "
     "  'Δt=(Mp_kg)/(Q_kg/s)' "
     "  'Vbo=(C_m/s)·ln((Mo_kg)/(Mf_kg))-Ⓒg·(Δt_s)' "
     "}",
     //B-4.
-    "Optimal Staging",  "{ "
+    "OptStage",  "{ "
     "  'C=(Isp_s)·Ⓒg' "
     "  'ΔV1=(ΔVtot_m/s)/n' "
     "  'MR=exp((ΔV1_m/s)/(C_m/s))' "
     "}",
     //C-1.
-    "Sea level vs Vacuum Thrust",  "{ "
+    "SL/Vac",  "{ "
     "  'Fsl=(Q_kg/s)·(Ve_m/s)+((Pe_MPa)-(Pa_MPa))·(Ae_m↑2)' "
     "  'Fvac=(Q_kg/s)·(Ve_m/s)+(Pe_MPa)·(Ae_m↑2)' "
     "  'ΔF=(Pa_MPa)·(Ae_m↑2)' "
     "}",
     //C-2.  (Earth shown; swap ⒸGM♁/ⒸReq♁ → ♂ or ♀ for Mars/Venus)
-    "Multi Planet Launch ΔV",  "{ "
+    "PlanetΔV",  "{ "
     "  'rorb=(ⒸReq♁)+(horb_km)' "
     "  'Vcirc=SQRT(ⒸGM♁/(rorb_km))' "
     "  'Vesc=SQRT(2·ⒸGM♁/(rorb_km))' "
     "  'gsurf=ⒸGM♁/(ⒸReq♁)↑2' "
     "}",
     //C-3.  (ogive nose shown; for a conical nose use 'XN=0.666·(LNose_mm)')
-    "Barrowman Method",  "{ "
+    "Barrowman",  "{ "
     "  'XN=0.466·(LNose_mm)' "
     "  'CNN=2' "
     "  'CNT=2·(((dR_mm)/(dN_mm))↑2-((dF_mm)/(dN_mm))↑2)' "
@@ -1647,33 +1647,33 @@ static const cstring basic_equations[] =
     "  'CNR=CNN+CNT+CNF' "
     "  'XCP=(CNN·(XN_mm)+CNT·(XT_mm)+CNF·(XF_mm))/CNR' "
     "}",
-    "Astronautics", nullptr,
-    "Astronautics/Geocentric", nullptr,
-    "Astronautics/Geocentric/Stationary", nullptr,
+    "Astro", nullptr,
+    "Astro/GeoCent", nullptr,
+    "Astro/GeoCent/Stat", nullptr,
     // ------------------------------------------------------------------------
 
     // ------------------------------------------------------------------------
     // ------------------------------------------------------------------------
     //1.
-    "Circular Orbit",  "{ "
+    "CircOrbit",  "{ "
     "  'v=SQRT(ⒸGM♁/((ⒸReq♁)+(H_km)))' "
     "  'P=2·Ⓒπ·SQRT(((ⒸReq♁)+(H_km))↑3/ⒸGM♁)' "
     "}",
     //2.
-    "Geosynchronous Orbit",  "{ "
+    "GeoSync",  "{ "
     "  'r=(ⒸGM♁·(P_s)↑2/(4·Ⓒπ↑2))↑(1/3)' "
     "  'H=(r_km)-(ⒸReq♁)' "
     "  'v=SQRT(ⒸGM♁/(r_km))' "
     "}",
     //3.
-    "Elliptic Orbit Velocities",  "{ "
+    "EllipVel",  "{ "
     "  'Rp=(ⒸReq♁)+(Hp_km)' "
     "  'Ra=(ⒸReq♁)+(Ha_km)' "
     "  'Vp=SQRT(2·ⒸGM♁·(Ra_km)/((Rp_km)·((Ra_km)+(Rp_km))))' "
     "  'Va=SQRT(2·ⒸGM♁·(Rp_km)/((Ra_km)·((Ra_km)+(Rp_km))))' "
     "}",
     //4.
-    "Elliptic Orbit from Perigee State",  "{ "
+    "Perigee",  "{ "
     "  'Rp=(ⒸReq♁)+(Hp_km)' "
     "  'Vc=SQRT(ⒸGM♁/(Rp_km))' "
     "  'a=ⒸGM♁/(2·(Vc_m/s)↑2-(Vp_m/s)↑2)' "
@@ -1682,23 +1682,23 @@ static const cstring basic_equations[] =
     "  'ecc=((Ra_km)-(Rp_km))/((Ra_km)+(Rp_km))' "
     "}",
     //5.
-    "Elliptic Orbit Apsides",  "{ "
+    "Apsides",  "{ "
     "  'Rp=(a_km)·(1-ecc)' "
     "  'Ra=(a_km)·(1+ecc)' "
     "  'Hp=(Rp_km)-(ⒸReq♁)' "
     "  'Ha=(Ra_km)-(ⒸReq♁)' "
     "}",
     //6.
-    "Escape Velocity",  "{ "
+    "EscVel",  "{ "
     "  'Vesc=SQRT(2·ⒸGM♁/((ⒸReq♁)+(H_km)))' "
     "}",
     //7.
-    "Earth’s Sphere Of Influence",  "{ "
+    "EarthSOI",  "{ "
     "  'Rsoi=(Ⓒa♁)·(ⒸGM♁/ⒸGM☉)↑(2/5)' "
     "}",
 
     //8.
-    "Launch to Orbit",  "{ "
+    "Launch",  "{ "
     "  'r1=(ⒸReq♁)+(H1_km)' "
     "  'Vc1=SQRT(ⒸGM♁/(r1_km))' "
     "  'C=2·((Vc1_m/s)/(v1_m/s))↑2' "
@@ -1712,7 +1712,7 @@ static const cstring basic_equations[] =
     "}",
 
     //9.
-    "Orbit Orientation",  "{ "
+    "OrbitOri",  "{ "
     "  'inc=acos(cos(lat_°)·sin(Az_°))' "
     "  'argLat=atan(tan(lat_°)/cos(Az_°))' "
     "  'ω=atan(tan(lat_°)/cos(Az_°))-(ν_°)' "
@@ -1722,7 +1722,7 @@ static const cstring basic_equations[] =
     "}",
 
     //10.
-    "Time in Elliptic 1",  "{ "
+    "EllipT1",  "{ "
     "  'Ea0=acos((ecc+cos(ν0_°))/(1+ecc·cos(ν0_°)))' "
     "  'Ea=acos((ecc+cos(ν_°))/(1+ecc·cos(ν_°)))' "
     "  'M0=(Ea0_°)-ecc·(180_°)/→Num(Ⓒπ)·sin(Ea0_°)' "
@@ -1731,7 +1731,7 @@ static const cstring basic_equations[] =
     "  'Δt=((M_°)-(M0_°))/(360_°)·(P_s)' "
     "}",
     //11.
-    "Time in Elliptic 2",  "{ "
+    "EllipT2",  "{ "
     "  'Ea0=acos((ecc+cos(ν0_°))/(1+ecc·cos(ν0_°)))' "
     "  'M0=(Ea0_°)-ecc·(180_°)/→Num(Ⓒπ)·sin(Ea0_°)' "
     "  'P=2·Ⓒπ·SQRT((a_km)↑3/ⒸGM♁)' "
@@ -1740,26 +1740,26 @@ static const cstring basic_equations[] =
     "  'ν=2·arg(→Polar(ℝ→ℂ(√(1-ecc)·cos((Ea_°)/2);√(1+ecc)·sin((Ea_°)/2))))' "
     "}",
     //12.
-    "Elliptic Position",  "{ "
+    "EllipPos",  "{ "
     "  'r=(a_km)·(1-ecc↑2)/(1+ecc·cos(ν_°))' "
     "  'fpa=atan(ecc·sin(ν_°)/(1+ecc·cos(ν_°)))' "
     "  'v=SQRT(ⒸGM♁·(2/(r_km)-1/(a_km)))' "
     "}",
 
     //13.
-    "Luni Solar Perturbations",  "{ "
+    "LuniSol",  "{ "
     "  'dΩM=-0.00338·cos(inc_°)/n·(1_°/d)' "
     "  'dΩS=-0.00154·cos(inc_°)/n·(1_°/d)' "
     "  'dωM=0.00169·(4-5·sin(inc_°)↑2)/n·(1_°/d)' "
     "  'dωS=0.00077·(4-5·sin(inc_°)↑2)/n·(1_°/d)' "
     "}",
     //14.
-    "J2 Perturbations",  "{ "
+    "J2Pert",  "{ "
     "  'dΩJ2=-2.06474E14·((a_km)/(1_km))↑(-7/2)·cos(inc_°)·(1-ecc↑2)↑(-2)·(1_°/d)' "
     "  'dωJ2=1.03237E14·((a_km)/(1_km))↑(-7/2)·(4-5·sin(inc_°)↑2)·(1-ecc↑2)↑(-2)·(1_°/d)' "
     "}",
     //15.
-    "Atmospheric Drag",  "{ "
+    "AtmDrag",  "{ "
     "  'a=(ⒸReq♁)+(H_km)' "
     "  'v=SQRT(ⒸGM♁/(a_km))' "
     "  'Δa=-2·Ⓒπ·Cd·(Ad_m↑2)·(ρa_kg/m³)·(a_km)↑2/(msat_kg)' "
@@ -1769,13 +1769,13 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Astronautics/Geocentric/Trajectory", nullptr,
+    "Astro/GeoCent/Traj", nullptr,
     // ------------------------------------------------------------------------
 
     // ------------------------------------------------------------------------
     // ------------------------------------------------------------------------
     //16.
-    "Hohmann Transfer",  "{ "
+    "Hohmann",  "{ "
     "  'rA=(ⒸReq♁)+(HA_km)' "
     "  'rB=(ⒸReq♁)+(HB_km)' "
     "  'atx=((rA_km)+(rB_km))/2' "
@@ -1788,7 +1788,7 @@ static const cstring basic_equations[] =
     "  'ΔVT=(ΔVA_m/s)+(ΔVB_m/s)' "
     "}",
     //17.
-    "One Tangent Burn",  "{ "
+    "1TanBurn",  "{ "
     "  'rA=(ⒸReq♁)+(HA_km)' "
     "  'rB=(ⒸReq♁)+(HB_km)' "
     "  'ecc=1-(rA_km)/(atx_km)' "
@@ -1808,13 +1808,13 @@ static const cstring basic_equations[] =
     "}",
 
     //18.
-    "Simple Plane Change",  "{ "
+    "PlaneChg",  "{ "
     "  'r=(ⒸReq♁)+(H_km)' "
     "  'Vi=SQRT(ⒸGM♁/(r_km))' "
     "  'ΔV=2·(Vi_m/s)·sin((Δinc_°)/2)' "
     "}",
     //19.
-    "Combined Plane Change & Hohmann",  "{ "
+    "PC&Hohm",  "{ "
     "  'rA=(ⒸReq♁)+(HA_km)' "
     "  'rB=(ⒸReq♁)+(HB_km)' "
     "  'atx=((rA_km)+(rB_km))/2' "
@@ -1827,7 +1827,7 @@ static const cstring basic_equations[] =
     "  'ΔVT=(ΔVA_m/s)+(ΔVB_m/s)' "
     "}",
     //20.
-    "Plane Change Between Orbits",  "{ "
+    "OrbPlChg",  "{ "
     "  'a1=sin(inci_°)·cos(Ωi_°)' "
     "  'a2=sin(inci_°)·sin(Ωi_°)' "
     "  'a3=cos(inci_°)' "
@@ -1845,20 +1845,20 @@ static const cstring basic_equations[] =
     "}",
 
     //21.
-    "Hyperbolic Time of Flight",  "{ "
+    "HypTOF",  "{ "
     "  'Fh0=acosh(((ecc)+cos(ν0_°))/(1+(ecc)·cos(ν0_°)))' "
     "  'Fh=acosh(((ecc)+cos(ν_°))/(1+(ecc)·cos(ν_°)))' "
     "  'Δt=SQRT((-(a_km))↑3/ⒸGM♁)·(((ecc)·sinh(Fh)-Fh)-((ecc)·sinh(Fh0)-Fh0))' "
     "}",
     //22.
-    "Hyperbolic Excess Velocity",  "{ "
+    "V∞",  "{ "
     "  'r=(ⒸReq♁)+(H_km)' "
     "  'Vesc=SQRT(2·ⒸGM♁/(r_km))' "
     "  'vinf=SQRT((Vbo_m/s)↑2-(Vesc_m/s)↑2)' "
     "}",
 
     //23.
-    "Coplanar Phasing",  "{ "
+    "CoPhase",  "{ "
     "  'r=(ⒸReq♁)+(H_km)' "
     "  'v1=SQRT(ⒸGM♁/(r_km))' "
     "  'Ptgt=2·Ⓒπ·SQRT((r_km)↑3/ⒸGM♁)' "
@@ -1868,7 +1868,7 @@ static const cstring basic_equations[] =
     "  'ΔV=2·((v1_m/s)-(va_m/s))' "
     "}",
     //24.
-    "Controlled Deorbit",  "{ "
+    "Deorbit",  "{ "
     "  'r1=(ⒸReq♁)+(H1_km)' "
     "  'rp=(ⒸReq♁)+(hp_km)' "
     "  'ad=((r1_km)+(rp_km))/2' "
@@ -1877,7 +1877,7 @@ static const cstring basic_equations[] =
     "  'ΔV=(v1_m/s)-(vdo_m/s)' "
     "}",
     //25.
-    "GEO Graveyard Disposal",  "{ "
+    "GEODisp",  "{ "
     "  'rgeo=(ⒸGM♁·(ⒸProt♁)↑2/(4·Ⓒπ↑2))↑(1/3)' "
     "  'dHmin=((235)+(1000·CR·AtoM))·(1_km)' "
     "  'rgrave=(rgeo_km)+(dHmin_km)' "
@@ -1891,7 +1891,7 @@ static const cstring basic_equations[] =
     "  'ΔVtot=(ΔV1_m/s)+(ΔV2_m/s)' "
     "}",
     //26.
-    "Translunar Injection",  "{ "
+    "TLI",  "{ "
     "  'r1=(ⒸReq♁)+(Hp_km)' "
     "  'atx=((r1_km)+(dmoon_km))/2' "
     "  'v1=SQRT(ⒸGM♁/(r1_km))' "
@@ -1902,36 +1902,36 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Astronautics/Heliocentric", nullptr,
-    "Astronautics/Heliocentric/Stationary", nullptr,
+    "Astro/Helio", nullptr,
+    "Astro/Helio/Stat", nullptr,
     // ------------------------------------------------------------------------
 
     //33.
-    "Sun Synchronous Orbit",  "{ "
+    "SSO",  "{ "
     "  'a=(ⒸReq♁)+(H_km)' "
     "  'dΩsun=(360_°)/(365.2422_d)' "
     "  'inc=acos((dΩsun_°/d)/(-2.06474E14·((a_km)/(1_km))↑(-7/2)·(1-ecc↑2)↑(-2)·(1_°/d)))' "
     "  'P=2·Ⓒπ·SQRT((a_km)↑3/ⒸGM♁)' "
     "}",
     //34.
-    "Collinear Lagrange Points",  "{ "
+    "Lagrange",  "{ "
     "  'rapp=(Ⓒa♁)·(ⒸGM♁/(3·ⒸGM☉))↑(1/3)' "
     "  'rL2=SQRT(ⒸGM♁/(((Ⓒa♁)·ⒸGM☉/(ⒸGM☉+ⒸGM♁)+(rL2_km))·(ⒸGM☉+ⒸGM♁)/(Ⓒa♁)↑3-ⒸGM☉/((Ⓒa♁)+(rL2_km))↑2))' "
     "  'rL1=SQRT(ⒸGM♁/(ⒸGM☉/((Ⓒa♁)-(rL1_km))↑2-((Ⓒa♁)·ⒸGM☉/(ⒸGM☉+ⒸGM♁)-(rL1_km))·(ⒸGM☉+ⒸGM♁)/(Ⓒa♁)↑3))' "
     "}",
     //35.
-    "JWST at Sun Earth L2",  "{ "
+    "JWST L2",  "{ "
     "  'dSunL2=(Ⓒa♁)+(rL2_km)' "
     "  'PL2=2·Ⓒπ·SQRT((Ⓒa♁)↑3/(ⒸGM☉+ⒸGM♁))' "
     "  'VL2=2·Ⓒπ·(dSunL2_km)/(PL2_s)' "
     "}",
 
     // ------------------------------------------------------------------------
-    "Astronautics/Heliocentric/Trajectory", nullptr,
+    "Astro/Helio/Traj", nullptr,
     // ------------------------------------------------------------------------
 
     //27.
-    "Heliocentric Hohmann Transfer",  "{ "
+    "Hohmann",  "{ "
     "  'atx=((rA_au)+(rB_au))/2' "
     "  'VcsA=SQRT(ⒸGM☉/(rA_au))' "
     "  'VcsB=SQRT(ⒸGM☉/(rB_au))' "
@@ -1942,19 +1942,19 @@ static const cstring basic_equations[] =
     "  'TOF=Ⓒπ·SQRT((atx_au)↑3/ⒸGM☉)' "
     "}",
     //28.
-    "One Tangent Interplanetary Transfer",  "{ "
+    "1TanTran",  "{ "
     "  'ecc=1-((rA_au)/(atx_au))' "
     "  'ν=acos(((atx_au)·(1-ecc↑2)/(rB_au)-1)/ecc)' "
     "  'Ea=acos((ecc+cos(ν_°))/(1+ecc·cos(ν_°)))' "
     "  'TOF=((Ea_°)/(180_°)·→Num(Ⓒπ)-ecc·sin(Ea_°))·SQRT((atx_au)↑3/ⒸGM☉)' "
     "}",
     //29.
-    "Departure Phase Angle",  "{ "
+    "DepPhase",  "{ "
     "  'φ=(Δν_°)-((ωt_°/d)·(tofd_d))' "
     "}",
 
     //30.
-    "Departure Hyperbola & Injection",  "{ "
+    "DepHyp",  "{ "
     "  'r0=(ⒸReq♁)+(H_km)' "
     "  'Vo=SQRT((vinf_m/s)↑2+2·ⒸGM♁/(r0_km))' "
     "  'Vcirc=SQRT(ⒸGM♁/(r0_km))' "
@@ -1962,7 +1962,7 @@ static const cstring basic_equations[] =
     "  'C3=(vinf_m/s)↑2' "
     "}",
     //31.
-    "Arrival Hyperbola",  "{ "
+    "ArrHyp",  "{ "
     "  'bimp=(dmiss_km)·sin(gam_°)' "
     "  'a=-ⒸGM♂/((vinf_m/s)↑2)' "
     "  'ecc=SQRT(1+((bimp_km)↑2)/((a_km)↑2))' "
@@ -1971,7 +1971,7 @@ static const cstring basic_equations[] =
     "}",
 
     //32.
-    "Gravity Assist Swing By",  "{ "
+    "GravAsst",  "{ "
     "  'VPx=(Vpln_m/s)·cos(fpaP_°)' "
     "  'VPy=(Vpln_m/s)·sin(fpaP_°)' "
     "  'VSix=(VSi_m/s)·cos(fpaSi_°)' "
@@ -1994,7 +1994,7 @@ static const cstring basic_equations[] =
     "}",
 
     //36.
-    "Patched Conic Mission Capstone",  "{ "
+    "PatchCon",  "{ "
     "  'atx=((rA_au)+(rB_au))/2' "
     "  'VcsA=SQRT(ⒸGM☉/(rA_au))' "
     "  'VtxA=SQRT(ⒸGM☉·(2/(rA_au)-1/(atx_au)))' "
@@ -2011,13 +2011,13 @@ static const cstring basic_equations[] =
     "  'TOF=Ⓒπ·SQRT((atx_au)↑3/ⒸGM☉)' "
     "}",
     //37.
-    "Synodic Period & Launch Window",  "{ "
+    "SynPeriod",  "{ "
     "  'P1=2·Ⓒπ·SQRT((rA_au)↑3/ⒸGM☉)' "
     "  'P2=2·Ⓒπ·SQRT((rB_au)↑3/ⒸGM☉)' "
     "  'Tsyn=1/(1/(P1_d)-1/(P2_d))' "
     "}",
     //38.
-    "Bi Elliptic vs Hohmann",  "{ "
+    "BiEll/Hoh",  "{ "
     "  'atx=((rA_au)+(rB_au))/2' "
     "  'dvH=(SQRT(ⒸGM☉·(2/(rA_au)-1/(atx_au)))-SQRT(ⒸGM☉/(rA_au)))+(SQRT(ⒸGM☉/(rB_au))-SQRT(ⒸGM☉·(2/(rB_au)-1/(atx_au))))' "
     "  'abe1=((rA_au)+(rstar_au))/2' "
@@ -2029,7 +2029,7 @@ static const cstring basic_equations[] =
     "  'dgain=(dvH_m/s)-(dvBE_m/s)' "
     "}",
     //39.
-    "Solar System Escape",  "{ "
+    "SolarEsc",  "{ "
     "  'Vsun=SQRT(2·ⒸGM☉/(rA_au))' "
     "  'Vplanet=SQRT(ⒸGM☉/(rA_au))' "
     "  'vinf=(Vsun_m/s)-(Vplanet_m/s)' "
@@ -2040,7 +2040,7 @@ static const cstring basic_equations[] =
     "}",
 
     //40.
-    "Interception Of Incoming Object",  "{ "
+    "Intercept",  "{ "
     "  'vobj=SQRT(ⒸGM☉·(2/(rX_au)-1/(aobj_au)))' "
     "  'vEarth=SQRT(ⒸGM☉/(rX_au))' "
     "  'vt=SQRT(ⒸGM☉·(aobj_au)·(1-eobj↑2))/(rX_au)' "
@@ -2049,7 +2049,7 @@ static const cstring basic_equations[] =
     "  'dVint=SQRT((vobj_m/s)↑2+(vEarth_m/s)↑2-2·(vobj_m/s)·(vEarth_m/s)·cos(fpa_°))' "
     "}",
     //41.
-    "Asteroid Belt Injection Orbit",  "{ "
+    "AstBelt",  "{ "
     "  'atx=((rA_au)+(rB_au))/2' "
     "  'vinfD=SQRT(ⒸGM☉·(2/(rA_au)-1/(atx_au)))-SQRT(ⒸGM☉/(rA_au))' "
     "  'vinfA=SQRT(ⒸGM☉/(rB_au))-SQRT(ⒸGM☉·(2/(rB_au)-1/(atx_au)))' "
@@ -2059,7 +2059,7 @@ static const cstring basic_equations[] =
     "  'TOF=Ⓒπ·SQRT((atx_au)↑3/ⒸGM☉)' "
     "}",
     //42.
-    "To Mercury Through Venus",  "{ "
+    "Merc/Ven",  "{ "
     "  'aEM=((rEar_au)+(rMe_au))/2' "
     "  'vinfMe=SQRT(ⒸGM☉·(2/(rMe_au)-1/(aEM_au)))-SQRT(ⒸGM☉/(rMe_au))' "
     "  'aEV=((rEar_au)+(rV_au))/2' "
@@ -2069,7 +2069,7 @@ static const cstring basic_equations[] =
     "}",
 
     //43.
-    "Saturn Injection Orbit",  "{ "
+    "SaturnInj",  "{ "
     "  'aES=((rEar_au)+(rSa_au))/2' "
     "  'vinfSa=SQRT(ⒸGM☉/(rSa_au))-SQRT(ⒸGM☉·(2/(rSa_au)-1/(aES_au)))' "
     "  'Vhyp=SQRT((vinfSa_m/s)↑2+2·ⒸGM♄/(rp_km))' "
@@ -2078,7 +2078,7 @@ static const cstring basic_equations[] =
     "  'MOIsat=(Vhyp_m/s)-(Vcap_m/s)' "
     "}",
     //44.
-    "Path to Jupiter Satellites",  "{ "
+    "JupSat",  "{ "
     "  'atxJ=((rp_km)+(rmoon_km))/2' "
     "  'Vpark=SQRT(ⒸGM♃/(rp_km))' "
     "  'dv1=SQRT(ⒸGM♃·(2/(rp_km)-1/(atxJ_km)))-SQRT(ⒸGM♃/(rp_km))' "
@@ -2088,7 +2088,7 @@ static const cstring basic_equations[] =
     "  'TOF=Ⓒπ·SQRT((atxJ_km)↑3/ⒸGM♃)' "
     "}",
     //45.
-    "Path to Saturn Satellites",  "{ "
+    "SatMoons",  "{ "
     "  'atxS=((rp_km)+(rmoon_km))/2' "
     "  'Vpark=SQRT(ⒸGM♄/(rp_km))' "
     "  'dv1=SQRT(ⒸGM♄·(2/(rp_km)-1/(atxS_km)))-SQRT(ⒸGM♄/(rp_km))' "
@@ -2099,7 +2099,7 @@ static const cstring basic_equations[] =
     "}",
 
     //46.
-    "From Mars to Earth",  "{ "
+    "Mars/Earth",  "{ "
     "  'atx=((rMars_au)+(rEar_au))/2' "
     "  'vinfMars=SQRT(ⒸGM☉/(rMars_au))-SQRT(ⒸGM☉·(2/(rMars_au)-1/(atx_au)))' "
     "  'vinfEar=SQRT(ⒸGM☉·(2/(rEar_au)-1/(atx_au)))-SQRT(ⒸGM☉/(rEar_au))' "
@@ -2108,20 +2108,20 @@ static const cstring basic_equations[] =
     "  'TOF=Ⓒπ·SQRT((atx_au)↑3/ⒸGM☉)' "
     "}",
     //47.
-    "Mars Landing",  "{ "
+    "MarsLand",  "{ "
     "  'gmars=ⒸGM♂/((rmars_km)↑2)' "
     "  'amax=((Ventry_m/s)↑2·sin(fpa_°))/(2·EXP(1)·(Hs_km))' "
     "  'amaxg=(amax_m/s^2)/Ⓒg' "
     "  'vterm=SQRT(2·(msat_kg)·(gmars_m/s^2)/((ρa_kg/m³)·Cd·(Ad_m↑2)))' "
     "}",
     //48.
-    "Launch Window from a Site",  "{ "
+    "LaunchWin",  "{ "
     "  'LST=Ⓛθs(JD0;(lonE_°))' "
     "  'dOmega=(OmegaT_°)-(LST_°)' "
     "  'twait=(dOmega_°)/(360.98565_°/d)' "
     "}",
     //49.
-    "Comet Interceptor",  "{ "
+    "CometInt",  "{ "
     "  'dSunL2=(Ⓒa♁)+(rL2_km)' "
     "  'PL2=2·Ⓒπ·SQRT((Ⓒa♁)↑3/(ⒸGM☉+ⒸGM♁))' "
     "  'VL2=2·Ⓒπ·(dSunL2_km)/(PL2_s)' "
@@ -2133,14 +2133,14 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Navigation", nullptr,
+    "Navi", nullptr,
     // ------------------------------------------------------------------------
     // Air, marine and land navigation on a spherical earth of radius Rs.
     // Longitudes positive East, courses in [0°;360°) from true North.
     // 180°+(-y)∠(-x) is atan2(y,x) in [0°;360°), and (SIN(λ))∠(COS(λ))
     // brings a longitude back into ]-180°;180°]. Each step is kept short
     // enough to be shown by the solver above the stack.
-    "Great Circle",  "{ "
+    "GtCircle",  "{ "
     "  '(Δφ_°)=(φ2_°)-(φ1_°)' "
     "  '(Δλ_°)=(λ2_°)-(λ1_°)' "
     "  'hav=SIN((Δφ_°)/2)²+COS(φ1_°)·COS(φ2_°)·SIN((Δλ_°)/2)²' "
@@ -2151,20 +2151,20 @@ static const cstring basic_equations[] =
     "  'x2=SIN(φ1_°)·COS(φ2_°)-COS(φ1_°)·SIN(φ2_°)·COS(Δλ_°)' "
     "  '(TC2_°)=180_°+(-SIN(Δλ_°)·COS(φ1_°))∠(x2)' "
     "}",
-    "Great Circle Vertex",  "{ "
+    "GCVertex",  "{ "
     "  '(φv_°)=ACOS(ABS(COS(φ1_°)·SIN(TC1_°)))' "
     "  '(Δλv_°)=(SIN(TC1_°)·COS(TC1_°))∠(SIN(TC1_°)²·SIN(φ1_°))' "
     "  '(λv_°)=(SIN((λ1_°)+(Δλv_°)))∠(COS((λ1_°)+(Δλv_°)))' "
     "  '(θv_°)=ACOS(SIN(φ1_°)/SIN(φv_°))' "
     "  '(Dv_nmi)=(Rs_nmi)·(θv_r)/(1_r)' "
     "}",
-    "Great Circle Destination",  "{ "
+    "GCDest",  "{ "
     "  '(θ_°)=(1_r)·(D_nmi)/(Rs_nmi)' "
     "  '(φ2_°)=ASIN(SIN(φ1_°)·COS(θ_°)+COS(φ1_°)·SIN(θ_°)·COS(TC1_°))' "
     "  '(Δλ_°)=(SIN(TC1_°)·SIN(θ_°)·COS(φ1_°))∠(COS(θ_°)-SIN(φ1_°)·SIN(φ2_°))' "
     "  '(λ2_°)=(SIN((λ1_°)+(Δλ_°)))∠(COS((λ1_°)+(Δλ_°)))' "
     "}",
-    "Cross Track Error",  "{ "
+    "XTE",  "{ "
     "  '(Δφ_°)=(φP_°)-(φ1_°)' "
     "  '(Δλ_°)=(λP_°)-(λ1_°)' "
     "  'hav=SIN((Δφ_°)/2)²+COS(φ1_°)·COS(φP_°)·SIN((Δλ_°)/2)²' "
@@ -2176,25 +2176,25 @@ static const cstring basic_equations[] =
     "  '(XTD_nmi)=(Rs_nmi)·(θXT_r)/(1_r)' "
     "  '(ATD_nmi)=(Rs_nmi)·(θAT_r)/(1_r)' "
     "}",
-    "Wind Correction",  "{ "
+    "WindCorr",  "{ "
     "  '(WCA_°)=ASIN((WS_knot)·SIN((WD_°)-(TC_°))/(V_knot))' "
     "  '(TH_°)=180_°+(-SIN((TC_°)+(WCA_°)))∠(-COS((TC_°)+(WCA_°)))' "
     "  '(GS_knot)=(V_knot)·COS(WCA_°)-(WS_knot)·COS((WD_°)-(TC_°))' "
     "}",
-    "Ground Track",  "{ "
+    "GndTrack",  "{ "
     "  '(gN_knot)=(V_knot)·COS(TH_°)-(WS_knot)·COS(WD_°)' "
     "  '(gE_knot)=(V_knot)·SIN(TH_°)-(WS_knot)·SIN(WD_°)' "
     "  '(GS_knot)=√((gN_knot)²+(gE_knot)²)' "
     "  '(TC_°)=180_°+(-(gE_knot)/(GS_knot))∠(-(gN_knot)/(GS_knot))' "
     "  '(WCA_°)=(SIN((TH_°)-(TC_°)))∠(COS((TH_°)-(TC_°)))' "
     "}",
-    "Wind Finding",  "{ "
+    "WindFind",  "{ "
     "  '(wN_knot)=(V_knot)·COS(TH_°)-(GS_knot)·COS(TC_°)' "
     "  '(wE_knot)=(V_knot)·SIN(TH_°)-(GS_knot)·SIN(TC_°)' "
     "  '(WS_knot)=√((wN_knot)²+(wE_knot)²)' "
     "  '(WD_°)=180_°+(-(wE_knot)/(WS_knot))∠(-(wN_knot)/(WS_knot))' "
     "}",
-    "Required Heading & Speed",  "{ "
+    "Hdg&Spd",  "{ "
     "  '(aN_knot)=(GS_knot)·COS(TC_°)+(WS_knot)·COS(WD_°)' "
     "  '(aE_knot)=(GS_knot)·SIN(TC_°)+(WS_knot)·SIN(WD_°)' "
     "  '(V_knot)=√((aN_knot)²+(aE_knot)²)' "
@@ -2203,100 +2203,100 @@ static const cstring basic_equations[] =
     "}",
 
     // ------------------------------------------------------------------------
-    "Aeronautics", nullptr,
-    "Aeronautics/Flight Management", nullptr,
+    "Aero", nullptr,
+    "Aero/Flight", nullptr,
     // ------------------------------------------------------------------------
     // The pilot's calculations, from the flight manual and the weather, in
     // the units of the FAA handbooks; every equation also accepts SI units.
     // Wind directions are where the wind comes from, as in Navigation.
-    "Aeronautics/Flight Management/Runway", nullptr,
-    "Headwind & Crosswind",  "{ "
+    "Aero/Flight/Runway", nullptr,
+    "HW/XW",  "{ "
     "  '(HW_knot)=(WS_knot)·COS((WD_°)-(RWY_°))' "
     "  '(XW_knot)=(WS_knot)·SIN((WD_°)-(RWY_°))' "
     "}",
     "Hydroplaning Speed",  "'(Vhp_knot)=(9_knot)·√((Ptire_psi)/(1_psi))'",
-    "Aeronautics/Flight Management/Time & Distance", nullptr,
+    "Aero/Flight/TimeDist", nullptr,
     "Time Speed & Distance",  "'(D_nmi)=(GS_knot)·(ETE_h)'",
-    "Time & Distance to Station",  "{ "
+    "TimeDist",  "{ "
     "  '(TSta_min)=(Tbc_s)·(60_°)/(ΔBrg_°)' "
     "  '(DSta_nmi)=(GS_knot)·(TSta_min)' "
     "}",
-    "Aeronautics/Flight Management/Fuel & Endurance", nullptr,
-    "Fuel Required",  "{ "
+    "Aero/Flight/Fuel", nullptr,
+    "FuelReq",  "{ "
     "  '(Trip_gal)=(FFR_gal/h)·(ETE_h)' "
     "  '(Rsv_gal)=(FFR_gal/h)·(TRes_h)' "
     "  '(FReq_gal)=(Taxi_gal)+(Trip_gal)+(Rsv_gal)' "
     "  '(Extra_gal)=(FOB_gal)-(FReq_gal)' "
     "}",
-    "Endurance & Range",  "{ "
+    "EndRange",  "{ "
     "  '(Endur_h)=(FOB_gal)/(FFR_gal/h)' "
     "  '(SpR_nmi/gal)=(GS_knot)/(FFR_gal/h)' "
     "  '(Rng_nmi)=(SpR_nmi/gal)·(FOB_gal)' "
     "  '(Wfuel_lb)=(FOB_gal)·(ρfuel_lb/gal)' "
     "}",
-    "Equal Time Point",  "{ "
+    "ETP",  "{ "
     "  '(DETP_nmi)=(D_nmi)·(GSH_knot)/((GSO_knot)+(GSH_knot))' "
     "  '(TETP_h)=(DETP_nmi)/(GSO_knot)' "
     "}",
-    "Point of No Return",  "{ "
+    "PNR",  "{ "
     "  '(TPNR_h)=(Endur_h)·(GSH_knot)/((GSO_knot)+(GSH_knot))' "
     "  '(DPNR_nmi)=(TPNR_h)·(GSO_knot)' "
     "}",
-    "Aeronautics/Flight Management/Weight & Balance", nullptr,
+    "Aero/Flight/Wt&Bal", nullptr,
     // Weight and balance: arms in inches from the datum, positive aft;
     // a weight shifted forward has a negative distance, a weight removed a
     // negative weight.
-    "Weight Shift",  "{ "
+    "WtShift",  "{ "
     "  '(ΔCG_in)=(Wsh_lb)·(Dsh_in)/(Wt_lb)' "
     "  '(CGn_in)=(CG_in)+(ΔCG_in)' "
     "}",
-    "Weight Change",  "{ "
+    "WtChg",  "{ "
     "  '(Wn_lb)=(Wt_lb)+(Wch_lb)' "
     "  '(CGn_in)=((Wt_lb)·(CG_in)+(Wch_lb)·(Arm_in))/(Wn_lb)' "
     "}",
     "CG in % MAC",  "'PMAC=100·((CG_in)-(LEMAC_in))/(MAC_in)'",
-    "Aeronautics/Flight Management/Altitudes", nullptr,
+    "Aero/Flight/Alt", nullptr,
     // Altitudes and temperatures, in the troposphere of the standard
     // atmosphere (below 36 089 ft): T0/L = 288.15/0.0065 m = 145 442.16 ft,
     // L = 0.0065 K/m = 0.0019812 K/ft. Temperature differences are in K.
-    "Pressure Altitude",  "{ "
+    "PressAlt",  "{ "
     "  '(ΔHp_ft)=(145442.16_ft)·(1-((QNH_hPa)/(1013.25_hPa))^0.190263)' "
     "  '(Hp_ft)=(Hind_ft)+(ΔHp_ft)' "
     "}",
-    "ISA Deviation",  "{ "
+    "ISADev",  "{ "
     "  '(Tstd_K)=288.15_K-(0.0019812_K/ft)·(Hp_ft)' "
     "  '(ΔISA_K)=(OAT_K)-(Tstd_K)' "
     "}",
-    "Density Altitude",  "{ "
+    "DensAlt",  "{ "
     "  '(Tstd_K)=288.15_K-(0.0019812_K/ft)·(Hp_ft)' "
     "  'θr=(Tstd_K)/(OAT_K)' "
     "  '(Hd_ft)=(Hp_ft)+(Tstd_K)/(0.0019812_K/ft)·(1-θr^0.234969)' "
     "}",
-    "Humidity Correction",  "{ "
+    "HumCorr",  "{ "
     "  'Tc=(OAT_K)/(1_K)-273.15' "
     "  'fe=EXP(17.3·Tc/(Tc+237))' "
     "  'fHp=(1-6.88E-6·(Hp_ft)/(1_ft))^-5.26' "
     "  '(ΔHd_ft)=(0.267_ft)·RH·(Tc+273)·fe·fHp' "
     "}",
-    "True Altitude",  "{ "
+    "TrueAlt",  "{ "
     "  '(ΔTA_ft)=((Hind_ft)-(Hstn_ft))·(ΔISA_K)/(OAT_K)' "
     "  '(TA_ft)=(Hind_ft)+(ΔTA_ft)' "
     "}",
     // Two temperatures with offset units subtracted in one expression:
     // the second is read as a difference. One step each avoids it.
-    "Cloud Base",  "{ "
+    "CloudBase",  "{ "
     "  'Tc=(OAT_K)/(1_K)-273.15' "
     "  'Tdc=(Tdp_K)/(1_K)-273.15' "
     "  '(Hcb_ft)=(Tc-Tdc)·(409.0909_ft)' "
     "}",
-    "Aeronautics/Flight Management/Airspeeds", nullptr,
+    "Aero/Flight/Airspd", nullptr,
     // Airspeeds: speed of sound at sea level 661.4786 kt, standard pressure
     // 1 013.25 hPa, troposphere as above.
-    "True Airspeed",  "{ "
+    "TAS",  "{ "
     "  'DRat=(1-(Hp_ft)/(1_ft)/145442.16)^5.25588·(288.15_K)/(OAT_K)' "
     "  '(TAS_knot)=(CAS_knot)/√(DRat)' "
     "}",
-    "Mach & True Airspeed",  "{ "
+    "MachTAS",  "{ "
     "  '(qc_hPa)=(1013.25_hPa)·((1+0.2·((CAS_knot)/(661.4786_knot))²)^3.5-1)' "
     "  '(Ps_hPa)=(1013.25_hPa)·(1-(Hp_ft)/(1_ft)/145442.16)^5.25588' "
     "  'Mach=√(5·(((qc_hPa)/(Ps_hPa)+1)^(2/7)-1))' "
@@ -2304,16 +2304,16 @@ static const cstring basic_equations[] =
     "  '(OAT_K)=Ti/(1+0.2·Kr·(Mach)²)·(1_K)' "
     "  '(TAS_knot)=Mach·(661.4786_knot)·√((OAT_K)/(288.15_K))' "
     "}",
-    "Aeronautics/Flight Management/Climb & Descent", nullptr,
+    "Aero/Flight/ClimbDscnt", nullptr,
     // Flight path angle FPA positive in climb, negative in descent; the
     // vertical speed VS has the same sign. 1 nmi = 6 076.11549 ft.
-    "Climb & Descent Gradient",  "{ "
+    "Gradient",  "{ "
     "  'Grd=TAN(FPA_°)' "
     "  'GPct=100·Grd' "
     "  'Gft=6076.11549·Grd' "
     "  '(VS_ft/min)=(GS_knot)·Grd' "
     "}",
-    "Top of Descent",  "{ "
+    "TOD",  "{ "
     "  'Grd=TAN(FPA_°)' "
     "  '(ΔH_ft)=(Hcr_ft)-(Htgt_ft)' "
     "  '(DTOD_nmi)=-(ΔH_ft)/Grd' "
@@ -2321,28 +2321,28 @@ static const cstring basic_equations[] =
     "  '(TTOD_min)=(DTOD_nmi)/(GS_knot)' "
     "}",
 
-    "Aeronautics/Performance", nullptr,
+    "Aero/Perf", nullptr,
     // ------------------------------------------------------------------------
     // The aircraft as it is: lift and drag from its drag polar, stall, load
     // factor, turns, glide, climb, range and endurance, takeoff and landing.
     // Wt is a mass, as in Flight Management; its weight is (Wt_lb)·Ⓒg.
     // Equations are written force = force or speed = speed, so that the
     // coefficients come out as plain numbers.
-    "Aeronautics/Performance/Lift & Drag", nullptr,
+    "Aero/Perf/Lft&Drg", nullptr,
     "Lift",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  '(qd_Pa)=(ρa_(kg/m^3))·(TAS_knot)²/2' "
     "  '(Lift_lbf)=nLF·(Wt_lb)·Ⓒg' "
     "  '(Lift_lbf)=(qd_Pa)·(Sw_ft²)·CL' "
     "}",
-    "Drag Polar",  "{ "
+    "DragPolar",  "{ "
     "  'AR=(bw_ft)²/(Sw_ft²)' "
     "  'Kind=1/(Ⓒπ·AR·eO)' "
     "  'CD=CD0+Kind·(CL)²' "
     "  'LD=CL/CD' "
     "  '(Drag_lbf)=(Lift_lbf)/LD' "
     "}",
-    "Characteristic Speeds",  "{ "
+    "CharSpd",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  'LDmax=1/(2·√(CD0·Kind))' "
     "  'CLmd=√(CD0/Kind)' "
@@ -2350,16 +2350,16 @@ static const cstring basic_equations[] =
     "  '(Vmp_knot)=(Vmd_knot)/(3^0.25)' "
     "  '(Vbrj_knot)=(Vmd_knot)·(3^0.25)' "
     "}",
-    "Aeronautics/Performance/Stall & Load Factor", nullptr,
-    "Stall Speed",  "{ "
+    "Aero/Perf/Stall", nullptr,
+    "StallSpd",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  '(Vst_knot)=√(2·(Wt_lb)·Ⓒg/((ρa_(kg/m^3))·(Sw_ft²)·CLmax))' "
     "}",
-    "Load Factor & Accelerated Stall",  "{ "
+    "AccStall",  "{ "
     "  'nLF=1/COS(φb_°)' "
     "  '(Vstn_knot)=(Vst_knot)·√(nLF)' "
     "}",
-    "Maneuvering Speed & Weight",  "{ "
+    "Va&Wt",  "{ "
     "  '(VA_knot)=(Vst_knot)·√(nlim)' "
     "  '(Vadj_knot)=(Vref_knot)·√((Wt_lb)/(Wt0_lb))' "
     "}",
@@ -2367,47 +2367,47 @@ static const cstring basic_equations[] =
     // 14 CFR 23.337(a)(1) before amendment 23-64 (2017), normal category
     "Limit Load Factor",  "'nlim=MIN(3.8;2.1+24000/((Wt_lb)/(1_lb)+10000))'",
 
-    "Aeronautics/Performance/Turns", nullptr,
-    "Level Turn",  "{ "
+    "Aero/Perf/Turns", nullptr,
+    "LevelTurn",  "{ "
     "  'nLF=1/COS(φb_°)' "
     "  '(TRad_ft)=(TAS_knot)²/(Ⓒg·TAN(φb_°))' "
     "  '(TRate_°/s)=(1_r)·Ⓒg·TAN(φb_°)/(TAS_knot)' "
     "  '(Ttrn_s)=(360_°)/(TRate_°/s)' "
     "}",
     "Pivotal Altitude",  "'(Hpv_ft)=(GS_knot)²/Ⓒg'",
-    "Aeronautics/Performance/Glide", nullptr,
-    "Glide Distance",  "{ "
+    "Aero/Perf/Glide", nullptr,
+    "GlideDist",  "{ "
     "  'TAN(FPA_°)=-1/LD' "
     "  '(Dgl_nmi)=(ΔH_ft)·LD·(GS_knot)/(TAS_knot)' "
     "  '(VS_ft/min)=(TAS_knot)·SIN(FPA_°)' "
     "  '(Tgl_min)=(Dgl_nmi)/(GS_knot)' "
     "}",
-    "Minimum Sink",  "{ "
+    "MinSink",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  'CLms=√(3·CD0/Kind)' "
     "  'LDms=CLms/(CD0+Kind·(CLms)²)' "
     "  '(Vms_knot)=√(2·(Wt_lb)·Ⓒg/((ρa_(kg/m^3))·(Sw_ft²)·CLms))' "
     "  '(VSms_ft/min)=-(Vms_knot)·SIN(ATAN(1/LDms))' "
     "}",
-    "Aeronautics/Performance/Climb & Power", nullptr,
-    "Power Required",  "{ "
+    "Aero/Perf/ClimbPwr", nullptr,
+    "PwrReq",  "{ "
     "  '(Preq_hp)=(Drag_lbf)·(TAS_knot)' "
     "  '(Psh_hp)=(Preq_hp)/ηp' "
     "}",
-    "Rate & Angle of Climb",  "{ "
+    "ROC&AOC",  "{ "
     "  'ηp·(Pav_hp)-(Preq_hp)=(Wt_lb)·Ⓒg·(VS_ft/min)' "
     "  '(Thr_lbf)-(Drag_lbf)=(Wt_lb)·Ⓒg·SIN(FPA_°)' "
     "}",
     // Rate of climb decreasing linearly with altitude, from ROC0 at sea level
     // to zero at the absolute ceiling Habs
-    "Time to Climb & Ceilings",  "{ "
+    "TTC&Ceil",  "{ "
     "  '(Hsc_ft)=(Habs_ft)·(1-(100_ft/min)/(ROC0_ft/min))' "
     "  '(Tclb_min)=(Habs_ft)/(ROC0_ft/min)·LN(((Habs_ft)-(Hini_ft))/((Habs_ft)-(Hfin_ft)))' "
     "}",
-    "Aeronautics/Performance/Range & Endurance", nullptr,
+    "Aero/Perf/Range", nullptr,
     // TSFC is in 1/h: the weight of fuel per hour per unit of thrust, the
     // value the handbooks give in lb/(lbf·h)
-    "Fuel Flow",  "{ "
+    "FuelFlow",  "{ "
     "  '(FFm_lb/h)=(BSFC_lb/(hp*h))·(Psh_hp)' "
     "  '(FFm_lb/h)·Ⓒg=(TSFC_1/h)·(Thr_lbf)' "
     "  '(Endur_h)=(Wfuel_lb)/(FFm_lb/h)' "
@@ -2415,26 +2415,26 @@ static const cstring basic_equations[] =
     "Breguet Range Propeller",  "'(Rng_nmi)=ηp·LD·LN((Wini_lb)/(Wfin_lb))/((BSFC_lb/(hp*h))·Ⓒg)'",
     // Flown at a constant lift coefficient: the speed decreases with the
     // square root of the weight
-    "Breguet Endurance Propeller",  "{ "
+    "BregProp",  "{ "
     "  '(Vfin_knot)=(Vini_knot)·√((Wfin_lb)/(Wini_lb))' "
     "  '(Endur_h)=2·ηp·LD·(1/(Vfin_knot)-1/(Vini_knot))/((BSFC_lb/(hp*h))·Ⓒg)' "
     "}",
     // Cruise climb: constant speed and lift coefficient
-    "Breguet Jet",  "{ "
+    "BregJet",  "{ "
     "  '(Endur_h)=LD·LN((Wini_lb)/(Wfin_lb))/(TSFC_1/h)' "
     "  '(Rng_nmi)=(TAS_knot)·(Endur_h)' "
     "}",
-    "Jet Range at Constant Altitude",  "{ "
+    "JetRange",  "{ "
     "  '(Vfin_knot)=(Vini_knot)·√((Wfin_lb)/(Wini_lb))' "
     "  '(Rng_nmi)=2·LD·((Vini_knot)-(Vfin_knot))/(TSFC_1/h)' "
     "}",
-    "Battery Range & Endurance",  "{ "
+    "BattRange",  "{ "
     "  '(Endur_h)=ηe·(Ebat_(kW*h))/(Preq_hp)' "
     "  '(Rng_nmi)=ηe·(Ebat_(kW*h))·LD/((Wt_lb)·Ⓒg)' "
     "}",
-    "Aeronautics/Performance/Takeoff & Landing", nullptr,
+    "Aero/Perf/Takeoff", nullptr,
     // Forces averaged at fav·VLO (0.7 VLO, J. G. Leishman)
-    "Takeoff Ground Roll",  "{ "
+    "TOGR",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  '(Vst_knot)=√(2·(Wt_lb)·Ⓒg/((ρa_(kg/m^3))·(Sw_ft²)·CLmax))' "
     "  '(VLO_knot)=fLO·(Vst_knot)' "
@@ -2442,7 +2442,7 @@ static const cstring basic_equations[] =
     "  '(Rav_lbf)=(qLO_Pa)·(Sw_ft²)·CD+μr·((Wt_lb)·Ⓒg-(qLO_Pa)·(Sw_ft²)·CL)' "
     "  '(sLO_ft)=(Wt_lb)·(VLO_knot)²/(2·((Thr_lbf)-(Rav_lbf)))' "
     "}",
-    "Landing Ground Roll",  "{ "
+    "LDGR",  "{ "
     "  '(ρa_(kg/m^3))=(1.225_(kg/m^3))·DRat' "
     "  '(Vst_knot)=√(2·(Wt_lb)·Ⓒg/((ρa_(kg/m^3))·(Sw_ft²)·CLmax))' "
     "  '(VTD_knot)=fTD·(Vst_knot)' "
@@ -2451,7 +2451,7 @@ static const cstring basic_equations[] =
     "  '(sLD_ft)=(Wt_lb)·(VTD_knot)²/(2·(Rav_lbf))' "
     "}",
     "Wind on Runway Distances",  "'(sWnd_ft)=(s0_ft)·((Vref_knot)-(HW_knot))²/(Vref_knot)²'",
-    "Weight & Speed Corrections",  "{ "
+    "WtSpdCor",  "{ "
     "  'fW=((Wt_lb)/(Wt0_lb))^xW' "
     "  'fV=((Vact_knot)/(Vref_knot))²' "
     "  '(sCor_ft)=(s0_ft)·fW·fV' "
@@ -2463,7 +2463,7 @@ static const cstring basic_equations[] =
 
     // ------------------------------------------------------------------------
     "Math", nullptr,
-    "Math/Probability", nullptr,
+    "Math/Prob", nullptr,
     //T#*: 30 vars 203 eqns 38 sims 32 secs
     // ------------------------------------------------------------------------
     //   Probability distributions. Design: Jean Wilson
@@ -2721,7 +2721,7 @@ static const cstring basic_equations[] =
     "  'sx=√(a)*sc' "
     "}",
 
-    "NormTrunc",  "{ "
+    "TruncN",  "{ "
     "  'CDF=IFTE(X≤Xmin;0;IFTE(X≥Xmax;1;(erf((X-x0)/(sc*√(2)))-erf((Xmin-x0)/(sc*√(2))))/(erf((Xmax-x0)/(sc*√(2)))-erf((Xmin-x0)/(sc*√(2))))))' "
     "  'PDF=IFTE(X<Xmin;0;IFTE(X>Xmax;0;(EXP(-(((X-x0)/sc)^2)/2)/(sc*√(2*Ⓒπ)))/(0.5*(erf((Xmax-x0)/(sc*√(2)))-erf((Xmin-x0)/(sc*√(2)))))))' "
     "  'CDFc=1-CDF' "
@@ -2733,7 +2733,7 @@ static const cstring basic_equations[] =
     "  'sx=sc*√(1+(((Xmin-x0)/sc)*(EXP(-(((Xmin-x0)/sc)^2)/2)/√(2*Ⓒπ))-((Xmax-x0)/sc)*(EXP(-(((Xmax-x0)/sc)^2)/2)/√(2*Ⓒπ)))/(0.5*(erf((Xmax-x0)/(sc*√(2)))-erf((Xmin-x0)/(sc*√(2)))))-(((EXP(-(((Xmin-x0)/sc)^2)/2)/√(2*Ⓒπ))-(EXP(-(((Xmax-x0)/sc)^2)/2)/√(2*Ⓒπ)))/(0.5*(erf((Xmax-x0)/(sc*√(2)))-erf((Xmin-x0)/(sc*√(2))))))^2)' "
     "}",
 
-    "NegBinom",  "{ "
+    "NegBin",  "{ "
     "  'CDF=IFTE(X<0;0;IFTE(X>rs*(1-p)/p+40*√(rs*(1-p))/p;1;Σ(Jx;0;IP(X);COMB(Jx+rs-1;Jx)*(p^rs)*((1-p)^Jx))))' "
     "  'PDF=IFTE(X<0;0;IFTE(X>rs*(1-p)/p+40*√(rs*(1-p))/p;0;COMB(IP(X)+rs-1;IP(X))*(p^rs)*((1-p)^IP(X))))' "
     "  'CDFc=1-CDF' "
