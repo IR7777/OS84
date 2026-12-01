@@ -9507,6 +9507,36 @@ void tests::eqnlib_columns_and_beams()
 {
     BEGIN(colnbeams);
 
+    step("Exact-fit menu labels stay still and longer labels scroll")
+        .test(CLEAR, "{ { \"Electric\" EquationsMenu } "
+                     "{ \"Electrical\" EquationsMenu } } TMenu", ENTER)
+        .keysync()
+        .check(ui.menuAnimate == 0b10,
+               "Expected only the second label to scroll, got mask ",
+               ui.menuAnimate);
+
+    step("Overlong labels start at the left edge with animation disabled")
+        .check(ui.menu_scroll_offset(5, 3, false) == 0)
+        .check(ui.menu_scroll_offset(5, 3, true) == 3);
+
+    step("Static menu labels toggle on one soft key")
+        .test(CLEAR, ID_UserInterfaceModesMenu, ID_MenuPreviousPage, NOSHIFT)
+        .keysync()
+        .check(ui.menuMarker[0][2] == settings::CLEAR_MARK)
+        .test(F3).keysync()
+        .check(Settings.StaticMenuLabels())
+        .check(ui.menuMarker[0][2] == settings::MARK)
+        .test(F3).keysync()
+        .check(!Settings.StaticMenuLabels())
+        .check(ui.menuMarker[0][2] == settings::CLEAR_MARK);
+
+    step("Static menu labels suppress scrolling on the simulator")
+        .test(CLEAR, "StaticMenuLabels { \"An overlong soft key label\" } TMenu",
+              ENTER)
+        .keysync()
+        .check(ui.menuAnimate == 0)
+        .test(CLEAR, "NoStaticMenuLabels", ENTER);
+
     step("Enter directory for solving")
         .test(CLEAR, "'SLVTST' CRDIR SLVTST", ENTER);
 

@@ -124,6 +124,7 @@ struct user_interface
     void        draw_dirty(const rect &r);
     void        draw_dirty(coord x1, coord y1, coord x2, coord y2);
     uint        draw_refresh()          { return nextRefresh; }
+    bool        menu_scrolling() const { return menuAnimate != 0 && !freezeMenu; }
     bool        draw_graphics(bool erase = false);
 
     bool        draw_header();                  // Left part of header
@@ -251,6 +252,7 @@ protected:
     bool        handle_functions(int key, object_p obj, bool user);
     bool        handle_digits(int key);
     bool        noHelpForKey(int key);
+    static size menu_scroll_offset(size overflow, uint frame, bool animate);
     bool        do_search(unicode with = 0, bool restart = false);
     void        draw_help_access_paths(id cmd,
                                        coord &x, coord &y,
@@ -295,6 +297,7 @@ protected:
     uint     nextRefresh;       // Time for next refresh
     int      lastShiftPlane;    // Last shift plane when drawing indicators
     uint     menuAnimate;       // Menu items to animate
+    bool     menuScrollingEnabled;
     uint     menuDrawn;         // Last time the menu was drawn
     uint     cursorDrawn;       // Last time the cursor was drawn
     uint     customHeaderDrawn; // Last time the custom header was drawn

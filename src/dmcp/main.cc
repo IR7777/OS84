@@ -259,15 +259,14 @@ static void redraw_periodics()
     ui.draw_header();
     ui.draw_battery();
     if (program::animated())
-    {
         ui.draw_cursor(false, ui.cursor_position());
-        ui.draw_menus();
-    }
+
+    ui.draw_menus();
     ui.refresh();
 
     // Slow things down if inactive for long enough
     uint period = ui.draw_refresh();
-    if (!program::animated())
+    if (!program::animated() && !ui.menu_scrolling())
     {
         // Adjust refresh time based on time since last interaction
         // After 10s, update at most every 3s

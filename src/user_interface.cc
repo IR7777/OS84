@@ -127,6 +127,7 @@ user_interface::user_interface()
       nextRefresh(~0U),
       lastShiftPlane(0),
       menuAnimate(0),
+      menuScrollingEnabled(false),
       menuDrawn(0),
       cursorDrawn(0),
       customHeaderDrawn(0),
@@ -1617,6 +1618,15 @@ bool user_interface::draw_graphics(bool erase)
 }
 
 
+size user_interface::menu_scroll_offset(size overflow, uint frame, bool animate)
+// ----------------------------------------------------------------------------
+//   Compute the horizontal scroll offset of an overflowing softkey label
+// ----------------------------------------------------------------------------
+{
+    return animate ? frame % (overflow + 3) : 0;
+}
+
+
 bool user_interface::draw_menus()
 // ----------------------------------------------------------------------------
 //   Draw the softkey menus
@@ -1628,12 +1638,21 @@ bool user_interface::draw_menus()
     enum { SPEED = 256 };
     int  shplane   = shift_plane();
     uint period    = SPEED;
-    bool animating = menuAnimate && (time - menuDrawn > period);
-    bool redraw    = dirtyMenu || shplane != lastShiftPlane || animating;
-    if (!force && !redraw)
-        return false;
+    bool animate = !Settings.StaticMenuLabels();
+    bool animationChanged = animate != menuScrollingEnabled;
+    uint elapsed = time - menuDrawn;
+    bool animating = animate && menuAnimate && elapsed >= period;
+    bool redraw = dirtyMenu || shplane != lastShiftPlane ||
+                  animating || animationChanged;
 
-    if (force || dirtyMenu || shplane != lastShiftPlane)
+    if (!force && !redraw)
+    {
+        if (animate && menuAnimate)
+            draw_refresh(period - elapsed);
+        return false;
+    }
+
+    if (force || dirtyMenu || shplane != lastShiftPlane || animationChanged)
     {
         menuAnimate = 0;
         animating = false;
@@ -1832,10 +1851,12 @@ bool user_interface::draw_menus()
                 size tw = font->width(label, len);
                 if (marker == '/')
                     tw += font->width(utf8("⁻¹"));
-                if (tw + 2 >= mcw)
+                if (tw + 2 > mcw)
                 {
-                    menuAnimate |= animask;
-                    x = mrect.x1 - time / SPEED % (tw - mcw + 5);
+                    if (animate)
+                        menuAnimate |= animask;
+                    x = animate ? mrect.x1 : trect.x1;
+                    x -= menu_scroll_offset(tw + 2 - mcw, time / SPEED, animate);
                 }
                 else
                 {
@@ -1877,13 +1898,14 @@ bool user_interface::draw_menus()
         Screen.fill(0, my, LCD_W-1, my, sel);
     }
 
-    if (menuAnimate && program::animated())
+    if (menuAnimate)
         draw_refresh(period);
     if (!animating)
         draw_dirty(0, LCD_H - 1 - menuHeight, LCD_W, LCD_H-1);
 
     lastShiftPlane = shplane;
     menuDrawn = time;
+    menuScrollingEnabled = animate;
     dirtyMenu = false;
 
     return true;

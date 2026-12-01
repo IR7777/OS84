@@ -31640,6 +31640,13 @@ Display menus using rounded black or white tabs.
 
 Display menus using square white tabs.
 
+## StaticMenuLabels
+
+Keep soft-key labels still. A label that fits is centered. A label that is too
+wide starts at the left edge of the tab so its first characters are visible.
+The `Static` key under Modes → UI toggles this setting. A filled circle means
+it is enabled, and a hollow circle means it is disabled. It is off by default.
+
 ## CursorBlinkRate
 
 Set the cursor blink rate in millisecond, between 50ms (20 blinks per second)
@@ -35626,7 +35633,7 @@ Access: 🟦 U (5)
 
 Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [MainMenu](#mainmenu-reference) 🟨 F6; [ModesMenu](#modesmenu-reference) F6
 
-*4 pages · 47 items total*
+*4 pages · 48 items total*
 
 **Page 1**
 
@@ -35658,7 +35665,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) |   |   |   | ▶ |
+| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 

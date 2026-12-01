@@ -71,6 +71,14 @@ Use the `Modes` command in the application to check the effect.
 Note that this only sets the _default_ settings for the simulator, which can then be overridden by any state file being loaded.
 
 
+## Soft-key labels
+
+A soft-key label scrolls only when its text, marker and padding exceed the tab
+width. An exact fit, such as `Electric` in the DB50X equation library, stays
+still. Use `Static` under Modes → UI to toggle `StaticMenuLabels`. A filled
+circle keeps labels still on the simulator and on the calculator, including
+on USB power. With scrolling disabled, overlong labels start at the left edge.
+
 ## Computer keyboard
 
 You can click the calculator buttons with the mouse, as well as use the keyboard to control operations.

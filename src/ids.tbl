@@ -1103,6 +1103,7 @@ FLAG(EchelonFormKeepLastColumn, EchelonFormReduceLastColumn)
 FLAG(ExplicitConstants,         AutomaticConstants)
 FLAG(ExplicitXLibs,             AutomaticXLibs)
 FLAG(HideAmbiguousNames,        ShowAmbiguousNames)
+FLAG(StaticMenuLabels,          NoStaticMenuLabels)
 
 SETTING_BITS(ListRecursionDepth, uint, 16, 0U, 65535U,    1U)
 
