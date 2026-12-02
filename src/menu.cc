@@ -1566,8 +1566,16 @@ MENU(UserInterfaceModesMenu,
 
      "Header",                                  ID_Header,
      CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
-     "Static",                                  ID_StaticMenuLabels
+     "Static",                                  ID_StaticMenuLabels,
+     "Path",                                    ID_DirPathMenu
 );
+
+MENU(DirPathMenu,
+     "Off",    ID_DirPathOff,
+     "Line",   ID_DirPathLine,
+     "Header", ID_DirPathHead,
+     "Back",   ID_LastMenu);
+
 
 MENU(UserModeMenu,
 // ----------------------------------------------------------------------------
@@ -1777,8 +1785,19 @@ MENU(MemoryMenu,
      "▶",       ID_Copy,
      "Clone",   ID_Clone,
      "Incr",    ID_Increment,
-     "Decr",    ID_Decrement
+     "Decr",    ID_Decrement,
+     "Power",   ID_PowerMenu
 );
+
+
+MENU(PowerMenu,
+     "Stats",   ID_PowerView,
+     "Diag",    ID_PowerDiag,
+     "Hist",    ID_PowerHistory,
+     "Save",    ID_PowerSave,
+     "Raw",     ID_PowerStats,
+     "Back",    ID_LastMenu,
+     "Reset",   ID_PowerReset);
 
 
 MENU(TimeMenu,

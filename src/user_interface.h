@@ -124,7 +124,7 @@ struct user_interface
     void        draw_dirty(const rect &r);
     void        draw_dirty(coord x1, coord y1, coord x2, coord y2);
     uint        draw_refresh()          { return nextRefresh; }
-    bool        menu_scrolling() const { return menuAnimate != 0 && !freezeMenu; }
+    bool        menu_scrolling() const { return menuAnimate != 0 && !freezeMenu && !powerReportMenuOverlay; }
     bool        draw_graphics(bool erase = false);
 
     bool        draw_header();                  // Left part of header
@@ -141,6 +141,7 @@ struct user_interface
     bool        draw_message(utf8 header, uint count, utf8 msg[]);
     bool        draw_message(cstring header, cstring = 0, cstring = 0);
     bool        draw_help();
+    bool        draw_power_report(uint count, const char *const rows[]);
     bool        draw_command();
     void        draw_user_command(utf8 cmd, size_t sz);
     bool        draw_stepping_object();
@@ -347,6 +348,7 @@ protected:
     bool     freezeHeader : 1;  // Freeze the header area
     bool     freezeStack  : 1;  // Freeze the stack area
     bool     freezeMenu   : 1;  // Freeze the menu area
+    bool     powerReportMenuOverlay : 1; // Temporary report owns menu pixels
     bool     doubleRelease: 1;  // Double release
     bool     batteryLow   : 1;  // Battery low indicator is shown
 

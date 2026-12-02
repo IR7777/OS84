@@ -47,6 +47,8 @@ struct file
 //   annoying limit where only one file can be open at a time.
 {
     enum mode { READING, READING_BINARY, WRITING, APPEND };
+    // DMCP allows only one file open at a time.
+    static bool power_log_available() { return current == nullptr; }
     file();
     file(cstring path, mode wrmode);
     file(text_p path, mode wrmode);

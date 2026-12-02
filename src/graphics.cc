@@ -1395,14 +1395,15 @@ object::result show(object_r obj)
             bool update = false;
             while (!update)
             {
-                // Key repeat rate
-                int remains = 60;
-
-                // Refresh screen after the requested period
+                // A stationary battery-powered viewer has nothing to repeat.
+                // Keys still wake power_check immediately. Retain 60 ms repeat
+                // timing for held keys and retain the existing USB behaviour.
+                bool usb = usb_powered();
+                int remains = (usb || key) ? 60 : 60000;
                 set_timer(TIMER1, remains);
+                program::power_stats_event(program::PowerShowWait);
 
-                // Do not switch off if on USB power
-                if (usb_powered())
+                if (usb)
                     reset_auto_off();
 
                 // Honor auto-off while waiting, do not erase drawn image

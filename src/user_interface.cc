@@ -61,6 +61,7 @@
 #endif // SIMULATOR
 
 #include <ctype.h>
+#include <string.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <wctype.h>
@@ -169,6 +170,7 @@ user_interface::user_interface()
       autoComplete(false),
       adjustSeps(false),
       graphics(false),
+      powerReportMenuOverlay(false),
       doubleRelease(false),
       batteryLow(false),
       keymap(),
@@ -524,6 +526,12 @@ void user_interface::clear_editor()
     repeat       = false;
     freezeHeader = false;
     freezeMenu   = false;
+    if (powerReportMenuOverlay)
+    {
+        powerReportMenuOverlay = false;
+        freezeStack = false;
+        dirtyMenu = true;
+    }
     dirtyEditor  = true;
     dirtyStack   = true;
     clear_help();
@@ -648,7 +656,16 @@ bool user_interface::key(int key, bool repeating, bool talpha)
     repeat = false;
 
     if (key > 0)
+    {
         freezeStack = false;
+        if (powerReportMenuOverlay)
+        {
+            powerReportMenuOverlay = false;
+            dirtyMenu = true;
+            dirtyStack = true;
+            return true; // Dismiss only; hidden softkeys must not execute.
+        }
+    }
 
     if (rt.error())
     {
@@ -1540,7 +1557,16 @@ void user_interface::draw_start(bool forceRedraw, uint refresh)
     nextRefresh = refresh;
     time = program::read_time();
     if (forceRedraw)
+    {
         graphics = false;
+        if (powerReportMenuOverlay)
+        {
+            powerReportMenuOverlay = false;
+            freezeStack = false;
+            dirtyMenu = true;
+            dirtyStack = true;
+        }
+    }
 }
 
 
@@ -1632,7 +1658,7 @@ bool user_interface::draw_menus()
 //   Draw the softkey menus
 // ----------------------------------------------------------------------------
 {
-    if (freezeMenu)
+    if (freezeMenu || powerReportMenuOverlay)
         return false;
 
     enum { SPEED = 256 };
@@ -1915,6 +1941,137 @@ bool user_interface::draw_menus()
 static const size header_width = 248;
 
 
+// CR-00004: render a bounded, case-preserving suffix of the actual path.
+// Traverse parent directories only when this line needs repainting. No
+// RPL list allocation, retained object pointers, new timers or polling.
+namespace
+{
+struct path_name_lookup
+{
+    directory_p child;
+    object_p name;
+};
+
+bool path_find_name(object_p name, object_p value, void *arg)
+{
+    auto &lookup = *static_cast<path_name_lookup *>(arg);
+    if (value == object_p(lookup.child))
+    {
+        lookup.name = name;
+        return true;
+    }
+    return false;
+}
+
+struct path_label
+{
+    font_p font;
+    uint limit;
+    byte data[256] = {};
+    uint first = sizeof(data)-1;
+    uint width = 0;
+    bool clipped = false;
+
+    // Work backwards so the current directory survives clipping. Each
+    // insertion is a complete UTF-8 character and fits the pixel budget.
+    bool prepend(utf8 s, uint len)
+    {
+        while (len)
+        {
+            uint p = utf8_previous(s, len);
+            uint w = font->width(utf8_codepoint(s, p, len));
+            uint n = len-p;
+            if (n > first || w > limit-width)
+            {
+                clipped = true;
+                return false;
+            }
+            first -= n;
+            memcpy(data+first, s+p, n);
+            width += w;
+            len = p;
+        }
+        return true;
+    }
+
+    void finish()
+    {
+        if (!clipped)
+            return;
+        const char *mark = "\xE2\x80\xA6";
+        uint mw = font->width(U'\u2026');
+        if (!mw)
+        {
+            mark = "...";
+            mw = 3U * font->width('.');
+        }
+        if (mw > limit)
+        {
+            first = sizeof(data)-1;
+            width = 0;
+            return;
+        }
+        while (first < sizeof(data)-1 &&
+               (first < 3 || width > limit-mw))
+        {
+            utf8 p = data+first;
+            width -= font->width(utf8_codepoint(p));
+            first = uint(utf8_next(p)-data);
+        }
+        // Only the marker is added now; the previous clipped flag is fine.
+        prepend(utf8(mark), 3);
+    }
+};
+
+coord draw_directory_path(coord x, coord y, coord right,
+                          font_p font, pattern fg)
+{
+    if (right < x)
+        return x;
+    path_label label{font, uint(right-x+1)};
+    const size_t depth = rt.directories();
+    for (size_t level = 0; level+1 < depth; ++level)
+    {
+        path_name_lookup lookup{rt.variables(level), nullptr};
+        directory_p parent = rt.variables(level+1);
+        if (parent)
+            parent->enumerate(path_find_name, &lookup);
+        if (symbol_p sym = lookup.name ? lookup.name->as<symbol>() : nullptr)
+        {
+            size_t len;
+            utf8 text = sym->value(&len);
+            if (!label.prepend(text, uint(len)))
+                break;
+        }
+        else if (lookup.name)
+        {
+            // Numbered and special names use the existing fixed-buffer
+            // renderer. Do not let a display-only error escape to RPL.
+            char text[64];
+            error_save saved;
+            object_g name = lookup.name;
+            renderer r(text, sizeof(text)-1);
+            name->render(r);
+            if (r.size() < sizeof(text)-1 && !rt.error())
+            {
+                if (!label.prepend(utf8(text), uint(r.size())))
+                    break;
+            }
+            else if (!label.prepend(utf8("?"), 1))
+                break;
+        }
+        else if (!label.prepend(utf8("?"), 1))
+            break;
+        if (!label.prepend(utf8("/"), 1))
+            break;
+    }
+    if (!label.clipped)
+        label.prepend(utf8("HOME"), 4);
+    label.finish();
+    return Screen.text(x, y, label.data+label.first, font, fg);
+}
+} // namespace
+
 bool user_interface::draw_header()
 // ----------------------------------------------------------------------------
 //   Draw the header with the state name
@@ -1924,6 +2081,13 @@ bool user_interface::draw_header()
         return false;
 
     bool changed = force;
+    const auto path_mode = Settings.DirectoryPathMode();
+    const bool path_head = path_mode == object::ID_DirPathHead;
+    const bool path_line = path_mode == object::ID_DirPathLine;
+    static uint seen_path_revision = ~0U;
+    const bool path_changed = seen_path_revision != rt.directory_path_revision;
+    if (path_head && path_changed)
+        changed = true;
 
     // Redraw the whole header when a setting that changes it was modified:
     // otherwise, hiding the time leaves the old time on screen, since nothing
@@ -1939,7 +2103,9 @@ bool user_interface::draw_header()
                | (uint(Settings.MonthBeforeDay()) << 7)
                | (uint(Settings.Time24H())        << 8)
                | (uint(Settings.ShowVoltage())    << 9)
-               | (uint(Settings.DateSeparator())  << 16);
+               | (uint(path_mode-object::ID_DirPathOff)   << 10)
+               | (uint(Settings.DateSeparator())  << 16)
+               | (uint(Settings.HeaderFont())     << 24);
     bool restyle = style != lastStyle;
     if (restyle)
     {
@@ -1947,7 +2113,7 @@ bool user_interface::draw_header()
         changed = true;
     }
 
-    if (!day || Settings.ShowDate() || Settings.ShowTime())
+    if (!path_head && (!day || Settings.ShowDate() || Settings.ShowTime()))
     {
         dt_t dt;
         tm_t tm;
@@ -1970,13 +2136,13 @@ bool user_interface::draw_header()
         }
         if (Settings.ShowTime())
         {
-            if (hour != tm.hour || minute != tm.min || second != tm.sec)
-            {
-                hour = tm.hour;
-                minute = tm.min;
-                second = tm.sec;
+            // Hidden seconds must not trigger an otherwise unnecessary redraw.
+            if (hour != tm.hour || minute != tm.min ||
+                (Settings.ShowSeconds() && second != tm.sec))
                 changed = true;
-            }
+            hour = tm.hour;
+            minute = tm.min;
+            second = tm.sec;
         }
     }
 
@@ -2001,7 +2167,12 @@ bool user_interface::draw_header()
             draw_refresh(remaining);
         }
     }
-    if (!pgm && Settings.ShowTime())
+    // Custom Header programs retain priority over the built-in layout.
+    static bool had_custom_header = false;
+    if (!pgm && had_custom_header)
+        changed = restyle = true;
+    had_custom_header = bool(pgm);
+    if (!pgm && !path_head && Settings.ShowTime())
 #if SIMULATOR
         draw_refresh(Settings.ShowSeconds() ? 1000 : 1000 * (60 - second));
 #else
@@ -2010,6 +2181,7 @@ bool user_interface::draw_header()
 
     if (changed)
     {
+        program::power_stats_event(program::PowerHeader);
         const font_p hdr_font   = Settings.header_font();
         const size   h          = hdr_font->height() + 1;
         const coord  hdr_right  = header_width - 1;
@@ -2024,6 +2196,7 @@ bool user_interface::draw_header()
             error_save errs;
             bool fh = freezeHeader;
             freezeHeader = true;
+            program::power_stats_event(program::PowerCustomHeader);
             object_p eval = pgm->evaluate();
             if (!eval && rt.error())
                 eval = text::make(rt.error());
@@ -2069,8 +2242,20 @@ bool user_interface::draw_header()
                         pattern(Settings.HeaderBackground()));
         Screen.fill(header, pattern(Settings.HeaderBackground()));
 
+        // Replace only the date/time portion. Reserve the state name's
+        // normal space and keep battery/annunciator drawing unchanged.
+        if (path_head)
+        {
+            coord reserved = coord(hdr_font->width(utf8(state_name()))) +
+                             coord(hdr_font->width(' '));
+            Screen.clip(header);
+            x = draw_directory_path(x, 0, hdr_right-reserved, hdr_font,
+                                    pattern(Settings.DateForeground()));
+            Screen.clip(clip);
+            x += hdr_font->width(' ');
+        }
         // Read the real-time clock
-        if (Settings.ShowDate())
+        if (!path_head && Settings.ShowDate())
         {
             renderer r;
             char mname[4];
@@ -2099,7 +2284,7 @@ bool user_interface::draw_header()
             pattern datecol = Settings.DateForeground();
             x = Screen.text(x, 0, r.text(), r.size(), hdr_font, datecol);
         }
-        if (Settings.ShowTime())
+        if (!path_head && Settings.ShowTime())
         {
             renderer r;
             r.printf("%d", Settings.Time24H() ? hour : hour % 12);
@@ -2126,10 +2311,13 @@ bool user_interface::draw_header()
             x = header_width;
         busyLeft = x;
 
-        if (h != size(stackTop))
+        size layout_height = h * (path_line ? 2 : 1);
+        if (layout_height != size(stackTop))
         {
-            stackTop = h;
+            stackTop = layout_height;
             dirtyStack = true;
+            dirtyEditor = true;
+            dirtyHelp = true;
         }
 
         if (restyle)
@@ -2144,6 +2332,27 @@ bool user_interface::draw_header()
             draw_dirty(0, 0, LCD_W - 1, hdr_bottom);
         }
     }
+    // The separate row is independent of clock redraws. Navigation and
+    // layout changes repaint it; steady-state idle does not.
+    if (!pgm && path_line && (force || restyle || path_changed))
+    {
+        font_p font = Settings.header_font();
+        coord h = font->height()+1;
+        rect old = Screen.clip();
+        rect row(0, h, LCD_W-1, 2*h-1);
+        Screen.clip(row);
+        Screen.fill(row, pattern(Settings.HeaderBackground()));
+        draw_directory_path(1, h, LCD_W-2, font,
+                            pattern(Settings.DateForeground()));
+        Screen.clip(old);
+        draw_dirty(row);
+        // CR-00006 counts header updates, including an independent path row.
+        if (!changed)
+            program::power_stats_event(program::PowerHeader);
+        changed = true;
+    }
+    if (!pgm)
+        seen_path_revision = rt.directory_path_revision;
     return changed;
 }
 
@@ -3083,6 +3292,89 @@ bool user_interface::draw_message(cstring header, cstring msg1, cstring msg2)
 {
     utf8 msgs[] = { utf8(msg1), utf8(msg2) };
     return draw_message(utf8(header), 2, msgs);
+}
+
+
+bool user_interface::draw_power_report(uint count, const char *const rows[])
+{
+    // CR-00006 report layout correction: accommodate CR-00004 Path modes.
+    if (rt.editing() || showing_help() || Stack.interactive || graphics || freezeHeader)
+    {
+        rt.error("Power report requires normal stack view");
+        return false;
+    }
+    const int top = stackTop + 1;
+    const int stack_bottom = LCD_H - int(menuHeight) - 1;
+    int bottom = stack_bottom;
+    uint first = 0;
+    font_p font = nullptr;
+    uint widest = 0;
+    // The existing 10x17 font is already small. Try the narrower proportional
+    // HelpFont if needed, then borrow the menu area instead of failing.
+    // No object allocation, timers or changes to persistent display settings.
+    auto fit = [&](int limit, uint skip) -> bool
+    {
+        if (top < 0 || limit < top || skip >= count)
+            return false;
+        const font_p candidates[] = {LibMonoFont10x17, HelpFont};
+        for (font_p candidate : candidates)
+        {
+            if (!candidate)
+                continue;
+            const uint h = candidate->height();
+            if (!h || count-skip > uint(limit-top+1)/h)
+                continue;
+            uint width = 0;
+            for (uint i=skip; i<count; ++i)
+            {
+                uint w = candidate->width(utf8(rows[i]));
+                if (w > width) width = w;
+            }
+            if (width <= LCD_W)
+            {
+                font = candidate;
+                widest = width;
+                first = skip;
+                bottom = limit;
+                return true;
+            }
+        }
+        return false;
+    };
+    bool overlay = false;
+    if (!fit(stack_bottom, 0))
+    {
+        // All three reports have eight rows, the first being a title.
+        // The current BAT/USB state is also in the Stats column-heading row.
+        // Keep every data row even with an unusually large header font.
+        if (!fit(LCD_H-1, 0) && !(count == 8 && fit(LCD_H-1, 1)))
+        {
+            rt.error("Power report does not fit; use Raw or smaller header font");
+            return false;
+        }
+        overlay = bottom > stack_bottom;
+    }
+    if (powerReportMenuOverlay && !overlay)
+        dirtyMenu = true;
+    powerReportMenuOverlay = overlay;
+    const uint h = font->height();
+    const coord x = widest <= LCD_W-5 ? 5 : 0;
+    rect old = Screen.clip();
+    rect area(0,top,LCD_W-1,bottom);
+    Screen.clip(area);
+    Screen.fill(area,pattern::white);
+    for (uint i=first; i<count; ++i)
+        Screen.text(x,top+(i-first)*h,utf8(rows[i]),font,pattern::black);
+    // If the softkeys are hidden, the first key dismisses the report only.
+    // Draw a hint when the same font and remaining space permit.
+    if (overlay && (count-first+1)*h <= uint(bottom-top+1))
+        Screen.text(x,top+(count-first)*h,utf8("Any key: return"),font,pattern::black);
+    Screen.clip(old);
+    draw_dirty(area);
+    dirtyStack = true;
+    freeze(2); // Keep the normal battery/header updates active.
+    refresh_dirty();
+    return true;
 }
 
 

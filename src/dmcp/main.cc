@@ -99,6 +99,9 @@ RECORDER(refresh,       16, "Refresh requests");
 static byte *lcd_buffer = nullptr;
 static uint  row_min    = ~0;
 static uint  row_max    = 0;
+static bool  power_marked = false;
+static uint  periodic_since = 0;
+static uint  periodic_interval = 0;
 
 void mark_dirty(uint row)
 // ----------------------------------------------------------------------------
@@ -143,6 +146,7 @@ void mark_dirty(int x1, int y1, int x2, int y2)
     else if (y2 >= LCD_H)
         y2 = LCD_H - 1;
 
+    power_marked = true;
     record(refresh, "Refreshing rows %d..%d", y1, y2);
     for (uint y = uint(y1); y <= uint(y2); y++)
         mark_dirty(y);
@@ -181,7 +185,10 @@ void refresh_dirty()
 #endif
     row_min = ~0;
     row_max = 0;
-    program::refresh_time += sys_current_ms() - start;
+    uint elapsed = sys_current_ms() - start;
+    program::refresh_time += elapsed;
+    program::power_stats_refresh(elapsed, power_marked);
+    power_marked = false;
 }
 
 
@@ -240,18 +247,29 @@ void redraw_lcd(bool force)
     record(main,
            "Refresh at %u (%u later), period %u", end, end - start, period);
 
-    // Refresh screen moving elements after the requested period
+    // Remember the requested interval for the normal periodic redraw path.
+    periodic_since = program::ticks;
+    periodic_interval = period;
     set_timer(TIMER1, period);
     program::display_time += end - start;
 }
 
 
-static void redraw_periodics()
+static void redraw_periodics(bool clock = false)
 // ----------------------------------------------------------------------------
 //   Redraw the elements that move
 // ----------------------------------------------------------------------------
 {
     uint start       = program::read_time();
+    // The RTC may return once a second even for a 3- or 10-second request.
+    // Do not redraw before the requested interval. Leave wake sources,
+    // sub-second timers, minute alignment, and USB rendering unchanged.
+    if (clock && !program::on_usb && periodic_interval > 1000 &&
+        periodic_interval < 60000 && start - periodic_since < periodic_interval)
+    {
+        program::power_stats_event(program::PowerDeferred);
+        return;
+    }
     uint dawdle_time = start - last_keystroke_time;
 
     record(main, "Periodics %u", start);
@@ -283,10 +301,12 @@ static void redraw_periodics()
     uint end = program::read_time();
     record(main, "Dawdling for %u at %u after %u", period, end, end-start);
 
-    // Refresh screen moving elements after 0.1s
+    // Refresh screen moving elements after the requested period.
+    periodic_since = end;
+    periodic_interval = period;
     set_timer(TIMER1, period);
-
     program::display_time += end - start;
+    program::power_stats_periodic(end - start);
 }
 
 
@@ -296,6 +316,7 @@ static void handle_key(int key, bool repeating, bool talpha)
 // ----------------------------------------------------------------------------
 {
     sys_timer_disable(TIMER0);
+    if (key > 0 && !repeating) program::power_stats_event(program::PowerKey);
     bool consumed = ui.key(key, repeating, talpha);
     if (!consumed)
         beep(1835, 125);
@@ -440,8 +461,10 @@ void power_check(bool running, bool showimage)
             uint tin = sys_current_ms();
             if (last_awake)
                 program::active_time += tin - last_awake;
+            program::power_stats_before_sleep(tin);
             sys_sleep();
             uint tout = sys_current_ms();
+            program::power_stats_after_sleep(tout, calc_state);
             last_awake = tout;
             program::sleeping_time += tout - tin;
             program::run_cycles++;
@@ -485,6 +508,7 @@ void power_check(bool running, bool showimage)
                     lcd_refresh_wait();
                 }
 
+                program::power_stats_state(true, usb_powered());
                 sys_critical_start();
                 SET_ST(STAT_SUSPENDED);
                 LCD_power_off(0);
@@ -492,6 +516,11 @@ void power_check(bool running, bool showimage)
                 sys_timer_disable(TIMER1);
                 SET_ST(STAT_OFF);
                 sys_critical_end();
+                // Inspect only the four timers used by DB50X, after shutdown.
+                uint timers = 0;
+                for (uint i = 0; i < 4; ++i)
+                    if (sys_timer_active(i)) timers |= 1U << i;
+                program::power_stats_off_context(calc_state, timers);
             }
             // Already in OFF -> just continue to sleep above
         }
@@ -500,15 +529,17 @@ void power_check(bool running, bool showimage)
         {
             // Clock wakeup (once per second or per minute)
             CLR_ST(STAT_CLK_WKUP_FLAG);
+            program::power_stats_event(program::PowerRTC);
             if (running)
                 break;
             if (!ui.showing_graphics())
-                redraw_periodics();
+                redraw_periodics(true);
         }
         else if (ST(STAT_POWER_CHANGE))
         {
             // Power state change (to/from USB)
             CLR_ST(STAT_POWER_CHANGE);
+            program::power_stats_power_change();
             sys_timer_disable(TIMER0);
             sys_timer_disable(TIMER1);
             // Force reload battery with correct value at next clock refresh.
@@ -536,6 +567,7 @@ void power_check(bool running, bool showimage)
 
         // Redraw the LCD content
         program::read_battery();
+        program::power_stats_state(false, program::on_usb);
         if (ui.showing_graphics())
         {
             ui.show_graphics(false);
@@ -547,8 +579,11 @@ void power_check(bool running, bool showimage)
         }
     }
 
-    // We definitely reached active state, clear suspended flag
+    // We definitely reached active state, clear suspended flag.
     CLR_ST(STAT_SUSPENDED);
+#if SIMULATOR
+    program::power_stats_resume();
+#endif // SIMULATOR
 }
 
 #ifndef SIMULATOR
@@ -582,6 +617,7 @@ extern "C" void program_main()
 
     // Initialization
     program_init();
+    program::power_stats_state(false, usb_powered());
 #if SIMULATOR && !WASM
     rplcmds.process_commands();
 #endif // SIMULATOR && !WASM
@@ -593,6 +629,7 @@ extern "C" void program_main()
     {
         // Check power state, and switch off if necessary
         power_check(false);
+        program::power_stats_flush();
 
         // Key is ready -> clear auto off timer
         bool hadKey = false;
@@ -698,7 +735,10 @@ extern "C" void program_main()
         {
             // Blink the cursor
             if (!graphics && sys_timer_timeout(TIMER1))
+            {
+                program::power_stats_event(program::PowerTimer);
                 redraw_periodics();
+            }
             if (!key)
                 sys_timer_disable(TIMER0);
         }

@@ -58,6 +58,24 @@ struct program : list
     static uint          read_battery();
     static uint          read_time();
 
+    // CR-00006: passive power accounting at existing state transitions
+    static void          power_stats_state(bool off, bool usb);
+    static void          power_stats_before_sleep(uint now);
+    static void          power_stats_after_sleep(uint now, uint flags);
+    static void          power_stats_off_context(uint flags, uint timers);
+    static void          power_stats_flush();
+    enum power_event_kind
+    {
+        PowerPeriodic, PowerRefresh, PowerUnmarkedRefresh, PowerRTC,
+        PowerKey, PowerTimer, PowerHeader, PowerShowWait, PowerCustomHeader,
+        PowerProgram, PowerDeferred, PowerEventCount
+    };
+    static void          power_stats_event(power_event_kind event);
+    static void          power_stats_periodic(uint ms);
+    static void          power_stats_refresh(uint ticks, bool marked);
+    static void          power_stats_power_change();
+    static void          power_stats_resume();
+
     static bool          running, halted, on_usb, battery_low;
     static uint          stepping;
 
@@ -113,6 +131,12 @@ COMMAND_DECLARE(MultipleSteps,1);
 COMMAND_DECLARE(Continue,-1);
 COMMAND_DECLARE(Kill,-1);
 COMMAND_DECLARE(RuntimeStatistics,0);
+COMMAND_DECLARE(PowerStats,0);
+COMMAND_DECLARE(PowerReset,0);
+COMMAND_DECLARE(PowerView,0);
+COMMAND_DECLARE(PowerDiag,0);
+COMMAND_DECLARE(PowerHistory,0);
+COMMAND_DECLARE(PowerSave,0);
 
 COMMAND_DECLARE(FlightRecorderConfigure, 1);
 COMMAND_DECLARE(FlightRecorderDump, 0);
