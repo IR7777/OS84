@@ -198,7 +198,7 @@ object::result draw_plot(object::id                  kind,
                          object_g                    to_plot,
                          size_t                      xcol = 1,
                          size_t                      ycol = 2,
-                         bool                        managed = false)
+                         uint                       *managed_refresh = nullptr)
 // ----------------------------------------------------------------------------
 //  Draw an equation that takes input from the stack
 // ----------------------------------------------------------------------------
@@ -207,7 +207,8 @@ object::result draw_plot(object::id                  kind,
     coord          lx     = -1;
     coord          ly     = -1;
     bool           xyplot = kind == object::ID_Truth;
-    uint           start  = sys_current_ms();
+    const bool     managed = managed_refresh != nullptr;
+    uint           start  = managed ? *managed_refresh : sys_current_ms();
     algebraic_g    min, max, step;
     object::id     dname;
 
@@ -554,13 +555,21 @@ object::result draw_plot(object::id                  kind,
             start = sys_current_ms();
         }
     }
-    ui.draw_dirty(0, 0, LCD_W-1, LCD_H-1);
-    ui.refresh();
+    // The retained caller presents the completed composite once. Keep
+    // the original standalone plotting path and its refreshes unchanged.
+    if (managed)
+        *managed_refresh = start;
+    else
+    {
+        ui.draw_dirty(0, 0, LCD_W-1, LCD_H-1);
+        ui.refresh();
+    }
     result = managed && (program::halted || rt.error())
         ? object::ERROR : object::OK;
 
 err:
-    ui.refresh();
+    if (!managed)
+        ui.refresh();
     return result;
 }
 
@@ -755,7 +764,8 @@ static list_p plot_entry(const PlotParametersAccess &ppar)
 }
 
 
-static object::result replay_plot(list_g entry, const PlotParametersAccess &common)
+static object::result replay_plot(list_g entry, const PlotParametersAccess &common,
+                                  uint &refresh_start)
 {
     using O = object;
     if (!entry || entry->items() != 15)
@@ -789,7 +799,7 @@ static object::result replay_plot(list_g entry, const PlotParametersAccess &comm
     settings::SaveXYPlotBins xb(entry->at(13)->as_uint32(64, true));
     settings::SavePlotErrorBackground ebg(entry->at(14)->as_uint64(0, true));
     if (rt.error()) return O::ERROR;
-    return draw_plot(ppar.type, ppar, input, xc, yc, true);
+    return draw_plot(ppar.type, ppar, input, xc, yc, &refresh_start);
 }
 
 
@@ -859,9 +869,10 @@ COMMAND_BODY(DrawRetained)
         save<grob_g *> target(plot_display_target, &picture);
         ui.draw_graphics(false, true);
         if (!overlay && Settings.DrawPlotAxes()) draw_axes(ppar);
+        uint refresh_start = sys_current_ms();
         if (overlay)
         {
-            if (replay_plot(entry, ppar) != OK || program::halted || rt.error())
+            if (replay_plot(entry, ppar, refresh_start) != OK || program::halted || rt.error())
             {
                 ui.show_graphics(false);
                 return ERROR;
@@ -872,12 +883,21 @@ COMMAND_BODY(DrawRetained)
             for (object_p item : *entries)
             {
                 list_g saved = item->as<list>();
-                if (replay_plot(saved, ppar) != OK || program::halted || rt.error())
+                if (replay_plot(saved, ppar, refresh_start) != OK || program::halted || rt.error())
                 {
                     ui.show_graphics(false);
                     return ERROR;
                 }
             }
+        }
+        // Publish the final canvas with the rendering target still active.
+        // Honor a cancellation received during the final refresh before
+        // replacing the previously committed retained state.
+        ui.refresh();
+        if (program::halted || rt.error())
+        {
+            ui.show_graphics(false);
+            return ERROR;
         }
         list_g state = list::make(picture, geometry, entries);
         if (!state || !rt.homedir()->store(static_object(ID_PlotBitmap), +state))

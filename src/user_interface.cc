@@ -1622,6 +1622,10 @@ void user_interface::refresh()
                 program::stepping = 0;
             }
         }
+        // show_grob already transfers the retained canvas. Do not send it
+        // again. Preserve the original refresh behavior for other graphics.
+        if (plotGraphics && plot_display_target)
+            return;
     }
     refresh_dirty();
 }
@@ -2678,7 +2682,12 @@ bool user_interface::draw_idle()
     if (graphics)
     {
         record(tests_ui, "Waiting for key");
-        if (grob_p pict = plotGraphics ? retained_plot() : user_display())
+        // Retained plots are already displayed full-screen, like a native
+        // direct plot. Let the main keyboard loop dismiss graphics instead
+        // of re-entering Show and redrawing the stack inside this command.
+        if (plotGraphics)
+            return false;
+        if (grob_p pict = user_display())
         {
             // Show has its own power loop, deal with movement keys
             show(pict);

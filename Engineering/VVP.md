@@ -13,4 +13,18 @@ These notes are not a completed verification report.
 
 ## CR-00008 — Verification update
 
-Simulator core functionality reported operational, with an unidentified minor observation. Detailed final case results and hardware acceptance are pending. See [CR-00008](ChangeRequests/CR-00008.md) for the hardware test matrix. No claim of full acceptance or closure is made.
+**Functional DM32 acceptance reported by user, 2026-12-03. Release integrity remains open.**
+
+| Case | TPS trace | Evidence/status |
+| --- | --- | --- |
+| Native shift navigation / no placeholder entries | T01–T02 | Simulator overall operational after reverting custom rendering and removing plot placeholders; detailed final shift-row hardware matrix not separately recorded. |
+| EQ workflow and first plot | T03 | Hardware PASS (user report). |
+| Overlay two equations | T04 | Hardware PASS (user report). |
+| Multiple X/Y range changes | T05 | Hardware PASS: both curves retained through multiple changes. |
+| Stack clearing independence | T06 | Required; final hardware-specific result not explicitly recorded. |
+| ClrPlot and fresh Draw | T07 | Hardware PASS: after clearing, only newly selected `2*X` was plotted. Zero/one/20-curve stress cases and unrelated-object preservation not individually recorded. |
+| Display stability | T08 | Initial DM32 candidate exhibited repeated rapid flashes around Draw/ClrPlot. v2 hardware workflow reported working great; no separate measurement or broad notification regression result. |
+| Legacy LCD/graphics, non-function plots, interruption, directory and memory/power behavior | T09 | Detailed final hardware regression and resource measurements not recorded. |
+| Build/package integrity | §8 | Initial build archived successfully; user observed `incompatible db50x build ID` during loading of the v2 candidate, which subsequently ran. Exact installed PG5/QSPI pairing and absence of warning on reload not yet confirmed. |
+
+Simulator acceptance was provisional, with an unidentified minor observation; it remains an observation unless reproducible and dispositioned. Source/patch and archival integrity checks are distinct from hardware test evidence. Do not mark unreported cases PASS. See CR-00008 for corrective history and final archive manifest.

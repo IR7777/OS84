@@ -26,8 +26,8 @@ Last documented local stable baseline: `d387958e`. Historical firmware archive: 
 
 ## CR-00008 — Register update
 
-| CR | Description | Status | Base | TPS reference |
+| CR | Description | Status | Base | TPS trace |
 | --- | --- | --- | --- | --- |
-| CR-00008 | [Plot menu organization and retained plots](ChangeRequests/CR-00008.md) | Implemented; provisional simulator acceptance with open observation; hardware validation pending | d387958e | Menu selection; plotting |
+| CR-00008 | [Plot menu organization, retained plots and display stability](ChangeRequests/CR-00008.md) | Hardware functional acceptance PASS; build-ID warning and detailed regression evidence open; not closed | d387958e | CR8-T01–T09 |
 
-CR-00007 remains open and deferred; its rejected candidate is not included.
+CR-00007 remains open and deferred; its rejected candidate is not included. CR-00008 remains on `cr-00008-plotting` for future review/push as an isolated change series. No merge or push has been performed.

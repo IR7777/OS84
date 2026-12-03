@@ -112,7 +112,18 @@ Keep product requirements in TPS, implementation in DDD and verification evidenc
 
 ## CR-00008 — Approved plotting and menu requirements (superseding)
 
-- The product shall display only implemented commands in menus; no provisioned softkeys for unavailable functions.
-- The product shall retain native shift-row selection feedback: bottom row without shift, second row with yellow shift and third row with blue shift where present. Only the selected row shall be highlighted. This supersedes all earlier availability-based highlighting and provisional-menu requirements.
-- The product shall retain independently drawn equations until explicitly cleared; after axis or scale changes, Draw shall redraw all retained equations using a common coordinate system.
-- Clearing the stack shall preserve retained plots. ClrPlot shall clear all retained curves and axes independently of EQ, variables, plotting settings and unrelated graphics.
+These requirements govern menu selection (§2.2–2.3), plotting (§3) and verification (§8). CR-specific trace identifiers are used to avoid renumbering existing controlled requirements. They supersede bitmap-only retention, provisioned menus and availability-based highlighting.
+
+| Trace ID | Requirement |
+| --- | --- |
+| CR8-T01 | The product shall expose only implemented functionality in menus. |
+| CR8-T02 | The product shall preserve native shift-row selection feedback: unshifted bottom row, yellow second row and blue third row where present; only the selected row shall be highlighted in native rounded menu mode. |
+| CR8-T03 | The product shall plot the current equation selected in EQ when Draw is executed. |
+| CR8-T04 | The product shall retain independently plotted equations until the user explicitly clears the retained plot set. |
+| CR8-T05 | On Draw after a change in plotting scale or axis ranges, the product shall redraw all retained equations using a common coordinate system. |
+| CR8-T06 | The product shall preserve retained plots when the user clears the stack. |
+| CR8-T07 | The product shall provide a plot-clearing operation that removes all retained curves and axes regardless of their number, preserving EQ, stack, stored variables, plot settings and unrelated graphics. The next Draw shall plot only the current equation. |
+| CR8-T08 | The product shall preserve native command notifications, warnings, errors and ordinary shift navigation during plotting and clearing. Normal plot presentation shall avoid repeated transient command-name flashes and unnecessary display flicker. |
+| CR8-T09 | The product shall retain existing monochrome-compatible plot and graphics functionality, including the independently available LCD clear operation. |
+
+Direct stack-driven plot commands remain available under their existing behavior; direct stack input to Draw and multi-equation catalog selection are outside CR-00008. The prohibition on provisional entries is product-wide; inventory and cleanup of pre-existing unavailable entries outside these changed menus remain outstanding. Physical DM32 acceptance is required; matching PG5/QSPI build provenance is separately verified before release.
