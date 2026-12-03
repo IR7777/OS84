@@ -130,11 +130,75 @@ uint draw_data(array::iterator &it, array::iterator &end,
 }
 
 
+// The HOME-owned plot state contains { bitmap geometry entries }.  Each
+// entry is an independent snapshot of the plotted object and its parameters.
+// Keep this separate from EQ and user-created Pict graphics.
+static object_p plot_variable(object::id name)
+{
+    directory *dir = rt.homedir();
+    return dir ? dir->recall(object::static_object(name)) : nullptr;
+}
+
+
+static list_p plot_state()
+{
+    object_p obj = plot_variable(object::ID_PlotBitmap);
+    list_p state = obj ? obj->as<list>() : nullptr;
+    return state && state->items() == 3 ? state : nullptr;
+}
+
+
+grob_p retained_plot()
+{
+    list_g state = plot_state();
+    object_p obj = state ? state->at(0) : plot_variable(object::ID_PlotBitmap);
+    return obj && obj->type() == object::ID_bitmap ? grob_p(obj) : nullptr;
+}
+
+
+// Exact equality is the usual fast path. Numerically equal coordinate
+// values (for example 10 and 10.0) must also preserve an existing plot.
+static bool same_plot_geometry(list_g previous, list_r current)
+{
+    if (!previous || previous->items() != current->items())
+        return false;
+    if (previous->is_same_as(+current))
+        return true;
+    for (size_t i = 0; i < current->items(); ++i)
+    {
+        object_g a = previous->at(i), b = current->at(i);
+        if (a->is_same_as(+b))
+            continue;
+        // The first eight fields are coordinate/axis values. Based-number
+        // ticks are pixel distances, not numerically equivalent user units.
+        if (i >= 8 || !a->is_real() || !b->is_real())
+            return false;
+        algebraic_g av = algebraic_p(+a), bv = algebraic_p(+b);
+        if (algebraic::compare(av, bv) != 0)
+            return false;
+    }
+    return true;
+}
+
+
+static list_p plot_geometry(const PlotParametersAccess &ppar)
+{
+    integer_g width = integer::make(Screen.width());
+    integer_g height = integer::make(Screen.height());
+    integer_g axes = integer::make(Settings.DrawPlotAxes() ? 1 : 0);
+    integer_g background = integer::make(Settings.Background());
+    return list::make(ppar.xmin, ppar.xmax, ppar.ymin, ppar.ymax,
+                      ppar.xorigin, ppar.yorigin, ppar.xticks, ppar.yticks,
+                      width, height, axes, background);
+}
+
+
 object::result draw_plot(object::id                  kind,
                          const PlotParametersAccess &ppar,
                          object_g                    to_plot,
                          size_t                      xcol = 1,
-                         size_t                      ycol = 2)
+                         size_t                      ycol = 2,
+                         bool                        managed = false)
 // ----------------------------------------------------------------------------
 //  Draw an equation that takes input from the stack
 // ----------------------------------------------------------------------------
@@ -146,6 +210,14 @@ object::result draw_plot(object::id                  kind,
     uint           start  = sys_current_ms();
     algebraic_g    min, max, step;
     object::id     dname;
+
+    // The retained renderer supplies its own scoped canvas.
+    if (managed && (rt.error() || !ppar.check_validity()))
+    {
+        if (!rt.error()) rt.invalid_ppar_error();
+        return object::ERROR;
+    }
+    const size canvas_width = managed ? Screen.width() : display_width();
 
     // Select plotting parameters
     switch(kind)
@@ -182,7 +254,7 @@ object::result draw_plot(object::id                  kind,
         const uint xybins = Settings.XYPlotBins();
         uint       nbins   = xyplot                        ? xybins
                            : dname == object::ID_StatsData ? stbins
-                                                           : display_width();
+                                                           : canvas_width;
         step       = (max - min) / integer::make(nbins);
     }
 
@@ -192,10 +264,15 @@ object::result draw_plot(object::id                  kind,
         size pixels = step->as_uint32(0, true);
         step = (max - min)
             * integer::make(pixels)
-            / integer::make(display_width());
+            / integer::make(canvas_width);
     }
     if (!step)
         return object::ERROR;
+    if (managed && (step->is_zero() || step->is_negative()))
+    {
+        rt.invalid_ppar_error();
+        return object::ERROR;
+    }
 
     program_g       eq;
     array_g         data;
@@ -247,7 +324,7 @@ object::result draw_plot(object::id                  kind,
             data = array_p(+to_plot);
         }
 
-        size width = display_width();
+        size width = canvas_width;
         size_t items = data->items();
         step = (max - min) / integer::make(items);
         bar_skip = items && items < width ? width / items : 1;
@@ -257,7 +334,6 @@ object::result draw_plot(object::id                  kind,
         bar_width = bar_skip > space ? bar_skip - space : bar_skip;
         it = data->begin();
         end = data->end();
-        yzero = ppar.pixel_y(integer::make(0));
     }
 
     algebraic_g      x = min;
@@ -267,9 +343,11 @@ object::result draw_plot(object::id                  kind,
     save<symbol_g *> dref(expression::dependent,
                           (symbol_g *) &ppar.dependent);
     settings::PrepareForFunctionEvaluation willEvaluateFunction;
-    if (ui.draw_graphics())
-        if (Settings.DrawPlotAxes())
-            draw_axes(ppar);
+    if (dname == object::ID_StatsData)
+        yzero = ppar.pixel_y(integer::make(0));
+    const bool started = ui.draw_graphics(false, managed);
+    if (!managed && started && Settings.DrawPlotAxes())
+        draw_axes(ppar);
 
     bool     split  = Settings.NoCurveFilling();
     size     lw     = Settings.LineWidth();
@@ -346,7 +424,7 @@ object::result draw_plot(object::id                  kind,
             uint end = sys_current_ms();
             if (end - start >= Settings.PlotRefreshRate())
             {
-                ui.draw_dirty(0, 0, LCD_H-1, LCD_W-1);
+                ui.draw_dirty(0, 0, LCD_W-1, LCD_H-1);
                 ui.refresh();
                 start = sys_current_ms();
             }
@@ -471,14 +549,15 @@ object::result draw_plot(object::id                  kind,
         uint end = sys_current_ms();
         if (end - start >= Settings.PlotRefreshRate())
         {
-            ui.draw_dirty(0, 0, LCD_H-1, LCD_W-1);
+            ui.draw_dirty(0, 0, LCD_W-1, LCD_H-1);
             ui.refresh();
             start = sys_current_ms();
         }
     }
-    ui.draw_dirty(0, 0, LCD_H-1, LCD_W-1);
+    ui.draw_dirty(0, 0, LCD_W-1, LCD_H-1);
     ui.refresh();
-    result = object::OK;
+    result = managed && (program::halted || rt.error())
+        ? object::ERROR : object::OK;
 
 err:
     ui.refresh();
@@ -592,27 +671,222 @@ COMMAND_BODY(Histogram)
 }
 
 
-COMMAND_BODY(Draw)
+static object::result draw_current_plot()
 // ----------------------------------------------------------------------------
-//   Draw plot in EQ or StatsData according to PPAR
+//   Draw the current equation or statistics data using the existing engine.
 // ----------------------------------------------------------------------------
 {
     PlotParametersAccess ppar;
+    using O = object;
     switch(ppar.type)
     {
     default:
-    case ID_Function:
-    case ID_Parametric:
-    case ID_Polar:
-    case ID_Truth:
-        return draw_plot(ppar.type, ppar, ID_Equation);
-    case ID_Scatter:
-    case ID_Bar:
-    case ID_Histogram:
-        return draw_plot(ppar.type, ppar, ID_StatsData);
+    case O::ID_Function:
+    case O::ID_Parametric:
+    case O::ID_Polar:
+    case O::ID_Truth:
+        return draw_plot(ppar.type, ppar, O::ID_Equation);
+    case O::ID_Scatter:
+    case O::ID_Bar:
+    case O::ID_Histogram:
+        return draw_plot(ppar.type, ppar, O::ID_StatsData);
     }
-    rt.invalid_plot_type_error();
-    return ERROR;
+}
+
+
+COMMAND_BODY(Draw)
+// ----------------------------------------------------------------------------
+//   Preserve original DrawPlot command behavior for existing programs.
+// ----------------------------------------------------------------------------
+{
+    return draw_current_plot();
+}
+
+
+// Capture the plotted object rather than retaining a reference to EQ.  The
+// common display geometry is supplied at replay time; each entry keeps its
+// own sampling parameters and monochrome drawing style.
+static list_p plot_entry(const PlotParametersAccess &ppar)
+{
+    using O = object;
+    bool stats = ppar.type == O::ID_Scatter || ppar.type == O::ID_Bar ||
+                 ppar.type == O::ID_Histogram;
+    object_g kind = O::static_object(ppar.type);
+    object_g input = directory::recall_all(O::static_object(
+        stats ? O::ID_StatsData : O::ID_Equation), false);
+    if (!input)
+    {
+        if (stats) rt.no_data_error();
+        else rt.no_equation_error();
+        return nullptr;
+    }
+    size_t xc = 1, yc = 2;
+    if (stats)
+    {
+        if (input->type() != O::ID_array)
+        {
+            rt.invalid_plot_data_error();
+            return nullptr;
+        }
+        StatsAccess access;
+        xc = access.xcol;
+        yc = access.ycol;
+    }
+    else
+    {
+        if (expression_p expr = expression::get(input))
+            input = expr;
+        if (!input->is_program())
+        {
+            rt.invalid_equation_error();
+            return nullptr;
+        }
+    }
+    integer_g xcol = integer::make(xc), ycol = integer::make(yc);
+    integer_g fg = integer::make(Settings.Foreground());
+    integer_g lw = integer::make(Settings.LineWidth());
+    integer_g split = integer::make(Settings.NoCurveFilling() ? 1 : 0);
+    integer_g sb = integer::make(Settings.StatsPlotBins());
+    integer_g xb = integer::make(Settings.XYPlotBins());
+    integer_g ebg = integer::make(Settings.PlotErrorBackground());
+    return list::make(kind, input, ppar.independent, ppar.dependent,
+                      ppar.imin, ppar.imax, ppar.resolution,
+                      xcol, ycol, fg, lw, split, sb, xb, ebg);
+}
+
+
+static object::result replay_plot(list_g entry, const PlotParametersAccess &common)
+{
+    using O = object;
+    if (!entry || entry->items() != 15)
+    {
+        rt.invalid_plot_data_error();
+        return O::ERROR;
+    }
+    PlotParametersAccess ppar = common;
+    ppar.type = entry->at(0)->type();
+    switch (ppar.type)
+    {
+    case O::ID_Function: case O::ID_Polar: case O::ID_Parametric:
+    case O::ID_Truth: case O::ID_Scatter: case O::ID_Bar:
+    case O::ID_Histogram: break;
+    default:
+        rt.invalid_plot_data_error();
+        return O::ERROR;
+    }
+    object_g input = entry->at(1);
+    ppar.independent = entry->at(2)->as<symbol>();
+    ppar.dependent = entry->at(3)->as<symbol>();
+    ppar.imin = entry->at(4)->as_algebraic();
+    ppar.imax = entry->at(5)->as_algebraic();
+    ppar.resolution = entry->at(6)->as_algebraic();
+    uint xc = entry->at(7)->as_uint32(0, true);
+    uint yc = entry->at(8)->as_uint32(0, true);
+    settings::SaveForeground fg(entry->at(9)->as_uint64(0, true));
+    settings::SaveLineWidth lw(entry->at(10)->as_uint32(1, true));
+    settings::SaveNoCurveFilling split(entry->at(11)->as_uint32(0, true) != 0);
+    settings::SaveStatsPlotBins sb(entry->at(12)->as_uint32(25, true));
+    settings::SaveXYPlotBins xb(entry->at(13)->as_uint32(64, true));
+    settings::SavePlotErrorBackground ebg(entry->at(14)->as_uint64(0, true));
+    if (rt.error()) return O::ERROR;
+    return draw_plot(ppar.type, ppar, input, xc, yc, true);
+}
+
+
+COMMAND_BODY(DrawRetained)
+// ----------------------------------------------------------------------------
+//   Add a plot, or redraw all retained plots with the new geometry.
+// ----------------------------------------------------------------------------
+{
+    if (!user_display_enable || plot_display_target)
+        return draw_current_plot();
+    if (!rt.homedir())
+    {
+        rt.no_directory_error();
+        return ERROR;
+    }
+
+    PlotParametersAccess ppar;
+    if (rt.error() || !ppar.check_validity())
+    {
+        if (!rt.error()) rt.invalid_ppar_error();
+        return ERROR;
+    }
+    list_g entry = plot_entry(ppar);
+    list_g geometry = plot_geometry(ppar);
+    if (!entry || !geometry || rt.error()) return ERROR;
+
+    list_g previous = plot_state();
+    list_g entries = previous ? previous->at(2)->as<list>() : nullptr;
+    list_g old_geometry = previous ? previous->at(1)->as<list>() : nullptr;
+    grob_g old_picture = previous ? retained_plot() : nullptr;
+    bool duplicate = false;
+    if (entries)
+        for (object_p item : *entries)
+            if (item->is_same_as(+entry))
+            {
+                duplicate = true;
+                break;
+            }
+    bool overlay = entries && old_picture && !duplicate &&
+        old_picture->width() == Screen.width() &&
+        old_picture->height() == Screen.height() &&
+        same_plot_geometry(old_geometry, geometry);
+    if (rt.error()) return ERROR;
+    if (!entries)
+        entries = list::make(entry);
+    else if (!duplicate)
+        entries = entries->append(object_p(+entry));
+    if (!entries) return ERROR;
+
+    // Render on a temporary bitmap. Commit bitmap and entries together only
+    // after successful drawing, so cancel/error cannot discard old curves.
+    grob_g picture = bitmap::make(Screen.width(), Screen.height());
+    if (!picture) return ERROR;
+    if (overlay)
+    {
+        size_t n = 0;
+        byte_p src = old_picture->pixels(nullptr, nullptr, &n);
+        byte_p dst = picture->pixels(nullptr, nullptr);
+        memcpy((void *)dst, src, n);
+    }
+    else
+    {
+        auto pixels = picture->pixels();
+        pixels.clip(pixels.area()).fill(grob::pattern(Settings.Background()));
+    }
+    {
+        save<grob_g *> target(plot_display_target, &picture);
+        ui.draw_graphics(false, true);
+        if (!overlay && Settings.DrawPlotAxes()) draw_axes(ppar);
+        if (overlay)
+        {
+            if (replay_plot(entry, ppar) != OK || program::halted || rt.error())
+            {
+                ui.show_graphics(false);
+                return ERROR;
+            }
+        }
+        else
+        {
+            for (object_p item : *entries)
+            {
+                list_g saved = item->as<list>();
+                if (replay_plot(saved, ppar) != OK || program::halted || rt.error())
+                {
+                    ui.show_graphics(false);
+                    return ERROR;
+                }
+            }
+        }
+        list_g state = list::make(picture, geometry, entries);
+        if (!state || !rt.homedir()->store(static_object(ID_PlotBitmap), +state))
+        {
+            ui.show_graphics(false);
+            return ERROR;
+        }
+    }
+    return OK;
 }
 
 
@@ -628,4 +902,46 @@ COMMAND_BODY(Drax)
     ui.refresh();
 
     return OK;
+}
+
+
+COMMAND_BODY(ClrPlot)
+// ----------------------------------------------------------------------------
+//   Clear retained entries and their bitmap, preserving EQ and stack
+// ----------------------------------------------------------------------------
+{
+    // Remove legacy geometry metadata, then the complete retained state.
+    if (directory *dir = rt.homedir())
+        dir->purge(object::static_object(ID_PlotGeometry), false);
+    if (rt.error())
+        return ERROR;
+    if (directory *dir = rt.homedir())
+        dir->purge(object::static_object(ID_PlotBitmap), false);
+    if (rt.error())
+        return ERROR;
+    // Match ClLCD's blank graphics view, but do not route the clear into
+    // a user-created Pict or a retained rendering target.  The entire LCD
+    // must be cleared even if a previous graphics command set a clip.
+    {
+        save<bool> disable_user(user_display_enable, false);
+        rect clip = Screen.clip();
+        Screen.clip(Screen.area());
+        ui.draw_graphics(true, true);
+        Screen.clip(clip);
+        ui.refresh();
+    }
+    return OK;
+}
+
+
+// Reserved names, following the existing Pict variable convention.
+COMMAND_BODY(PlotBitmap)
+{
+    return rt.push(static_object(ID_PlotBitmap)) ? OK : ERROR;
+}
+
+
+COMMAND_BODY(PlotGeometry)
+{
+    return rt.push(static_object(ID_PlotGeometry)) ? OK : ERROR;
 }

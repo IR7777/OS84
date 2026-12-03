@@ -40,6 +40,13 @@ COMMAND_DECLARE(Scatter,1);
 COMMAND_DECLARE(Bar,1);
 COMMAND_DECLARE(Histogram,1);
 COMMAND_DECLARE(Draw,0);
+COMMAND_DECLARE(ClrPlot,0);
+COMMAND_DECLARE(DrawRetained,0);
+COMMAND_DECLARE(PlotBitmap,0);
+COMMAND_DECLARE(PlotGeometry,0);
+
+// Single HOME-managed retained plot, independent of explicitly managed Pict.
+grob_p retained_plot();
 COMMAND_DECLARE(Drax,0);
 
 struct Equation : command

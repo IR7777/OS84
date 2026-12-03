@@ -41,6 +41,7 @@ Buttons are shown as they appear on the calculator screen:
 - [DateMenu](#datemenu-reference)
 - [DebugMenu](#debugmenu-reference)
 - [DifferentialSolverMenu](#differentialsolvermenu)
+- [DirPathMenu](#dirpathmenu)
 - [DisplayModesMenu](#displaymodesmenu-reference)
 - [EditMenu](#editmenu)
 - [EquationsMenu](#equationsmenu)
@@ -68,8 +69,11 @@ Buttons are shown as they appear on the calculator screen:
 - [ObjectMenu](#objectmenu)
 - [PartsMenu](#partsmenu)
 - [PlotMenu](#plotmenu)
+- [PlotOptionsMenu](#plotoptionsmenu)
+- [PlotTypesMenu](#plottypesmenu)
 - [PolynomialsMenu](#polynomialsmenu)
 - [PolynomialSolverMenu](#polynomialsolvermenu)
+- [PowerMenu](#powermenu)
 - [PowersMenu](#powersmenu)
 - [PrintingMenu](#printingmenu)
 - [ProbabilitiesMenu](#probabilitiesmenu)
@@ -192,7 +196,7 @@ Access: 🟨 (⌫)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   |   |
+| ClrPlot |   |   |   |   |   |
 | [Stack](#clearstack) | [Purge](#purge) | Stats | [Mem](#availablememory) | Error | [LCD](#clearlcd) |
 
 ### CompareMenu
@@ -248,6 +252,16 @@ Access: [SolverMenu](#solvermenu) 🟨 F4; [SymbolicMenu](#symbolicmenu) 🟦 F2
 |   |   |   |   |   |   |
 |   |   |   |   |   |   |
 | [Eq](#equation) | [Indep](#indep) | [Root](#root) | \[[SolverMenu](#solvermenu)\] |   |   |
+
+### DirPathMenu
+
+Access: [UserInterfaceModesMenu](#userinterfacemodesmenu) ▶×3 F4
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+|   |   |   |   |   |   |
+| Off | Line | [Header](#header) | \[[Back](#lastmenu)\] |   |   |
 
 ### DisplayModesMenu Reference
 
@@ -315,7 +329,7 @@ Access: 🟦 I (R↓); [MathMenu](#mathmenu-reference) 🟦 F6
 
 Access: 🟦 (.)
 
-*4 pages · 59 items total*
+*4 pages · 57 items total*
 
 **Page 1**
 
@@ -345,8 +359,8 @@ Access: 🟦 (.)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [BlankPixmap](#blankpixmap) | _Unimplemented_ | [GraphicPicture](#pict) | \[[Plot](#plotmenu)\] |   |   |
-| _Unimplemented_ | [→Grob](#togrob) | [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | ◀ |
+| [GraphicPicture](#pict) | \[[Plot](#plotmenu)\] |   |   |   |   |
+| [→Grob](#togrob) | [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | [BlankPixmap](#blankpixmap) | ◀ |
 | [LCD→](#fromlcd) | [→LCD](#tolcd) | [→Bitmap](#tobitmap) | [→HPGrob](#tohpgrob) | [→Pixmap](#topixmap) | ▶ |
 
 ### HyperbolicMenu
@@ -491,7 +505,7 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 
 Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 
-*3 pages · 35 items total*
+*3 pages · 36 items total*
 
 **Page 1**
 
@@ -514,7 +528,7 @@ Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
+| \[[Power](#powermenu)\] |   |   |   |   | ◀ |
 | `Ⓥ` | [▶](#copy) | Clone | [Incr](#increment) | [Decr](#decrement) | ▶ |
 
 ### ModesMenu Reference
@@ -599,25 +613,33 @@ Access: 🟦 E (1/x); [RealMenu](#realmenu) 🟦 F6
 
 ### PlotMenu
 
-Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F4; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
-
-*2 pages · 20 items total*
-
-**Page 1**
-
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-| Lines | Axes | [StatsPlotBins](#statsplotbins) | [XYPlotBins](#xyplotbins) | PlotRefreshRate |   |
-| Foregnd | Backgnd | LineWdth | [Xrange](#xrange) | [Yrange](#yrange) | ◀ |
-| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Scatter](#scatterplot) | [Truth](#truthplot) | ▶ |
-
-**Page 2**
+Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F2; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| [Bar](#barplot) | [Histogrm](#histogramplot) | [Clear](#clearlcd) | Freeze | DrAxes | ▶ |
+|   |   |   |   |   |   |
+| Draw | [Xrange](#xrange) | [Yrange](#yrange) | \[[Types](#plottypesmenu)\] | \[[Options](#plotoptionsmenu)\] |   |
+
+### PlotOptionsMenu
+
+Access: [PlotMenu](#plotmenu) F5
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| Lines | Axes | DrAxes | [StatsBins](#statsplotbins) | [XYBins](#xyplotbins) |   |
+| [Indep](#indep) | [Depnd](#depnd) | Res | Center | Scale | LineWdth |
+
+### PlotTypesMenu
+
+Access: [PlotMenu](#plotmenu) F4
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Histogrm](#histogramplot) |   |   |   |   |   |
+| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Truth](#truthplot) | [Scatter](#scatterplot) | [Bar](#barplot) |
 
 ### PolynomialsMenu
 
@@ -650,6 +672,16 @@ Access: [SolverMenu](#solvermenu) 🟨 F5
 |   |   |   |   |   |   |
 |   |   |   |   |   |   |
 | [Eq](#equation) | [Indep](#indep) | [Root](#root) | \[[SolverMenu](#solvermenu)\] |   |   |
+
+### PowerMenu
+
+Access: [MemoryMenu](#memorymenu) ▶×2 🟨 F1
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| Reset |   |   |   |   |   |
+| Stats | Diag | Hist | Save | Raw | \[[Back](#lastmenu)\] |
 
 ### PowersMenu
 
@@ -901,7 +933,7 @@ Access: 🟦 U (5)
 
 Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [MainMenu](#mainmenu-reference) 🟨 F6; [ModesMenu](#modesmenu-reference) F6
 
-*4 pages · 48 items total*
+*4 pages · 49 items total*
 
 **Page 1**
 
@@ -933,7 +965,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) |   |   | ▶ |
+| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) | \[[Path](#dirpathmenu)\] |   | ▶ |
 
 ### UserModeMenu Reference
 

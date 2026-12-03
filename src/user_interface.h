@@ -125,7 +125,7 @@ struct user_interface
     void        draw_dirty(coord x1, coord y1, coord x2, coord y2);
     uint        draw_refresh()          { return nextRefresh; }
     bool        menu_scrolling() const { return menuAnimate != 0 && !freezeMenu && !powerReportMenuOverlay; }
-    bool        draw_graphics(bool erase = false);
+    bool        draw_graphics(bool erase = false, bool plot = false);
 
     bool        draw_header();                  // Left part of header
     bool        draw_battery(bool now=false);   // Rightmost part of header
@@ -162,7 +162,8 @@ struct user_interface
     int         menu_screen_bottom()    { return menuHeight; }
     bool        showing_help()          { return help + 1 != 0; }
     bool        showing_graphics()      { return graphics; }
-    void        show_graphics(bool b)   { graphics = b; }
+    bool        showing_plot() const    { return graphics && plotGraphics; }
+    void        show_graphics(bool b)   { graphics = b; if (!b) plotGraphics = false; }
     uint        cursor_position()       { return cursor; }
     void        cursor_position(uint p) { cursor = p; dirtyEditor = true; edRows = 0; }
     bool        current_word(size_t &start, size_t &size);
@@ -345,6 +346,7 @@ protected:
     bool     autoComplete : 1;  // Menu is auto-complete
     bool     adjustSeps   : 1;  // Need to adjust separators
     bool     graphics     : 1;  // Displaying user-defined graphics screen
+    bool     plotGraphics : 1;  // Displaying the retained plot instead of Pict
     bool     freezeHeader : 1;  // Freeze the header area
     bool     freezeStack  : 1;  // Freeze the stack area
     bool     freezeMenu   : 1;  // Freeze the menu area

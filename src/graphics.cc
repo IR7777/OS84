@@ -2892,6 +2892,7 @@ COMMAND_BODY(Color)
 // ============================================================================
 
 bool user_display_enable = true;
+grob_g *plot_display_target = nullptr;
 
 
 grob_p user_display()
@@ -2901,6 +2902,8 @@ grob_p user_display()
 {
     if (user_display_enable)
     {
+        if (plot_display_target)
+            return +*plot_display_target;
         object_p pict = object::static_object(object::ID_Pict);
         if (object_p obj = directory::recall_all(pict, false))
             if (obj->is_graph())

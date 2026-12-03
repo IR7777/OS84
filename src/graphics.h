@@ -119,6 +119,7 @@ void            draw_prompt(text_r txt);
 // ----------------------------------------------------------------------------
 
 extern bool     user_display_enable;
+extern grob_g  *plot_display_target; // Scoped to the managed plot renderer
 grob_p          user_display();
 blitter::size   display_width();
 blitter::size   display_height();
@@ -141,6 +142,7 @@ do                                                                      \
     if (pict && pict->type() != object::ID_pixmap)                      \
     {                                                                   \
         grob::surface display = pict->pixels();                         \
+        if (pict && plot_display_target) display.clip(display.area());           \
         op;                                                             \
     }                                                                   \
     else                                                                \
@@ -156,6 +158,7 @@ do                                                      \
 {                                                       \
     grob_p pict = user_display();                       \
     surface display = pict ? pict->pixels() : Screen;   \
+    if (pict && plot_display_target) display.clip(display.area()); \
     op;                                                 \
 }                                                       \
 while(0)

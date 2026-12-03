@@ -1397,31 +1397,43 @@ MENU(FractionsMenu,
 
 MENU(PlotMenu,
 // ----------------------------------------------------------------------------
-//   Plot and drawing menu
+//   Basic plotting; advanced controls are in submenus
+// ----------------------------------------------------------------------------
+     "Draw",    ID_DrawRetained,
+     "Xrange",  ID_XRange,
+     "Yrange",  ID_YRange,
+     "Types",   ID_PlotTypesMenu,
+     "Options", ID_PlotOptionsMenu
+);
+
+MENU(PlotTypesMenu,
+// ----------------------------------------------------------------------------
+//   Plot types: existing stack-driven plot commands
 // ----------------------------------------------------------------------------
      "Function",ID_Function,
      "Polar",   ID_Polar,
      "Param",   ID_Parametric,
-     "Scatter", ID_Scatter,
      "Truth",   ID_Truth,
+     "Scatter", ID_Scatter,
+     "Bar",     ID_Bar,
+     "Histogrm",ID_Histogram
+);
 
-     "Foregnd", ID_Foreground,
-     "Backgnd", ID_Background,
+MENU(PlotOptionsMenu,
+// ----------------------------------------------------------------------------
+//   Plot parameters and monochrome appearance
+// ----------------------------------------------------------------------------
+     "Indep",   ID_Indep,
+     "Depnd",   ID_Depnd,
+     "Res",     ID_Res,
+     "Center",  ID_Center,
+     "Scale",   ID_Scale,
      "LineWdth",ID_LineWidth,
-     "Xrange",  ID_XRange,
-     "Yrange",  ID_YRange,
-
      "Lines",   ID_CurveFilling,
      "Axes",    ID_DrawPlotAxes,
-     StatsPlotBins::label,     ID_StatsPlotBins,
-     XYPlotBins::label,        ID_XYPlotBins,
-     PlotRefreshRate::label,    ID_PlotRefreshRate,
-
-     "Bar",     ID_Bar,
-     "Histogrm",ID_Histogram,
-     "Clear",   ID_ClLCD,
-     "Freeze",  ID_Freeze,
-     "DrAxes",  ID_Drax
+     "DrAxes",  ID_Drax,
+     "StatsBins", ID_StatsPlotBins,
+     "XYBins",  ID_XYPlotBins
 );
 
 MENU(ClearThingsMenu,
@@ -1433,7 +1445,8 @@ MENU(ClearThingsMenu,
      "Stats",   ID_ClearData,
      "Mem",     ID_Mem,
      "Error",   ID_err0,
-     "LCD",     ID_ClLCD);
+     "LCD",     ID_ClLCD,
+     "ClrPlot", ID_ClrPlot);
 
 MENU(ModesMenu,
 // ----------------------------------------------------------------------------
@@ -1722,8 +1735,6 @@ MENU(GraphicsMenu,
      "→HPGrob", ID_ToHPGrob,
 #ifdef CONFIG_COLOR
      "→Pixmap", ID_ToPixmap,
-#else
-     "→Pixmap", ID_Unimplemented,
 #endif // CONFIG_COLOR
 
      "→Grob",   ID_ToGrob,
@@ -1732,8 +1743,6 @@ MENU(GraphicsMenu,
      "BlGrob",  ID_BlankGrob,
 #ifdef CONFIG_COLOR
      "BlPixmap", ID_BlankPixmap,
-#else
-     "BlPixmap", ID_Unimplemented,
 #endif // CONFIG_COLOR
 
      "Pict",    ID_Pict,

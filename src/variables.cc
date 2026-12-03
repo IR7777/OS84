@@ -237,6 +237,8 @@ object_p directory::store(object_g name, object_g value)
     }
 
     // Special names that are allowed as variable names
+    case ID_PlotBitmap:
+    case ID_PlotGeometry:
     case ID_Pict:
     case ID_StatsData:
     case ID_StatsParameters:
@@ -600,6 +602,8 @@ object_p directory::recall(object_p name) const
         return constant_p(name)->value();
 
     // Special names that are allowed as variable names
+    case ID_PlotBitmap:
+    case ID_PlotGeometry:
     case ID_Pict:
     case ID_StatsData:
     case ID_StatsParameters:
@@ -746,6 +750,8 @@ size_t directory::purge(object_p name, bool allowdir)
     }
 
     // Special names that are allowed as variable names
+    case ID_PlotBitmap:
+    case ID_PlotGeometry:
     case ID_Pict:
     case ID_StatsData:
     case ID_StatsParameters:
@@ -978,6 +984,8 @@ bool directory::order(object_p orderobj)
                 if (Settings.NumberedVariables())
                     sym = obj;
                 break;
+            case ID_PlotBitmap:
+            case ID_PlotGeometry:
             case ID_Pict:
             case ID_StatsData:
             case ID_StatsParameters:

@@ -43,6 +43,7 @@
 #include "list.h"
 #include "menu.h"
 #include "precedence.h"
+#include "plot.h"
 #include "program.h"
 #include "runtime.h"
 #include "settings.h"
@@ -170,6 +171,7 @@ user_interface::user_interface()
       autoComplete(false),
       adjustSeps(false),
       graphics(false),
+      plotGraphics(false),
       powerReportMenuOverlay(false),
       doubleRelease(false),
       batteryLow(false),
@@ -1559,6 +1561,7 @@ void user_interface::draw_start(bool forceRedraw, uint refresh)
     if (forceRedraw)
     {
         graphics = false;
+        plotGraphics = false;
         if (powerReportMenuOverlay)
         {
             powerReportMenuOverlay = false;
@@ -1603,7 +1606,8 @@ void user_interface::refresh()
 //   Refresh the display
 // ----------------------------------------------------------------------------
 {
-    grob_p pict = user_display();
+    grob_p pict = plotGraphics && !plot_display_target
+        ? retained_plot() : user_display();
     if (graphics && pict)
     {
         show_grob(pict);
@@ -1623,17 +1627,18 @@ void user_interface::refresh()
 }
 
 
-bool user_interface::draw_graphics(bool erase)
+bool user_interface::draw_graphics(bool erase, bool plot)
 // ----------------------------------------------------------------------------
 //   Start graphics mode
 // ----------------------------------------------------------------------------
 {
     bool started = false;
-    if (!graphics || erase)
+    if (!graphics || erase || plotGraphics != plot)
     {
         started = true;
         draw_start(false);
         graphics = true;
+        plotGraphics = plot;
         if (erase || user_display() == nullptr)
         {
             DISPLAY(display.fill(display.area(), Settings.Background()));
@@ -2673,11 +2678,12 @@ bool user_interface::draw_idle()
     if (graphics)
     {
         record(tests_ui, "Waiting for key");
-        if (grob_p pict = user_display())
+        if (grob_p pict = plotGraphics ? retained_plot() : user_display())
         {
             // Show has its own power loop, deal with movement keys
             show(pict);
             graphics = false;
+            plotGraphics = false;
             record(tests_ui, "Redraw LCD");
             redraw_lcd(true);
         }
