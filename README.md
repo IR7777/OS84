@@ -18,7 +18,7 @@ OS84 was established in 2026 as an independent derivative of Christophe de Dinec
   <img src="Engineering/figures/OS84-project-lineage.jpg" alt="Calculator software lineage from the HP-42S and HP 48 series through WP34S, WP43, C47/R47, newRPL and DB48X to OS84 in 2026" width="850">
 </p>
 
-*Historical and technical lineage. Solid connectors indicate inherited or shared software; dashed connectors indicate technical influence. This is a conceptual history, not a literal Git commit graph.*
+
 
 The HP48 tradition also inspired [newRPL](https://sourceforge.net/projects/newrpl/). The WP calculator projects and [C47/R47](https://47calc.com/) represent a separate lineage that has contributed ideas and techniques to the broader calculator firmware community. DB48X acknowledges influences from both; OS84 directly inherits DB48X rather than the WP/C47 codebase.
 
