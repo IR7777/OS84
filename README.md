@@ -4,7 +4,7 @@
 
 Inspired by the HP 48SX and HP 48GX, OS84 aims to carry the traditional HP48 calculator experience forward: mathematical depth, a powerful stack-based programming environment and intuitive everyday operation on modern hardware.
 
-[Project history](#heritage-and-lineage) · [Development philosophy](#why-os84) · [Current changes](#whats-different-so-far) · [Build instructions](#build-for-dm32)
+[Project history](#heritage-and-lineage) · [Development philosophy](#why-os84) · [Current changes](#whats-different-so-far) · [Development notes](#development-notes-and-technical-references) · [Build instructions](#build-for-dm32)
 
 > **Current evaluation: `0.10.0-0.2-hw3`** — source available for independent building and experimentation. This is not a formally accepted firmware release.
 
@@ -17,8 +17,6 @@ OS84 was established in 2026 as an independent derivative of Christophe de Dinec
 <p align="center">
   <img src="Engineering/figures/OS84-project-lineage.jpg" alt="Calculator software lineage from the HP-42S and HP 48 series through WP34S, WP43, C47/R47, newRPL and DB48X to OS84 in 2026" width="850">
 </p>
-
-
 
 The HP48 tradition also inspired [newRPL](https://sourceforge.net/projects/newrpl/). The WP calculator projects and [C47/R47](https://47calc.com/) represent a separate lineage that has contributed ideas and techniques to the broader calculator firmware community. DB48X acknowledges influences from both; OS84 directly inherits DB48X rather than the WP/C47 codebase.
 
@@ -34,7 +32,6 @@ The independent development direction emphasizes:
 - **Efficient and reliable operation:** responsiveness, sensible use of limited hardware resources and careful regression testing.
 - **Independent evolution:** selectively incorporate relevant DB48X improvements while developing capabilities aligned with OS84's own objectives.
 
-
 ## What's different so far?
 
 | Area | Changes in the current evaluation source |
@@ -46,7 +43,15 @@ The independent development direction emphasizes:
 | Power management | Reduced unnecessary redraws and wakeups, with diagnostic facilities to help assess activity. No battery-life improvement is quantified. |
 | Reliability | Corrected saved-directory parsing for native special names and strengthened verification of matched firmware images. |
 
-The current candidate has been built and evaluated on physical DM32 hardware; preliminary observations are encouraging, but full regression testing and state-recovery verification remain open. The inherited custom-header behavior also remains under investigation. 
+The current candidate has been built and evaluated on physical DM32 hardware; preliminary observations are encouraging, but full regression testing and state-recovery verification remain open. The inherited custom-header behavior also remains under investigation.
+
+## Development notes and technical references
+
+- [Persistent Plotting](Development-Notes/plotting.md) — Plot Hold, Clear Plot and dynamic rescaling.
+- [Scientific Constants](Development-Notes/scientific-constants.md) — Categories, labels, units and numerical values; independent revalidation with a downloadable research workbook.
+- [Scientific Nomenclature](Development-Notes/scientific-nomenclature.md) — HP48-style softkeys and documented scientific abbreviations, with the complete Excel naming review.
+- [Equation Library](Development-Notes/equation-library.md) — A focused library, scientific relevance and concise menu labels.
+- [Power Management](Development-Notes/power-management.md) — Reduced unnecessary activity and diagnostic measurements.
 
 ## Hardware and availability
 
@@ -97,4 +102,3 @@ On Linux substitute `make` if it is GNU Make. Keep the version string within 15 
 The DB48X project's original authors, history, copyright notices and [AUTHORS](AUTHORS) record are preserved. OS84 modifications are identified in the Git history and this dated evaluation record (2026-12-14). OS84 is independent of DB48X, HP and SwissMicros and is not endorsed or supported by those parties.
 
 The covered core software is distributed under the inherited [GNU LGPL v3](LICENSE.txt), incorporating the [GNU GPL v3](LICENSE-GPL-3.0.txt). Dependencies and assets retain their own applicable terms and notices; this statement does not grant additional rights in third-party material. Pinned dependencies retain their original repositories and licenses. The historical upstream engineering and other documentation remains available, but may describe earlier candidates rather than the hw3 evaluation checkpoint.
-
