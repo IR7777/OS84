@@ -34,7 +34,6 @@ The independent development direction emphasizes:
 - **Efficient and reliable operation:** responsiveness, sensible use of limited hardware resources and careful regression testing.
 - **Independent evolution:** selectively incorporate relevant DB48X improvements while developing capabilities aligned with OS84's own objectives.
 
-These are development priorities, not a claim that every mathematical capability has already been implemented. The difference between the projects is one of priorities, not a judgment of DB48X's quality or mathematical capability.
 
 ## What's different so far?
 
