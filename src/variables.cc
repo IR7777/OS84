@@ -45,6 +45,23 @@ RECORDER(directory,       16, "Directories");
 RECORDER(directory_error, 16, "Errors from directories");
 
 
+// Keep directory parsing consistent with the native store/recall/purge names.
+#define DIRECTORY_SPECIAL_NAMES \
+    case object::ID_PlotBitmap: \
+    case object::ID_PlotGeometry: \
+    case object::ID_Pict: \
+    case object::ID_StatsData: \
+    case object::ID_StatsParameters: \
+    case object::ID_Equation: \
+    case object::ID_PlotParameters: \
+    case object::ID_AlgebraConfiguration: \
+    case object::ID_AlgebraVariable: \
+    case object::ID_CustomMenu: \
+    case object::ID_Header: \
+    case object::ID_KeyMap: \
+    case object::ID_UnitsSIPrefixCycle:
+
+
 PARSE_BODY(directory)
 // ----------------------------------------------------------------------------
 //    Try to parse this as a directory
@@ -92,14 +109,20 @@ PARSE_BODY(directory)
 
                         if ((count & 1) == 0)
                         {
-                            // In directories, we accept Eq as a name,
-                            // and with the right option, we may have
-                            // numbered variables as well
+                            // Preserve the existing zero-arity names (including
+                            // numbered KeyMap entries), plus native special names
+                            // that can be stored even if their command has arguments.
                             if (obj->arity() != 0)
                             {
-                                body = p.source + len + ws;
-                                rt.malformed_directory_error().source(body);
-                                return ERROR;
+                                switch (obj->type())
+                                {
+                                DIRECTORY_SPECIAL_NAMES
+                                    break;
+                                default:
+                                    body = p.source + len + ws;
+                                    rt.malformed_directory_error().source(body);
+                                    return ERROR;
+                                }
                             }
                         }
                         count++;
@@ -237,19 +260,7 @@ object_p directory::store(object_g name, object_g value)
     }
 
     // Special names that are allowed as variable names
-    case ID_PlotBitmap:
-    case ID_PlotGeometry:
-    case ID_Pict:
-    case ID_StatsData:
-    case ID_StatsParameters:
-    case ID_Equation:
-    case ID_PlotParameters:
-    case ID_AlgebraConfiguration:
-    case ID_AlgebraVariable:
-    case ID_CustomMenu:
-    case ID_Header:
-    case ID_KeyMap:
-    case ID_UnitsSIPrefixCycle:
+    DIRECTORY_SPECIAL_NAMES
         break;
 
     case ID_symbol:
@@ -410,7 +421,6 @@ object_p directory::store(object_g name, object_g value)
 
     // Adjust all directory sizes
      adjust_sizes(thisdir, delta);
-    ++rt.directory_path_revision;
 
     // Refresh the variables menu
     ui.menu_refresh(ID_VariablesMenu);
@@ -602,19 +612,7 @@ object_p directory::recall(object_p name) const
         return constant_p(name)->value();
 
     // Special names that are allowed as variable names
-    case ID_PlotBitmap:
-    case ID_PlotGeometry:
-    case ID_Pict:
-    case ID_StatsData:
-    case ID_StatsParameters:
-    case ID_Equation:
-    case ID_PlotParameters:
-    case ID_AlgebraConfiguration:
-    case ID_AlgebraVariable:
-    case ID_CustomMenu:
-    case ID_Header:
-    case ID_KeyMap:
-    case ID_UnitsSIPrefixCycle:
+    DIRECTORY_SPECIAL_NAMES
         break;
 
     case ID_symbol:
@@ -750,19 +748,7 @@ size_t directory::purge(object_p name, bool allowdir)
     }
 
     // Special names that are allowed as variable names
-    case ID_PlotBitmap:
-    case ID_PlotGeometry:
-    case ID_Pict:
-    case ID_StatsData:
-    case ID_StatsParameters:
-    case ID_Equation:
-    case ID_PlotParameters:
-    case ID_AlgebraConfiguration:
-    case ID_AlgebraVariable:
-    case ID_CustomMenu:
-    case ID_Header:
-    case ID_KeyMap:
-    case ID_UnitsSIPrefixCycle:
+    DIRECTORY_SPECIAL_NAMES
         break;
 
     case ID_symbol:
@@ -845,7 +831,6 @@ size_t directory::purge(object_p name, bool allowdir)
         }
 
         adjust_sizes(thisdir, -int(purged));
-        ++rt.directory_path_revision;
 
         // Adjust variables menu
         ui.menu_refresh(ID_VariablesMenu);
@@ -984,19 +969,7 @@ bool directory::order(object_p orderobj)
                 if (Settings.NumberedVariables())
                     sym = obj;
                 break;
-            case ID_PlotBitmap:
-            case ID_PlotGeometry:
-            case ID_Pict:
-            case ID_StatsData:
-            case ID_StatsParameters:
-            case ID_Equation:
-            case ID_PlotParameters:
-            case ID_AlgebraConfiguration:
-            case ID_AlgebraVariable:
-            case ID_CustomMenu:
-            case ID_Header:
-            case ID_KeyMap:
-            case ID_UnitsSIPrefixCycle:
+            DIRECTORY_SPECIAL_NAMES
                 sym = obj;
                 break;
             default:
@@ -1032,6 +1005,9 @@ bool directory::order(object_p orderobj)
 
     return true;
 }
+
+
+#undef DIRECTORY_SPECIAL_NAMES
 
 
 object_p directory::name(uint index) const

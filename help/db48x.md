@@ -6824,10 +6824,10 @@ A hierarchy of menus is created by using a forward slash as separator between
 the levels in the menu label.
 
 ```
-"Dates"
+"Sample Dates"
 
-"Dates/America"
-"IndigenousPeoplesDay",		"14921012_date"
+"Sample Dates/Examples"
+"ReferenceDate",		"20000101_date"
 ```
 
 Only the deepest menu level may contain constants.
@@ -10463,53 +10463,6 @@ Specific heat of iron (alpha phase, BCC)
 
 Measured (alpha phase). Specific heat of iron (alpha phase) at `20°C`.
 [Materials 12](#materials-12) [Materials 2](#materials-2)
-
-
-## Dates constants
-
-### America constants
-
-[IndigenousPeoplesDay](#indigenouspeoplesday-constant).
-
-### IndigenousPeoplesDay constant
-
-Indigenous Peoples' Day recalls the arrival of Christopher Columbus in the
-Americas on October 12, 1492, and honours the peoples who lived there.
-
-### Australia constants
-
-[AustraliaDay](#australiaday-constant).
-
-### AustraliaDay constant
-
-Australia Day commemorates the arrival of the First Fleet at Sydney Cove on
-January 26, 1788.
-
-### France constants
-
-[BastilleDay](#bastilleday-constant).
-
-### USA constants
-
-[IndependenceDay](#independenceday-constant) and
-[MartinLutherKingDeath](#martinlutherkingdeath-constant).
-
-### BastilleDay constant
-
-French national day
-
-### MartinLutherKingDeath constant
-
-Martin Luther King Jr., an African-American clergyman and civil rights movement
-leader, was fatally shot at the Lorraine Motel in Memphis, Tennessee, on April
-4, 1968, at 6:01 p.m.
-
-### IndependenceDay constant
-
-Independence Day, known colloquially as the Fourth of July, is a federal holiday
-in the United States which commemorates the ratification of the Declaration of
-Independence by the Second Continental Congress on July 4, 1776, establishing
-the United States of America.
 
 
 ## Computing constants
@@ -30289,6 +30242,12 @@ DB48X supports multiple plotting modes:
 * **Bar** - Bar charts from data
 * **Histogram** - Histogram plots for frequency distributions
 
+
+## ClrPlot
+
+Clear the retained plot set without changing the current screen or menu.
+The stack, EQ, plot parameters and independent Pict data are preserved.
+The next intentional Draw begins with a fresh retained plot canvas.
 
 ## PlotMin
 

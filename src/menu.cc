@@ -1579,15 +1579,8 @@ MENU(UserInterfaceModesMenu,
 
      "Header",                                  ID_Header,
      CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
-     "Static",                                  ID_StaticMenuLabels,
-     "Path",                                    ID_DirPathMenu
+     "Static",                                  ID_StaticMenuLabels
 );
-
-MENU(DirPathMenu,
-     "Off",    ID_DirPathOff,
-     "Line",   ID_DirPathLine,
-     "Header", ID_DirPathHead,
-     "Back",   ID_LastMenu);
 
 
 MENU(UserModeMenu,

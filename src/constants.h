@@ -129,11 +129,18 @@ struct constant : algebraic
         uint index = value_index();
         algebraic_p val = specification();
         if (val)
+        {
             if (array_p spec = val->as<array>())
+            {
                 if (object_p obj = spec->at(index))
                     if (algebraic_p alg = obj->as_extended_algebraic())
-                        val = alg;
-        return val;
+                        return alg;
+            }
+            else if (!index)
+                return val;
+            rt.invalid_constant_error();
+        }
+        return nullptr;
     }
     algebraic_p numerical_value() const;
     algebraic_p range() const;
@@ -185,6 +192,7 @@ protected:
 public:
     static bool       do_collection_menu(config_r cfg, menu_info &mi);
     static constant_p do_key(config_r cfg, int key);
+    static cstring    canonical_menu_label(cstring label, id action);
 
 public:
     OBJECT_DECL(constant);

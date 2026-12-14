@@ -173,10 +173,14 @@ algebraic_p constant::range() const
                 if (algebraic_p alg = obj->as_extended_algebraic())
                     uncertainty = alg;
         }
+        if (!uncertainty)
+        {
+            rt.invalid_constant_error();
+            return nullptr;
+        }
         if (value)
             to_decimal(value, true);
-        if (uncertainty)
-            to_decimal(uncertainty, true);
+        to_decimal(uncertainty, true);
 
         algebraic_g uexpr;
         if (unit_g uval = unit::get(value))
@@ -359,11 +363,7 @@ MENU_BODY(ConstantsMenu)
     if (ok)
         items(mi,
               "Ⓒ",              ID_SelfInsert,
-              "Const",          ID_Const,
-              "Ⓢ",              ID_SelfInsert,
-              "StdUnc",         ID_StandardUncertainty,
-              "Ⓡ",              ID_SelfInsert,
-              "RelUnc",         ID_RelativeUncertainty);
+              "Const",          ID_Const);
     return ok;
 }
 
@@ -454,6 +454,8 @@ FUNCTION_BODY(ConstantName)
     if (name)
         if (text_p sym = text::make(name, sz))
             return sym;
+    if (!rt.error())
+        rt.invalid_constant_error();
     return nullptr;
 }
 
@@ -564,2251 +566,535 @@ static const cstring basic_constants[] =
 //
 //   clang-format off
 {
-    // ------------------------------------------------------------------------
-    // Mathematics
-    // ------------------------------------------------------------------------
-    "Mathematics",     nullptr,
+    // Nominal reference values: OS84-Constants-Requirements.xlsx, CR-00009.
+    // Empty-name entries reserve original serialized indices; they are not selectable.
+    // All scientific reference evidence and uncertainty metadata remain in the workbook.
+
+    "Mathematics", nullptr,
+    "π", "3.14159",
+    "e", "2.71828",
+    "ⅈ", "0+ⅈ1",
+    "∞", "9.99999E999999",
+    "?", "Undefined",
+    "ⅉ", "0+ⅈ1",
+    "rad", "1_r",
+    "twoπ", "6.28318530717958647692529_r",
+    "angl", "180_°",
+    "−∞", "-9.99999E999999",
+    "τ", "6.28318530717958647692529_r",
+    "γ", "0.5772156649015328606065120900824024",
+    "ϕ", "1.618033988749894848204586834365638",
+    "Gⓒ", "9.159655941772190150546035149323841E-1",
+    "K₀", "2.685452001065306445309714835481796",
+    "Fα", "2.502907875095892822283902873218216",
+    "Fδ", "4.669201609102990671853203820466202",
+    "δₛ", "2.414213562373095048801688724209698",
+
+    "Chemistry", nullptr,
+    "NA", "6.02214076E23_mol⁻¹",
+    "k", "1.380649E-23_J/K",
+    "Vm", "0.0224139695450141377350111_m^3/mol",
+    "R", "8.31446261815324_J/(mol*K)",
+    "F", "96485.3321233100184_C/mol",
+    "StdT", "273.15_K",
+    "StdP", "101.325_kPa",
+    "Mu", "1.00000000105_g/mol",
+    "MC12", "12.0000000126_g/mol",
+    "Da", "1.66053906892E-27_kg",
+    "n0", "2.68678011179844382244815E+25_m^-3",
+    "SoR", "-1.16487052149",
+    "kq", "0.0000861733326214517743366366_V/K",
+
+    "Physics", nullptr,
+    "ⅉ", "0+ⅈ1",
+    "c", "299792458_m/s",
+    "G", "6.67430E-11_m^3/(s²*kg)",
+    "g", "9.80665_m/s²",
+    "σ", "5.67037441918442945397100E-8_W/(m²*K^4)",
+    "ε₀", "8.8541878188E-12_F/m",
+    "μ₀", "1.25663706127E-6_H/m",
+    "ke", "8987551786.2_N*(m/C)²",
+    "Z₀", "376.730313412_Ω",
+    "ε₀q", "55263493.618_F/(m*C)",
+    "qε₀", "1.4185972836E-30_F*C/m",
+    "I₀", "1E-12_W/m²",
+
+    "Electromagnetism", nullptr,
+    "qe", "1.602176634E-19_C",
+    "R∞", "10973731.568157_m⁻¹",
+    "λ₀", "1239.84198433200262237753_nm",
+    "f₀", "241798924208491.816223829_Hz",
+    "ge", "-2.00231930436092",
+    "qme", "175882000838_C/kg",
+    "μe", "-9.2847646917E-24_J/T",
+    "μeμB", "-1.00115965218046",
+    "μp", "1.41060679545E-26_J/T",
+    "μn", "-9.6623653E-27_J/T",
+    "μμ", "-4.49044830E-26_J/T",
+    "μB", "9.2740100657E-24_J/T",
+    "μN", "5.0507837393E-27_J/T",
+    "γe", "1.76085962784E11_1/(s*T)",
+    "γp", "2.6752218708E8_1/(s*T)",
+    "γn", "1.83247174E8_1/(s*T)",
+    "c1", "3.74177185219275801136716E-16_W*m²",
+    "c2", "0.0143877687750393380214667_m*K",
+    "c3", "2.89777195518517266147861_mm*K",
+    "c3f", "0.0587892575764682494660613_THz/K",
+    "Rk", "25812.8074593045066600455_Ω",
+    "G0", "0.0000774809172986365064668082_S",
+    "G0F", "1.1663787E-5_GeV^-2",
+    "ø", "2.06783384846192932308112E-15_Wb",
+    "KJ", "483597848416983.632447658_Hz/V",
+    "Kc", "3.6369475467E-4_m²/s",
+
+    "Quantum", nullptr,
+    "h", "6.62607015E-34_J*s",
+    "ℏ", "1.05457181764615639126243E-34_J*s",
+    "α", "7.2973525643E-3",
+    "ΔfCs", "9192631770_Hz",
+    "θw", "28.18_°",
+    "Lpl", "1.616255E-35_m",
+    "Tpl", "5.391247E-44_s",
+    "Mpl", "2.176434E-8_kg",
+    "Epl", "1.220890E19_GeV",
+    "T°pl", "1.416784E32_K",
+    "qpl", "1.8755460384E-18_C",
+    "ppl", "6.524786_kg·m/s",
+    "Fpl", "1.210256E+44_N",
+    "ρvpl", "5.15485E+96_kg/m³",
+    "Eh", "4.3597447222060E-18_J",
+
+    "Mass", nullptr,
+    "u", "1.66053906892E-27_kg",
+    "uc²", "1.49241808768E-10_J",
+    "me", "9.1093837139E-31_kg",
+    "mn", "1.67492750056E-27_kg",
+    "mp", "1.67262192595E-27_kg",
+    "mH", "1.00782503223_u",
+    "mD", "2.01410177812_u",
+    "mT", "3.0160492779_u",
+    "mHe", "4.00260325413_u",
+    "mμ", "0.1134289257_u",
+    "mτ", "1.90754_u",
+    "mpme", "1836.152673426",
+    "mnmp", "1.00137841946",
+    "Are", "5.485799090441E-4",
+    "mQtop", "172.60_GeV",
+    "mQbot", "4.186_GeV",
+    "mQcha", "1.2729_GeV",
+    "mQstr", "92.9_MeV",
+    "mQdwn", "4.70_MeV",
+    "mQup", "2.16_MeV",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "mHig", "125.13_GeV",
+    "mW", "80.3625_GeV",
+    "mZ°", "91.1879_GeV",
+
+    "Size", nullptr,
+    "re", "2.8179403205E-15_m",
+    "rp", "8.4075E-16_m",
+    "a0", "0.0529177210544_nm",
+
+    "Scattering", nullptr,
+    "σe", "6.6524587051E-29_m²",
+    "λc", "0.00242631023538_nm",
+    "λcp", "1.32140985360E-15_m",
+    "λcn", "1.31959090382E-15_m",
+    "λcμ", "1.173444110E-14_m",
+    "λcτ", "6.97771E-16_m",
+
+    "Astronomy", nullptr,
+
+    "Astronomy/Mercury", nullptr,
+    "GM☿", "22031868551000.000000_m³/s²",
+    "M☿", "3.30103E23_kg",
+    "Req☿", "2440.53_km",
+    "Rp☿", "2438.3_km",
+    "f☿", "0.0009",
+    "ρv☿", "5.4289_g/cm³",
+    "g☿", "3.70_m/s²",
+    "Ve☿", "4.25_km/s",
+    "Prot☿", "5067031.6800_s",
+    "Porb☿", "7600543.819920000_s",
+    "ωrot☿", "0.00000124001_r/s",
+    "ϵ☿", "0.034_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Venus", nullptr,
+    "GM♀", "324858592000000.000000_m³/s²",
+    "M♀", "4.86731E24_kg",
+    "Req♀", "6051.8_km",
+    "Rp♀", "6051.8_km",
+    "f♀", "0.000",
+    "ρv♀", "5.243_g/cm³",
+    "g♀", "8.87_m/s²",
+    "Ve♀", "10.36_km/s",
+    "Prot♀", "20996755.200_s",
+    "Porb♀", "19414149.0521760000_s",
+    "ωrot♀", "-2.99246E-7_r/s",
+    "ϵ♀", "177.36_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Earth", nullptr,
+    "GM♁", "398600435507000.000000_m³/s²",
+    "M♁", "5.97217E24_kg",
+    "Req♁", "6378.1366_km",
+    "Rp♁", "6356.8_km",
+    "f♁", "0.00335281066474748071984553",
+    "ρv♁", "5.5134_g/cm³",
+    "g♁", "9.80_m/s²",
+    "Ve♁", "11.19_km/s",
+    "Prot♁", "86164.10035200_s",
+    "Porb♁", "31558149.102240000_s",
+    "ωrot♁", "0.000072921150_r/s",
+    "ϵ♁", "23.439281_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "a♁GPS", "6378137_m",
+    "f♁GPS", "0.00335281066474748071984553",
+    "ω♁GPS", "7.292115E-5_r/s",
+    "GM♁GPS", "3.986004418E14_m³/s²",
+    "e12♁GPS", "0.00669437999014131699613723",
+    "e22♁GPS", "0.00673949674227643495478216",
+    "Ytrop♁", "365.24219_d",
+    "YJul♁", "365.25_d",
+    "YGreg♁", "365.2425_d",
+
+    "Astronomy/Moon", nullptr,
+    "GM☽", "4902800118000.000000_m³/s²",
+    "M☽", "7.346E22_kg",
+    "Req☽", "1738.1_km",
+    "Rp☽", "1736.0_km",
+    "f☽", "0.0012",
+    "ρv☽", "3344_kg/m³",
+    "g☽", "1.62_m/s²",
+    "Ve☽", "2380_m/s",
+    "Prot☽", "2360592_s",
+    "Porb☽", "2360594.88_s",
+    "ωrot☽", "0.00000266170_r/s",
+    "ϵ☽", "6.68_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Mars", nullptr,
+    "GM♂", "42828373620000.00000_m³/s²",
+    "M♂", "6.41691E23_kg",
+    "Req♂", "3396.19_km",
+    "Rp♂", "3376.2_km",
+    "f♂", "0.00589",
+    "ρv♂", "3.9340_g/cm³",
+    "g♂", "3.71_m/s²",
+    "Ve♂", "5.03_km/s",
+    "Prot♂", "88642.66406400_s",
+    "Porb♂", "59355036.221760000_s",
+    "ωrot♂", "0.0000708821804_r/s",
+    "ϵ♂", "25.19_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Jupiter", nullptr,
+    "GM♃", "126686531900000000.0_m³/s²",
+    "M♃", "1.898125E27_kg",
+    "Req♃", "71492_km",
+    "Rp♃", "66854_km",
+    "f♃", "0.06487",
+    "ρv♃", "1.3262_g/cm³",
+    "g♃", "24.79_m/s²",
+    "Ve♃", "60.20_km/s",
+    "Prot♃", "35729.85600_s",
+    "", "0", // Retired catalog slot
+    "ωrot♃", "0.00017585_r/s",
+    "ϵ♃", "3.13_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Saturn", nullptr,
+    "GM♄", "37931206230000000.00_m³/s²",
+    "M♄", "5.68317E26_kg",
+    "Req♄", "60268_km",
+    "Rp♄", "54364_km",
+    "f♄", "0.09796",
+    "ρv♄", "0.6871_g/cm³",
+    "g♄", "10.44_m/s²",
+    "Ve♄", "36.09_km/s",
+    "Prot♄", "38362.46400_s",
+    "", "0", // Retired catalog slot
+    "ωrot♄", "0.00016378_r/s",
+    "ϵ♄", "26.73_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Uranus", nullptr,
+    "GM⛢", "5793951300000000.0_m³/s²",
+    "M⛢", "8.68099E25_kg",
+    "Req⛢", "25559_km",
+    "Rp⛢", "24973_km",
+    "f⛢", "0.02293",
+    "ρv⛢", "1.270_g/cm³",
+    "g⛢", "8.87_m/s²",
+    "Ve⛢", "21.38_km/s",
+    "Prot⛢", "62063.71200_s",
+    "", "0", // Retired catalog slot
+    "ωrot⛢", "-0.00010124_r/s",
+    "ϵ⛢", "97.77_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Neptune", nullptr,
+    "GM♆", "6835099970000000.00_m³/s²",
+    "M♆", "1.024092E26_kg",
+    "Req♆", "24764_km",
+    "Rp♆", "24341_km",
+    "f♆", "0.01708",
+    "ρv♆", "1.638_g/cm³",
+    "g♆", "11.15_m/s²",
+    "Ve♆", "23.56_km/s",
+    "Prot♆", "57996.00000_s",
+    "Porb♆", "5200418560.0320000_s",
+    "ωrot♆", "0.00010834_r/s",
+    "ϵ♆", "28.32_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Pluto", nullptr,
+    "GM♇", "975500000000.000000_m³/s²",
+    "M♇", "1.30246E22_kg",
+    "Req♇", "1188.3_km",
+    "Rp♇", "1188_km",
+    "f♇", "0.0000",
+    "ρv♇", "1.853_g/cm³",
+    "g♇", "0.62_m/s²",
+    "Ve♇", "1.21_km/s",
+    "Prot♇", "551854.0800_s",
+    "Porb♇", "7823780704.4400000_s",
+    "ωrot♇", "-0.000011386_r/s",
+    "ϵ♇", "119.51_°",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Astronomy/Sun", nullptr,
+    "M☉", "1.988400E30_kg",
+    "GM☉", "1.3271244E20_m³/s²",
+    "L☉", "3.828E26_W",
+    "Req☉", "695700_km",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "ρv☉", "1408_kg/m³",
+    "g☉", "274.0_m/s²",
+    "Ve☉", "617.6_km/s",
+    "Prot☉", "2192832_s",
+    "ωrot☉", "0.0000028653_r/s",
+
+    "Astronomy/Cosmology", nullptr,
+    "Λ", "1.089E-52_1/m²",
+    "H₀", "67.36_km/(s·Mpc)",
+    "ωb", "0.02237",
+    "ωc", "0.1200",
+    "100θ*", "1.04110",
+    "τr", "0.0544",
+    "ns", "0.9649",
+    "(ln(10¹⁰As))", "3.044",
+    "MG", "1.5E12_M☉",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "D●SgrA*", "8277_pc",
+    "R●SgrA*", "1.269e+7_km",
+    "M●SgrA*", "4.297E6_M☉",
+    "MNGC224", "1.4E12_M☉",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "DNGC224", "761_kpc",
+    "GM★Vega", "3.05E+20_m³/s²",
+    "L★Vega", "1.42E+28_W",
+
+    "Materials", nullptr,
+
+    "Materials/Dry Air", nullptr,
+    "ρvAir", "1.2929821_kg/m³",
+    "nAir", "1.000292423",
+    "cpAir", "1006.3739_J/(kg*K)",
+    "cvAir", "717.97156_J/(kg*K)",
+    "γAir", "1.4016905",
+    "RAir", "287.06096_J/(kg*K)",
+    "εAir", "8.8592e-12_F/m",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/N2", nullptr,
+    "ρvN2", "1.2503861_kg/m³",
+    "cpN2", "1041.419_J/(kg*K)",
+    "cvN2", "742.88482_J/(kg*K)",
+    "γN2", "1.401858",
+    "RN2", "296.803_J/(kg*K)",
+    "εN2", "8.8593008E-12_F/m",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/O2", nullptr,
+    "ρvO2", "1.4290328_kg/m³",
+    "cpO2", "916.71102_J/(kg*K)",
+    "cvO2", "655.22125_J/(kg*K)",
+    "γO2", "1.3990862",
+    "RO2", "259.837_J/(kg*K)",
+    "εO2", "8.8588582E-12_F/m",
+    "μO2", "1.2566393e-6_H/m",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/Argon", nullptr,
+    "ρvAr", "1.7839561_kg/m³",
+    "cpAr", "520.33_J/(kg*K)",
+    "cvAr", "312.20_J/(kg*K)",
+    "γAr", "1.66666666666666666666667",
+    "RAr", "208.13_J/(kg*K)",
+    "εAr", "8.8591632E-12_F/m",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/CO2", nullptr,
+    "ρvCO2", "1.9768127_kg/m³",
+    "cpCO2", "852.62329_J/(kg*K)",
+    "cvCO2", "659.34744_J/(kg*K)",
+    "γCO2", "1.293132",
+    "RCO2", "188.924_J/(kg*K)",
+    "εCO2", "8.8616845E-12_F/m",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/H2O", nullptr,
+    "ρvH2O", "998.20715_kg/m³",
+    "nH2O", "1.33336",
+    "cpH2O", "4184.0509_J/(kg*K)",
+    "ρH2O", "181800_Ω·m",
+
+    "Materials/Silicon", nullptr,
+    "ρvSi", "2330_kg/m³",
+    "nSi", "3.53",
+    "cpSi", "703_J/(kg*K)",
+    "εsi", "11.9",
+    "", "0", // Retired catalog slot
+
+    "Materials/SiO2", nullptr,
+    "ρvSiO2", "2200_kg/m³",
+    "nSiO2", "1.45840",
+    "cpSiO2", "770_J/(kg*K)",
+    "εox", "3.9",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/BK7 Glass", nullptr,
+    "ρvBK7", "2510_kg/m³",
+    "nBK7", "1.51680",
+    "cpBK7", "858_J/(kg*K)",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/Al2O3 Sapphire", nullptr,
+    "ρvAl2O3", "3970_kg/m³",
+    "", "0", // Retired catalog slot
+    "cpAl2O3", "763_J/(kg*K)",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/CaF2", nullptr,
+    "ρvCaF2", "3180_kg/m³",
+    "nCaF2", "1.43381",
+    "cpCaF2", "854_J/(kg*K)",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/C Diamond", nullptr,
+    "ρvC", "3510_kg/m³",
+    "nC", "2.4175",
+    "cpC", "502_J/(kg*K)",
+    "", "0", // Retired catalog slot
+    "", "0", // Retired catalog slot
+
+    "Materials/Al Metal", nullptr,
+    "ρvAl", "2699_kg/m³",
+    "cpAl", "893_J/(kg*K)",
+
+    "Materials/Cu Metal", nullptr,
+    "ρvCu", "8960_kg/m³",
+    "cpCu", "384_J/(kg*K)",
+
+    "Materials/Fe Metal", nullptr,
+    "ρvFe", "7874_kg/m³",
+    "cpFe", "447.0_J/(kg*K)",
+
+    "Computing", nullptr,
+    "No", "False",
+    "Yes", "True",
+    "UnixEpoch", "19700101_date",
+    "SinclairZX81RAM", "1_KiB",
+    "PageSize", "4_KiB",
+    "", "0", // Retired catalog slot
 
-    // *Pi constant - Theory approximation - Evaluated specially (decimal-pi.h)
-    "π",      "[3.14159"
-                "  0 "
-                "  0 ]",
-    // *Euler number - Theory approximation - Evaluated specially (decimal-e.h)
-    "e",      "[2.71828"
-                "  0 "
-                "  0 ]",
-    // *Imaginary unit - Exact definition
-    "ⅈ",       "[0+ⅈ1"
-                "  0 "
-                "  0 ]",
-    // *Infinity - A small numeric version of infinity
-    "∞",      "[9.99999E999999"
-                "  0 "
-                "  0 ]",
-    // *Undefined constant - Exact convention
-    "?",      "[Undefined"
-                "  0 "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    // *Imaginary unit in physics - Exact definition
-    "ⅉ",       "[0+ⅈ1"
-                "  0 "
-                "  0 ]",
-    // *One radian - Exact definition
-    "rad",      "[1_r"
-                "  0_r "
-                "  0 ]",
-    // *Two pi radians - Exact definition
-    "twoπ",     "['2*Ⓒπ'_r"
-                "  0_r "
-                "  0 ]",
-    // *Half turn (180°) - Exact definition
-    "angl",     "[ 180_°"
-                "  0_° "
-                "  0 ]",
-    // *Minus infinity - A small numeric version of minus infinity
-    "−∞",    "[-9.99999E999999"
-                "  0 "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    // *Tau (alias for twoπ) - The circle constant
-    "τ",        "['2*Ⓒπ'_r"
-                "  0_r "
-                "  0 ]",
-    // *Euler-Mascheroni constant - Theory approximation
-    "γ",       "[ 0.5772156649015328606065120900824024 "
-                "  0 "
-                "  0 ]",
-    // *Golden ratio - Exact calculation
-    "ϕ",       "[ 1.618033988749894848204586834365638 "
-                "  0 "
-                "  0 ]",
-    // *Catalan's constant - Theory approximation
-    "Gⓒ",      "[ 9.159655941772190150546035149323841E-1 "
-                "  0 "
-                "  0 ]",
-    // *Khinchin's constant - Theory approximation
-    "K₀",      "[ 2.685452001065306445309714835481796 "
-                "  0 "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    // *Feigenbaum alpha - Theory approximation
-    "Fα",      "[ 2.502907875095892822283902873218216 "
-                "  0 "
-                "  0 ]",
-    // *Feigenbaum delta - Theory approximation
-    "Fδ",      "[ 4.669201609102990671853203820466202 "
-                "  0 "
-                "  0 ]",
-    // *Silver ratio - Exact calculation
-    "δₛ",      "[ 2.414213562373095048801688724209698 "
-                "  0 "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    //   Chemistry
-    // ------------------------------------------------------------------------
-
-    "Chemistry",     nullptr,
-
-    // *Avogadro's number - Exact definition [0]
-    "NA",       "[ 6.02214076E23_mol⁻¹ "
-                "  0_mol⁻¹ "
-                "  0 ]",
-    // *Boltzmann constant - Exact definition [0]
-    "k",        "[ 1.380649E-23_J/K "
-                "  0_J/K "
-                "  0 ]",
-    // *Molar volume - Exact calculation [0]
-    "Vm",       "[ 'CONVERT(ⒸR*ⒸStdT/ⒸStdP;1_m^3/mol)' "
-                "  0_m^3/mol "
-                "  0 "
-                "  2.241E-2_m^3/mol ]",
-    // *Universal gas constant - Exact calculation [0]
-    "R",        "[ 'CONVERT(ⒸNA*Ⓒk;1_J/(mol*K))' "
-                "  0_J/(mol*K) "
-                "  0 "
-                "  8.314_J/(mol·K) ]",
-    // *Faraday constant - Exact calculation [0]
-    "F",        "[ 'CONVERT(ⒸNA*Ⓒqe;1_C/mol)' "
-                "  0_C/mol "
-                "  0 "
-                "  96485._C/mol ]",
-
-    // ------------------------------------------------------------------------
-    // *Standard temperature - Definition convention
-    "StdT",     "[ 273.15_K "
-                "  0_K "
-                "  0 ]",
-    // *Standard pressure - Definition convention
-    "StdP",     "[ 101.325_kPa "
-                "  0_kPa "
-                "  0 ]",
-    // *Molar mass constant - Calculation from measurement [0]
-    "Mu",       "[ 'ROUND(CONVERT(ⒸNA*Ⓒu;1_g/mol);XPON(ⓇMu*ⒸNA*Ⓒu)-XPON(ⒸNA*Ⓒu)-2)' "
-                "  'ROUND(CONVERT(ⓇMu*ⒸMu;1_g/mol);-2)' "
-                "  'Ⓡu' "
-                "  1_g/mol ]",
-    // *C12 molar mass - Calculation from measurement [0]
-    "MC12",     "[ 'ROUND(CONVERT(12*ⒸMu;1_g/mol);XPON(UVAL(ⓇMC12*12*ⒸMu))-XPON(UVAL(12*ⒸMu))-2)' "
-                "  'ROUND(CONVERT(ⓇMC12*ⒸMC12;1_g/mol);-2)' "
-                "  'ⓇMu' "
-                "  12_g/mol ]",
-    // *Mass unit (Dalton) - Calculation from measurement [0]
-    "Da",       "[ 'Ⓒu' "
-                "  'Ⓢu' "
-                "  'Ⓡu' "
-                "  1.661E-27_kg ]",
-
-    // ------------------------------------------------------------------------
-    // *Loschmidt constant - Exact calculation [0]
-    "n0",       "[ 'CONVERT(ⒸNA/ⒸVm;1_m^-3)' "
-                "  0_m^-3 "
-                "  0 "
-                "  2.687E25_(m↑3)⁻¹ ]",
-    // *Sackur-Tetrode constant - Calculation from measurement [0]
-    "SoR",      "[ 'ROUND((5/2+LN(UBASE(Ⓒu*Ⓒk*(1_K)/(2*Ⓒπ*Ⓒℏ²))^1.5*Ⓒk*(1_K)/ⒸStdP));XPON(ⓇSoR*(5/2+LN(UBASE(Ⓒu*Ⓒk*(1_K)/(2*Ⓒπ*Ⓒℏ²))^1.5*Ⓒk*(1_K)/ⒸStdP)))-XPON((5/2+LN(UBASE(Ⓒu*Ⓒk*(1_K)/(2*Ⓒπ*Ⓒℏ²))^1.5*Ⓒk*(1_K)/ⒸStdP)))-2)' "
-                "  'ROUND(ⓇSoR*ABS(ⒸSoR);-2)' "
-                "  4.0E-10 "
-                "  -1.165 ]",
-    // *kq ratio - Exact calculation [0]
-    "kq",       "[ 'CONVERT(Ⓒk/Ⓒqe;1_J/(K*C))' "
-                "  0_J/(K*C) "
-                "  0 "
-                "  8.617E-5_J/(K·C) ]",
-
-    // ------------------------------------------------------------------------
-    //   Physics
-    // ------------------------------------------------------------------------
-
-    "Physics",      nullptr,
-
-    // *Imaginary unit in physics - Exact definition
-    "ⅉ",       "[0+ⅈ1"
-                "  0 "
-                "  0 ]",
-    // *Speed of light - Exact definition [0]
-    "c",        "[ 299792458_m/s "
-                "  0_m/s "
-                "  0 ]",
-    // *Gravitation constant - Measurement [0]
-    "G",        "[ 6.67430E-11_m^3/(s²*kg) "
-                "  0.00015E-11_m^3/(s²*kg) "
-                "  'ROUND(UBASE(ⓈG/ⒸG);-2)' ]",
-    // *Acceleration of Earth gravity - Definition convention
-    "g",        "[ 9.80665_m/s² "
-                "  0_m/s² "
-                "  0 ]",
-    // *Stefan-Boltzmann constant - Exact calculation [0]
-    "σ",        "[ 'CONVERT(Ⓒπ²/60*Ⓒk^4/(Ⓒℏ^3*Ⓒc²);1_W/(m²*K^4))' "
-                "  0_W/(m²*K^4) "
-                "  0 "
-                "  5.670E-8_W/(m↑2·K↑4) ]",
-
-    // ------------------------------------------------------------------------
-    // *Vacuum permittivity - Calculation from measurement [0]
-    "ε₀",       "[ 'ROUND(CONVERT(1/(Ⓒμ₀*Ⓒc²);1_F/m);XPON(UVAL(Ⓡε₀/(Ⓒμ₀*Ⓒc²)))-XPON(UVAL(1/(Ⓒμ₀*Ⓒc²)))-2)' "
-                "  'Convert(ROUND(UBASE(Ⓡε₀*Ⓒε₀);-2); 1_F/m)' "
-                "  'Ⓡμ₀' "
-                "  8.854E-12_F/m ]",
-    // *Vacuum permeability - Calculation from measurement [0]
-    "μ₀",       "[ 'ROUND(CONVERT(4*Ⓒπ*Ⓒα*Ⓒℏ/(Ⓒqe²*Ⓒc);1_H/m);XPON(UVAL(Ⓡμ₀*4*Ⓒπ*Ⓒα*Ⓒℏ/(Ⓒqe²*Ⓒc)))-XPON(UVAL(4*Ⓒπ*Ⓒα*Ⓒℏ/(Ⓒqe²*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡμ₀*Ⓒμ₀);-2);1_H/m)' "
-                "  'Ⓡα' "
-                "  1.257E-6_H/m ]",
-    // *Coulomb constant - Calculation from measurement [0]
-    "ke",      "[ 'ROUND(CONVERT(1/(4*Ⓒπ*Ⓒε₀);1_(N*(m/C)²));XPON(UVAL(Ⓡke/(4*Ⓒπ*Ⓒε₀)))-XPON(UVAL(1/(4*Ⓒπ*Ⓒε₀)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡke*Ⓒke);-2);1_(N*(m/C)²))' "
-                "  'Ⓡε₀' "
-                "  8.988E9_N·m↑2/C↑2 ]",
-    // *Vacuum characteristic impedance - Calculation from measurement [0]
-    "Z₀",       "[ 'ROUND(CONVERT(Ⓒμ₀*Ⓒc;1_Ω);XPON(UVAL(ⓇZ₀*Ⓒμ₀*Ⓒc))-XPON(UVAL(Ⓒμ₀*Ⓒc))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇZ₀*ⒸZ₀);-2);1_Ω)' "
-                "  'Ⓡμ₀' "
-                "  376.7_Ω ]",
-    // *ε₀q ratio - Calculation from measurement [0]
-    "ε₀q",      "[ 'ROUND(CONVERT(Ⓒε₀/Ⓒqe;1_F/(m*C));XPON(UVAL(Ⓡε₀q*Ⓒε₀/Ⓒqe))-XPON(UVAL(Ⓒε₀/Ⓒqe))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡε₀q*Ⓒε₀q);-2);1_F/(m*C))' "
-                "  'Ⓡε₀' "
-                "  5.526E7_F/(m·C) ]",
-
-    // ------------------------------------------------------------------------
-    // *qε₀ product - Calculation from measurement [0]
-    "qε₀",      "[ 'ROUND(CONVERT(Ⓒqe*Ⓒε₀;1_F*C/m);XPON(UVAL(Ⓡqε₀*Ⓒqe*Ⓒε₀))-XPON(UVAL(Ⓒqe*Ⓒε₀))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡqε₀*Ⓒqε₀);-2);1_F*C/m)' "
-                "  'Ⓡε₀' "
-                "  1.419E-30_F·C/m ]",
-    // *Ref intensity - Definition convention
-    "I₀",       "[ 0.000000000001_W/m² "
-                "  0_W/m² "
-                "  0 ]",
-
-
-    // ------------------------------------------------------------------------
-    //   Electromagnetism
-    // ------------------------------------------------------------------------
-
-    "Electromagnetism",     nullptr,
-
-    // *Electronic charge - Exact definition [0]
-    "qe",       "[ 1.602176634E-19_C "
-                "  0_C "
-                "  0 ]",
-    // *Rydberg constant - Measurement [0]
-    "R∞",       "[ 10973731.568157_m⁻¹ "
-                "  0.000012_m⁻¹ "
-                "  'ROUND(UBASE(ⓈR∞/ⒸR∞);-2)' "
-                "  1.097E7_m⁻¹ ]",
-    // *Photon wavelength - Exact calculation [0]
-    "λ₀",       "[ 'CONVERT(Ⓒh*Ⓒc/Ⓒqe/(1_V);1_nm)' "
-                "  0_nm "
-                "  0 ]",
-    // *Photon frequency - Exact calculation [0]
-    "f₀",       "[ 'CONVERT(Ⓒc/Ⓒλ₀;1_Hz)' "
-                "  0_Hz "
-                "  0 "
-                "  2.418E14_Hz ]",
-    // *Electron g-factor - Measurement [0]
-    "ge",       "[ -2.00231930436092 "
-                "  0.00000000000036 "
-                "  'ROUND(UBASE(ABS(Ⓢge/Ⓒge));-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *qme ratio - Calculation from measurement [0]
-    "qme",      "[ 'ROUND(CONVERT(Ⓒqe/Ⓒme;1_C/kg);XPON(UVAL(Ⓡqme*Ⓒqe/Ⓒme))-XPON(UVAL(Ⓒqe/Ⓒme))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡqme*Ⓒqme);-2);1_C/kg)' "
-                "  'Ⓡme' "
-                "  1.759E11_C/kg ]",
-    // *Electron magnetic moment - Measurement [0]
-    "μe",       "[ -9.2847646917E-24_J/T "
-                "  0.0000000029E-24_J/T "
-                "  'ROUND(UBASE(ABS(Ⓢμe/Ⓒμe));-2)' ]",
-    // *Electron magnetic moment / Bohr magneton - Measurement [0]
-    "μeμB",     "[ -1.00115965218046 "
-                "  0.00000000000011 "
-                "  'ROUND(UBASE(ABS(Ⓢμe/Ⓒμe));-2)' ]",
-    // *Proton magnetic moment - Measurement [0]
-    "μp",       "[ 1.41060679545E-26_J/T "
-                "  0.00000000060E-26_J/T "
-                "  'ROUND(UBASE(ABS(Ⓢμp/Ⓒμp));-2)' ]",
-    // *Neutron magnetic moment - Measurement [0]
-    "μn",       "[ -9.6623653E-27_J/T "
-                "  0.0000023E-27_J/T "
-                "  'ROUND(UBASE(ABS(Ⓢμn/Ⓒμn));-2)' ]",
-    // *Muon magnetic moment - Measurement [0]
-    "μμ",       "[ -4.49044830E-26_J/T "
-                "  0.00000010E-26_J/T "
-                "  'ROUND(UBASE(ABS(Ⓢμμ/Ⓒμμ));-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Bohr magneton - Calculation from measurement [0]
-    "μB",       "[ 'ROUND(CONVERT(Ⓒqe*Ⓒℏ/(2*Ⓒme);1_J/T);XPON(UVAL(ⓇμB*Ⓒqe*Ⓒℏ/(2*Ⓒme)))-XPON(UVAL(Ⓒqe*Ⓒℏ/(2*Ⓒme)))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇμB*ⒸμB);-2);1_J/T)' "
-                "  'Ⓡme' "
-                "  9.274E-24_J/T ]",
-    // *Nuclear magneton - Calculation from measurement [0]
-    "μN",       "[ 'ROUND(CONVERT(Ⓒqe*Ⓒℏ/(2*Ⓒmp);1_J/T);XPON(UVAL(ⓇμN*Ⓒqe*Ⓒℏ/(2*Ⓒmp)))-XPON(UVAL(Ⓒqe*Ⓒℏ/(2*Ⓒmp)))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇμN*ⒸμN);-2);1_J/T)' "
-                "  'Ⓡmp' "
-                "  5.051E-27_J/T ]",
-    // *Electron gyromagnetic ratio - Calculation from measurement [0]
-    "γe",       "[ 'ROUND(CONVERT(2*ABS(Ⓒμe)/Ⓒℏ;1_(s*T)^-1);XPON(UVAL(Ⓡγe*2*ABS(Ⓒμe)/Ⓒℏ))-XPON(UVAL(2*ABS(Ⓒμe)/Ⓒℏ))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡγe*Ⓒγe);-2);1_(s*T)^-1)' "
-                "  'Ⓡμe' "
-                "  1.761E11_(s·T)⁻¹ ]",
-    // *Proton gyromagnetic ratio - Calculation from measurement [0]
-    "γp",       "[ 'ROUND(CONVERT(2*ABS(Ⓒμp)/Ⓒℏ;1_(s*T)^-1);XPON(UVAL(Ⓡγp*2*ABS(Ⓒμp)/Ⓒℏ))-XPON(UVAL(2*ABS(Ⓒμp)/Ⓒℏ))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡγp*Ⓒγp);-2);1_(s*T)^-1)' "
-                "  'Ⓡμp' "
-                "  2.675E8_(s·T)⁻¹ ]",
-    // *Neutron gyromagnetic ratio - Calculation from measurement [0]
-    "γn",       "[ 'ROUND(CONVERT(2*ABS(Ⓒμn)/Ⓒℏ;1_(s*T)^-1);XPON(UVAL(Ⓡγn*2*ABS(Ⓒμn)/Ⓒℏ))-XPON(UVAL(2*ABS(Ⓒμn)/Ⓒℏ))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡγn*Ⓒγn);-2);1_(s*T)^-1)' "
-                "  'Ⓡμn' "
-                "  1.832E8_(s·T)⁻¹ ]",
-
-    // ------------------------------------------------------------------------
-    // *First radiation constant - Exact calculation [0]
-    "c1",       "[ 'CONVERT(2*Ⓒπ*Ⓒh*Ⓒc²;1_(W*m²))' "
-                "  0_(W*m²) "
-                "  0 "
-                "  3.742E-16_W·m↑2 ]",
-    // *Second radiation constant - Exact calculation [0]
-    "c2",       "[ 'CONVERT(Ⓒh*Ⓒc/Ⓒk;1_(m*K))' "
-                "  0_(m*K) "
-                "  0 "
-                "  0.01439_m·K ]",
-    // *Wien's wavelength constant - Theory approximation [0]
-    "c3",       "[ 2.897771955185172661478605448092885_mm*K "
-                "  0_mm*K "
-                "  0 ]",
-    // *Wien's frequency constant - Theory approximation [0]
-    "c3f",      "[ 0.05878925757646824946606130795309722_THz/K "
-                "  0_THz/K "
-                "  0 ]",
-    // *von Klitzing constant - Exact calculation [0]
-    "Rk",       "[ 'CONVERT(2*Ⓒπ*Ⓒℏ/Ⓒqe²;1_Ω)' "
-                "  0_Ω "
-                "  0 "
-                "  25813._Ω ]",
-
-    // ------------------------------------------------------------------------
-    // *Conductance quantum - Exact calculation [0]
-    "G0",       "[ 'CONVERT(Ⓒqe²/(Ⓒπ*Ⓒℏ);1_S)' "
-                "  0_S "
-                "  0 "
-                "  7.748E-5_S ]",
-    // *Fermi reduced coupling constant - Measurement [0]
-    "G0F",       "[ 1.1663787E-5_GeV^-2 "
-                "  0.0000006E-5_GeV^-2 "
-                "  'ROUND(UBASE(ABS(ⓈG0F/ⒸG0F));-2)' ]",
-    // *Magnetic flux quantum - Exact calculation [0]
-    "ø",        "[ 'CONVERT(Ⓒπ*Ⓒℏ/Ⓒqe;1_Wb)' "
-                "  0_Wb "
-                "  0 "
-                "  2.068E-15_Wb ]",
-    // *Josephson constant - Exact calculation [0]
-    "KJ",       "[ 'CONVERT(2*Ⓒqe/Ⓒh;1_Hz/V)' "
-                "  0_Hz/V "
-                "  0 "
-                "  4.836E14_Hz/V ]",
-    // *Quantum of circulation - Calculation from measurement [0]
-    "Kc",       "[ 'ROUND(CONVERT(Ⓒπ*Ⓒℏ/Ⓒme;1_m²/s);XPON(UVAL(ⓇKc*Ⓒπ*Ⓒℏ/Ⓒme))-XPON(UVAL(Ⓒπ*Ⓒℏ/Ⓒme))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇKc*ⒸKc);-2);1_m²/s)' "
-                "  'Ⓡme' "
-                "  3.637E-4_m↑2/s ]",
-
-    // ------------------------------------------------------------------------
-    //   Quantum mechanics
-    // ------------------------------------------------------------------------
-
-    "Quantum",    nullptr,
-
-    // *Planck constant - Exact definition [0]
-    "h",        "[ 6.62607015E-34_J*s "
-                "  0_J*s "
-                "  0 ]",
-    // *Dirac constant - Exact definition [0]
-    "ℏ",        "[ 'CONVERT(Ⓒh/(2*Ⓒπ);1_J*s)' "
-                "  0_J*s "
-                "  0 "
-                "  1.055E-34_J·s ]",
-    // *Fine structure constant - Measurement [0]
-    // Value keeps guard digits past the CODATA-2022 recommended 7.2973525643e-3.
-    // The last digit (...564 34) differs from the bare 1/137.035999177 continuation
-    // (...564 33): keeping ...34 is what makes the α-dependent constants
-    // (μ₀, ε₀, me, a0, re, σe) round to their CODATA-2022 recommended values, which
-    // are each rounded independently and so are not mutually consistent at the
-    // 1e-12 level. The shift is far below α's own uncertainty (u_r = 1.6e-10).
-    // Uncertainty σ kept at 1.14e-12: at 2 s.f. it reproduces both NIST's
-    // u(α) = 1.1e-12 and u_r(α) = 1.6e-10 (α·u_r = 1.17e-12 alone would round
-    // u(α) up to 1.2e-12). It propagates to the dependent CODATA u_r's
-    // (re = 3·u_r(α), σe = 6·u_r(α)); a 2-figure 1.2e-12 breaks the u(α) match.
-    "α",        "[ 0.00729735256434 "
-                "  0.00000000000114 "
-                "  'ROUND(UBASE(Ⓢα/Ⓒα);-2)' ]",
-    // *Cs hyperfine transition frequency - Exact definition [0]
-    "ΔfCs",     "[ 9192631770_Hz "
-                "  0_Hz "
-                "  0 ]",
-    // *Weak mixing angle - Calculation from measurement [0]
-    "θw",       "[ 'ROUND(CONVERT(ASIN(√(0.22305));1_°);XPON(UVAL(Ⓡθw*ASIN(√(0.22305))))-XPON(UVAL(ASIN(√(0.22305))))-2)' "
-                   "'CONVERT(ROUND((ASIN(√(0.22305+0.00023))-ASIN(√(0.22305-0.00023)))/2;-2);1_°)' "
-                "  'ROUND(UBASE(ABS(Ⓢθw/CONVERT(ASIN(√(0.22305));1_°)));-2)' "
-                "  28.18_° ]",
-
-    // ------------------------------------------------------------------------
-    // *Planck length - Calculation from measurement [0]
-    "Lpl",      "[ 'ROUND(CONVERT(√(Ⓒℏ*ⒸG/Ⓒc^3);1_m);XPON(UVAL(ⓇLpl*√(Ⓒℏ*ⒸG/Ⓒc^3)))-XPON(UVAL(√(Ⓒℏ*ⒸG/Ⓒc^3)))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇLpl*ⒸLpl);-2);1_m)' "
-                "  'ⓇG/2' "
-                "  1.616E-35_m ]",
-    // *Planck time - Calculation from measurement [0]
-    "Tpl",      "[ 'ROUND(CONVERT(√(Ⓒℏ*ⒸG/Ⓒc^5);1_s);XPON(UVAL(ⓇTpl*√(Ⓒℏ*ⒸG/Ⓒc^5)))-XPON(UVAL(√(Ⓒℏ*ⒸG/Ⓒc^5)))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇTpl*ⒸTpl);-2);1_s)' "
-                "  'ⓇG/2' "
-                "  5.391E-44_s ]",
-    // *Planck mass - Calculation from measurement [0]
-    "Mpl",      "[ 'ROUND(CONVERT(√(Ⓒℏ*Ⓒc/ⒸG);1_kg);XPON(UVAL(ⓇMpl*√(Ⓒℏ*Ⓒc/ⒸG)))-XPON(UVAL(√(Ⓒℏ*Ⓒc/ⒸG)))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇMpl*ⒸMpl);-2);1_kg)' "
-                "  'ⓇG/2' "
-                "  2.176E-8_kg ]",
-    // *Planck energy - Calculation from measurement [0]
-    "Epl",      "[ 'ROUND(CONVERT(√(Ⓒℏ*Ⓒc^5/ⒸG);1_GeV);XPON(UVAL(ⓇEpl*√(Ⓒℏ*Ⓒc^5/ⒸG)))-XPON(UVAL(√(Ⓒℏ*Ⓒc^5/ⒸG)))-2)' "
-                "  'ROUND(CONVERT(ROUND(UBASE(ⓇEpl*ⒸEpl);-2);1_GeV);-2)' "
-                "  'ⓇG/2' "
-                "  1.221E19_GeV ]",
-    // *Planck temperature - Calculation from measurement [0]
-    "T°pl",     "[ 'ROUND(CONVERT(√((Ⓒℏ*Ⓒc^5/ⒸG))/Ⓒk;1_K);XPON(UVAL(ⓇT°pl*√((Ⓒℏ*Ⓒc^5/ⒸG))/Ⓒk))-XPON(UVAL(√((Ⓒℏ*Ⓒc^5/ⒸG))/Ⓒk))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇT°pl*ⒸT°pl);-2);1_K)' "
-                "  'ⓇG/2' "
-                "  1.417E32_K ]",
-
-    // ------------------------------------------------------------------------
-    // *Planck charge - Calculation from measurement [0]
-    "qpl",     "[ 'ROUND(CONVERT(√(4*Ⓒπ*Ⓒε₀*Ⓒℏ*Ⓒc);1_C);XPON(UVAL(Ⓡqpl*√(4*Ⓒπ*Ⓒε₀*Ⓒℏ*Ⓒc)))-XPON(UVAL(√(4*Ⓒπ*Ⓒε₀*Ⓒℏ*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡqpl*Ⓒqpl);-2);1_C)' "
-                "  'Ⓡε₀/2' "
-                "  1.876E-18_C ]",
-    // *Planck momentum - Calculation from measurement [0]
-    "ppl",     "[ 'ROUND(CONVERT(√(Ⓒℏ*Ⓒc↑3/ⒸG);1_kg·m/s);XPON(UVAL(Ⓡppl*√(Ⓒℏ*Ⓒc↑3/ⒸG)))-XPON(UVAL(√(Ⓒℏ*Ⓒc↑3/ⒸG)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡppl*Ⓒppl);-2);1_kg·m/s)' "
-                "  'ⓇG/2' "
-                "  6.525_kg·m/s ]",
-    // *Planck force - Calculation from measurement [0]
-    "Fpl",     "[ 'ROUND(CONVERT(Ⓒc↑4/ⒸG;1_N);XPON(UVAL(Ⓡppl*Ⓒc↑4/ⒸG))-XPON(UVAL(Ⓒc↑4/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇFpl*ⒸFpl);-2);1_N)' "
-                "  'ⓇG' "
-                "  1.210E44_N ]",
-    // *Planck density - Calculation from measurement [0]
-    "ρvpl",     "[ 'ROUND(CONVERT(Ⓒc↑5/(Ⓒℏ*ⒸG²);1_kg/m³);XPON(UVAL(Ⓡρvpl*Ⓒc↑5/(Ⓒℏ*ⒸG²)))-XPON(UVAL(Ⓒc↑5/(Ⓒℏ*ⒸG²)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρvpl*Ⓒρvpl);-2);1_kg/m³)' "
-                "  'ⓇG*2' "
-                "  5.155E96_kg/m³ ]",
-    // *Hartree energy - Calculation from measurement [0]
-    "Eh",       "[ 'ROUND(CONVERT(2*Ⓒh*Ⓒc*ⒸR∞;1_J);XPON(UVAL(ⓇEh*2*Ⓒh*Ⓒc*ⒸR∞))-XPON(UVAL(2*Ⓒh*Ⓒc*ⒸR∞))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇEh*ⒸEh);-2);1_J)' "
-                "  'ⓇR∞' "
-                "  4.360E-18_J ]",
-
-    // ------------------------------------------------------------------------
-    //   Particle mass constants
-    // ------------------------------------------------------------------------
-
-    "Mass",     nullptr,
-
-    // *Mass unit (u) - Calculation from measurement [0]
-    "u",        "[ 'ROUND(CONVERT(Ⓒme/ⒸAre;1_kg);XPON(UVAL(Ⓡu*Ⓒme/ⒸAre))-XPON(UVAL(Ⓒme/ⒸAre))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡu*Ⓒu);-2);1_kg)' "
-                "  3.1E-10 "
-                "  1.661E-27_kg ]",
-    // *Energy equivalent of atomic mass unit - Exact calculation [0]
-    "uc²",      "[ 'CONVERT(Ⓒu*Ⓒc²;1_J)' "
-                "  0_J "
-                "  0 "
-                "  1.492E-10_J ]",
-    // *Electron mass - Calculation from measurement [0]
-    "me",       "[ 'ROUND(CONVERT(2*Ⓒh*ⒸR∞/((Ⓒα²)*Ⓒc);1_kg);XPON(UVAL(Ⓡme*2*Ⓒh*ⒸR∞/((Ⓒα²)*Ⓒc)))-XPON(UVAL(2*Ⓒh*ⒸR∞/((Ⓒα²)*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡme*Ⓒme);-2);1_kg)' "
-                "  'Ⓡu' "
-                "  9.109E-31_kg ]",
-    // *Neutron mass - Measurement [0]
-    "mn",       "[ 1.67492750056E-27_kg "
-                "  0.00000000085E-27_kg "
-                "  'ROUND(UBASE(Ⓢmn/Ⓒmn);-2)' "
-                "  1.675E-27_kg ]",
-    // *Proton mass - Measurement [0]
-    "mp",       "[ 1.67262192595E-27_kg "
-                "  0.00000000052E-27_kg "
-                "  'ROUND(UBASE(Ⓢmp/Ⓒmp);-2)' "
-                "  1.673E-27_kg ]",
-    // *Hydrogen mass - Measurement [0]
-    "mH",       "[ 1.00782503223_u "
-                "  0.00000000009_u "
-                "  'ROUND(UBASE(ⓈmH/ⒸmH);-2)' "
-                "  1.008_u ]",
-
-    // ------------------------------------------------------------------------
-    // *Deuterium mass - Measurement [0]
-    "mD",       "[ 2.01410177812_u "
-                "  0.00000000012_u "
-                "  'ROUND(UBASE(ⓈmD/ⒸmD);-2)' "
-                "  2.014_u ]",
-    // *Tritium mass - Measurement [0]
-    "mT",       "[ 3.0160492779_u "
-                "  0.0000000024_u "
-                "  'ROUND(UBASE(ⓈmT/ⒸmT);-2)' "
-                "  3.016_u ]",
-    // *Helium atomic mass - Measurement [0]
-    "mHe",      "[ 4.00260325413_u "
-                "  0.00000000006_u "
-                "  'ROUND(UBASE(ⓈmHe/ⒸmHe);-2)' "
-                "  4.003_u ]",
-    // *Muon mass - Measurement [0]
-    "mμ",       "[ 0.1134289257_u "
-                "  0.0000000025_u "
-                "  'ROUND(UBASE(Ⓢmμ/Ⓒmμ);-2)' "
-                "  0.1134_u ]",
-    // *Tau mass - Measurement [0]
-    "mτ",       "[ 1.90754_u "
-                "  0.00013_u "
-                "  'ROUND(UBASE(Ⓢmτ/Ⓒmτ);-2)' "
-                "  1.908_u ]",
-
-    // ------------------------------------------------------------------------
-    // *mpme ratio - Measurement [0]
-    "mpme",     "[ 1836.152673426 "
-                "  0.000000032 "
-                "  'ROUND(UBASE(Ⓢmpme/Ⓒmpme);-2)' "
-                "  1836. ]",
-    // *mnmp ratio - Neutron/proton mass ratio - Measurement [0]
-    "mnmp",     "[ 1.00137841946 "
-                "  0.00000000051 "
-                "  'ROUND(UBASE(Ⓢmn/Ⓒmn+Ⓢmp/Ⓒmp);-2)' "
-                "  1.001 ]",
-    // *Electron relative atomic mass - Measurement [0]
-    "Are",       "[ 5.485799090441E-4 "
-                "  0.000000000097E-4 "
-                "  'ROUND(ⓈAre/ⒸAre;-2)' "
-                "  5.486E-4 ]",
-    // *Top quark mass - Measurement [2]
-    "mQtop",       "[ 172.52_GeV "
-                "  0.33_GeV "
-                "  'ROUND(ⓈmQtop/ⒸmQtop;-2)' "
-                "  173._GeV ]",
-    // *Bottom quark mass - Measurement [2]
-    "mQbot",       "[ 4.183_GeV "
-                "  0.007_GeV "
-                "  'ROUND(ⓈmQbot/ⒸmQbot;-2)' "
-                "  4.183_GeV ]",
-    // *Charm quark mass - Measurement [2]
-    "mQcha",       "[ 1.2730_GeV "
-                "  0.0046_GeV "
-                "  'ROUND(ⓈmQcha/ⒸmQcha;-2)' "
-                "  1.273_GeV ]",
-
-    // ------------------------------------------------------------------------
-    // *Strange quark mass - Measurement [2]
-    "mQstr",       "[ 93.5_MeV "
-                "  0.8_MeV "
-                "  'ROUND(ⓈmQstr/ⒸmQstr;-2)' ]",
-    // *Down quark mass - Measurement [2]
-    "mQdwn",       "[ 4.70_MeV "
-                "  0.07_MeV "
-                "  'ROUND(ⓈmQdwn/ⒸmQdwn;-2)' ]",
-    // *Up quark mass - Measurement [2]
-    "mQup",       "[ 2.16_MeV "
-                "  0.07_MeV "
-                "  'ROUND(ⓈmQup/ⒸmQup;-2)' ]",
-    // *Maximum neutrino mass - Measurement [2]
-    "mνmax",       "[ 0.45_eV/c² "
-                "  0_eV/c² "
-                "  0 ]",
-    // *Minimum neutrino mass - Measurement [2]
-    "mνmin",       "[ 0.001_eV/c² "
-                "  0_eV/c² "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    // *Higgs boson mass - Measurement [15]
-    "mHig",       "[ 125.11_GeV "
-                "  0.11_GeV "
-                "  'ROUND(ⓈmHig/ⒸmHig;-2)' "
-                "  125._GeV ]",
-    // *W boson mass - Measurement [16]
-    "mW",       "[ 80.3602_GeV "
-                "  0.0099_GeV "
-                "  'ROUND(ⓈmW/ⒸmW;-2)' "
-                "  80.36_GeV ]",
-    // *Z° boson mass - Measurement [17]
-    "mZ°",       "[ 91.1876_GeV "
-                "  0.0021_GeV "
-                "  'ROUND(ⓈmZ°/ⒸmZ°;-2)' "
-                "  91.19_GeV ]",
-
-
-    // ------------------------------------------------------------------------
-    //   Particle sizes
-    // ------------------------------------------------------------------------
-
-    "Size",     nullptr,
-
-    // *Classical electron radius - Calculation from measurement [0]
-    "re",       "[ 'ROUND(CONVERT(Ⓒα^2*Ⓒa0; 1_fm); XPON(Ⓡre*Ⓒα^2*Ⓒa0) - XPON(Ⓒα^2*Ⓒa0) - 2)' "
-                "  'ROUND(Ⓡre*Ⓒre; -2)' "
-                "  'ROUND(3*Ⓢα/Ⓒα; -2)' "
-                "  2.818_fm ]",
-    // *Proton charge radius - Measurement [0]
-    "rp",       "[ 8.4075E-16_m "
-                "  0.0064E-16_m "
-                "  'ROUND(Ⓢrp/Ⓒrp;-2)' "
-                "  0.841_fm ]",
-    // *Bohr radius - Calculation from measurement [0]
-    "a0",       "[ 'ROUND(CONVERT(4*Ⓒπ*Ⓒε₀*Ⓒℏ²/(Ⓒme*Ⓒqe²);1_nm);XPON(UVAL(Ⓡa0*4*Ⓒπ*Ⓒε₀*Ⓒℏ²/(Ⓒme*Ⓒqe²)))-XPON(UVAL(4*Ⓒπ*Ⓒε₀*Ⓒℏ²/(Ⓒme*Ⓒqe²)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓢα/Ⓒα*Ⓒa0);-2);1_nm)' "
-                "  'Ⓡα' "
-                "  5.292E-2_nm ]",
-
-    // ------------------------------------------------------------------------
-    //    Compton effect
-    // ------------------------------------------------------------------------
-
-    "Scattering",   nullptr,
-
-    // *Thomson cross-section - Calculation from measurement [0]
-    "σe",       "[ 'ROUND(CONVERT(8*Ⓒπ*Ⓒre²/3;1_m²);XPON(UVAL(Ⓡσe*8*Ⓒπ*Ⓒre²/3))-XPON(UVAL(8*Ⓒπ*Ⓒre²/3))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡσe*Ⓒσe);-2);1_m²)' "
-                "  'ROUND(6*Ⓢα/Ⓒα;-2)' "
-                "  6.652E-29_m² ]",
-    // *Electron Compton wavelength - Calculation from measurement [0]
-    "λc",       "[ 'ROUND(CONVERT(Ⓒh/(Ⓒme*Ⓒc);1_nm);XPON(UVAL(Ⓡλc*Ⓒh/(Ⓒme*Ⓒc)))-XPON(UVAL(Ⓒh/(Ⓒme*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡλc*Ⓒλc);-2);1_nm)' "
-                "  'Ⓡme' "
-                "  2.426E-3_nm ]",
-    // *Proton Compton wavelength - Calculation from measurement [0]
-    "λcp",      "[ 'ROUND(CONVERT(Ⓒh/(Ⓒmp*Ⓒc);1_nm);XPON(UVAL(Ⓡλcp*Ⓒh/(Ⓒmp*Ⓒc)))-XPON(UVAL(Ⓒh/(Ⓒmp*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡλcp*Ⓒλcp);-2);1_nm)' "
-                "  'Ⓡmp' "
-                "  1.321E-6_nm ]",
-    // *Neutron Compton wavelength - Calculation from measurement [0]
-    "λcn",      "[ 'ROUND(CONVERT(Ⓒh/(Ⓒmn*Ⓒc);1_nm);XPON(UVAL(Ⓡλcn*Ⓒh/(Ⓒmn*Ⓒc)))-XPON(UVAL(Ⓒh/(Ⓒmn*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡλcn*Ⓒλcn);-2);1_nm)' "
-                "  'Ⓡmn' "
-                "  1.320E-6_nm ]",
-    // *Muon Compton wavelength - Calculation from measurement [0]
-    "λcμ",      "[ 'ROUND(CONVERT(Ⓒh/(Ⓒmμ*Ⓒc);1_nm);XPON(UVAL(Ⓡλcμ*Ⓒh/(Ⓒmμ*Ⓒc)))-XPON(UVAL(Ⓒh/(Ⓒmμ*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡλcμ*Ⓒλcμ);-2);1_nm)' "
-                "  'Ⓡmμ' "
-                "  1.173E-5_nm ]",
-    // ------------------------------------------------------------------------
-    // *Tau Compton wavelength - Calculation from measurement [0]
-    "λcτ",      "[ 'ROUND(CONVERT(Ⓒh/(Ⓒmτ*Ⓒc);1_nm);XPON(UVAL(Ⓡλcτ*Ⓒh/(Ⓒmτ*Ⓒc)))-XPON(UVAL(Ⓒh/(Ⓒmτ*Ⓒc)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡλcτ*Ⓒλcτ);-2);1_nm)' "
-                "  'Ⓡmτ' "
-                "  6.978E-7_nm ]",
-
-
-    // ------------------------------------------------------------------------
-    //  Astronomy & Astrophysics
-    // ------------------------------------------------------------------------
-
-    "Astronomy",      nullptr,
-
-    "Astronomy/Mercury",     nullptr,
-
-    // *Mercury gravitational parameter - Measurement [4]
-    "GM☿",      "[ 2.2031868551E13_m³/s² "
-                "  0.0000000091E13_m³/s² "
-                "  'ROUND(ⓈGM☿/ⒸGM☿;-2)' "
-                "  2.203E13_m³/s² ]",
-    // *Mercury mass - Calculation from GM and G
-    "M☿",       "[ 'ROUND(CONVERT(ⒸGM☿/ⒸG;1_kg);XPON(UVAL(ⒸGM☿/ⒸG·ⓇG))-XPON(UVAL(ⒸGM☿/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM☿*ⒸM☿);-2);1_kg)' "
-                "  'ⓇG' "
-                "  3.301E23_kg ]",
-    // *Mercury equatorial radius - Measurement [22]
-    "Req☿",     "[ 2439.7_km "
-                "  0.1_km "
-                "  'ROUND(ⓈReq☿/ⒸReq☿;-2)' "
-                "  2440._km ]",
-    // *Mercury polar radius - Measurement [22]
-    "Rp☿",      "[ 2439.7_km "
-                "  0.1_km "
-                "  'ROUND(ⓈRp☿/ⒸRp☿;-2)' "
-                "  2440._km ]",
-    // *Mercury oblateness - Calculation from measurement [22]
-    "f☿",       "[ 'ROUND(1-ⒸRp☿/ⒸReq☿;XPON(UVAL(Ⓡf☿*(1-ⒸRp☿/ⒸReq☿)))-XPON(1-ⒸRp☿/ⒸReq☿)-2)' "
-                "  'ROUND(Ⓡf☿*Ⓒf☿;-2)' "
-                "  'ⓇRp☿+ⓇReq☿' ]",
-    // *Mercury mean density - Calculation from measurement [4] [22]
-    "ρv☿",       "[ 'ROUND(CONVERT(ⒸGM☿/(ⒸG·4/3·Ⓒπ·ⒸReq☿²·ⒸRp☿);1_kg/m³);XPON(UVAL(Ⓡρv☿*ⒸGM☿/(ⒸG·4/3·Ⓒπ·ⒸReq☿²·ⒸRp☿)))-XPON(UVAL(ⒸGM☿/(ⒸG·4/3·Ⓒπ·ⒸReq☿²·ⒸRp☿)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv☿*Ⓒρv☿);-2);1_kg/m³)' "
-                "  'ⓇGM☿+ⓇG+2·ⓇReq☿+ⓇRp☿' ]",
-
-    // ------------------------------------------------------------------------
-    // *Mercury surface gravity - Calculation from measurement [4] [22]
-    "g☿",       "[ 'ROUND(CONVERT(ⒸGM☿/ⒸReq☿²;1_m/s²);XPON(UVAL(Ⓡg☿*ⒸGM☿/ⒸReq☿²))-XPON(UVAL(ⒸGM☿/ⒸReq☿²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg☿*Ⓒg☿);-2);1_m/s²)' "
-                "  'ⓇGM☿+2·ⓇReq☿' ]",
-    // *Mercury escape velocity - Calculation from measurement [4] [22]
-    "Ve☿",      "[ 'ROUND(CONVERT(√(2·ⒸGM☿/(ⒸReq☿²·ⒸRp☿)↑(1/3));1_m/s);XPON(UVAL(ⓇVe☿*√(2·ⒸGM☿/(ⒸReq☿²·ⒸRp☿)↑(1/3))))-XPON(UVAL(√(2·ⒸGM☿/(ⒸReq☿²·ⒸRp☿)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe☿*ⒸVe☿);-2);1_m/s)' "
-                "  0.02 ]",
-    // *Mercury sidereal rotation period - Measurement [22]
-    "Prot☿",    "[ 5067014.4_s "
-                "  0.1_s "
-                "  'ROUND(ⓈProt☿/ⒸProt☿;-2)' "
-                "  5.067E6_s ]",
-    // *Mercury orbital period - Computed [27]
-    "Porb☿",    "[ 7600551.8_s "
-                "  0_s "
-                "  0 ]",
-    // *Mercury rotation angular velocity - Calculation from Prot
-    "ωrot☿",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt☿;1_r/s);XPON(UVAL(Ⓡωrot☿*(2*Ⓒπ*1_r)/ⒸProt☿))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt☿))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot☿*(2*Ⓒπ*1_r)/ⒸProt☿;-2);1_r/s)' "
-                "  'ⓇProt☿' ]",
-    // *Mercury axial tilt - Measurement [22]
-    "ϵ☿",       "[ 0.034_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢϵ☿/Ⓒϵ☿;-2)' ]",
-    // *Mercury semi-major axis - Measurement [23]
-    "a☿",       "[ 57909050_km "
-                "  10_km "
-                "  'ROUND(Ⓢa☿/Ⓒa☿;-2)' "
-                "  5.791E7_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Mercury orbital eccentricity - Measurement [23]
-    "e☿",       "[ 0.205630 "
-                "  0.000001 "
-                "  'ROUND(Ⓢe☿/Ⓒe☿;-2)' "
-                "  0.2056 ]",
-    // *Mercury orbital inclination - Measurement [23]
-    "i☿",       "[ 7.005_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi☿/Ⓒi☿;-2)' ]",
-    // *Mercury longitude of ascending node - Measurement [23]
-    "Ω☿",       "[ 48.331_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ☿/ⒸΩ☿;-2)' "
-                "  48.33_° ]",
-    // *Mercury argument of perihelion - Measurement [23]
-    "ω☿",       "[ 29.124_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω☿/Ⓒω☿;-2)' "
-                "  29.12_° ]",
-    // *Mercury time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀☿",      "[ 'JDN→(IFTE((JDN(DateTime)-2461178.915934)/UVAL(CONVERT(ⒸPorb☿;1_d))≥1;2461178.915934+IP((JDN(DateTime)-2461178.915934)/UVAL(CONVERT(ⒸPorb☿;1_d)))*UVAL(CONVERT(ⒸPorb☿;1_d));2461178.915934))' "
-                "  0.0080_d 0 ]",
-
-    "Astronomy/Venus",     nullptr,
-
-    // *Venus gravitational parameter - Measurement [4]
-    "GM♀",      "[ 3.24858592E14_m³/s² "
-                "  0.00000012E14_m³/s² "
-                "  'ROUND(ⓈGM♀/ⒸGM♀;-2)' "
-                "  3.249E14_m³/s² ]",
-    // *Venus mass - Calculation from GM and G
-    "M♀",       "[ 'ROUND(CONVERT(ⒸGM♀/ⒸG;1_kg);XPON(UVAL(ⒸGM♀/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♀/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♀*ⒸM♀);-2);1_kg)' "
-                "  'ⓇG' "
-                "  4.867E24_kg ]",
-    // *Venus equatorial radius - Measurement [22]
-    "Req♀",     "[ 6051.8_km "
-                "  0.1_km "
-                "  'ROUND(ⓈReq♀/ⒸReq♀;-2)' "
-                "  6052._km ]",
-    // *Venus polar radius - Measurement [22]
-    "Rp♀",      "[ 6051.8_km "
-                "  0.1_km "
-                "  'ROUND(ⓈRp♀/ⒸRp♀;-2)' "
-                "  6052._km ]",
-    // *Venus oblateness - Calculation from measurement [22]
-    "f♀",       "[ 'ROUND(1-ⒸRp♀/ⒸReq♀;XPON(UVAL(Ⓡf♀*(1-ⒸRp♀/ⒸReq♀)))-XPON(1-ⒸRp♀/ⒸReq♀)-2)' "
-                "  'ROUND(Ⓡf♀*Ⓒf♀;-2)' "
-                "  'ⓇRp♀+ⓇReq♀' ]",
-    // *Venus mean density - Calculation from measurement [4] [22]
-    "ρv♀",       "[ 'ROUND(CONVERT(ⒸGM♀/(ⒸG·4/3·Ⓒπ·ⒸReq♀²·ⒸRp♀);1_kg/m³);XPON(UVAL(Ⓡρv♀*ⒸGM♀/(ⒸG·4/3·Ⓒπ·ⒸReq♀²·ⒸRp♀)))-XPON(UVAL(ⒸGM♀/(ⒸG·4/3·Ⓒπ·ⒸReq♀²·ⒸRp♀)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♀*Ⓒρv♀);-2);1_kg/m³)' "
-                "  'ⓇGM♀ +ⓇG+2·ⓇReq♀+ⓇRp♀' ]",
-
-    // ------------------------------------------------------------------------
-    // *Venus surface gravity - Calculation from measurement [4] [22]
-    "g♀",       "[ 'ROUND(CONVERT(ⒸGM♀/ⒸReq♀²;1_m/s²);XPON(UVAL(Ⓡg♀*ⒸGM♀/ⒸReq♀²))-XPON(UVAL(ⒸGM♀/ⒸReq♀²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♀*Ⓒg♀);-2);1_m/s²)' "
-                "  'ⓇGM♀+2·ⓇReq♀' ]",
-    // *Venus escape velocity - Calculation from measurement [4] [22]
-    "Ve♀",      "[ 'ROUND(CONVERT(√(2·ⒸGM♀/(ⒸReq♀²·ⒸRp♀)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♀*√(2·ⒸGM♀/(ⒸReq♀²·ⒸRp♀)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♀/(ⒸReq♀²·ⒸRp♀)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♀*ⒸVe♀);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♀+(2/3·(2·ⓇReq♀+ⓇRp♀)))' ]",
-    // *Venus sidereal rotation period - Measurement [22]
-    "Prot♀",    "[ 20996772.8_s "
-                "  8.64_s "
-                "  'ROUND(ⓈProt♀/ⒸProt♀;-2)' "
-                "  2.100E7_s ]",
-    // *Venus orbital period - Computed [27]
-    "Porb♀",    "[ 19414071.4_s "
-                "  0_s "
-                "  0 ]",
-    // *Venus rotation angular velocity - Calculation from Prot  [retrograde]
-    "ωrot♀",    "[ 'ROUND(CONVERT(-(2*Ⓒπ*1_r)/ⒸProt♀;1_r/s);XPON(UVAL(Ⓡωrot♀*(2*Ⓒπ*1_r)/ⒸProt♀))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♀))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♀*(2*Ⓒπ*1_r)/ⒸProt♀;-2);1_r/s)' "
-                "  'ⓇProt♀' ]",
-    // *Venus axial tilt - Measurement [22]
-    "ϵ♀",       "[ 177.36_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ♀/Ⓒϵ♀;-2)' "
-                "  177.4_° ]",
-    // *Venus semi-major axis - Measurement [23]
-    "a♀",       "[ 108208000_km "
-                "  10_km "
-                "  'ROUND(Ⓢa♀/Ⓒa♀;-2)' "
-                "  1.082E8_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Venus orbital eccentricity - Measurement [23]
-    "e♀",       "[ 0.006772 "
-                "  0.000001 "
-                "  'ROUND(Ⓢe♀/Ⓒe♀;-2)' ]",
-    // *Venus orbital inclination - Measurement [23]
-    "i♀",       "[ 3.39458_° "
-                "  0.00001_° "
-                "  'ROUND(Ⓢi♀/Ⓒi♀;-2)' "
-                "  3.395_° ]",
-    // *Venus longitude of ascending node - Measurement [23]
-    "Ω♀",       "[ 76.680_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♀/ⒸΩ♀;-2)' "
-                "  76.68_° ]",
-    // *Venus argument of perihelion - Measurement [23]
-    "ω♀",       "[ 54.884_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♀/Ⓒω♀;-2)' "
-                "  54.88_° ]",
-    // *Venus time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀♀",      "[ 'JDN→(IFTE((JDN(DateTime)-2461175.615653)/UVAL(CONVERT(ⒸPorb♀;1_d))≥1;2461175.615653+IP((JDN(DateTime)-2461175.615653)/UVAL(CONVERT(ⒸPorb♀;1_d)))*UVAL(CONVERT(ⒸPorb♀;1_d));2461175.615653))' "
-                "  0.11_d 0 ]",
-
-    "Astronomy/Earth",     nullptr,
-
-    // *Earth gravitational parameter - Exact nominal value [3]
-    "GM♁",      "[ 3.986004E14_m³/s² "
-                "  0_m³/s² "
-                "  0 ]",
-    // *Earth mass - Calculation from GM and G
-    "M♁",       "[ 'ROUND(CONVERT(ⒸGM♁/ⒸG;1_kg);XPON(UVAL(ⒸGM♁/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♁/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♁*ⒸM♁);-2);1_kg)' "
-                "  'ⓇG' "
-                "  5.972E24_kg ]",
-    // *Earth equatorial radius - Exact nominal value [3]
-    "Req♁",     "[ 6378.1_km "
-                "  0_km "
-                "  0 ]",
-    // *Earth polar radius - Exact nominal value [3]
-    "Rp♁",      "[ 6356.8_km "
-                "  0_km "
-                "  0 ]",
-    // *Earth oblateness - Calculation from nominal value [3]
-    "f♁",       "[ 'ROUND(1-ⒸRp♁/ⒸReq♁;-5)' "
-                "  'ROUND(Ⓡf♁*Ⓒf♁;-2)' "
-                "  'ⓇRp♁+ⓇReq♁' ]",
-    // *Earth mean density - Calculation from nominal value [3]
-    "ρv♁",       "[ 'ROUND(CONVERT(ⒸGM♁/(ⒸG·4/3·Ⓒπ·ⒸReq♁²·ⒸRp♁);1_kg/m³);XPON(UVAL(Ⓡρv♁*ⒸGM♁/(ⒸG·4/3·Ⓒπ·ⒸReq♁²·ⒸRp♁)))-XPON(UVAL(ⒸGM♁/(ⒸG·4/3·Ⓒπ·ⒸReq♁²·ⒸRp♁)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♁*Ⓒρv♁);-2);1_kg/m³)' "
-                "  'ⓇGM♁ +ⓇG+2·ⓇReq♁+ⓇRp♁' ]",
-
-    // ------------------------------------------------------------------------
-    // *Earth surface gravity - Calculation from nominal value [3]
-    "g♁",       "[ 'ROUND(CONVERT(ⒸGM♁/ⒸReq♁²;1_m/s²);XPON(UVAL(Ⓡg♁*ⒸGM♁/ⒸReq♁²))-XPON(UVAL(ⒸGM♁/ⒸReq♁²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♁*Ⓒg♁);-2);1_m/s²)' "
-                "  'ⓇGM♁+2·ⓇReq♁' ]",
-    // *Earth escape velocity - Calculation from nominal value [3]
-    "Ve♁",      "[ 'ROUND(CONVERT(√(2·ⒸGM♁/(ⒸReq♁²·ⒸRp♁)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♁*√(2·ⒸGM♁/(ⒸReq♁²·ⒸRp♁)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♁/(ⒸReq♁²·ⒸRp♁)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♁*ⒸVe♁);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♁+(2/3·(2·ⓇReq♁+ⓇRp♁)))' ]",
-    // *Earth sidereal rotation period - Measurement [24]
-    "Prot♁",    "[ 86164.0905_s "
-                "  0.0001_s "
-                "  'ROUND(ⓈProt♁/ⒸProt♁;-2)' "
-                "  8.616E4_s ]",
-    // *Earth orbital period - Computed [27]
-    "Porb♁",    "[ 31558956.5_s "
-                "  0_s "
-                "  0 ]",
-    // *Earth rotation angular velocity - Calculation from Prot
-    "ωrot♁",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt♁;1_r/s);XPON(UVAL(Ⓡωrot♁*(2*Ⓒπ*1_r)/ⒸProt♁))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♁))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♁*(2*Ⓒπ*1_r)/ⒸProt♁;-2);1_r/s)' "
-                "  'ⓇProt♁' ]",
-    // *Earth axial tilt - Measurement [24]
-    "ϵ♁",       "[ 23.4393_° "
-                "  0.0001_° "
-                "  'ROUND(Ⓢϵ♁/Ⓒϵ♁;-2)' "
-                "  23.44_° ]",
-    // *Earth semi-major axis - Exact nominal value [3]
-    "a♁",       "[ 149597870.7_km "
-                "  0_km "
-                "  0 "
-                "  1.496E8_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Earth orbital eccentricity - Measurement [23]
-    "e♁",       "[ 0.0167086 "
-                "  0.0000001 "
-                "  'ROUND(Ⓢe♁/Ⓒe♁;-2)' "
-                "  0.01671 ]",
-    // *Earth orbital inclination - Measurement [23]
-    "i♁",       "[ 0.00005_° "
-                "  0.00001_° "
-                "  'ROUND(Ⓢi♁/Ⓒi♁;-2)' ]",
-    // *Earth longitude of ascending node - Measurement [23]
-    "Ω♁",       "[ 348.74_° "
-                "  0.01_° "
-                "  'ROUND(ⓈΩ♁/ⒸΩ♁;-2)' "
-                "  348.7_° ]",
-    // *Earth argument of perihelion - Measurement [23]
-    "ω♁",       "[ 114.20783_° "
-                "  0.00001_° "
-                "  'ROUND(Ⓢω♁/Ⓒω♁;-2)' "
-                "  114.2_° ]",
-    // *Earth time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀♁",      "[ 'JDN→(IFTE((JDN(DateTime)-2461044.220333)/UVAL(CONVERT(ⒸPorb♁;1_d))≥1;2461044.220333+IP((JDN(DateTime)-2461044.220333)/UVAL(CONVERT(ⒸPorb♁;1_d)))*UVAL(CONVERT(ⒸPorb♁;1_d));2461044.220333))' "
-                "  0.83_d 0 ]",
-
-    // ------------------------------------------------------------------------
-    // WGS-84 / GPS reference ellipsoid (defining constants, exact)
-    // *Earth equatorial radius - WGS-84 defining constant [WGS-84]
-    "a♁GPS",    "[ 6378137_m "
-                "  0_m "
-                "  0 ]",
-    // *Earth flattening - WGS-84 defining constant 1/298.257223563 [WGS-84]
-    "f♁GPS",    "[ '1/298.257223563' "
-                "  0 "
-                "  0 ]",
-    // *Earth nominal mean angular velocity - WGS-84 [WGS-84]
-    "ω♁GPS",    "[ 7.2921150E-5_r/s "
-                "  0_r/s "
-                "  0 ]",
-    // *Earth gravitational parameter (incl. atmosphere) - WGS-84 [WGS-84]
-    "GM♁GPS",   "[ 3.986004418E14_m³/s² "
-                "  0_m³/s² "
-                "  0 ]",
-    // *Earth first eccentricity squared - WGS-84 ellipsoid, from flattening [WGS-84]
-    "e12♁GPS",  "[ '2*Ⓒf♁GPS-Ⓒf♁GPS²' "
-                "  0 "
-                "  0 ]",
-    // *Earth second eccentricity squared - WGS-84 ellipsoid, from first [WGS-84]
-    "e22♁GPS",  "[ 'Ⓒe12♁GPS/(1-Ⓒe12♁GPS)' "
-                "  0 "
-                "  0 ]",
-
-    // ------------------------------------------------------------------------
-    // Calendar and astronomical years
-    // *Tropical year (equinox to equinox, J2000) - seasonal year [24]
-    "Ytrop♁",   "[ 365.24219_d "
-                "  0_d "
-                "  0 ]",
-    // *Julian year - exact, defines the light-year [24]
-    "YJul♁",    "[ 365.25_d "
-                "  0_d "
-                "  0 ]",
-    // *Gregorian mean year - exact: 365 + 1/4 - 1/100 + 1/400 [24]
-    "YGreg♁",   "[ 365.2425_d "
-                "  0_d "
-                "  0 ]",
-
-    "Astronomy/Moon",     nullptr,
-
-    // *Moon gravitational parameter - Measurement [4]
-    "GM☽",      "[ 4.9028001184E12_m³/s² "
-                "  0.0000000009E12_m³/s² "
-                "  'ROUND(ⓈGM☽/ⒸGM☽;-2)' "
-                "  4.903E12_m³/s² ]",
-    // *Moon mass - Calculation from GM and G
-    "M☽",       "[ 'ROUND(CONVERT(ⒸGM☽/ⒸG;1_kg);XPON(UVAL(ⒸGM☽/ⒸG·ⓇG))-XPON(UVAL(ⒸGM☽/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM☽*ⒸM☽);-2);1_kg)' "
-                "  'ⓇG' "
-                "  7.346E22_kg ]",
-    // *Moon equatorial radius - Measurement [22]
-    "Req☽",     "[ 1738.1_km "
-                "  0.1_km "
-                "  'ROUND(ⓈReq☽/ⒸReq☽;-2)' "
-                "  1738._km ]",
-    // *Moon polar radius - Measurement [22]
-    "Rp☽",      "[ 1736.0_km "
-                "  0.1_km "
-                "  'ROUND(ⓈRp☽/ⒸRp☽;-2)' "
-                "  1736._km ]",
-    // *Moon oblateness - Calculation from measurement [22]
-    "f☽",       "[ 'ROUND(1-ⒸRp☽/ⒸReq☽;XPON(UVAL(Ⓡf☽*(1-ⒸRp☽/ⒸReq☽)))-XPON(1-ⒸRp☽/ⒸReq☽)-2)' "
-                "  'ROUND(Ⓡf☽*Ⓒf☽;-2)' "
-                "  'ⓇRp☽+ⓇReq☽' ]",
-    // *Moon mean density - Calculation from measurement [4] [22]
-    "ρv☽",       "[ 'ROUND(CONVERT(ⒸGM☽/(ⒸG·4/3·Ⓒπ·ⒸReq☽²·ⒸRp☽);1_kg/m³);XPON(UVAL(Ⓡρv☽*ⒸGM☽/(ⒸG·4/3·Ⓒπ·ⒸReq☽²·ⒸRp☽)))-XPON(UVAL(ⒸGM☽/(ⒸG·4/3·Ⓒπ·ⒸReq☽²·ⒸRp☽)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv☽*Ⓒρv☽);-2);1_kg/m³)' "
-                "  'ⓇGM☽ +ⓇG+2·ⓇReq☽+ⓇRp☽' ]",
-
-    // ------------------------------------------------------------------------
-    // *Moon surface gravity - Calculation from measurement [4] [22]
-    "g☽",       "[ 'ROUND(CONVERT(ⒸGM☽/ⒸReq☽²;1_m/s²);XPON(UVAL(Ⓡg☽*ⒸGM☽/ⒸReq☽²))-XPON(UVAL(ⒸGM☽/ⒸReq☽²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg☽*Ⓒg☽);-2);1_m/s²)' "
-                "  'ⓇGM☽+2·ⓇReq☽' ]",
-    // *Moon escape velocity - Calculation from measurement [4] [22]
-    "Ve☽",      "[ 'ROUND(CONVERT(√(2·ⒸGM☽/(ⒸReq☽²·ⒸRp☽)↑(1/3));1_m/s);XPON(UVAL(ⓇVe☽*√(2·ⒸGM☽/(ⒸReq☽²·ⒸRp☽)↑(1/3))))-XPON(UVAL(√(2·ⒸGM☽/(ⒸReq☽²·ⒸRp☽)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe☽*ⒸVe☽);-2);1_m/s)' "
-                "  '1/2·(ⓇGM☽+(2/3·(2·ⓇReq☽+ⓇRp☽)))' ]",
-    // *Moon sidereal rotation period - Measurement [22]
-    "Prot☽",    "[ 2360591.5_s "
-                "  0.1_s "
-                "  'ROUND(ⓈProt☽/ⒸProt☽;-2)' "
-                "  2.361E6_s ]",
-    // *Moon orbital period - anomalistic month (perigee to perigee) [27]
-    "Porb☽",    "[ 2380713.11_s "
-                "  97165_s "
-                "  0 ]",
-    // *Moon rotation angular velocity - Calculation from Prot
-    "ωrot☽",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt☽;1_r/s);XPON(UVAL(Ⓡωrot☽*(2*Ⓒπ*1_r)/ⒸProt☽))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt☽))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot☽*(2*Ⓒπ*1_r)/ⒸProt☽;-2);1_r/s)' "
-                "  'ⓇProt☽' ]",
-    // *Moon axial tilt - Measurement [22]
-    "ϵ☽",       "[ 1.5424_° "
-                "  0.0001_° "
-                "  'ROUND(Ⓢϵ☽/Ⓒϵ☽;-2)' "
-                "  1.542_° ]",
-    // *Moon semi-major axis - Measurement [25]
-    "a☽",       "[ 384399_km "
-                "  1_km "
-                "  'ROUND(Ⓢa☽/Ⓒa☽;-2)' "
-                "  3.844E5_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Moon orbital eccentricity - Measurement [25]
-    "e☽",       "[ 0.0549 "
-                "  0.0001 "
-                "  'ROUND(Ⓢe☽/Ⓒe☽;-2)' ]",
-    // *Moon orbital inclination - Measurement [25]
-    "i☽",       "[ 5.145_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi☽/Ⓒi☽;-2)' ]",
-    // *Moon longitude of ascending node - Measurement [25]
-    "Ω☽",       "[ 125.08_° "
-                "  0.01_° "
-                "  'ROUND(ⓈΩ☽/ⒸΩ☽;-2)' "
-                "  125.1_° ]",
-    // *Moon argument of perigee - Measurement [25]
-    "ω☽",       "[ 318.15_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢω☽/Ⓒω☽;-2)' "
-                "  318.2_° ]",
-    // *Moon time of perigee passage - PeriSel (full Meeus ch.50); unc = ch.50
-    //  method accuracy vs true perigee ~5 min (1σ), up to ~30 min rare [27]
-    "T₀☽",      "[ 'JDN→(ⓁPeriSel(→Num(JDN(DateTime))))' "
-                "  300_s "
-                "  0 ]",
-
-    "Astronomy/Mars",     nullptr,
-
-    // *Mars gravitational parameter - Measurement [4]
-    "GM♂",      "[ 4.28283758161E13_m³/s² "
-                "  0.00000000091E13_m³/s² "
-                "  'ROUND(ⓈGM♂/ⒸGM♂;-2)' "
-                "  4.283E13_m³/s² ]",
-    // *Mars mass - Calculation from GM and G
-    "M♂",       "[ 'ROUND(CONVERT(ⒸGM♂/ⒸG;1_kg);XPON(UVAL(ⒸGM♂/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♂/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♂*ⒸM♂);-2);1_kg)' "
-                "  'ⓇG' "
-                "  6.417E23_kg ]",
-    // *Mars equatorial radius - Measurement [22]
-    "Req♂",     "[ 3396.2_km "
-                "  0.1_km "
-                "  'ROUND(ⓈReq♂/ⒸReq♂;-2)' "
-                "  3396._km ]",
-    // *Mars polar radius - Measurement [22]
-    "Rp♂",      "[ 3376.2_km "
-                "  0.1_km "
-                "  'ROUND(ⓈRp♂/ⒸRp♂;-2)' "
-                "  3376._km ]",
-    // *Mars oblateness - Calculation from measurement [22]
-    "f♂",       "[ 'ROUND(1-ⒸRp♂/ⒸReq♂;XPON(UVAL(Ⓡf♂*(1-ⒸRp♂/ⒸReq♂)))-XPON(1-ⒸRp♂/ⒸReq♂)-2)' "
-                "  'ROUND(Ⓡf♂*Ⓒf♂;-2)' "
-                "  'ⓇRp♂+ⓇReq♂' ]",
-    // *Mars mean density - Calculation from measurement [4] [22]
-    "ρv♂",       "[ 'ROUND(CONVERT(ⒸGM♂/(ⒸG·4/3·Ⓒπ·ⒸReq♂²·ⒸRp♂);1_kg/m³);XPON(UVAL(Ⓡρv♂*ⒸGM♂/(ⒸG·4/3·Ⓒπ·ⒸReq♂²·ⒸRp♂)))-XPON(UVAL(ⒸGM♂/(ⒸG·4/3·Ⓒπ·ⒸReq♂²·ⒸRp♂)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♂*Ⓒρv♂);-2);1_kg/m³)' "
-                "  'ⓇGM♂ +ⓇG+2·ⓇReq♂+ⓇRp♂' ]",
-
-    // ------------------------------------------------------------------------
-    // *Mars surface gravity - Calculation from measurement [4] [22]
-    "g♂",       "[ 'ROUND(CONVERT(ⒸGM♂/ⒸReq♂²;1_m/s²);XPON(UVAL(Ⓡg♂*ⒸGM♂/ⒸReq♂²))-XPON(UVAL(ⒸGM♂/ⒸReq♂²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♂*Ⓒg♂);-2);1_m/s²)' "
-                "  'ⓇGM♂+2·ⓇReq♂' ]",
-    // *Mars escape velocity - Calculation from measurement [4] [22]
-    "Ve♂",      "[ 'ROUND(CONVERT(√(2·ⒸGM♂/(ⒸReq♂²·ⒸRp♂)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♂*√(2·ⒸGM♂/(ⒸReq♂²·ⒸRp♂)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♂/(ⒸReq♂²·ⒸRp♂)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♂*ⒸVe♂);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♂+(2/3·(2·ⓇReq♂+ⓇRp♂)))' ]",
-    // *Mars sidereal rotation period - Measurement [22]
-    "Prot♂",    "[ 88642.7_s "
-                "  0.1_s "
-                "  'ROUND(ⓈProt♂/ⒸProt♂;-2)' "
-                "  8.864E4_s ]",
-    // *Mars orbital period - Computed [27]
-    "Porb♂",    "[ 59356065.6_s "
-                "  0_s "
-                "  0 ]",
-    // *Mars rotation angular velocity - Calculation from Prot
-    "ωrot♂",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt♂;1_r/s);XPON(UVAL(Ⓡωrot♂*(2*Ⓒπ*1_r)/ⒸProt♂))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♂))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♂*(2*Ⓒπ*1_r)/ⒸProt♂;-2);1_r/s)' "
-                "  'ⓇProt♂' ]",
-    // *Mars axial tilt - Measurement [22]
-    "ϵ♂",       "[ 25.19_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ♂/Ⓒϵ♂;-2)' ]",
-    // *Mars semi-major axis - Measurement [23]
-    "a♂",       "[ 227939200_km "
-                "  100_km "
-                "  'ROUND(Ⓢa♂/Ⓒa♂;-2)' "
-                "  2.279E8_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Mars orbital eccentricity - Measurement [23]
-    "e♂",       "[ 0.0934 "
-                "  0.0001 "
-                "  'ROUND(Ⓢe♂/Ⓒe♂;-2)' ]",
-    // *Mars orbital inclination - Measurement [23]
-    "i♂",       "[ 1.850_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi♂/Ⓒi♂;-2)' ]",
-    // *Mars longitude of ascending node - Measurement [23]
-    "Ω♂",       "[ 49.558_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♂/ⒸΩ♂;-2)' "
-                "  49.56_° ]",
-    // *Mars argument of perihelion - Measurement [23]
-    "ω♂",       "[ 286.502_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♂/Ⓒω♂;-2)' "
-                "  286.5_° ]",
-    // *Mars time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀♂",      "[ 'JDN→(IFTE((JDN(DateTime)-2461125.798009)/UVAL(CONVERT(ⒸPorb♂;1_d))≥1;2461125.798009+IP((JDN(DateTime)-2461125.798009)/UVAL(CONVERT(ⒸPorb♂;1_d)))*UVAL(CONVERT(ⒸPorb♂;1_d));2461125.798009))' "
-                "  0.16_d 0 ]",
-
-    "Astronomy/Jupiter",     nullptr,
-
-    // *Jupiter gravitational parameter - Exact nominal value [3]
-    "GM♃",      "[ 1.26686534E17_m³/s² "
-                "  0_m³/s² "
-                "  0 ]",
-    // *Jupiter mass - Calculation from GM and G
-    "M♃",       "[ 'ROUND(CONVERT(ⒸGM♃/ⒸG;1_kg);XPON(UVAL(ⒸGM♃/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♃/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♃*ⒸM♃);-2);1_kg)' "
-                "  'ⓇG' "
-                "  1.898E27_kg ]",
-    // *Jupiter equatorial radius - Exact nominal value [3]
-    "Req♃",     "[ 71492_km "
-                "  0_km "
-                "  0 ]",
-    // *Jupiter polar radius - Exact nominal value [3]
-    "Rp♃",      "[ 66854_km "
-                "  0_km "
-                "  0 ]",
-    // *Jupiter oblateness - Calculation from nominal value [3]
-    "f♃",       "[ 'ROUND(1-ⒸRp♃/ⒸReq♃;-5)' "
-                "  'ROUND(Ⓡf♃*Ⓒf♃;-2)' "
-                "  'ⓇRp♃+ⓇReq♃' ]",
-    // *Jupiter mean density - Calculation from nominal value [3]
-    "ρv♃",       "[ 'ROUND(CONVERT(ⒸGM♃/(ⒸG·4/3·Ⓒπ·ⒸReq♃²·ⒸRp♃);1_kg/m³);XPON(UVAL(Ⓡρv♃*ⒸGM♃/(ⒸG·4/3·Ⓒπ·ⒸReq♃²·ⒸRp♃)))-XPON(UVAL(ⒸGM♃/(ⒸG·4/3·Ⓒπ·ⒸReq♃²·ⒸRp♃)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♃*Ⓒρv♃);-2);1_kg/m³)' "
-                "  'ⓇGM♃ +ⓇG+2·ⓇReq♃+ⓇRp♃' ]",
-
-    // ------------------------------------------------------------------------
-    // *Jupiter surface gravity - Calculation from nominal value [3]
-    "g♃",       "[ 'ROUND(CONVERT(ⒸGM♃/ⒸReq♃²;1_m/s²);XPON(UVAL(Ⓡg♃*ⒸGM♃/ⒸReq♃²))-XPON(UVAL(ⒸGM♃/ⒸReq♃²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♃*Ⓒg♃);-2);1_m/s²)' "
-                "  'ⓇGM♃+2·ⓇReq♃' ]",
-    // *Jupiter escape velocity - Calculation from nominal value [3]
-    "Ve♃",      "[ 'ROUND(CONVERT(√(2·ⒸGM♃/(ⒸReq♃²·ⒸRp♃)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♃*√(2·ⒸGM♃/(ⒸReq♃²·ⒸRp♃)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♃/(ⒸReq♃²·ⒸRp♃)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♃*ⒸVe♃);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♃+(2/3·(2·ⓇReq♃+ⓇRp♃)))' ]",
-    // *Jupiter sidereal rotation period - Measurement [22]
-    "Prot♃",    "[ 35730_s "
-                "  1_s "
-                "  'ROUND(ⓈProt♃/ⒸProt♃;-2)' ]",
-    // *Jupiter orbital period - Computed, anomalistic perigee interval [27]
-    "Porb♃",    "[ 374360783_s "
-                "  0_s "
-                "  0 ]",
-    // *Jupiter rotation angular velocity - Calculation from Prot
-    "ωrot♃",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt♃;1_r/s);XPON(UVAL(Ⓡωrot♃*(2*Ⓒπ*1_r)/ⒸProt♃))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♃))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♃*(2*Ⓒπ*1_r)/ⒸProt♃;-2);1_r/s)' "
-                "  'ⓇProt♃' ]",
-    // *Jupiter axial tilt - Measurement [22]
-    "ϵ♃",       "[ 3.13_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ♃/Ⓒϵ♃;-2)' ]",
-    // *Jupiter semi-major axis - Measurement [23]
-    "a♃",       "[ 778570000_km "
-                "  1000_km "
-                "  'ROUND(Ⓢa♃/Ⓒa♃;-2)' "
-                "  7.786E8_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Jupiter orbital eccentricity - Measurement [23]
-    "e♃",       "[ 0.0489 "
-                "  0.0001 "
-                "  'ROUND(Ⓢe♃/Ⓒe♃;-2)' ]",
-    // *Jupiter orbital inclination - Measurement [23]
-    "i♃",       "[ 1.303_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi♃/Ⓒi♃;-2)' ]",
-    // *Jupiter longitude of ascending node - Measurement [23]
-    "Ω♃",       "[ 100.464_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♃/ⒸΩ♃;-2)' "
-                "  100.5_° ]",
-    // *Jupiter argument of perihelion - Measurement [23]
-    "ω♃",       "[ 273.867_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♃/Ⓒω♃;-2)' "
-                "  273.9_° ]",
-    // *Jupiter time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀♃",      "[ 'JDN→(IFTE((JDN(DateTime)-2459964.991260)/UVAL(CONVERT(ⒸPorb♃;1_d))≥1;2459964.991260+IP((JDN(DateTime)-2459964.991260)/UVAL(CONVERT(ⒸPorb♃;1_d)))*UVAL(CONVERT(ⒸPorb♃;1_d));2459964.991260))' "
-                "  8.9_d 0 ]",
-
-    "Astronomy/Saturn",     nullptr,
-
-    // *Saturn gravitational parameter - Measurement [4]
-    "GM♄",      "[ 3.79405848418E16_m³/s² "
-                "  0.00000000091E16_m³/s² "
-                "  'ROUND(ⓈGM♄/ⒸGM♄;-2)' "
-                "  3.794E16_m³/s² ]",
-    // *Saturn mass - Calculation from GM and G
-    "M♄",       "[ 'ROUND(CONVERT(ⒸGM♄/ⒸG;1_kg);XPON(UVAL(ⒸGM♄/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♄/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♄*ⒸM♄);-2);1_kg)' "
-                "  'ⓇG' "
-                "  5.685E26_kg ]",
-    // *Saturn equatorial radius - Measurement [22]
-    "Req♄",     "[ 60268_km "
-                "  4_km "
-                "  'ROUND(ⓈReq♄/ⒸReq♄;-2)' "
-                "  6.027E4_km ]",
-    // *Saturn polar radius - Measurement [22]
-    "Rp♄",      "[ 54364_km "
-                "  10_km "
-                "  'ROUND(ⓈRp♄/ⒸRp♄;-2)' "
-                "  5.436E4_km ]",
-    // *Saturn oblateness - Calculation from measurement [22]
-    "f♄",       "[ 'ROUND(1-ⒸRp♄/ⒸReq♄;XPON(UVAL(Ⓡf♄*(1-ⒸRp♄/ⒸReq♄)))-XPON(1-ⒸRp♄/ⒸReq♄)-2)' "
-                "  'ROUND(Ⓡf♄*Ⓒf♄;-2)' "
-                "  'ⓇRp♄+ⓇReq♄' ]",
-    // *Saturn mean density - Calculation from measurement [4] [22]
-    "ρv♄",       "[ 'ROUND(CONVERT(ⒸGM♄/(ⒸG·4/3·Ⓒπ·ⒸReq♄²·ⒸRp♄);1_kg/m³);XPON(UVAL(Ⓡρv♄*ⒸGM♄/(ⒸG·4/3·Ⓒπ·ⒸReq♄²·ⒸRp♄)))-XPON(UVAL(ⒸGM♄/(ⒸG·4/3·Ⓒπ·ⒸReq♄²·ⒸRp♄)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♄*Ⓒρv♄);-2);1_kg/m³)' "
-                "  'ⓇGM♄ +ⓇG+2·ⓇReq♄+ⓇRp♄' ]",
-
-    // ------------------------------------------------------------------------
-    // *Saturn surface gravity - Calculation from measurement [4] [22]
-    "g♄",       "[ 'ROUND(CONVERT(ⒸGM♄/ⒸReq♄²;1_m/s²);XPON(UVAL(Ⓡg♄*ⒸGM♄/ⒸReq♄²))-XPON(UVAL(ⒸGM♄/ⒸReq♄²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♄*Ⓒg♄);-2);1_m/s²)' "
-                "  'ⓇGM♄+2·ⓇReq♄' ]",
-    // *Saturn escape velocity - Calculation from measurement [4] [22]
-    "Ve♄",      "[ 'ROUND(CONVERT(√(2·ⒸGM♄/(ⒸReq♄²·ⒸRp♄)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♄*√(2·ⒸGM♄/(ⒸReq♄²·ⒸRp♄)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♄/(ⒸReq♄²·ⒸRp♄)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♄*ⒸVe♄);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♄+(2/3·(2·ⓇReq♄+ⓇRp♄)))' ]",
-    // *Saturn sidereal rotation period - Measurement [22]
-    "Prot♄",    "[ 38361_s "
-                "  50_s "
-                "  'ROUND(ⓈProt♄/ⒸProt♄;-2)' "
-                "  3.836E4_s ]",
-    // *Saturn orbital period - Computed, anomalistic perigee interval [27]
-    "Porb♄",    "[ 928565359_s "
-                "  0_s "
-                "  0 ]",
-    // *Saturn rotation angular velocity - Calculation from Prot
-    "ωrot♄",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt♄;1_r/s);XPON(UVAL(Ⓡωrot♄*(2*Ⓒπ*1_r)/ⒸProt♄))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♄))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♄*(2*Ⓒπ*1_r)/ⒸProt♄;-2);1_r/s)' "
-                "  'ⓇProt♄' ]",
-    // *Saturn axial tilt - Measurement [22]
-    "ϵ♄",       "[ 26.73_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ♄/Ⓒϵ♄;-2)' ]",
-    // *Saturn semi-major axis - Measurement [23]
-    "a♄",       "[ 1433530000_km "
-                "  10000_km "
-                "  'ROUND(Ⓢa♄/Ⓒa♄;-2)' "
-                "  1.434E9_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Saturn orbital eccentricity - Measurement [23]
-    "e♄",       "[ 0.0565 "
-                "  0.0001 "
-                "  'ROUND(Ⓢe♄/Ⓒe♄;-2)' ]",
-    // *Saturn orbital inclination - Measurement [23]
-    "i♄",       "[ 2.485_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi♄/Ⓒi♄;-2)' ]",
-    // *Saturn longitude of ascending node - Measurement [23]
-    "Ω♄",       "[ 113.665_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♄/ⒸΩ♄;-2)' "
-                "  113.7_° ]",
-    // *Saturn argument of perihelion - Measurement [23]
-    "ω♄",       "[ 339.392_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♄/Ⓒω♄;-2)' "
-                "  339.4_° ]",
-    // *Saturn time of perihelion passage - Computed via IFTE from Tp and Porb [27]
-    "T₀♄",      "[ 'JDN→(IFTE((JDN(DateTime)-2452847.154242)/UVAL(CONVERT(ⒸPorb♄;1_d))≥1;2452847.154242+IP((JDN(DateTime)-2452847.154242)/UVAL(CONVERT(ⒸPorb♄;1_d)))*UVAL(CONVERT(ⒸPorb♄;1_d));2452847.154242))' "
-                "  17_d 0 ]",
-
-    "Astronomy/Uranus",     nullptr,
-
-    // *Uranus gravitational parameter - Measurement [4]
-    "GM⛢",      "[ 5.7945564E15_m³/s² "
-                "  0.0000040E15_m³/s² "
-                "  'ROUND(ⓈGM⛢/ⒸGM⛢;-2)' "
-                "  5.795E15_m³/s² ]",
-    // *Uranus mass - Calculation from GM and G
-    "M⛢",       "[ 'ROUND(CONVERT(ⒸGM⛢/ⒸG;1_kg);XPON(UVAL(ⒸGM⛢/ⒸG·ⓇG))-XPON(UVAL(ⒸGM⛢/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM⛢*ⒸM⛢);-2);1_kg)' "
-                "  'ⓇG' "
-                "  8.682E25_kg ]",
-    // *Uranus equatorial radius - Measurement [22]
-    "Req⛢",     "[ 25559_km "
-                "  4_km "
-                "  'ROUND(ⓈReq⛢/ⒸReq⛢;-2)' "
-                "  2.556E4_km ]",
-    // *Uranus polar radius - Measurement [22]
-    "Rp⛢",      "[ 24973_km "
-                "  20_km "
-                "  'ROUND(ⓈRp⛢/ⒸRp⛢;-2)' "
-                "  2.497E4_km ]",
-    // *Uranus oblateness - Calculation from measurement [22]
-    "f⛢",       "[ 'ROUND(1-ⒸRp⛢/ⒸReq⛢;XPON(UVAL(Ⓡf⛢*(1-ⒸRp⛢/ⒸReq⛢)))-XPON(1-ⒸRp⛢/ⒸReq⛢)-2)' "
-                "  'ROUND(Ⓡf⛢*Ⓒf⛢;-2)' "
-                "  'ⓇRp⛢+ⓇReq⛢' ]",
-    // *Uranus mean density - Calculation from measurement [4] [22]
-    "ρv⛢",       "[ 'ROUND(CONVERT(ⒸGM⛢/(ⒸG·4/3·Ⓒπ·ⒸReq⛢²·ⒸRp⛢);1_kg/m³);XPON(UVAL(Ⓡρv⛢*ⒸGM⛢/(ⒸG·4/3·Ⓒπ·ⒸReq⛢²·ⒸRp⛢)))-XPON(UVAL(ⒸGM⛢/(ⒸG·4/3·Ⓒπ·ⒸReq⛢²·ⒸRp⛢)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv⛢*Ⓒρv⛢);-2);1_kg/m³)' "
-                "  'ⓇGM⛢ +ⓇG+2·ⓇReq⛢+ⓇRp⛢' ]",
-
-    // ------------------------------------------------------------------------
-    // *Uranus surface gravity - Calculation from measurement [4] [22]
-    "g⛢",       "[ 'ROUND(CONVERT(ⒸGM⛢/ⒸReq⛢²;1_m/s²);XPON(UVAL(Ⓡg⛢*ⒸGM⛢/ⒸReq⛢²))-XPON(UVAL(ⒸGM⛢/ⒸReq⛢²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg⛢*Ⓒg⛢);-2);1_m/s²)' "
-                "  'ⓇGM⛢+2·ⓇReq⛢' ]",
-    // *Uranus escape velocity - Calculation from measurement [4] [22]
-    "Ve⛢",      "[ 'ROUND(CONVERT(√(2·ⒸGM⛢/(ⒸReq⛢²·ⒸRp⛢)↑(1/3));1_m/s);XPON(UVAL(ⓇVe⛢*√(2·ⒸGM⛢/(ⒸReq⛢²·ⒸRp⛢)↑(1/3))))-XPON(UVAL(√(2·ⒸGM⛢/(ⒸReq⛢²·ⒸRp⛢)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe⛢*ⒸVe⛢);-2);1_m/s)' "
-                "  '1/2·(ⓇGM⛢+(2/3·(2·ⓇReq⛢+ⓇRp⛢)))' ]",
-    // *Uranus sidereal rotation period - Measurement [22]
-    "Prot⛢",    "[ 62064_s "
-                "  10_s "
-                "  'ROUND(ⓈProt⛢/ⒸProt⛢;-2)' "
-                "  6.206E4_s ]",
-    // *Uranus orbital period - Computed, anomalistic perigee interval [27]
-    "Porb⛢",    "[ 2658520424_s "
-                "  0_s "
-                "  0 ]",
-    // *Uranus rotation angular velocity - Calculation from Prot  [retrograde]
-    "ωrot⛢",    "[ 'ROUND(CONVERT(-(2*Ⓒπ*1_r)/ⒸProt⛢;1_r/s);XPON(UVAL(Ⓡωrot⛢*(2*Ⓒπ*1_r)/ⒸProt⛢))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt⛢))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot⛢*(2*Ⓒπ*1_r)/ⒸProt⛢;-2);1_r/s)' "
-                "  'ⓇProt⛢' ]",
-    // *Uranus axial tilt - Measurement [22]
-    "ϵ⛢",       "[ 97.77_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ⛢/Ⓒϵ⛢;-2)' ]",
-    // *Uranus semi-major axis - Measurement [23]
-    "a⛢",       "[ 2872460000_km "
-                "  10000_km "
-                "  'ROUND(Ⓢa⛢/Ⓒa⛢;-2)' "
-                "  2.872E9_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Uranus orbital eccentricity - Measurement [23]
-    "e⛢",       "[ 0.04717 "
-                "  0.00001 "
-                "  'ROUND(Ⓢe⛢/Ⓒe⛢;-2)' ]",
-    // *Uranus orbital inclination - Measurement [23]
-    "i⛢",       "[ 0.773_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi⛢/Ⓒi⛢;-2)' ]",
-    // *Uranus longitude of ascending node - Measurement [23]
-    "Ω⛢",       "[ 74.006_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ⛢/ⒸΩ⛢;-2)' "
-                "  74.01_° ]",
-    // *Uranus argument of perihelion - Measurement [23]
-    "ω⛢",       "[ 96.998857_° "
-                "  0.000001_° "
-                "  'ROUND(Ⓢω⛢/Ⓒω⛢;-2)' "
-                "  97.00_° ]",
-    // *Uranus time of perihelion passage - Computed via IFTE from Tp and Porb [27]  (last perihelion 1966; next ~2050)
-    "T₀⛢",      "[ 'JDN→(IFTE((JDN(DateTime)-2439264.256742)/UVAL(CONVERT(ⒸPorb⛢;1_d))≥1;2439264.256742+IP((JDN(DateTime)-2439264.256742)/UVAL(CONVERT(ⒸPorb⛢;1_d)))*UVAL(CONVERT(ⒸPorb⛢;1_d));2439264.256742))' "
-                "  40_d 0 ]",
-
-    "Astronomy/Neptune",     nullptr,
-
-    // *Neptune gravitational parameter - Measurement [4]
-    "GM♆",      "[ 6.83652710058E15_m³/s² "
-                "  0.00000010058E15_m³/s² "
-                "  'ROUND(ⓈGM♆/ⒸGM♆;-2)' "
-                "  6.837E15_m³/s² ]",
-    // *Neptune mass - Calculation from GM and G
-    "M♆",       "[ 'ROUND(CONVERT(ⒸGM♆/ⒸG;1_kg);XPON(UVAL(ⒸGM♆/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♆/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♆*ⒸM♆);-2);1_kg)' "
-                "  'ⓇG' "
-                "  1.024E26_kg ]",
-    // *Neptune equatorial radius - Measurement [22]
-    "Req♆",     "[ 24764_km "
-                "  15_km "
-                "  'ROUND(ⓈReq♆/ⒸReq♆;-2)' "
-                "  2.476E4_km ]",
-    // *Neptune polar radius - Measurement [22]
-    "Rp♆",      "[ 24341_km "
-                "  30_km "
-                "  'ROUND(ⓈRp♆/ⒸRp♆;-2)' "
-                "  2.434E4_km ]",
-    // *Neptune oblateness - Calculation from measurement [22]
-    "f♆",       "[ 'ROUND(1-ⒸRp♆/ⒸReq♆;XPON(UVAL(Ⓡf♆*(1-ⒸRp♆/ⒸReq♆)))-XPON(1-ⒸRp♆/ⒸReq♆)-2)' "
-                "  'ROUND(Ⓡf♆*Ⓒf♆;-2)' "
-                "  'ⓇRp♆+ⓇReq♆' ]",
-    // *Neptune mean density - Calculation from measurement [4] [22]
-    "ρv♆",       "[ 'ROUND(CONVERT(ⒸGM♆/(ⒸG·4/3·Ⓒπ·ⒸReq♆²·ⒸRp♆);1_kg/m³);XPON(UVAL(Ⓡρv♆*ⒸGM♆/(ⒸG·4/3·Ⓒπ·ⒸReq♆²·ⒸRp♆)))-XPON(UVAL(ⒸGM♆/(ⒸG·4/3·Ⓒπ·ⒸReq♆²·ⒸRp♆)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♆*Ⓒρv♆);-2);1_kg/m³)' "
-                "  'ⓇGM♆ +ⓇG+2·ⓇReq♆+ⓇRp♆' ]",
-
-    // ------------------------------------------------------------------------
-    // *Neptune surface gravity - Calculation from measurement [4] [22]
-    "g♆",       "[ 'ROUND(CONVERT(ⒸGM♆/ⒸReq♆²;1_m/s²);XPON(UVAL(Ⓡg♆*ⒸGM♆/ⒸReq♆²))-XPON(UVAL(ⒸGM♆/ⒸReq♆²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♆*Ⓒg♆);-2);1_m/s²)' "
-                "  'ⓇGM♆+2·ⓇReq♆' ]",
-    // *Neptune escape velocity - Calculation from measurement [4] [22]
-    "Ve♆",      "[ 'ROUND(CONVERT(√(2·ⒸGM♆/(ⒸReq♆²·ⒸRp♆)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♆*√(2·ⒸGM♆/(ⒸReq♆²·ⒸRp♆)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♆/(ⒸReq♆²·ⒸRp♆)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♆*ⒸVe♆);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♆+(2/3·(2·ⓇReq♆+ⓇRp♆)))' ]",
-    // *Neptune sidereal rotation period - Measurement [22]
-    "Prot♆",    "[ 58000_s "
-                "  100_s "
-                "  'ROUND(ⓈProt♆/ⒸProt♆;-2)' ]",
-    // *Neptune orbital period - Sidereal [28]
-    "Porb♆",    "[ 5200416000_s "
-                "  0_s "
-                "  0 ]",
-    // *Neptune rotation angular velocity - Calculation from Prot
-    "ωrot♆",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt♆;1_r/s);XPON(UVAL(Ⓡωrot♆*(2*Ⓒπ*1_r)/ⒸProt♆))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♆))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♆*(2*Ⓒπ*1_r)/ⒸProt♆;-2);1_r/s)' "
-                "  'ⓇProt♆' ]",
-    // *Neptune axial tilt - Measurement [22]
-    "ϵ♆",       "[ 28.32_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢϵ♆/Ⓒϵ♆;-2)' ]",
-    // *Neptune semi-major axis - Measurement [23]
-    "a♆",       "[ 4495060000_km "
-                "  10000_km "
-                "  'ROUND(Ⓢa♆/Ⓒa♆;-2)' "
-                "  4.495E9_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Neptune orbital eccentricity - Measurement [23]
-    "e♆",       "[ 0.00859 "
-                "  0.00001 "
-                "  'ROUND(Ⓢe♆/Ⓒe♆;-2)' ]",
-    // *Neptune orbital inclination - Measurement [23]
-    "i♆",       "[ 1.770_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢi♆/Ⓒi♆;-2)' ]",
-    // *Neptune longitude of ascending node - Measurement [23]
-    "Ω♆",       "[ 131.784_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♆/ⒸΩ♆;-2)' "
-                "  131.8_° ]",
-    // *Neptune argument of perihelion - Measurement [23]
-    "ω♆",       "[ 273.187_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♆/Ⓒω♆;-2)' "
-                "  273.2_° ]",
-    // *Neptune time of perihelion passage - Computed via IFTE from Tp and Porb [4]  (EXCEPTION: Tp = next perihelion 2042; floor-IFTE returns it unchanged)
-    "T₀♆",      "[ 'JDN→(IFTE((JDN(DateTime)-2467131.5)/UVAL(CONVERT(ⒸPorb♆;1_d))≥1;2467131.5+IP((JDN(DateTime)-2467131.5)/UVAL(CONVERT(ⒸPorb♆;1_d)))*UVAL(CONVERT(ⒸPorb♆;1_d));2467131.5))' "
-                "  10_d 0 ]",
-
-    "Astronomy/Pluto",     nullptr,
-
-    // *Pluto gravitational parameter - Measurement [4]
-    "GM♇",      "[ 9.755E11_m³/s² "
-                "  0.005E11_m³/s² "
-                "  'ROUND(ⓈGM♇/ⒸGM♇;-2)' ]",
-    // *Pluto mass - Calculation from GM and G
-    "M♇",       "[ 'ROUND(CONVERT(ⒸGM♇/ⒸG;1_kg);XPON(UVAL(ⒸGM♇/ⒸG·ⓇG))-XPON(UVAL(ⒸGM♇/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM♇*ⒸM♇);-2);1_kg)' "
-                "  'ⓇG' "
-                "  1.462E22_kg ]",
-    // *Pluto equatorial radius - Measurement [26]
-    "Req♇",     "[ 1188.3_km "
-                "  1.6_km "
-                "  'ROUND(ⓈReq♇/ⒸReq♇;-2)' "
-                "  1188._km ]",
-    // *Pluto polar radius - Measurement [26]
-    "Rp♇",      "[ 1188.3_km "
-                "  1.6_km "
-                "  'ROUND(ⓈRp♇/ⒸRp♇;-2)' "
-                "  1188._km ]",
-    // *Pluto oblateness - Calculation from measurement [26]
-    "f♇",       "[ 'ROUND(1-ⒸRp♇/ⒸReq♇;XPON(UVAL(Ⓡf♇*(1-ⒸRp♇/ⒸReq♇)))-XPON(1-ⒸRp♇/ⒸReq♇)-2)' "
-                "  'ROUND(Ⓡf♇*Ⓒf♇;-2)' "
-                "  'ⓇRp♇+ⓇReq♇' ]",
-    // *Pluto mean density - Calculation from measurement [4] [26]
-    "ρv♇",       "[ 'ROUND(CONVERT(ⒸGM♇/(ⒸG·4/3·Ⓒπ·ⒸReq♇²·ⒸRp♇);1_kg/m³);XPON(UVAL(Ⓡρv♇*ⒸGM♇/(ⒸG·4/3·Ⓒπ·ⒸReq♇²·ⒸRp♇)))-XPON(UVAL(ⒸGM♇/(ⒸG·4/3·Ⓒπ·ⒸReq♇²·ⒸRp♇)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv♇*Ⓒρv♇);-2);1_kg/m³)' "
-                "  'ⓇGM♇ +ⓇG+2·ⓇReq♇+ⓇRp♇' ]",
-
-    // ------------------------------------------------------------------------
-    // *Pluto surface gravity - Calculation from measurement [4] [26]
-    "g♇",       "[ 'ROUND(CONVERT(ⒸGM♇/ⒸReq♇²;1_m/s²);XPON(UVAL(Ⓡg♇*ⒸGM♇/ⒸReq♇²))-XPON(UVAL(ⒸGM♇/ⒸReq♇²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg♇*Ⓒg♇);-2);1_m/s²)' "
-                "  'ⓇGM♇+2·ⓇReq♇' ]",
-    // *Pluto escape velocity - Calculation from measurement [4] [26]
-    "Ve♇",      "[ 'ROUND(CONVERT(√(2·ⒸGM♇/(ⒸReq♇²·ⒸRp♇)↑(1/3));1_m/s);XPON(UVAL(ⓇVe♇*√(2·ⒸGM♇/(ⒸReq♇²·ⒸRp♇)↑(1/3))))-XPON(UVAL(√(2·ⒸGM♇/(ⒸReq♇²·ⒸRp♇)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe♇*ⒸVe♇);-2);1_m/s)' "
-                "  '1/2·(ⓇGM♇+(2/3·(2·ⓇReq♇+ⓇRp♇)))' ]",
-    // *Pluto sidereal rotation period - Measurement [26]
-    "Prot♇",    "[ 551856.7_s "
-                "  0.1_s "
-                "  'ROUND(ⓈProt♇/ⒸProt♇;-2)' "
-                "  5.519E5_s ]",
-    // *Pluto orbital period - Sidereal [28]
-    "Porb♇",    "[ 7824384000_s "
-                "  0_s "
-                "  0 ]",
-    // *Pluto rotation angular velocity - Calculation from Prot  [retrograde]
-    "ωrot♇",    "[ 'ROUND(CONVERT(-(2*Ⓒπ*1_r)/ⒸProt♇;1_r/s);XPON(UVAL(Ⓡωrot♇*(2*Ⓒπ*1_r)/ⒸProt♇))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt♇))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot♇*(2*Ⓒπ*1_r)/ⒸProt♇;-2);1_r/s)' "
-                "  'ⓇProt♇' ]",
-    // *Pluto axial tilt - Measurement [26]
-    "ϵ♇",       "[ 119.591_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢϵ♇/Ⓒϵ♇;-2)' "
-                "  119.6_° ]",
-    // *Pluto semi-major axis - Measurement [23]
-    "a♇",       "[ 5906380000_km "
-                "  10000_km "
-                "  'ROUND(Ⓢa♇/Ⓒa♇;-2)' "
-                "  5.906E9_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Pluto orbital eccentricity - Measurement [23]
-    "e♇",       "[ 0.2488 "
-                "  0.0001 "
-                "  'ROUND(Ⓢe♇/Ⓒe♇;-2)' ]",
-    // *Pluto orbital inclination - Measurement [23]
-    "i♇",       "[ 17.16_° "
-                "  0.01_° "
-                "  'ROUND(Ⓢi♇/Ⓒi♇;-2)' ]",
-    // *Pluto longitude of ascending node - Measurement [23]
-    "Ω♇",       "[ 110.299_° "
-                "  0.001_° "
-                "  'ROUND(ⓈΩ♇/ⒸΩ♇;-2)' "
-                "  110.3_° ]",
-    // *Pluto argument of perihelion - Measurement [23]
-    "ω♇",       "[ 113.834_° "
-                "  0.001_° "
-                "  'ROUND(Ⓢω♇/Ⓒω♇;-2)' "
-                "  113.8_° ]",
-    // *Pluto time of perihelion passage - Computed via IFTE from Tp and Porb [4]  (last perihelion 1989)
-    "T₀♇",      "[ 'JDN→(IFTE((JDN(DateTime)-2447774.5)/UVAL(CONVERT(ⒸPorb♇;1_d))≥1;2447774.5+IP((JDN(DateTime)-2447774.5)/UVAL(CONVERT(ⒸPorb♇;1_d)))*UVAL(CONVERT(ⒸPorb♇;1_d));2447774.5))' "
-                "  5_d 0 ]",
-
-    "Astronomy/Sun",     nullptr,
-
-    // *Solar mass - Calculation from nominal value [2] [3] [5]
-    "M☉",       "[ 'ROUND(CONVERT(ⒸGM☉/ⒸG;1_kg);XPON(UVAL(ⒸGM☉/ⒸG·ⓇG))-XPON(UVAL(ⒸGM☉/ⒸG))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇM☉*ⒸM☉);-2);1_kg)' "
-                "  'ⓇG' "
-                "  1.989E30_kg ]",
-    // *Solar gravitational parameter - Exact nominal value [3]
-    "GM☉",      "[ 1.3271244E20_m³/s² "
-                "  0_m³/s² "
-                "  0 ]",
-    // *Solar luminosity - Exact nominal value [3]
-    "L☉",       "[ 3.828E26_W "
-                "  0_W "
-                "  0 ]",
-    // *Solar equatorial radius - Exact nominal value [3]
-    "Req☉",     "[ 695700_km "
-                "  0_km "
-                "  0 ]",
-    // *Solar polar radius - Measurement [18] [19]
-    "Rp☉",      "[ 695508_km "
-                "  140_km "
-                "  'ROUND(ⓈRp☉/ⒸRp☉;-2)' "
-                "  6.955E5_km ]",
-
-    // ------------------------------------------------------------------------
-    // *Solar oblateness - Calculation from measurement [18] [19]
-    "f☉",       "[ 'ROUND(1-ⒸRp☉/ⒸReq☉;XPON(UVAL(Ⓡf☉*(1-ⒸRp☉/ⒸReq☉)))-XPON(1-ⒸRp☉/ⒸReq☉)-2)' "
-                "  'ROUND(Ⓡf☉*Ⓒf☉;-2)' "
-                "  'ⓇRp☉+ⓇReq☉' ]",
-    // *Solar mean density - Calculation from nominal value [3]
-    "ρv☉",       "[ 'ROUND(CONVERT(ⒸGM☉/(ⒸG·4/3·Ⓒπ·ⒸReq☉²·ⒸRp☉);1_kg/m³);XPON(UVAL(Ⓡρv☉*ⒸGM☉/(ⒸG·4/3·Ⓒπ·ⒸReq☉²·ⒸRp☉)))-XPON(UVAL(ⒸGM☉/(ⒸG·4/3·Ⓒπ·ⒸReq☉²·ⒸRp☉)))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡρv☉*Ⓒρv☉);-2);1_kg/m³)' "
-                "  'ⓇGM☉ +ⓇG+2·ⓇReq☉+ⓇRp☉' ]",
-    // *Solar surface gravity - Calculation from nominal value [3]
-    "g☉",       "[ 'ROUND(CONVERT(ⒸGM☉/ⒸReq☉²;1_m/s²);XPON(UVAL(Ⓡg☉*ⒸGM☉/ⒸReq☉²))-XPON(UVAL(ⒸGM☉/ⒸReq☉²))-2)' "
-                "  'CONVERT(ROUND(UBASE(Ⓡg☉*Ⓒg☉);-2);1_m/s²)' "
-                "  'ⓇGM☉+2·ⓇReq☉' ]",
-    // *Solar escape velocity - Calculation from nominal value [3]
-    "Ve☉",      "[ 'ROUND(CONVERT(√(2·ⒸGM☉/(ⒸReq☉²·ⒸRp☉)↑(1/3));1_m/s);XPON(UVAL(ⓇVe☉*√(2·ⒸGM☉/(ⒸReq☉²·ⒸRp☉)↑(1/3))))-XPON(UVAL(√(2·ⒸGM☉/(ⒸReq☉²·ⒸRp☉)↑(1/3))))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇVe☉*ⒸVe☉);-2);1_m/s)' "
-                "  '1/2·(ⓇGM☉+(2/3·(2·ⓇReq☉+ⓇRp☉)))' ]",
-    // *Solar sidereal rotation period - Measurement [20] [21]
-    "Prot☉",    "[ 2192832_s "
-                "  864_s "
-                "  'ROUND(ⓈProt☉/ⒸProt☉;-2)' "
-                "  2.193E6_s ]",
-    // *Sun rotation angular velocity - Calculation from Prot
-    "ωrot☉",    "[ 'ROUND(CONVERT((2*Ⓒπ*1_r)/ⒸProt☉;1_r/s);XPON(UVAL(Ⓡωrot☉*(2*Ⓒπ*1_r)/ⒸProt☉))-XPON(UVAL((2*Ⓒπ*1_r)/ⒸProt☉))-2)' "
-                "  'CONVERT(ROUND(Ⓡωrot☉*(2*Ⓒπ*1_r)/ⒸProt☉;-2);1_r/s)' "
-                "  'ⓇProt☉' ]",
-
-    "Astronomy/Cosmology",     nullptr,
-
-    // *Cosmological constant - Measurement [1] [2]
-    "Λ",       "[ 1.088E-52_1/m² "
-                "  0.030E-52_1/m² "
-                "  'ROUND(ⓈΛ/ⒸΛ;-2)' ]",
-    // *Hubble constant - Measurement [1]
-    "H₀",       "[ 67.4_km/(s·Mpc) "
-                "  0.5_km/(s·Mpc) "
-                "  'ROUND(ⓈH₀/ⒸH₀;-2)' ]",
-    // *Baryon density parameter - Measurement [1]
-    "ωb",       "[ 0.02237 "
-                "  0.00015 "
-                "  'ROUND(Ⓢωb/Ⓒωb;-2)' ]",
-    // *Cold dark matter density parameter - Measurement [1]
-    "ωc",       "[ 0.1200 "
-                "  0.0012 "
-                "  'ROUND(Ⓢωc/Ⓒωc;-2)' ]",
-    // *CMB acoustic scale - Measurement [1]
-    "100θ*",    "[ 1.04109 "
-                "  0.00030 "
-                "  'ROUND(0.00030/1.04109;-2)' "
-                "  1.041 ]",
-
-    // ------------------------------------------------------------------------
-    // *Reionization optical depth - Measurement [1]
-    "τr",       "[ 0.0544 "
-                "  0.0073 "
-                "  'ROUND(Ⓢτr/Ⓒτr;-2)' ]",
-    // *Scalar spectral index - Measurement [1]
-    "ns",       "[ 0.9665 "
-                "  0.0038 "
-                "  'ROUND(Ⓢns/Ⓒns;-2)' ]",
-    // *Power spectrum amplitude - Measurement [1]
-    "(ln(10¹⁰As))", "[ 3.044 "
-                "  0.014 "
-                "  'ROUND(0.014/3.044;-2)' ]",
-    // *Milky Way total mass - Measurement [8] [9] [10]
-    "MG",       "[ 1.5E12_M☉ "
-                "  0.5E12_M☉ "
-                "  'ROUND(ⓈMG/ⒸMG;-2)' ]",
-    // *Milky Way dark matter fraction - Measurement [9] [32]
-    "fDMG",     "[ 0.95 "
-                "  0.02 "
-                "  'ROUND(ⓈfDMG/ⒸfDMG;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Milky Way disk radius - Measurement [8] [9]
-    "RG",       "[ 50000_ly "
-                "  5000_ly "
-                "  'ROUND(ⓈRG/ⒸRG;-2)' ]",
-    // *Distance to Sgr A* - Measurement [6] [7]
-    "D●SgrA*",  "[ 26673_ly "
-                "  42_ly "
-                "  'ROUND(42/26673;-2)' "
-                "  2.667E4_ly ]",
-    // *Sgr A* Schwarzschild radius - Measurement [7]
-    "R●SgrA*",  "[ 12.0E6_km "
-                "  0.4E6_km "
-                "  'ROUND(0.4E6/12.0E6;-2)' ]",
-    // *Sgr A* black hole mass - Measurement [7]
-    "M●SgrA*",  "[ 4.297E6_M☉ "
-                "  0.012E6_M☉ "
-                "  'ROUND(0.012E6/4.297E6;-2)' ]",
-    // *Andromeda galaxy total mass - Measurement [35] [36]
-    "MNGC224",  "[ 1.4E12_M☉ "
-                "  0.4E12_M☉ "
-                "  'ROUND(ⓈMNGC224/ⒸMNGC224;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Andromeda dark matter fraction - Measurement [31] [35]
-    "fDMNGC224", "[ 0.92 "
-                "  0.03 "
-                "  'ROUND(ⓈfDMNGC224/ⒸfDMNGC224;-2)' ]",
-    // *Andromeda galaxy disk radius - Measurement [34]
-    "RNGC224",  "[ 110000_ly "
-                "  10000_ly "
-                "  'ROUND(ⓈRNGC224/ⒸRNGC224;-2)' "
-                "  1.100E5_ly ]",
-    // *Distance to Andromeda galaxy - Measurement [29]
-    "DNGC224",  "[ 2482000_ly "
-                "  36000_ly "
-                "  'ROUND(ⓈDNGC224/ⒸDNGC224;-2)' "
-                "  2.482E6_ly ]",
-    // *Vega gravitational parameter - Measurement [13] [14]
-    "GM★Vega",  "[ 1.89E19_m³/s² "
-                "  0.05E19_m³/s² "
-                "  'ROUND(ⓈGM★Vega/ⒸGM★Vega;-2)' ]",
-    // *Vega luminosity - Measurement [13] [14]
-    "L★Vega",   "[ 1.51E27_W "
-                "  0.05E27_W "
-                "  'ROUND(ⓈL★Vega/ⒸL★Vega;-2)' ]",
-
-    "Materials",     nullptr,
-
-    // ========================================================================
-    //   A. GASES (at StdT = 273.15 K = 0°C, StdP = 101.325 kPa)
-    //
-    //   Parameters: ρv, n*, cp, cv, γ, R, ε, μ, ρ, Ed
-    //     *: where relevant
-    //   γ = cp/cv and R = cp − cv apply to gases only.
-    //   γ is given as a calculation 'ROUND(ⒸcpX/ⒸcvX;4)' for diatomic gases.
-    //   R is given as a calculation 'CONVERT(ⒸcpX-ⒸcvX;1_J/(kg*K))' for all gases.
-    // ========================================================================
-
-    "Materials/Dry Air",     nullptr,
-
-    // *Dry air volumetric density - Measurement [M1] [M2]
-    "ρvAir",     "[ 1.2929_kg/m³ "
-                "  0.0001_kg/m³ "
-                "  'ROUND(ⓈρvAir/ⒸρvAir;-2)' ]",
-    // *Dry air refractive index - Measurement [M2]
-    "nAir",     "[ 1.000293 "
-                "  0.000001 "
-                "  'ROUND(ⓈnAir/ⒸnAir;-2)' ]",
-    // *Dry air specific heat cp - Measurement [M1] [M2]
-    "cpAir",    "[ 1006._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcpAir/ⒸcpAir;-2)' ]",
-    // *Dry air specific heat cv - Calculation from measurement [M1] [M2]
-    "cvAir",    "[ 717._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcvAir/ⒸcvAir;-2)' ]",
-    // *Dry air adiabatic index - Calculation: γ=cp/cv [M1] [M2]
-    "γAir",     "[ 'ROUND(ⒸcpAir/ⒸcvAir;XPON(UVAL(ⓇγAir*ⒸcpAir/ⒸcvAir))-XPON(UVAL(ⒸcpAir/ⒸcvAir))-2)' "
-                "  'ROUND(ⓇγAir*ⒸγAir;-2)' "
-                "  'ROUND(ⓈcpAir/ⒸcpAir+ⓈcvAir/ⒸcvAir;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Dry air specific gas constant - Calculation: R=cp-cv [M1]
-    "RAir",     "[ 'ROUND(CONVERT(ⒸcpAir-ⒸcvAir;1_J/(kg*K));XPON(UVAL(ⓇRAir*(ⒸcpAir-ⒸcvAir)))-XPON(UVAL(ⒸcpAir-ⒸcvAir))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇRAir*ⒸRAir);-2);1_J/(kg*K))' "
-                "  'ROUND((ⓈcpAir+ⓈcvAir)/ABS(ⒸcpAir-ⒸcvAir);-2)' ]",
-    // *Dry air electric permittivity - Measurement [M1] [M2]
-    "εAir",     "[ 8.8542E-12_F/m "
-                "  0.0005E-12_F/m "
-                "  'ROUND(ⓈεAir/ⒸεAir;-2)' "
-                "  8.854E-12_F/m ]",
-    // *Dry air magnetic permeability - Measurement [M1] [M2]
-    "μAir",     "[ 1.2566E-6_H/m "
-                "  0.0001E-6_H/m "
-                "  'ROUND(ⓈμAir/ⒸμAir;-2)' "
-                "  1.257E-6_H/m ]",
-    // *Dry air resistivity - Measurement [M1] [M2]
-    "ρAir",     "[ 1.5E15_Ω·m "
-                "  0.5E15_Ω·m "
-                "  'ROUND(ⓈρAir/ⒸρAir;-2)' ]",
-    // *Dry air dielectric rigidity - Measurement [M1] [M2]
-    "EdAir",    "[ 3.0E6_V/m "
-                "  0.2E6_V/m "
-                "  'ROUND(ⓈEdAir/ⒸEdAir;-2)' ]",
-
-    "Materials/N2",     nullptr,
-
-    // *Dinitrogen N2 volumetric density - Measurement [M2] [M3]
-    "ρvN2",      "[ 1.2506_kg/m³ "
-                "  0.0001_kg/m³ "
-                "  'ROUND(ⓈρvN2/ⒸρvN2;-2)' ]",
-    // *Dinitrogen N2 specific heat cp - Measurement [M2] [M3]
-    "cpN2",     "[ 1039._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcpN2/ⒸcpN2;-2)' ]",
-    // *Dinitrogen N2 specific heat cv - Measurement [M2] [M3]
-    "cvN2",     "[ 742._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcvN2/ⒸcvN2;-2)' ]",
-    // *Dinitrogen N2 adiabatic index - Calculation: γ=cp/cv [M2] [M3]
-    "γN2",      "[ 'ROUND(ⒸcpN2/ⒸcvN2;XPON(UVAL(ⓇγN2*ⒸcpN2/ⒸcvN2))-XPON(UVAL(ⒸcpN2/ⒸcvN2))-2)' "
-                "  'ROUND(ⓇγN2*ⒸγN2;-2)' "
-                "  'ROUND(ⓈcpN2/ⒸcpN2+ⓈcvN2/ⒸcvN2;-2)' ]",
-    // *Dinitrogen N2 specific gas constant - Calculation: R=cp-cv [M2]
-    "RN2",      "[ 'ROUND(CONVERT(ⒸcpN2-ⒸcvN2;1_J/(kg*K));XPON(UVAL(ⓇRN2*(ⒸcpN2-ⒸcvN2)))-XPON(UVAL(ⒸcpN2-ⒸcvN2))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇRN2*ⒸRN2);-2);1_J/(kg*K))' "
-                "  'ROUND((ⓈcpN2+ⓈcvN2)/ABS(ⒸcpN2-ⒸcvN2);-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Dinitrogen N2 electric permittivity - Measurement [M2]
-    "εN2",      "[ 8.859E-12_F/m "        // εr ≈ 1.000580 at STP
-                "  0.001E-12_F/m "
-                "  'ROUND(ⓈεN2/ⒸεN2;-2)' ]",
-    // *Dinitrogen N2 magnetic permeability - Measurement [M2]
-    "μN2",      "[ 1.2566E-6_H/m "        // μr ≈ 1.0000000 (diamagnetic)
-                "  0.0001E-6_H/m "
-                "  'ROUND(ⓈμN2/ⒸμN2;-2)' "
-                "  1.257E-6_H/m ]",
-    // *Dinitrogen N2 resistivity - Measurement [M2]
-    "ρN2",      "[ 1.0E15_Ω·m "           // dry N2 at STP; excellent insulator
-                "  0.5E15_Ω·m "
-                "  'ROUND(ⓈρN2/ⒸρN2;-2)' ]",
-    // *Dinitrogen N2 dielectric rigidity - Measurement [M2]
-    "EdN2",     "[ 3.5E6_V/m "            // slightly higher than dry air
-                "  0.3E6_V/m "
-                "  'ROUND(ⓈEdN2/ⒸEdN2;-2)' ]",
-
-    "Materials/O2",     nullptr,
-
-    // *Dioxygen O2 volumetric density - Measurement [M2] [M3]
-    "ρvO2",      "[ 1.4290_kg/m³ "
-                "  0.0001_kg/m³ "
-                "  'ROUND(ⓈρvO2/ⒸρvO2;-2)' ]",
-    // *Dioxygen O2 specific heat cp - Measurement [M2] [M3]
-    "cpO2",     "[ 919._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcpO2/ⒸcpO2;-2)' ]",
-    // *Dioxygen O2 specific heat cv - Measurement [M2] [M3]
-    "cvO2",     "[ 659._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcvO2/ⒸcvO2;-2)' ]",
-    // *Dioxygen O2 adiabatic index - Calculation: γ=cp/cv [M2] [M3]
-    "γO2",      "[ 'ROUND(ⒸcpO2/ⒸcvO2;XPON(UVAL(ⓇγO2*ⒸcpO2/ⒸcvO2))-XPON(UVAL(ⒸcpO2/ⒸcvO2))-2)' "
-                "  'ROUND(ⓇγO2*ⒸγO2;-2)' "
-                "  'ROUND(ⓈcpO2/ⒸcpO2+ⓈcvO2/ⒸcvO2;-2)' ]",
-    // *Dioxygen O2 specific gas constant - Calculation: R=cp-cv [M2]
-    "RO2",      "[ 'ROUND(CONVERT(ⒸcpO2-ⒸcvO2;1_J/(kg*K));XPON(UVAL(ⓇRO2*(ⒸcpO2-ⒸcvO2)))-XPON(UVAL(ⒸcpO2-ⒸcvO2))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇRO2*ⒸRO2);-2);1_J/(kg*K))' "
-                "  'ROUND((ⓈcpO2+ⓈcvO2)/ABS(ⒸcpO2-ⒸcvO2);-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Dioxygen O2 electric permittivity - Measurement [M2]
-    "εO2",      "[ 8.859E-12_F/m "        // εr ≈ 1.000530 at STP
-                "  0.001E-12_F/m "
-                "  'ROUND(ⓈεO2/ⒸεO2;-2)' ]",
-    // *Dioxygen O2 magnetic permeability - Measurement [M2]
-    "μO2",      "[ 1.2566E-6_H/m "        // μr ≈ 1.0000019 (paramagnetic)
-                "  0.0001E-6_H/m "
-                "  'ROUND(ⓈμO2/ⒸμO2;-2)' "
-                "  1.257E-6_H/m ]",
-    // *Dioxygen O2 resistivity - Measurement [M2]
-    "ρO2",      "[ 1.0E15_Ω·m "           // dry O2 at STP
-                "  0.5E15_Ω·m "
-                "  'ROUND(ⓈρO2/ⒸρO2;-2)' ]",
-    // *Dioxygen O2 dielectric rigidity - Measurement [M2]
-    "EdO2",     "[ 2.9E6_V/m "            // slightly lower than N2
-                "  0.3E6_V/m "
-                "  'ROUND(ⓈEdO2/ⒸEdO2;-2)' ]",
-
-    "Materials/Argon",     nullptr,
-
-    // *Argon volumetric density - Measurement [M2]
-    "ρvAr",      "[ 1.7839_kg/m³ "
-                "  0.0001_kg/m³ "
-                "  'ROUND(ⓈρvAr/ⒸρvAr;-2)' ]",
-    // *Argon specific heat cp - Exact calculation [M2]
-    "cpAr",     "[ 520.3_J/(kg*K) "
-                "  0.1_J/(kg*K) "
-                "  'ROUND(ⓈcpAr/ⒸcpAr;-2)' ]",
-    // *Argon specific heat cv - Exact calculation [M2]
-    "cvAr",     "[ 312.2_J/(kg*K) "
-                "  0.1_J/(kg*K) "
-                "  'ROUND(ⓈcvAr/ⒸcvAr;-2)' ]",
-    // *Argon adiabatic index - Exact definition: 5/3 for monatomic ideal gas [M2]
-    "γAr",      "[ '5/3' "
-                "  0 "
-                "  0 ]",
-    // *Argon specific gas constant - Exact calculation: R=cp-cv [M2]
-    "RAr",      "[ 'CONVERT(ⒸcpAr-ⒸcvAr;1_J/(kg*K))' "
-                "  'CONVERT(ROUND(UBASE(ⓇRAr*ⒸRAr);-2);1_J/(kg*K))' "
-                "  'ROUND((ⓈcpAr+ⓈcvAr)/ABS(ⒸcpAr-ⒸcvAr);-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Argon electric permittivity - Measurement [M2]
-    "εAr",      "[ 8.855E-12_F/m "        // εr ≈ 1.000516 at STP
-                "  0.001E-12_F/m "
-                "  'ROUND(ⓈεAr/ⒸεAr;-2)' ]",
-    // *Argon magnetic permeability - Measurement [M2]
-    "μAr",      "[ 1.2566E-6_H/m "        // μr ≈ 1.0000000 (diamagnetic)
-                "  0.0001E-6_H/m "
-                "  'ROUND(ⓈμAr/ⒸμAr;-2)' "
-                "  1.257E-6_H/m ]",
-    // *Argon resistivity - Measurement [M2]
-    "ρAr",      "[ 1.0E15_Ω·m "           // noble gas; excellent insulator
-                "  0.5E15_Ω·m "
-                "  'ROUND(ⓈρAr/ⒸρAr;-2)' ]",
-    // *Argon dielectric rigidity - Measurement [M2]
-    "EdAr",     "[ 2.0E6_V/m "            // lower than air (no polar molecules)
-                "  0.2E6_V/m "
-                "  'ROUND(ⓈEdAr/ⒸEdAr;-2)' ]",
-
-    "Materials/CO2",     nullptr,
-
-    // *Carbon dioxide CO2 volumetric density - Measurement [M2] [M3]
-    "ρvCO2",     "[ 1.9768_kg/m³ "
-                "  0.0001_kg/m³ "
-                "  'ROUND(ⓈρvCO2/ⒸρvCO2;-2)' ]",
-    // *Carbon dioxide CO2 specific heat cp - Measurement [M2] [M3]
-    "cpCO2",    "[ 819._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcpCO2/ⒸcpCO2;-2)' ]",
-    // *Carbon dioxide CO2 specific heat cv - Measurement [M2] [M3]
-    "cvCO2",    "[ 630._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcvCO2/ⒸcvCO2;-2)' ]",
-    // *Carbon dioxide CO2 adiabatic index - Calculation: γ=cp/cv [M2] [M3]
-    "γCO2",     "[ 'ROUND(ⒸcpCO2/ⒸcvCO2;XPON(UVAL(ⓇγCO2*ⒸcpCO2/ⒸcvCO2))-XPON(UVAL(ⒸcpCO2/ⒸcvCO2))-2)' "
-                "  'ROUND(ⓇγCO2*ⒸγCO2;-2)' "
-                "  'ROUND(ⓈcpCO2/ⒸcpCO2+ⓈcvCO2/ⒸcvCO2;-2)' ]",
-    // *Carbon dioxide CO2 specific gas constant - Calculation: R=cp-cv [M2]
-    "RCO2",     "[ 'ROUND(CONVERT(ⒸcpCO2-ⒸcvCO2;1_J/(kg*K));XPON(UVAL(ⓇRCO2*(ⒸcpCO2-ⒸcvCO2)))-XPON(UVAL(ⒸcpCO2-ⒸcvCO2))-2)' "
-                "  'CONVERT(ROUND(UBASE(ⓇRCO2*ⒸRCO2);-2);1_J/(kg*K))' "
-                "  'ROUND((ⓈcpCO2+ⓈcvCO2)/ABS(ⒸcpCO2-ⒸcvCO2);-2)' ]",
-
-    // ------------------------------------------------------------------------
-    // *Carbon dioxide CO2 electric permittivity - Measurement [M2] [M3]
-    "εCO2",     "[ 8.920E-12_F/m "        // εr ≈ 1.000921 at STP
-                "  0.001E-12_F/m "
-                "  'ROUND(ⓈεCO2/ⒸεCO2;-2)' ]",
-    // *Carbon dioxide CO2 magnetic permeability - Measurement [M2]
-    "μCO2",     "[ 1.2566E-6_H/m "        // μr ≈ 1.0000000 (diamagnetic)
-                "  0.0001E-6_H/m "
-                "  'ROUND(ⓈμCO2/ⒸμCO2;-2)' "
-                "  1.257E-6_H/m ]",
-    // *Carbon dioxide CO2 resistivity - Measurement [M2]
-    "ρCO2",     "[ 1.0E13_Ω·m "           // lower than N2/Ar; polar molecule
-                "  0.5E13_Ω·m "
-                "  'ROUND(ⓈρCO2/ⒸρCO2;-2)' ]",
-    // *Carbon dioxide CO2 dielectric rigidity - Measurement [M2]
-    "EdCO2",    "[ 2.9E6_V/m "            // similar to air
-                "  0.3E6_V/m "
-                "  'ROUND(ⓈEdCO2/ⒸEdCO2;-2)' ]",
-
-    // ========================================================================
-    //   B. LIQUIDS (at T = 293.15 K = 20°C, P = 101.325 kPa)
-    //
-    //   For liquids: cv ≈ cp (difference < 1%), γ ≈ 1, R_id ≈ 0.
-    //   These parameters are therefore not listed for liquids.
-    // ========================================================================
-
-    "Materials/H2O",     nullptr,
-
-    // *Liquid water volumetric density - Measurement [M4] [M2]
-    "ρvH2O",     "[ 998.2_kg/m³ "
-                "  0.1_kg/m³ "
-                "  'ROUND(ⓈρvH2O/ⒸρvH2O;-2)' ]",
-    // *Liquid water refractive index - Measurement [M4]
-    "nH2O",     "[ 1.3330 "
-                "  0.0005 "
-                "  'ROUND(ⓈnH2O/ⒸnH2O;-2)' "
-                "  1.333 ]",
-    // *Liquid water specific heat cp - Measurement [M4] [M2]
-    "cpH2O",    "[ 4182._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcpH2O/ⒸcpH2O;-2)' ]",
-    // *Liquid water resistivity - Measurement [M4] [M2]
-    "ρH2O",     "[ 1.8E5_Ω·m "            // ultra-pure water at 25°C; 18 MΩ·cm
-                "  0.2E5_Ω·m "
-                "  'ROUND(ⓈρH2O/ⒸρH2O;-2)' ]",
-
-    // ========================================================================
-    //   C. SOLIDS (at T = 293.15 K = 20°C, P = 101.325 kPa)
-    //
-    //   Sub-sections:
-    //     C1. Materials for optical fibers and waveguides
-    //     C2. Reference optical glasses
-    //     C3. Optical crystals (UV and IR)
-    //     C4. Reference metals (thermal and mechanical engineering)
-    // ========================================================================
-
-    // ------------------------------------------------------------------------
-    //   C1. Materials for optical fibers and waveguides
-    // ------------------------------------------------------------------------
-
-    "Materials/Silicon",     nullptr,
-
-    // *Crystalline silicon volumetric density - Measurement [M10] [M11]
-    "ρvSi",      "[ 2330._kg/m³ "
-                "  1._kg/m³ "
-                "  'ROUND(ⓈρvSi/ⒸρvSi;-2)' ]",
-    // *Crystalline silicon refractive index - Measurement [M11]
-    "nSi",      "[ 3.4179 "
-                "  0.0002 "
-                "  'ROUND(ⓈnSi/ⒸnSi;-2)' ]",
-    // *Crystalline silicon specific heat - Measurement [M10]
-    "cpSi",     "[ 711._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcpSi/ⒸcpSi;-2)' ]",
-    // *Dielectric constant of silicon - Definition convention [HP50g manual]
-    "εsi",      "[ 11.9 "
-                "  0 "
-                "  0 ]",
-    // *Crystalline silicon resistivity - Measurement [M10] [M11]
-    "ρSi",      "[ 2.3E3_Ω·m "            // intrinsic Si at 300 K; range 10²–10⁴ Ω·m
-                "  0.5E3_Ω·m "
-                "  'ROUND(ⓈρSi/ⒸρSi;-2)' ]",
-
-    "Materials/SiO2",     nullptr,
-
-    // *Fused silica volumetric density - Measurement [M7]
-    "ρvSiO2",    "[ 2201._kg/m³ "
-                "  2._kg/m³ "
-                "  'ROUND(ⓈρvSiO2/ⒸρvSiO2;-2)' ]",
-    // *Fused silica refractive index - Measurement [M5]
-    "nSiO2",    "[ 1.45701 "
-                "  0.00005 "
-                "  'ROUND(ⓈnSiO2/ⒸnSiO2;-2)' ]",
-    // *Fused silica specific heat - Measurement [M7]
-    "cpSiO2",   "[ 703._J/(kg*K) "
-                "  5._J/(kg*K) "
-                "  'ROUND(ⓈcpSiO2/ⒸcpSiO2;-2)' ]",
-    // *Dielectric constant of SiO2 - Definition convention [HP50g manual]
-    "εox",      "[ 3.9 "
-                "  0 "
-                "  0 ]",
-    // *Fused silica resistivity - Measurement [M7]
-    "ρSiO2",    "[ 1.0E18_Ω·m "           // fused silica; excellent insulator
-                "  0.5E18_Ω·m "
-                "  'ROUND(ⓈρSiO2/ⒸρSiO2;-2)' ]",
-    // *Fused silica dielectric rigidity - Measurement [M7]
-    "EdSiO2",   "[ 5.0E8_V/m "            // fused silica bulk breakdown
-                "  0.5E8_V/m "
-                "  'ROUND(ⓈEdSiO2/ⒸEdSiO2;-2)' ]",
-
-    "Materials/GeO2",     nullptr,
-
-    // *Germanate glass volumetric density - Measurement [M8] [M9]
-    "ρvGeO2",    "[ 3650._kg/m³ "
-                "  10._kg/m³ "
-                "  'ROUND(ⓈρvGeO2/ⒸρvGeO2;-2)' ]",
-    // *Germanate glass refractive index - Measurement [M8]
-    "nGeO2",    "[ 1.607 "
-                "  0.002 "
-                "  'ROUND(ⓈnGeO2/ⒸnGeO2;-2)' ]",
-    // *Germanate glass specific heat - Measurement [M9]
-    "cpGeO2",   "[ 440._J/(kg*K) "
-                "  10._J/(kg*K) "
-                "  'ROUND(ⓈcpGeO2/ⒸcpGeO2;-2)' ]",
-    // *Germanate glass resistivity - Measurement [M9]
-    "ρGeO2",    "[ 1.0E12_Ω·m "           // pure GeO2 glass; lower than SiO2
-                "  0.5E12_Ω·m "
-                "  'ROUND(ⓈρGeO2/ⒸρGeO2;-2)' ]",
-    // *Germanate glass dielectric rigidity - Measurement [M9]
-    "EdGeO2",   "[ 4.0E8_V/m "            // estimated from glass family
-                "  0.5E8_V/m "
-                "  'ROUND(ⓈEdGeO2/ⒸEdGeO2;-2)' ]",
-
-    "Materials/Si3N4",     nullptr,
-
-    // *Silicon nitride volumetric density - Measurement [M18] [M19]
-    "ρvSi3N4",   "[ 3170._kg/m³ "
-                "  10._kg/m³ "
-                "  'ROUND(ⓈρvSi3N4/ⒸρvSi3N4;-2)' ]",
-    // *LPCVD Si3N4 refractive index - Measurement [M18]
-    "nSi3N4",   "[ 2.016 "
-                "  0.005 "
-                "  'ROUND(ⓈnSi3N4/ⒸnSi3N4;-2)' ]",
-    // *Silicon nitride specific heat - Measurement [M19]
-    "cpSi3N4",  "[ 691._J/(kg*K) "
-                "  10._J/(kg*K) "
-                "  'ROUND(ⓈcpSi3N4/ⒸcpSi3N4;-2)' ]",
-    // *Silicon nitride resistivity - Measurement [M19]
-    "ρSi3N4",   "[ 1.0E14_Ω·m "           // LPCVD Si3N4; good insulator
-                "  0.5E14_Ω·m "
-                "  'ROUND(ⓈρSi3N4/ⒸρSi3N4;-2)' ]",
-    // *Silicon nitride dielectric rigidity - Measurement [M19]
-    "EdSi3N4",  "[ 1.0E9_V/m "            // thin-film breakdown field
-                "  0.2E9_V/m "
-                "  'ROUND(ⓈEdSi3N4/ⒸEdSi3N4;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    //   C2. Reference optical glasses
-    // ------------------------------------------------------------------------
-
-    "Materials/BK7 Glass",     nullptr,
-
-    // *Schott BK7 glass volumetric density - Measurement [M15]
-    "ρvBK7",     "[ 2510._kg/m³ "
-                "  5._kg/m³ "
-                "  'ROUND(ⓈρvBK7/ⒸρvBK7;-2)' ]",
-    // *Schott BK7 glass refractive index - Measurement [M15]
-    "nBK7",     "[ 1.51680 "
-                "  0.00002 "
-                "  'ROUND(ⓈnBK7/ⒸnBK7;-2)' ]",
-    // *Schott BK7 glass specific heat - Measurement [M15]
-    "cpBK7",    "[ 858._J/(kg*K) "
-                "  10._J/(kg*K) "
-                "  'ROUND(ⓈcpBK7/ⒸcpBK7;-2)' ]",
-    // *Schott BK7 glass resistivity - Measurement [M15]
-    "ρBK7",     "[ 1.0E13_Ω·m "           // borosilicate glass at 20°C
-                "  0.5E13_Ω·m "
-                "  'ROUND(ⓈρBK7/ⒸρBK7;-2)' ]",
-    // *Schott BK7 glass dielectric rigidity - Measurement [M15]
-    "EdBK7",    "[ 2.5E7_V/m "            // bulk optical glass breakdown
-                "  0.5E7_V/m "
-                "  'ROUND(ⓈEdBK7/ⒸEdBK7;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    //   C3. Optical crystals (UV and IR)
-    // ------------------------------------------------------------------------
-
-    "Materials/Al2O3 Sapphire",     nullptr,
-
-    // *Sapphire volumetric density - Measurement [M16]
-    "ρvAl2O3",   "[ 3980._kg/m³ "
-                "  5._kg/m³ "
-                "  'ROUND(ⓈρvAl2O3/ⒸρvAl2O3;-2)' ]",
-    // *Sapphire ordinary refractive index - Measurement [M16]
-    "nAl2O3",   "[ 1.7659 "
-                "  0.0002 "
-                "  'ROUND(ⓈnAl2O3/ⒸnAl2O3;-2)' ]",
-    // *Sapphire specific heat - Measurement [M16] [M2]
-    "cpAl2O3",  "[ 765._J/(kg*K) "
-                "  5._J/(kg*K) "
-                "  'ROUND(ⓈcpAl2O3/ⒸcpAl2O3;-2)' ]",
-    // *Sapphire resistivity - Measurement [M16]
-    "ρAl2O3",   "[ 1.0E14_Ω·m "           // single-crystal sapphire at 20°C
-                "  0.5E14_Ω·m "
-                "  'ROUND(ⓈρAl2O3/ⒸρAl2O3;-2)' ]",
-    // *Sapphire dielectric rigidity - Measurement [M16]
-    "EdAl2O3",  "[ 4.0E8_V/m "            // bulk sapphire breakdown field
-                "  0.5E8_V/m "
-                "  'ROUND(ⓈEdAl2O3/ⒸEdAl2O3;-2)' ]",
-
-    "Materials/CaF2",     nullptr,
-
-    // *Calcium fluoride volumetric density - Measurement [M17] [M15]
-    "ρvCaF2",    "[ 3180._kg/m³ "
-                "  5._kg/m³ "
-                "  'ROUND(ⓈρvCaF2/ⒸρvCaF2;-2)' ]",
-    // *Calcium fluoride refractive index - Measurement [M17]
-    "nCaF2",    "[ 1.43381 "
-                "  0.00005 "
-                "  'ROUND(ⓈnCaF2/ⒸnCaF2;-2)' ]",
-    // *Calcium fluoride specific heat - Measurement [M15]
-    "cpCaF2",   "[ 854._J/(kg*K) "
-                "  5._J/(kg*K) "
-                "  'ROUND(ⓈcpCaF2/ⒸcpCaF2;-2)' ]",
-    // *Calcium fluoride resistivity - Measurement [M17]
-    "ρCaF2",    "[ 1.0E15_Ω·m "           // single-crystal CaF2 at 20°C
-                "  0.5E15_Ω·m "
-                "  'ROUND(ⓈρCaF2/ⒸρCaF2;-2)' ]",
-    // *Calcium fluoride dielectric rigidity - Measurement [M17]
-    "EdCaF2",   "[ 1.0E9_V/m "            // CaF2 crystal bulk breakdown
-                "  0.2E9_V/m "
-                "  'ROUND(ⓈEdCaF2/ⒸEdCaF2;-2)' ]",
-
-    "Materials/C Diamond",     nullptr,
-
-    // *Diamond volumetric density - Measurement [M13] [M14]
-    "ρvC",       "[ 3515._kg/m³ "
-                "  1._kg/m³ "
-                "  'ROUND(ⓈρvC/ⒸρvC;-2)' ]",
-    // *Diamond refractive index - Measurement [M14]
-    "nC",       "[ 2.4180 "
-                "  0.0002 "
-                "  'ROUND(ⓈnC/ⒸnC;-2)' ]",
-    // *Diamond specific heat - Measurement [M13]
-    "cpC",      "[ 502._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcpC/ⒸcpC;-2)' ]",
-    // *Diamond resistivity - Measurement [M13] [M14]
-    "ρC",       "[ 1.0E13_Ω·m "           // type IIa natural diamond; ~10¹¹–10¹⁴ Ω·m
-                "  0.5E13_Ω·m "
-                "  'ROUND(ⓈρC/ⒸρC;-2)' ]",
-    // *Diamond dielectric rigidity - Measurement [M13] [M14]
-    "EdC",      "[ 1.0E9_V/m "            // type IIa diamond; highest of any solid
-                "  0.2E9_V/m "
-                "  'ROUND(ⓈEdC/ⒸEdC;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    //   C4. Reference metals (thermal and mechanical engineering)
-    //
-    //   For metals: n not listed (complex n, strongly wavelength-dependent).
-    //   cv ≈ cp for all metals at room temperature (difference < 0.5%).
-    // ------------------------------------------------------------------------
-
-    "Materials/Al Metal",     nullptr,
-
-    // *Aluminium volumetric density - Measurement [M12] [M2]
-    "ρvAl",      "[ 2700._kg/m³ "
-                "  1._kg/m³ "
-                "  'ROUND(ⓈρvAl/ⒸρvAl;-2)' ]",
-    // *Aluminium specific heat - Measurement [M12] [M2]
-    "cpAl",     "[ 902._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcpAl/ⒸcpAl;-2)' ]",
-
-    "Materials/Cu Metal",     nullptr,
-
-    // *Copper volumetric density - Measurement [M12] [M2]
-    "ρvCu",      "[ 8960._kg/m³ "
-                "  5._kg/m³ "
-                "  'ROUND(ⓈρvCu/ⒸρvCu;-2)' ]",
-    // *Copper specific heat - Measurement [M12] [M2]
-    "cpCu",     "[ 385._J/(kg*K) "
-                "  1._J/(kg*K) "
-                "  'ROUND(ⓈcpCu/ⒸcpCu;-2)' ]",
-
-    "Materials/Fe Metal",     nullptr,
-
-    // *Iron volumetric density (α phase) - Measurement [M12] [M2]
-    "ρvFe",      "[ 7874._kg/m³ "
-                "  3._kg/m³ "
-                "  'ROUND(ⓈρvFe/ⒸρvFe;-2)' ]",
-    // *Iron specific heat (α phase, BCC) - Measurement [M12] [M2]
-    "cpFe",     "[ 450._J/(kg*K) "
-                "  2._J/(kg*K) "
-                "  'ROUND(ⓈcpFe/ⒸcpFe;-2)' ]",
-
-    // ------------------------------------------------------------------------
-    //  Computing
-    // ------------------------------------------------------------------------
-    "Computing",   nullptr,
-
-   // *Boolean false value - Exact convention
-    "No",                       "False",                // No value = false
-    // *Boolean true value - Exact convention
-    "Yes",                      "True",                 // Yes value = true
-    // *Unix time epoch - Exact convention
-    "UnixEpoch",                "[ 19700101_date 0_date 0 ]",
-    // *Sinclair ZX81 RAM size - Exact definition
-    "SinclairZX81RAM",          "[ 1_KiB 0_KiB 0 ]",
-    // *Virtual memory page size - Exact convention
-    "PageSize",                 "[ 4_KiB 0_KiB 0 ]",
-
-    // ------------------------------------------------------------------------
-    // *Hello World string - Exact convention
-    "HelloWorld",               "\"Hello World\"",
 };
 // ------------------------------------------------------------------------
 //   References are in constants.md — Bibliographic references section
-//   NUMERIC CONSTANTS TABLE (actual value as of 2026-05-11)
-//
-//   Section                    Count    %
-//   Mathematics                 11    2.8%
-//   Chemistry                   13    3.3%
-//   Physics                     12    3.1%
-//   Mass                        23    5.9%
-//   Electromagnetism            25    6.4%
-//   Size                         3    0.8%
-//   Scattering                   6    1.5%
-//   Quantum                     15    3.8%
-//   Astronomy                  180   46.0%
-//   Materials                   97   24.8%
-//   Computing                    6    1.5%
-//   TOTAL                      391  100.0%
-//
-//   Exact or Definition         40   11.3%
-//   Calculated                 112   28.6%
-//   Measured                   239   61.1%
+//   CR-00009 catalog: 333 active compiled entries and five shipped CSV entries.
+//   108 reserved, nameless compiled indices are not selectable constants.
+//   Native special values remain evaluated by their existing mechanisms.
 // ------------------------------------------------------------------------
 //   clang-format on
 
@@ -2844,13 +1130,13 @@ const constant::config constant::constants =
     .last_menu     = ID_ConstantsMenu99,
     .name          = ID_constant_menu_name,
     .value         = ID_constant_menu_value,
-    .command       = ID_constant_menu_range,
+    .command       = ID_object,
     .file          = "config/constants.csv",
     .library       = "library",
     .builtins      = basic_constants,
     .nbuiltins     = sizeof(basic_constants) / sizeof(*basic_constants),
     .vlabel        = "Value",
-    .clabel        = "Range",
+    .clabel        = nullptr,
     .error         = invalid_constant_error,
     .show_builtins = show_builtin_constants,
     .stack_prefix  = false,
@@ -2925,7 +1211,10 @@ size_t constant::do_rendering(config_r cfg, constant_p o, renderer &r)
     txt = cst->do_name(cfg, &len);
     if (r.editing() || cfg.stack_prefix)
         r.put(cfg.prefix);
-    r.put(txt, len);
+    if (txt)
+        r.put(txt, len);
+    else
+        r.put("<unavailable>");
     return r.size();
 }
 
@@ -2959,7 +1248,7 @@ constant_p constant::do_lookup(config_r cfg, utf8 txt, size_t len, bool error)
                 ctxt = cname->value(&clen);
 
                 // Constant name comparison is case-sensitive
-                if (len == clen && symbol::compare(name, ctxt, len) == 0)
+                if (clen && len == clen && symbol::compare(name, ctxt, len) == 0)
                     return constant::make(cfg.type, idx);
                 idx++;
             }
@@ -2972,7 +1261,7 @@ constant_p constant::do_lookup(config_r cfg, utf8 txt, size_t len, bool error)
         if (builtins[b+1] && *builtins[b+1])
         {
             ctxt = utf8(builtins[b]);
-            if (ctxt[len] == 0 && symbol::compare(ctxt, name, len) == 0)
+            if (*ctxt && strlen(cstring(ctxt)) == len && symbol::compare(ctxt, name, len) == 0)
                 return constant::make(cfg.type, idx);
             idx++;
         }
@@ -3004,7 +1293,13 @@ utf8 constant::do_name(config_r cfg, size_t *len) const
             while (symbol_p sym = cfile.next(false))
             {
                 if (!idx)
-                    return sym->value(len);
+                {
+                    size_t size = 0;
+                    utf8 name = sym->value(&size);
+                    if (len)
+                        *len = size;
+                    return size ? name : nullptr;
+                }
                 idx--;
             }
         }
@@ -3020,7 +1315,7 @@ utf8 constant::do_name(config_r cfg, size_t *len) const
             {
                 if (len)
                     *len = strlen(ctxt);
-                return utf8(ctxt);
+                return *ctxt ? utf8(ctxt) : nullptr;
             }
             idx--;
         }
@@ -3058,6 +1353,11 @@ object_p constant::do_value(config_r cfg) const
                 {
                     cname = sym;
                     utf8 ctxt = sym->value(&clen);
+                    if (!clen)
+                    {
+                        cfg.error();
+                        return nullptr;
+                    }
                     cfile.seek(position);
                     csym = cfile.lookup(ctxt, clen, false, false);
                     break;
@@ -3077,6 +1377,11 @@ object_p constant::do_value(config_r cfg) const
         {
             if (!idx)
             {
+                if (!*builtins[b])
+                {
+                    cfg.error();
+                    return nullptr;
+                }
                 cname = symbol::make(builtins[b]);
                 csym = symbol::make(builtins[b+1]);
                 break;
@@ -3122,6 +1427,8 @@ utf8 constant::do_instance_help(constant::config_r cfg) const
     static char buf[64];
     size_t      len  = 0;
     utf8        base = do_name(cfg, &len);
+    if (!base)
+        return utf8("Constants");
     snprintf(buf, sizeof(buf), "%.*s%s", int(len), base, cfg.help);
     return utf8(buf);
 }
@@ -3140,6 +1447,157 @@ utf8 constant::do_instance_help(constant::config_r cfg) const
 //   That feature is used by the `=Cycle` menu in config/units.csv,
 //   which describes unit cycles but should not show in units menu
 
+// CR-00001: display-only aliases for the exact approved stock catalog.
+// Inline character arrays give each alias its own address. Reverse lookup
+// uses that address, never spelling, so user CSV labels are not reinterpreted.
+struct catalog_label_alias
+{
+    cstring canonical;
+    char display[16];
+};
+
+static const catalog_label_alias constants_folders[] =
+{
+    { "Mathematics", "Math" },
+    { "Chemistry", "Chem" },
+    { "Electromagnetism", "EM" },
+    { "Quantum", "Quant" },
+    { "Scattering", "Scatt" },
+    { "Astronomy", "Astron" },
+    { "Astronomy/Mercury", "Merc" },
+    { "Astronomy/Neptune", "Nept" },
+    { "Astronomy/Cosmology", "Cosmol" },
+    { "Materials", "Mater" },
+    { "Materials/BK7 Glass", "BK7" },
+    { "Materials/Al2O3 Sapphire", "α-Al₂O₃" },
+    { "Materials/C Diamond", "Dia" },
+    { "Materials/Al Metal", "Al" },
+    { "Materials/Cu Metal", "Cu" },
+    { "Materials/Fe Metal", "Fe" },
+    { "Computing", "Compu" },
+};
+
+static const catalog_label_alias constants_entries[] =
+{
+    { "e12♁GPS", "e²GPS" },
+    { "e22♁GPS", "e′²GPS" },
+    { "(ln(10¹⁰As))", "logA" },
+    { "MNGC224", "MM31" },
+    { "DNGC224", "D(M31)" },
+    { "GM★Vega", "GM Vega" },
+    { "UnixEpoch", "Epoch" },
+    { "SinclairZX81RAM", "ZX81RAM" },
+};
+
+static const catalog_label_alias equations_folders[] =
+{
+    { "Beam&Col", "ColBm" },
+    { "Force&E", "F&E" },
+    { "ModPhys", "ModPh" },
+    { "NucPhys", "NuclPh" },
+};
+
+static const catalog_label_alias equations_entries[] =
+{
+    { "RelativityMassEnergy", "E=mc²" },
+    { "SimShear", "Sim V" },
+    { "CantSlope", "Cant θ" },
+    { "CantShear", "Cant V" },
+    { "Ohm&Pwr", "OhmPwr" },
+    { "Res&Cond", "ResCond" },
+    { "Ser/Par R", "Rs/Rp" },
+    { "Ser/Par C", "Cs/Cp" },
+    { "E-Density", "EDensity" },
+    { "PresDepth", "PDepth" },
+    { "CentForce", "CentF" },
+    { "IsoTherm", "Isotherm" },
+    { "KinTheory", "KinTheor" },
+    { "ThermExp", "CTE" },
+    { "CondConv", "U-value" },
+    { "BlackBody", "BBR" },
+    { "WireForce", "F Wires" },
+    { "Cyclotron", "Cycl" },
+    { "LinMotion", "Linear" },
+    { "Projectile", "Proj" },
+    { "AngMotion", "Angular" },
+    { "CircMotion", "Circular" },
+    { "EscOrbVel", "ve/vo" },
+    { "MassSprg", "Spring" },
+    { "TorsPend", "Torsion" },
+    { "UndrDamp", "UD" },
+    { "Parallelep", "Cuboid" },
+    { "TransWave", "TW" },
+    { "LongWave", "LW" },
+    { "SoundWave", "Sound" },
+    { "StandWave", "Standing" },
+    { "SoundHarm", "Harmonic" },
+    { "BeatAcous", "Beats" },
+    { "SpaceCon", "L=L₀/γ" },
+    { "LongDopp", "DopplerL" },
+    { "TransDopp", "DopplerT" },
+    { "LightProp", "Light" },
+    { "PhotoElec", "hf−φ" },
+    { "DeBroglie", "λ=h/p" },
+};
+
+template <size_t N>
+static cstring catalog_display(cstring name, const catalog_label_alias (&aliases)[N])
+{
+    for (const auto &a : aliases)
+        if (strcmp(name, a.canonical) == 0)
+            return a.display;
+    return name;
+}
+
+static cstring catalog_folder_label(constant::config_r cfg, cstring path)
+{
+    cstring label = path;
+    if (cfg.type == object::ID_constant)
+        label = catalog_display(path, constants_folders);
+    else if (cfg.type == object::ID_equation)
+        label = catalog_display(path, equations_folders);
+    if (label == path)
+        if (cstring slash = strrchr(path, '/'))
+            label = slash + 1;
+    return label;
+}
+
+static cstring catalog_entry_label(constant::config_r cfg, cstring name)
+{
+    if (cfg.type == object::ID_constant)
+        return catalog_display(name, constants_entries);
+    if (cfg.type == object::ID_equation)
+        return catalog_display(name, equations_entries);
+    return name;
+}
+
+template <size_t N>
+static cstring catalog_canonical(cstring label, const catalog_label_alias (&aliases)[N])
+{
+    for (const auto &a : aliases)
+        if (label == a.display)
+            return a.canonical;
+    return label;
+}
+
+cstring constant::canonical_menu_label(cstring label, id action)
+{
+    if (action == ID_constant_menu_name)
+        return catalog_canonical(label, constants_entries);
+    if (action == ID_equation_menu_name)
+        return catalog_canonical(label, equations_entries);
+    return label;
+}
+
+// Empty CSV headers reserve retired category IDs. They are not top-level
+// menu labels; unlike special '=' headers, they still occupy an ID.
+static bool path_is_special(symbol_p sym)
+{
+    size_t len = 0;
+    utf8 path = sym->value(&len);
+    return len && *path == '=';
+}
+
 static bool path_top_level(cstring name)
 // ----------------------------------------------------------------------------
 //   True if name has no '/' (top-level category)
@@ -3156,7 +1614,7 @@ static bool path_top_level(symbol_p sym)
 {
     size_t len = 0;
     utf8   txt = sym->value(&len);
-    return !memchr(txt, '/', len);
+    return len && !memchr(txt, '/', len);
 }
 
 
@@ -3205,7 +1663,7 @@ static utf8 path_for_menu(constant::config_r cfg,
 
     if (cfile.valid())
         while (symbol_p mname = cfile.next(true))
-            if (*mname->value() != '=')
+            if (!path_is_special(mname))
                 if (!count--)
                     return mname->value(len);
 
@@ -3247,7 +1705,7 @@ static uint path_count_direct_children(constant::config_r cfg,
         cfile.seek(0);
         while (symbol_p mname = cfile.next(true))
         {
-            if (*mname->value() == '=')
+            if (path_is_special(mname))
                 continue;
             size_t mlen = 0;
             utf8   path = mname->value(&mlen);
@@ -3282,7 +1740,8 @@ utf8 constant_menu::do_name(constant::config_r cfg, id type, size_t &len)
 // ----------------------------------------------------------------------------
 {
     if (utf8 path = path_for_menu(cfg, type, &len))
-        return path_last_segment(path, len);
+        if (len)
+            return path_last_segment(path, len);
     return nullptr;
 }
 
@@ -3297,6 +1756,12 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
     gcutf8 current = path_for_menu(cfg, type, &curlen);
     if (!current)
         return false;
+    if (!curlen)
+    {
+        // A saved reference to a retired category must not expose stale keys.
+        items_init(mi, 0);
+        return false;
+    }
 
     uint children = path_count_direct_children(cfg, current, curlen);
     if (children)
@@ -3309,7 +1774,7 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
             cfile.seek(0);
             while (symbol_p mname = cfile.next(true))
             {
-                if (*mname->value() == '=')
+                if (path_is_special(mname))
                     continue;
                 size_t mlen = 0;
                 utf8   path = mname->value(&mlen);
@@ -3334,7 +1799,7 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
                     size_t clen  = strlen(builtins[b]);
                     id     cid   = id(cfg.first_menu + idx);
                     if (path_is_direct_child(child, clen, current, curlen))
-                        items(mi, cstring(path_last_segment(child, clen)), cid);
+                        items(mi, catalog_folder_label(cfg, builtins[b]), cid);
                     idx++;
                 }
             }
@@ -3351,18 +1816,24 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
     id        lastm    = cfg.last_menu;
     size_t    first    = 0;
     size_t    last     = cfg.nbuiltins;
+    uint      slots    = 0;
 
     if (cfile.valid())
     {
         while (symbol_p mname = cfile.next(true))
         {
-            if (*mname->value() == '=')
+            if (path_is_special(mname))
                 continue;
             if (menu == type)
             {
                 position = cfile.position();
-                while (cfile.next(false))
-                    matching++;
+                while (symbol_p entry = cfile.next(false))
+                {
+                    size_t len = 0;
+                    entry->value(&len);
+                    if (len)
+                        matching++;
+                }
                 menu = id(menu + 1);
                 break;
             }
@@ -3399,7 +1870,12 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
             }
         }
         if (found)
-            count = (last - first) / 2;
+        {
+            slots = (last - first) / 2;
+            for (uint i = 0; i < slots; i++)
+                if (*builtins[first + 2 * i])
+                    count++;
+        }
     }
 
     uint planes   = 1 + !!cfg.value + !!cfg.command;
@@ -3425,20 +1901,52 @@ bool constant_menu::do_submenu(constant::config_r cfg, menu_info &mi) const
             if (plane)
             {
                 cstring label = plane == 1 ? cfg.vlabel : cfg.clabel;
-                while (cfile.next(false))
-                    items(mi, label, type);
+                while (symbol_p entry = cfile.next(false))
+                {
+                    size_t len = 0;
+                    entry->value(&len);
+                    if (len)
+                        items(mi, label, type);
+                }
             }
             else
             {
-                while (symbol_p mentry = cfile.next(false))
-                    items(mi, mentry, type);
+                uint entry_position = cfile.position();
+                while (symbol_g mentry = cfile.next(false))
+                {
+                    uint next_position = cfile.position();
+                    size_t len = 0;
+                    mentry->value(&len);
+                    if (len)
+                    {
+                        cstring label = cstring(+mentry);
+                        if (cfg.type == ID_equation && curlen == 4 &&
+                            memcmp(+current, "Phys", 4) == 0 &&
+                            mentry->matches("RelativityMassEnergy"))
+                        {
+                            cfile.seek(entry_position);
+                            size_t nlen = 0;
+                            utf8 name = mentry->value(&nlen);
+                            symbol_g def = cfile.lookup(name, nlen, false, false);
+                            cfile.seek(next_position);
+                            if (def && def->matches("'(E_J)=(m_kg)*Ⓒc^2'"))
+                                label = catalog_entry_label(cfg, "RelativityMassEnergy");
+                            else
+                                label = cstring(+mentry);
+                        }
+                        items(mi, label, type);
+                    }
+                    entry_position = next_position;
+                }
             }
         }
-        for (uint i = 0; i < count; i++)
+        for (uint i = 0; i < slots; i++)
         {
+            if (!*builtins[first + 2 * i])
+                continue;
             cstring label = plane == 1 ? cfg.vlabel
                           : plane == 2 ? cfg.clabel
-                                       : builtins[first + 2 * i];
+                                       : catalog_entry_label(cfg, builtins[first + 2 * i]);
             items(mi, label, type);
         }
     }
@@ -3456,7 +1964,7 @@ utf8 constant_menu::do_menu_help(constant::config_r cfg,
     static char buf[64];
     size_t      len  = 0;
     utf8        base = do_name(cfg, cst->type(), len);
-    snprintf(buf, sizeof(buf), "%.*s%s", int(len), base, cfg.menu_help);
+    snprintf(buf, sizeof(buf), "%.*s%s", int(len), base ? base : utf8(""), cfg.menu_help);
     return utf8(buf);
 }
 
@@ -3479,7 +1987,7 @@ bool constant::do_collection_menu(constant::config_r cfg, menu_info &mi)
     {
         while (symbol_p mname = cfile.next(true))
         {
-            if (*mname->value() != '=')
+            if (!path_is_special(mname))
             {
                 if (menuID++ >= menus)
                 {
@@ -3494,8 +2002,12 @@ bool constant::do_collection_menu(constant::config_r cfg, menu_info &mi)
         }
     }
 
+    // A stock Constants file with retired categories still exists. Respect
+    // the native built-in visibility setting rather than showing retired menus.
+    bool show = cfg.show_builtins() || (!infile &&
+                 (cfg.type != ID_constant || !menuID));
     // Count built-in top-level constant menu titles
-    if (!infile || cfg.show_builtins())
+    if (show)
     {
         for (size_t b = 0; b < maxb; b += 2)
         {
@@ -3531,7 +2043,7 @@ bool constant::do_collection_menu(constant::config_r cfg, menu_info &mi)
         cfile.seek(0);
         while (symbol_p mname = cfile.next(true))
         {
-            if (*mname->value() == '=') // Skip =Cycle menu and similar
+            if (path_is_special(mname)) // Skip =Cycle menu and similar
                 continue;
             if (menuID++ >= menus)
                 break;
@@ -3540,7 +2052,7 @@ bool constant::do_collection_menu(constant::config_r cfg, menu_info &mi)
             menu::items(mi, mname, id(cfg.first_menu + menuID - 1));
         }
     }
-    if (!infile || cfg.show_builtins())
+    if (show)
     {
         for (size_t b = 0; b < maxb; b += 2)
         {
@@ -3550,7 +2062,7 @@ bool constant::do_collection_menu(constant::config_r cfg, menu_info &mi)
                     break;
                 if (!path_top_level(builtins[b]))
                     continue;
-                menu::items(mi, builtins[b], id(cfg.first_menu + menuID -1));
+                menu::items(mi, catalog_folder_label(cfg, builtins[b]), id(cfg.first_menu + menuID -1));
             }
         }
     }
@@ -3606,6 +2118,11 @@ object::result constant::lookup_command(config_r cfg, bool numerical)
         return ERROR;
     }
 
+    if (!txt || !len)
+    {
+        cfg.error();
+        return ERROR;
+    }
     if (constant_p cst = constant::do_lookup(cfg, txt, len, false))
     {
         if (object_p value = cst->do_value(cfg))
@@ -3616,12 +2133,16 @@ object::result constant::lookup_command(config_r cfg, bool numerical)
                 {
                     if (object_p item = a->at(cst->value_index()))
                         value = item;
+                    else
+                    {
+                        cfg.error();
+                        return ERROR;
+                    }
                 }
                 else if (cst->value_index() != 0)
                 {
-                    value = integer::make(0);
-                    if (!value)
-                        return ERROR;
+                    cfg.error();
+                    return ERROR;
                 }
 
                 if (expression_p expr = value->as<expression>())
@@ -3669,7 +2190,7 @@ object_p constant::lookup_menu(config_r cfg, utf8 name, size_t len)
         {
             size_t clen = 0;
             utf8 ctxt = category->value(&clen);
-            if (len == clen && memcmp(name, ctxt, len) == 0)
+            if (clen && len == clen && memcmp(name, ctxt, len) == 0)
                 return object::static_object(id(idx));
             idx++;
         }

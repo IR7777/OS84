@@ -150,7 +150,6 @@ void runtime::memory(byte *memory, size_t size)
     Globals = LowMem;
     directory_p home = new((void *) Globals) directory();   // Home directory
     *Directories = (object_p) home;             // Current search path
-    ++directory_path_revision;
     Globals = home->skip();                     // Globals after home
     Temporaries = Globals;                      // Area for temporaries
     Editing = 0;                                // No editor
@@ -1823,7 +1822,6 @@ bool runtime::enter(directory_p dir)
 
     // Update directory
     *Directories = dir;
-    ++directory_path_revision;
 
     return true;
 }
@@ -1854,7 +1852,6 @@ bool runtime::updir(size_t count)
     for (size_t i = 0; i < moving; i++)
         *(--newp) = *(--oldp);
 
-    ++directory_path_revision;
     return true;
 }
 

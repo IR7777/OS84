@@ -656,7 +656,7 @@ static const cstring basic_units[] =
     "calmean",  "4190/1000_J",          // 4°C calorie
 
     "therm",    "105506000_J",          // EEC therm
-    "eV",       "1.60217733E-19_J",     // electron-Volt
+    "eV",       "1.602176634E-19_J",     // electron-Volt
     "Wh",       "3600_J",               // Watt-hour
     "kWh",      "=",                    // Kilowatt-hour
 

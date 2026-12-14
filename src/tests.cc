@@ -426,9 +426,9 @@ void tests::demo_ui()
               RSHIFT, ENTER,
               "             Equations and constants", ENTER, "D", ENTER,
               WLABEL, ENTER, KDELAY(25),
-              ID_ConstantsMenu, F2, F1, F2, MUL, WSHOW,
+              ID_ConstantsMenu, F1, F1, F2, MUL, WSHOW,
               LSHIFT, F1, LSHIFT, F2, WSHOW,
-              ID_ConstantsMenu, F3, F1, LSHIFT, F1, WSHOW,
+              ID_ConstantsMenu, F2, F1, LSHIFT, F1, WSHOW,
               CLEAR,
               ID_EquationsMenu, F2, RSHIFT, F2, RSHIFT, F1, WSHOW,
               LSHIFT, F1, RSHIFT, F1, WSHOW);
@@ -1070,6 +1070,15 @@ void tests::data_types()
     step("Directory from command line")
         .test(CLEAR, "DIR { A 2 B 3 }", ENTER)
         .want("Directory { A 2 B 3 }");
+    step("Directory with native special names and nested keymap")
+        .test(CLEAR, "DIR { KeyMap DIR { 40 1 } Header 'M·X+B' }", ENTER)
+        .type(ID_directory).noerror();
+    step("Directory with native unit-prefix setting name")
+        .test(CLEAR, "DIR { UnitsSIPrefixCycle { 1 2 } }", ENTER)
+        .type(ID_directory).noerror();
+    step("Reject unrelated argument-taking command as directory name")
+        .test(CLEAR, "DIR { SIN 2 }", ENTER)
+        .error("Malformed directory").clear();
     step("Empty directory on command line")
         .test(CLEAR, "DIR A 2 B 3", ENTER)
         .got("3", "'B'", "2", "'A'", "Directory {}");
@@ -4908,7 +4917,7 @@ void tests::fraction_decimal_conversions()
 
     step("Expressions");
     test(CLEAR, "355 113 /",
-         ID_ConstantsMenu, F2, F1, "-", ENTER) .expect("'355/113-π'");
+         ID_ConstantsMenu, F1, F1, "-", ENTER) .expect("'355/113-π'");
     test("→Num", ENTER).expect("0.00000 02667 64");
 
     step("→Q with algebraic expression");
@@ -6033,7 +6042,7 @@ void tests::complex_arithmetic()
         .expect("'(2+3ⅈ)+A'");
 
     step("Complex expression involving constants")
-        .test(CLEAR, ID_ConstantsMenu, F2, F2, F3, F1, MUL, ID_pow)
+        .test(CLEAR, ID_ConstantsMenu, F1, F2, F3, F1, MUL, ID_pow)
         .expect("'e↑(ⅈ·π)'")
         .test(LSHIFT, KEY1)
         .expect("-1.");
@@ -10126,7 +10135,7 @@ void tests::auto_simplification()
     test(CLEAR, "ⅈ", ENTER, ENTER, MUL).expect("-1");
 
     step("i*i == -1 (symbolic constant)");
-    test(CLEAR, ID_ConstantsMenu, F2, F3, ENTER, MUL).expect("-1");
+    test(CLEAR, ID_ConstantsMenu, F1, F3, ENTER, MUL).expect("-1");
 
     step("Simplification of rectangular real-only results");
     test(CLEAR, "0ⅈ3 0ⅈ5", ENTER, MUL).expect("-15");
@@ -12083,6 +12092,7 @@ void tests::parsing_commands_by_name()
     }
 #define ID(ty)                  ALIAS(ty, #ty)
 #define NAMED(ty, name)         ALIAS(ty, name) ALIAS(ty, #ty)
+#define RETIRED_ID(ty)          // No spelling test for retired opcodes.
 #include "ids.tbl"
 }
 
@@ -12909,7 +12919,7 @@ void tests::graphic_stack_rendering()
         .image_noheader("reduced");
 
     step("Constants")
-        .test(CLEAR, ID_ConstantsMenu, F2, F1, F2, F3)
+        .test(CLEAR, ID_ConstantsMenu, F1, F1, F2, F3)
         .image_noheader("constants", 3);
 
     step("Vector")
@@ -13002,7 +13012,7 @@ void tests::insertion_of_variables_constants_and_units()
     BEGIN(insert);
 
     step("Select constant menu")
-        .test(CLEAR, ID_ConstantsMenu, F2).image_menus("constants-menu", 1);
+        .test(CLEAR, ID_ConstantsMenu, F1).image_menus("constants-menu", 1);
     step("Insert pi")
         .test(NOSHIFT, F1).expect("π");
     step("Insert e")
@@ -13023,45 +13033,45 @@ void tests::insertion_of_variables_constants_and_units()
         .test(NOSHIFT, F4).expect("angl");
 
     step("Insert pi value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F1, LSHIFT, F1)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F1, LSHIFT, F1)
         .expect("3.14159 26535 9");
     step("Insert e value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F2, LSHIFT, F2)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F2, LSHIFT, F2)
         .expect("2.71828 18284 6");
     step("Insert i value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F3, LSHIFT, F3)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F3, LSHIFT, F3)
         .expect("ⅈ");
     step("Insert infinity value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F4, LSHIFT, F4)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F4, LSHIFT, F4)
         .expect("9.99999⁳⁹⁹⁹⁹⁹⁹");
     step("Insert Undefined")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F5, LSHIFT, F5)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F5, LSHIFT, F5)
         .expect("'Undefined'");
     step("Insert j value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F6, NOSHIFT, F1, LSHIFT, F1)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F6, NOSHIFT, F1, LSHIFT, F1)
         .expect("ⅈ");
     step("Insert rad value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F6, NOSHIFT, F2, LSHIFT, F2)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F6, NOSHIFT, F2, LSHIFT, F2)
         .expect("1 r");
     step("Insert two pi value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F6, NOSHIFT, F3, LSHIFT, F3)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F6, NOSHIFT, F3, LSHIFT, F3)
         .expect("6.28318 53071 8 r");
     step("Insert angl value")
-        .test(CLEAR, ID_ConstantsMenu, F2, NOSHIFT, F6, NOSHIFT, F4, LSHIFT, F4)
+        .test(CLEAR, ID_ConstantsMenu, F1, NOSHIFT, F6, NOSHIFT, F4, LSHIFT, F4)
         .expect("180 °");
 
     step("Begin program")
         .test(CLEAR, LSHIFT, RUNSTOP).editor("«»");
     step("Insert pi")
-        .test(ID_ConstantsMenu, F2, NOSHIFT, F1).editor("« Ⓒπ »");
+        .test(ID_ConstantsMenu, F1, NOSHIFT, F1).editor("« Ⓒπ »");
     step("Insert e")
-        .test(ID_ConstantsMenu, F2, NOSHIFT, F2).editor("« Ⓒπ  Ⓒe »");
+        .test(ID_ConstantsMenu, F1, NOSHIFT, F2).editor("« Ⓒπ  Ⓒe »");
     step("Insert i")
-        .test(ID_ConstantsMenu, F2, NOSHIFT, F3).editor("« Ⓒπ  Ⓒe  Ⓒⅈ »");
+        .test(ID_ConstantsMenu, F1, NOSHIFT, F3).editor("« Ⓒπ  Ⓒe  Ⓒⅈ »");
     step("Insert infinity")
-        .test(LSHIFT, I, F2, NOSHIFT, F4).editor("« Ⓒπ  Ⓒe  Ⓒⅈ  Ⓒ∞ »");
+        .test(LSHIFT, I, F1, NOSHIFT, F4).editor("« Ⓒπ  Ⓒe  Ⓒⅈ  Ⓒ∞ »");
     step("Insert undefined")
-        .test(LSHIFT, I, F2, NOSHIFT, F5).editor("« Ⓒπ  Ⓒe  Ⓒⅈ  Ⓒ∞  Ⓒ? »");
+        .test(LSHIFT, I, F1, NOSHIFT, F5).editor("« Ⓒπ  Ⓒe  Ⓒⅈ  Ⓒ∞  Ⓒ? »");
 
     step("Insert pi value")
         .test(LSHIFT, F1).editor("« Ⓒπ  Ⓒe  Ⓒⅈ  Ⓒ∞  Ⓒ?  "
@@ -13279,9 +13289,9 @@ void tests::constants_operations()
     step("Check constant value from command line")
         .test(CLEAR, "Ⓒc CONSTANTVALUE", ENTER)
         .expect("299 792 458 m/s");
-    step("Check constant value from command line")
+    step("Built-in constants have no Range metadata")
         .test(CLEAR, "Ⓒc CONSTANTRANGE", ENTER)
-        .expect("299 792 458±0 m/s");
+        .error("Invalid or unknown constant");
     step("Check constant name from menu")
         .test(CLEAR, "Ⓒc", ENTER)
         .expect("c")
@@ -13292,27 +13302,27 @@ void tests::constants_operations()
         .expect("c")
         .test(ID_PartsMenu, F6, ID_ConstantValue)
         .expect("299 792 458 m/s");
-    step("Check constant range from menu")
+    step("Legacy Range command rejects missing built-in uncertainty")
         .test(CLEAR, "Ⓒc", ENTER)
         .expect("c")
         .test(ID_PartsMenu, F6, ID_ConstantRange)
-        .expect("299 792 458±0 m/s");
+        .error("Invalid or unknown constant");
     step("Check G constant value from command line")
         .test(CLEAR, "ⒸG CONSTANTVALUE", ENTER)
         .expect("6.6743⁳⁻¹¹ m↑3/(s↑2·kg)");
     step("Check G constant name from command line")
         .test(CLEAR, "ⒸG CONSTANTNAME", ENTER)
         .expect("\"G\"");
-    step("Check G constant range from command line")
+    step("G has no built-in Range metadata")
         .test(CLEAR, "ⒸG CONSTANTRANGE", ENTER)
-        .expect("6.6743⁳⁻¹¹±1.5⁳⁻¹⁵ m↑3/(s↑2·kg)");
+        .error("Invalid or unknown constant");
     step("Insert constant from constants menu")
-        .test(CLEAR, ID_ConstantsMenu, F4, F2, ENTER)
+        .test(CLEAR, ID_ConstantsMenu, F3, F2, ENTER)
         .expect("c")
         .test(ID_ToDecimal)
         .expect("299 792 458 m/s");
     step("Astronomy constants menu hierarchy")
-        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F4, NOSHIFT, F3)
+        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F3, NOSHIFT, F3)
         .test(NOSHIFT, F1).expect("GM♁")
         .test(LSHIFT, F1).expect("3.98600 4⁳¹⁴ m↑3/s↑2");
     step("Insert pi constant")
@@ -13432,40 +13442,25 @@ void tests::constants_operations()
         .test(CLEAR,
               ID_DisplayModesMenu, 60, ID_Sig,
               NOSHIFT, F, ID_Precision, ENTER, ID_Purge,
-              ID_ConstantsMenu, F2, LSHIFT, F1)
+              ID_ConstantsMenu, F1, LSHIFT, F1)
         .expect("3.14159 26535 89793 23846 264")
         .test(LSHIFT, F2)
         .expect("2.71828 18284 59045 23536 029")
         .test(CLEAR,
               ID_DisplayModesMenu, 60, ID_Precision,
-              ID_ConstantsMenu, F2, LSHIFT, F1)
+              ID_ConstantsMenu, F1, LSHIFT, F1)
         .expect("3.14159 26535 89793 23846 26433 83279 50288 41971 69399 37510 58209 7494")
         .test(LSHIFT, F2)
         .expect("2.71828 18284 59045 23536 02874 71352 66249 77572 47093 69995 95749 6697")
         .test(CLEAR, ID_DisplayModesMenu, ID_Std,
               NOSHIFT, F, ID_Precision, ENTER, ID_Purge);
 
-    step("Insert constant standard uncertainty from command line")
-        .test(CLEAR, "Ⓢc", ENTER)
-        .expect("Ⓢc")
-        .test(ID_ToDecimal)
-        .expect("0 m/s");
-    step("Insert constant standard uncertainty from constants menu")
-        .test(CLEAR, ID_ConstantsMenu, RSHIFT, F3, "c", ENTER)
-        .expect("Ⓢc")
-        .test(ID_ToDecimal)
-        .expect("0 m/s");
-
-    step("Insert constant relative uncertainty from command line")
-        .test(CLEAR, "Ⓡc", ENTER)
-        .expect("Ⓡc")
-        .test(ID_ToDecimal)
-        .expect("0");
-    step("Insert constant relative uncertainty from constants menu")
-        .test(CLEAR, ID_ConstantsMenu, RSHIFT, F5, "c", ENTER)
-        .expect("Ⓡc")
-        .test(ID_ToDecimal)
-        .expect("0");
+    step("Built-in standard uncertainty is unavailable")
+        .test(CLEAR, "'c' StandardUncertainty", ENTER)
+        .error("Invalid or unknown constant");
+    step("Built-in relative uncertainty is unavailable")
+        .test(CLEAR, "'c' RelativeUncertainty", ENTER)
+        .error("Invalid or unknown constant");
 
     step("Standard rounding from command line")
         .test(CLEAR, "5.36248084521_g 0.11_g StdRnd", ENTER)
@@ -13535,26 +13530,18 @@ void tests::constants_menu()
 {
     BEGIN(constants);
 
-    // ------------------------------------------------------------------------
-    step("Dates constants menu")
-    // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F1).fkey();
-    step("Bastille day")
-        .test(CLEAR, ID_ConstantsMenu, F1, F3).fkey()
-        .fkey(0).expect("BastilleDay")
-        .fkey(1).expect("Tue 14/Jul/1789");
-    step("Independence Day")
-        .test(CLEAR, ID_ConstantsMenu, F1, F4).fkey()
-        .fkey(0).expect("IndependenceDay")
-        .fkey(1).expect("Thu 4/Jul/1776");
-    step("Martin Luther King's day")
-        .fkey(0).expect("MartinLutherKingDeath")
-        .fkey(1).expect("Thu 4/Apr/1968");
+    // The shipped dates catalog is retired; canonical lookup must fail.
+    step("Retired date constants")
+        .test(CLEAR, "ⒸIndigenousPeoplesDay", ENTER).error("Invalid or unknown constant")
+        .test(CLEAR, "ⒸAustraliaDay", ENTER).error("Invalid or unknown constant")
+        .test(CLEAR, "ⒸBastilleDay", ENTER).error("Invalid or unknown constant")
+        .test(CLEAR, "ⒸIndependenceDay", ENTER).error("Invalid or unknown constant")
+        .test(CLEAR, "ⒸMartinLutherKingDeath", ENTER).error("Invalid or unknown constant");
 
     // ------------------------------------------------------------------------
     step("Mathematics constants menu")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F2).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F1).fkey();
     step("Pi")
         .fkey(0).expect("π")
         .fkey(1).expect("3.14159 26535 9")
@@ -13632,7 +13619,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Chemistry constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F3).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F2).fkey();
     step("Avogadro constant")
         .fkey(0).expect("NA")
         .fkey(1).expect("6.02214 076⁳²³ mol⁻¹")
@@ -13689,7 +13676,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Physics constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F4).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F3).fkey();
     step("Imaginary unit")
         .fkey(0).expect("ⅉ")
         .fkey(1).expect("ⅈ")
@@ -13742,7 +13729,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Mass constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F1).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F6).fkey();
     step("Mass unit")
         .fkey(0).expect("u")
         .fkey(1).expect("1.66053 90689 2⁳⁻²⁷ kg")
@@ -13804,7 +13791,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Size constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F2).fkey();
+        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F1).fkey();
     step("Classical electron radius")
         .fkey(0).expect("re")
         .fkey(1).expect("2.81794 03205 fm")
@@ -13821,7 +13808,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Scattering constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F3).fkey();
+        .test(CLEAR, ID_ConstantsMenu, LSHIFT, F2).fkey();
     step("Thomson cross-section")
         .fkey(0).expect("σe")
         .fkey(1).expect("6.65245 87052⁳⁻²⁹ m↑2")
@@ -13851,7 +13838,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Quantum constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F6).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F5).fkey();
     step("Planck")
         .fkey(0).expect("h")
         .fkey(1).expect("6.62607 015⁳⁻³⁴ J·s")
@@ -13917,7 +13904,7 @@ void tests::constants_menu()
     // ------------------------------------------------------------------------
     step("Electromagnetism constants")
     // ------------------------------------------------------------------------
-        .test(CLEAR, ID_ConstantsMenu, F5).fkey();
+        .test(CLEAR, ID_ConstantsMenu, F4).fkey();
     step("Electronic charge")
         .fkey(0).expect("qe")
         .fkey(1).expect("1.60217 6634⁳⁻¹⁹ C")
@@ -16547,7 +16534,7 @@ void tests::regression_checks()
     test(CLEAR, "8 gamma", ENTER).expect("5 040.");
 
     step("Bug 168: pi no longer parses correctly");
-    test(CLEAR, ID_ConstantsMenu, F2, F1).expect("π");
+    test(CLEAR, ID_ConstantsMenu, F1, F1).expect("π");
     test(DOWN).editor("Ⓒπ");
     test(ENTER).expect("π");
 
@@ -16659,7 +16646,7 @@ void tests::regression_checks()
         .expect("0");
 
     step("Bug 1110: Test computation of c from epsilon0 and mu0")
-        .test(CLEAR, ID_ConstantsMenu, F4, F6, F1, F2,
+        .test(CLEAR, ID_ConstantsMenu, F3, F6, F1, F2,
               ID_multiply, ID_sqrt, ID_inv, ID_ToDecimal)
         .expect("299 792 458. m/(F↑(¹/₂)·H↑(¹/₂))");
 

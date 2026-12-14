@@ -41,7 +41,6 @@ Buttons are shown as they appear on the calculator screen:
 - [DateMenu](#datemenu-reference)
 - [DebugMenu](#debugmenu-reference)
 - [DifferentialSolverMenu](#differentialsolvermenu)
-- [DirPathMenu](#dirpathmenu)
 - [DisplayModesMenu](#displaymodesmenu-reference)
 - [EditMenu](#editmenu)
 - [EquationsMenu](#equationsmenu)
@@ -252,16 +251,6 @@ Access: [SolverMenu](#solvermenu) 🟨 F4; [SymbolicMenu](#symbolicmenu) 🟦 F2
 |   |   |   |   |   |   |
 |   |   |   |   |   |   |
 | [Eq](#equation) | [Indep](#indep) | [Root](#root) | \[[SolverMenu](#solvermenu)\] |   |   |
-
-### DirPathMenu
-
-Access: [UserInterfaceModesMenu](#userinterfacemodesmenu) ▶×3 F4
-
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-|   |   |   |   |   |   |
-| Off | Line | [Header](#header) | \[[Back](#lastmenu)\] |   |   |
 
 ### DisplayModesMenu Reference
 
@@ -933,7 +922,7 @@ Access: 🟦 U (5)
 
 Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [MainMenu](#mainmenu-reference) 🟨 F6; [ModesMenu](#modesmenu-reference) F6
 
-*4 pages · 49 items total*
+*4 pages · 48 items total*
 
 **Page 1**
 
@@ -965,7 +954,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) | \[[Path](#dirpathmenu)\] |   | ▶ |
+| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 

@@ -33,6 +33,7 @@
 #include "blitter.h"
 #include "characters.h"
 #include "command.h"
+#include "constants.h"
 #include "custom.h"
 #include "dmcp.h"
 #include "expression.h"
@@ -1467,7 +1468,10 @@ cstring user_interface::label_text(uint menu_id)
     int     softkey_id = menu_id % NUM_SOFTKEYS;
     int     plane      = menu_id / NUM_SOFTKEYS;
     cstring lbl        = menuLabel[plane][softkey_id];
-    return lbl;
+    object_p action    = function[plane][softkey_id];
+    // Draw the compact label normally; use canonical identity for name lookup,
+    // insertion and help. Pointer identity protects user-defined CSV labels.
+    return action ? constant::canonical_menu_label(lbl, action->type()) : lbl;
 }
 
 
@@ -1518,6 +1522,13 @@ uint user_interface::menu_planes()
     else if (Stack.interactive)
     {
         planes = 3;
+    }
+    else if (menuStack[0] >= object::ID_ConstantsMenu00 &&
+             menuStack[0] <= object::ID_ConstantsMenu99 &&
+             function[1][0] &&
+             function[1][0]->type() == object::ID_constant_menu_value)
+    {
+        planes = 2;
     }
     else if (Settings.HideEmptyMenu())
     {
@@ -1671,7 +1682,8 @@ bool user_interface::draw_menus()
         return false;
 
     enum { SPEED = 256 };
-    int  shplane   = shift_plane();
+    int  physicalPlane = shift_plane();
+    int  shplane   = physicalPlane;
     uint period    = SPEED;
     bool animate = !Settings.StaticMenuLabels();
     bool animationChanged = animate != menuScrollingEnabled;
@@ -1701,6 +1713,14 @@ bool user_interface::draw_menus()
     rect   clip          = Screen.clip();
     bool   help          = showing_help();
     int    planes        = menu_planes();
+    // A second global shift still serves hardkeys. Its softkeys fall back
+    // to the unshifted row, just as object_for_key() does.
+    if (planes == 2 && shplane >= planes &&
+        menuStack[0] >= object::ID_ConstantsMenu00 &&
+        menuStack[0] <= object::ID_ConstantsMenu99 &&
+        function[1][0] &&
+        function[1][0]->type() == object::ID_constant_menu_value)
+        shplane = 0;
     id     menuStyle     = Settings.MenuAppearance();
     bool   single        = menuStyle == object::ID_SingleRowMenus;
     bool   flat          = menuStyle == object::ID_FlatMenus;
@@ -1938,7 +1958,7 @@ bool user_interface::draw_menus()
     if (!animating)
         draw_dirty(0, LCD_H - 1 - menuHeight, LCD_W, LCD_H-1);
 
-    lastShiftPlane = shplane;
+    lastShiftPlane = physicalPlane;
     menuDrawn = time;
     menuScrollingEnabled = animate;
     dirtyMenu = false;
@@ -1950,137 +1970,6 @@ bool user_interface::draw_menus()
 static const size header_width = 248;
 
 
-// CR-00004: render a bounded, case-preserving suffix of the actual path.
-// Traverse parent directories only when this line needs repainting. No
-// RPL list allocation, retained object pointers, new timers or polling.
-namespace
-{
-struct path_name_lookup
-{
-    directory_p child;
-    object_p name;
-};
-
-bool path_find_name(object_p name, object_p value, void *arg)
-{
-    auto &lookup = *static_cast<path_name_lookup *>(arg);
-    if (value == object_p(lookup.child))
-    {
-        lookup.name = name;
-        return true;
-    }
-    return false;
-}
-
-struct path_label
-{
-    font_p font;
-    uint limit;
-    byte data[256] = {};
-    uint first = sizeof(data)-1;
-    uint width = 0;
-    bool clipped = false;
-
-    // Work backwards so the current directory survives clipping. Each
-    // insertion is a complete UTF-8 character and fits the pixel budget.
-    bool prepend(utf8 s, uint len)
-    {
-        while (len)
-        {
-            uint p = utf8_previous(s, len);
-            uint w = font->width(utf8_codepoint(s, p, len));
-            uint n = len-p;
-            if (n > first || w > limit-width)
-            {
-                clipped = true;
-                return false;
-            }
-            first -= n;
-            memcpy(data+first, s+p, n);
-            width += w;
-            len = p;
-        }
-        return true;
-    }
-
-    void finish()
-    {
-        if (!clipped)
-            return;
-        const char *mark = "\xE2\x80\xA6";
-        uint mw = font->width(U'\u2026');
-        if (!mw)
-        {
-            mark = "...";
-            mw = 3U * font->width('.');
-        }
-        if (mw > limit)
-        {
-            first = sizeof(data)-1;
-            width = 0;
-            return;
-        }
-        while (first < sizeof(data)-1 &&
-               (first < 3 || width > limit-mw))
-        {
-            utf8 p = data+first;
-            width -= font->width(utf8_codepoint(p));
-            first = uint(utf8_next(p)-data);
-        }
-        // Only the marker is added now; the previous clipped flag is fine.
-        prepend(utf8(mark), 3);
-    }
-};
-
-coord draw_directory_path(coord x, coord y, coord right,
-                          font_p font, pattern fg)
-{
-    if (right < x)
-        return x;
-    path_label label{font, uint(right-x+1)};
-    const size_t depth = rt.directories();
-    for (size_t level = 0; level+1 < depth; ++level)
-    {
-        path_name_lookup lookup{rt.variables(level), nullptr};
-        directory_p parent = rt.variables(level+1);
-        if (parent)
-            parent->enumerate(path_find_name, &lookup);
-        if (symbol_p sym = lookup.name ? lookup.name->as<symbol>() : nullptr)
-        {
-            size_t len;
-            utf8 text = sym->value(&len);
-            if (!label.prepend(text, uint(len)))
-                break;
-        }
-        else if (lookup.name)
-        {
-            // Numbered and special names use the existing fixed-buffer
-            // renderer. Do not let a display-only error escape to RPL.
-            char text[64];
-            error_save saved;
-            object_g name = lookup.name;
-            renderer r(text, sizeof(text)-1);
-            name->render(r);
-            if (r.size() < sizeof(text)-1 && !rt.error())
-            {
-                if (!label.prepend(utf8(text), uint(r.size())))
-                    break;
-            }
-            else if (!label.prepend(utf8("?"), 1))
-                break;
-        }
-        else if (!label.prepend(utf8("?"), 1))
-            break;
-        if (!label.prepend(utf8("/"), 1))
-            break;
-    }
-    if (!label.clipped)
-        label.prepend(utf8("HOME"), 4);
-    label.finish();
-    return Screen.text(x, y, label.data+label.first, font, fg);
-}
-} // namespace
-
 bool user_interface::draw_header()
 // ----------------------------------------------------------------------------
 //   Draw the header with the state name
@@ -2090,14 +1979,6 @@ bool user_interface::draw_header()
         return false;
 
     bool changed = force;
-    const auto path_mode = Settings.DirectoryPathMode();
-    const bool path_head = path_mode == object::ID_DirPathHead;
-    const bool path_line = path_mode == object::ID_DirPathLine;
-    static uint seen_path_revision = ~0U;
-    const bool path_changed = seen_path_revision != rt.directory_path_revision;
-    if (path_head && path_changed)
-        changed = true;
-
     // Redraw the whole header when a setting that changes it was modified:
     // otherwise, hiding the time leaves the old time on screen, since nothing
     // else triggers a redraw, and the other settings wait for the next minute
@@ -2112,7 +1993,6 @@ bool user_interface::draw_header()
                | (uint(Settings.MonthBeforeDay()) << 7)
                | (uint(Settings.Time24H())        << 8)
                | (uint(Settings.ShowVoltage())    << 9)
-               | (uint(path_mode-object::ID_DirPathOff)   << 10)
                | (uint(Settings.DateSeparator())  << 16)
                | (uint(Settings.HeaderFont())     << 24);
     bool restyle = style != lastStyle;
@@ -2122,7 +2002,7 @@ bool user_interface::draw_header()
         changed = true;
     }
 
-    if (!path_head && (!day || Settings.ShowDate() || Settings.ShowTime()))
+    if (!day || Settings.ShowDate() || Settings.ShowTime())
     {
         dt_t dt;
         tm_t tm;
@@ -2181,7 +2061,7 @@ bool user_interface::draw_header()
     if (!pgm && had_custom_header)
         changed = restyle = true;
     had_custom_header = bool(pgm);
-    if (!pgm && !path_head && Settings.ShowTime())
+    if (!pgm && Settings.ShowTime())
 #if SIMULATOR
         draw_refresh(Settings.ShowSeconds() ? 1000 : 1000 * (60 - second));
 #else
@@ -2251,20 +2131,8 @@ bool user_interface::draw_header()
                         pattern(Settings.HeaderBackground()));
         Screen.fill(header, pattern(Settings.HeaderBackground()));
 
-        // Replace only the date/time portion. Reserve the state name's
-        // normal space and keep battery/annunciator drawing unchanged.
-        if (path_head)
-        {
-            coord reserved = coord(hdr_font->width(utf8(state_name()))) +
-                             coord(hdr_font->width(' '));
-            Screen.clip(header);
-            x = draw_directory_path(x, 0, hdr_right-reserved, hdr_font,
-                                    pattern(Settings.DateForeground()));
-            Screen.clip(clip);
-            x += hdr_font->width(' ');
-        }
         // Read the real-time clock
-        if (!path_head && Settings.ShowDate())
+        if (Settings.ShowDate())
         {
             renderer r;
             char mname[4];
@@ -2293,7 +2161,7 @@ bool user_interface::draw_header()
             pattern datecol = Settings.DateForeground();
             x = Screen.text(x, 0, r.text(), r.size(), hdr_font, datecol);
         }
-        if (!path_head && Settings.ShowTime())
+        if (Settings.ShowTime())
         {
             renderer r;
             r.printf("%d", Settings.Time24H() ? hour : hour % 12);
@@ -2320,10 +2188,9 @@ bool user_interface::draw_header()
             x = header_width;
         busyLeft = x;
 
-        size layout_height = h * (path_line ? 2 : 1);
-        if (layout_height != size(stackTop))
+        if (h != size(stackTop))
         {
-            stackTop = layout_height;
+            stackTop = h;
             dirtyStack = true;
             dirtyEditor = true;
             dirtyHelp = true;
@@ -2341,27 +2208,6 @@ bool user_interface::draw_header()
             draw_dirty(0, 0, LCD_W - 1, hdr_bottom);
         }
     }
-    // The separate row is independent of clock redraws. Navigation and
-    // layout changes repaint it; steady-state idle does not.
-    if (!pgm && path_line && (force || restyle || path_changed))
-    {
-        font_p font = Settings.header_font();
-        coord h = font->height()+1;
-        rect old = Screen.clip();
-        rect row(0, h, LCD_W-1, 2*h-1);
-        Screen.clip(row);
-        Screen.fill(row, pattern(Settings.HeaderBackground()));
-        draw_directory_path(1, h, LCD_W-2, font,
-                            pattern(Settings.DateForeground()));
-        Screen.clip(old);
-        draw_dirty(row);
-        // CR-00006 counts header updates, including an independent path row.
-        if (!changed)
-            program::power_stats_event(program::PowerHeader);
-        changed = true;
-    }
-    if (!pgm)
-        seen_path_revision = rt.directory_path_revision;
     return changed;
 }
 
@@ -3312,7 +3158,7 @@ bool user_interface::draw_message(cstring header, cstring msg1, cstring msg2)
 
 bool user_interface::draw_power_report(uint count, const char *const rows[])
 {
-    // CR-00006 report layout correction: accommodate CR-00004 Path modes.
+    // CR-00006: fit the power report to the current header and menu height.
     if (rt.editing() || showing_help() || Stack.interactive || graphics || freezeHeader)
     {
         rt.error("Power report requires normal stack view");

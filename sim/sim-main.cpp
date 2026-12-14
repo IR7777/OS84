@@ -49,6 +49,7 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QStandardPaths>
+#include <QSettings>
 #include <QWindow>
 
 RECORDER(options, 32, "Information about command line options");
@@ -568,6 +569,21 @@ int main(int argc, char *argv[])
 #else
     QString files =
         QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    // An explicit evaluation directory keeps candidate resources and settings
+    // separate from an existing installed simulator. Default behavior is unchanged.
+    const QByteArray evalData = qgetenv("OS84_EVAL_DATA");
+    if (!evalData.isEmpty())
+    {
+        files = QString::fromLocal8Bit(evalData);
+        if (!QDir::isAbsolutePath(files))
+        {
+            fprintf(stderr, "OS84_EVAL_DATA must be an absolute path\n");
+            return 2;
+        }
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope,
+                           files + "/settings");
+    }
 #endif
 
     // On Android the mere existence of the application data directory does not

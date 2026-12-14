@@ -939,17 +939,7 @@ COMMAND_BODY(ClrPlot)
         dir->purge(object::static_object(ID_PlotBitmap), false);
     if (rt.error())
         return ERROR;
-    // Match ClLCD's blank graphics view, but do not route the clear into
-    // a user-created Pict or a retained rendering target.  The entire LCD
-    // must be cleared even if a previous graphics command set a clip.
-    {
-        save<bool> disable_user(user_display_enable, false);
-        rect clip = Screen.clip();
-        Screen.clip(Screen.area());
-        ui.draw_graphics(true, true);
-        Screen.clip(clip);
-        ui.refresh();
-    }
+    // Clearing retained plot state must not select or refresh a graphics view.
     return OK;
 }
 

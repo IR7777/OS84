@@ -12,6 +12,12 @@ DB48X supports multiple plotting modes:
 * **Histogram** - Histogram plots for frequency distributions
 
 
+## ClrPlot
+
+Clear the retained plot set without changing the current screen or menu.
+The stack, EQ, plot parameters and independent Pict data are preserved.
+The next intentional Draw begins with a fresh retained plot canvas.
+
 ## PlotMin
 
 Set the minimum value for the current plot range.

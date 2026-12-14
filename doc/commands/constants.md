@@ -72,20 +72,17 @@ The name can be given as a symbol or as text.
 
 ## StandardUncertainty
 
-Returns the standard uncertainty of a constant from the constants library.
-The name can be given as a symbol or as text. The result is the absolute
-uncertainty (denoted Ⓢ*X* in expressions) conforming to CODATA.
-
-`'c'` `StandardUncertainty` ▶ `0_m/s`
+Return the explicit standard uncertainty of a user-defined CSV constant that
+supplies uncertainty metadata. Built-in OS84 constants are nominal-only;
+this command reports an invalid or unknown constant for missing metadata,
+not a fabricated zero.
 
 
 ## RelativeUncertainty
 
-Returns the relative uncertainty of a constant from the constants library.
-The name can be given as a symbol or as text. The result is the relative
-uncertainty (denoted Ⓡ*X* in expressions) conforming to CODATA.
-
-`'c'` `RelativeUncertainty` ▶ `0`
+Return the explicit relative uncertainty of a user-defined CSV constant that
+supplies uncertainty metadata. Built-in OS84 constants have no such metadata.
+Missing metadata reports an error.
 
 
 ## LibraryEquation
@@ -150,9 +147,9 @@ statistical nature for a given probability distribution or of extreme limits or
 other estimations) for the values ​​of `Xval`: `Xval = X ± ΔX = X ± UsX` noted
 also as `Xval = X @ (UrX*100)%`.
 
-A constant like `G` when edited shows as `ⒸG`.
-Its relative uncertainty `UrG` is shown as `ⓇG` on DB48x, whether on the stack
-or while editing. Its standard uncertainty `UsG` is shown as `ⓈG`.
+A constant like `G` when edited shows as `ⒸG`. OS84 built-in constants
+provide nominal values only. Users may supply their own uncertainties and use
+ordinary range arithmetic or the independent uncertainty calculation commands.
 
 ## Calculating uncertainty
 

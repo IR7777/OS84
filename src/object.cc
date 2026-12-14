@@ -101,10 +101,18 @@ const object::spelling object::spellings[] =
 #define ALIAS(ty, name)         { ID_##ty, name },
 #define ID(ty)                  ALIAS(ty, #ty)
 #define NAMED(ty, name)         ALIAS(ty, name) ALIAS(ty, #ty)
+#define RETIRED_ID(ty)          // Retired commands are not parseable/catalogued.
 #include "ids.tbl"
 };
 
 const size_t object::spelling_count  = sizeof(spellings) / sizeof(*spellings);
+
+
+static bool retired_path_id(object::id t)
+{
+    return (t >= object::ID_DirPathOff && t <= object::ID_DirectoryPathMode) ||
+           t == object::ID_DirPathMenu;
+}
 
 
 utf8 object::alias(id t, uint index)
@@ -117,7 +125,7 @@ utf8 object::alias(id t, uint index)
             if (cstring name = spellings[i].name)
                 if (index-- == 0)
                     return utf8(name);
-    return nullptr;
+    return retired_path_id(t) ? alias(ID_Unimplemented, index) : nullptr;
 }
 
 
@@ -153,10 +161,16 @@ utf8 object::name(id t)
             break;
         }
     }
+    if (!result && retired_path_id(t))
+        return name(ID_Unimplemented);
     return utf8(result);
 }
 
 
+// Reserve retired opcode slots using the existing native error handler.
+#define ID(i)
+#define RETIRED_ID(i) using i = Unimplemented;
+#include "ids.tbl"
 
 const object::dispatch object::handler[NUM_IDS] =
 // ----------------------------------------------------------------------------

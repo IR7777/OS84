@@ -1,9 +1,16 @@
-mple # Constants library
+# Constants library
 
 The DB48X calculator features a library of constants covering mathematics,
 physics, chemistry, astronomy, materials science and computer science.
 The built-in constants can be extended using the `config/constants.csv`
 configuration file.
+
+The OS84 built-in catalog contains nominal values only. The Name and Value
+softkeys are the two logical action levels. The former Range level is not
+available. Published uncertainty evidence is maintained separately. Numerical
+values shown as **OS84 nominal value** below supersede numerical examples in
+upstream explanatory text. The independent range and uncertainty arithmetic
+commands remain available for user-supplied data.
 
 ## Configuration file
 
@@ -20,17 +27,18 @@ A hierarchy of menus is created by using a forward slash as separator between
 the levels in the menu label.
 
 ```
-"Dates"
+"Sample Dates"
 
-"Dates/America"
-"IndigenousPeoplesDay",		"14921012_date"
+"Sample Dates/Examples"
+"ReferenceDate",		"20000101_date"
 ```
 
 Only the deepest menu level may contain constants.
 Constants on intermediate levels are ignored.
 
 
-The constant value can be a single value, as above, or an array containing:
+Built-in entries are nominal scalars. For user-defined CSV constants only,
+the value can be a single value, as above, or an array containing:
 * value;
 * standard uncertainty;
 * relative uncertainty;
@@ -55,17 +63,26 @@ cache the value of constants on first use.
 
 ### π constant
 
+
+**OS84 nominal value:** `NATIVE π evaluator (decimal::pi())`.
+
 The ratio between the circumference and the diameter of a circle.
 
 ![Definition of π](img/definition_of_pi.bmp)
 
 ### e constant
 
+
+**OS84 nominal value:** `NATIVE e evaluator (decimal::e())`.
+
 Euler's constant is the base for the natural logarithm.
 
 ![Definition of e](img/definition_of_e.bmp)
 
 ### ⅈ constant
+
+
+**OS84 nominal value:** `0+ⅈ1`.
 
 The imaginary unit, such that ⅈ²=-1.
 
@@ -77,26 +94,44 @@ vertical axis.
 
 ### ⅉ constant
 
+
+**OS84 nominal value:** `0+ⅈ1`.
+
 An alternative notation, often preferred by physicists, for the imaginary unit ⅈ, verifying ⅉ²=-1.
 
 ### ∞ constant
+
+
+**OS84 nominal value:** `9.99999E999999 (existing sentinel)`.
 
 Infinity is something that is larger than any natural number.
 Its numerical value is an arbitrary large number that is not really infinite.
 
 ### ? constant
 
+
+**OS84 nominal value:** `Undefined (internal ? lookup)`.
+
 The undefined constant is used to represent undefined values, such as the result of undefined operations.
 
 ### rad constant
+
+
+**OS84 nominal value:** `1_r`.
 
 This constant defines corresponds to one radian.
 
 ### twoπ constant
 
+
+**OS84 nominal value:** `6.28318530717958647692529_r`.
+
 This constant holds the value of two times [π](#π-constant).
 
 ### τ constant
+
+
+**OS84 nominal value:** `6.28318530717958647692529_r`.
 
 The circle constant tau, equal to 2π (approximately 6.28318). An alias for
 [twoπ](#twoπ-constant), tau represents the ratio of a circle's circumference
@@ -105,15 +140,24 @@ formulas, particularly in trigonometry and angular mathematics.
 
 ### angl constant
 
+
+**OS84 nominal value:** `180_°`.
+
 This constants holds one half-turn expressed in degrees.
 
 ### −∞ constant
+
+
+**OS84 nominal value:** `-9.99999E999999 (existing sentinel)`.
 
 Minus infinity, the negative counterpart of ∞.
 Its numerical value is an arbitrary large negative number that
 is not really infinite.
 
 ### γ constant
+
+
+**OS84 nominal value:** `0.5772156649015328606065120900824024`.
 
 The Euler-Mascheroni constant is a mathematical constant
 approximately equal to 0.5772, appearing in analysis and
@@ -123,6 +167,9 @@ Its exact nature (rational or irrational) remains unknown.
 
 ### ϕ constant
 
+
+**OS84 nominal value:** `1.618033988749894848204586834365638`.
+
 The golden ratio, approximately 1.618033988749895. This is the positive solution
 to the equation x² = x + 1, which can also be expressed as (1 + √5)/2. The golden
 ratio appears frequently in geometry, art, architecture, and nature. It is the
@@ -131,12 +178,18 @@ converging continued fraction expansion.
 
 ### Gⓒ constant
 
+
+**OS84 nominal value:** `9.159655941772190150546035149323841E-1`.
+
 Catalan's constant, approximately 0.9159655941772191. This constant appears in
 combinatorics and is defined as the alternating sum: G = 1 - 1/9 + 1/25 - 1/49 + ...
 = Σ((-1)ⁿ/(2n+1)²). It appears in various mathematical contexts including the
 evaluation of certain integrals and series.
 
 ### K₀ constant
+
+
+**OS84 nominal value:** `2.685452001065306445309714835481796`.
 
 Khinchin's constant, approximately 2.6854520010653. For almost all real numbers,
 the geometric mean of the first n terms in the continued fraction representation
@@ -145,11 +198,17 @@ in number theory discovered by Aleksandr Khinchin.
 
 ### Fα constant
 
+
+**OS84 nominal value:** `2.502907875095892822283902873218216`.
+
 Feigenbaum's alpha constant, approximately 2.5029078750959. This is the
 ratio between the diameters of successive circles in the bifurcation diagram
 of the logistic map. It is one of the two Feigenbaum constants in chaos theory.
 
 ### Fδ constant
+
+
+**OS84 nominal value:** `4.669201609102990671853203820466202`.
 
 Feigenbaum's delta constant, approximately 4.6692016091030. This is the
 limiting ratio of each bifurcation interval to the next in the period-doubling
@@ -157,6 +216,9 @@ cascade of the logistic map. Together with Fα, this universal constant appears
 in many chaotic systems, not just the logistic map.
 
 ### δₛ constant
+
+
+**OS84 nominal value:** `2.414213562373095048801688724209698`.
 
 The silver ratio, approximately 2.4142135623731, equal to 1 + √2. Like the golden
 ratio, the silver ratio appears in various geometric and mathematical contexts.
@@ -168,12 +230,18 @@ a silver rectangle.
 
 ### NA constant
 
+
+**OS84 nominal value:** `6.02214076E23_mol⁻¹`.
+
 Avogradro constant is the number of constituent particles per mole.
 
 Since the redefinition of the mole in 2019, the `NA` constant is therefore
 defined as an exact value. [CODATA](#codata)
 
 ### k constant
+
+
+**OS84 nominal value:** `1.380649E-23_J/K`.
 
 The Boltzmann constant is the proportionality factor that relates the average relative thermal
 energy of particles in a gas with the thermodynamic temperature of the gas.
@@ -183,11 +251,17 @@ defined as an exact value. [CODATA](#codata)
 
 ### Vm constant
 
+
+**OS84 nominal value:** `0.0224139695450141377350111_m^3/mol`.
+
 Molar volume of an ideal gas at 1 atmosphere of pressure and 0°C.
 
 By convention, it is chosen as to be the exact result of `R·StdT/StdP`.
 
 ### R constant
+
+
+**OS84 nominal value:** `8.31446261815324_J/(mol*K)`.
 
 The universal gas constant is the molar equivalent to the Boltzmann constant,
 expressed in units of energy per temperature increment per amount of substance,
@@ -201,12 +275,18 @@ exact result. [CODATA](#codata)
 
 ### F constant
 
+
+**OS84 nominal value:** `96485.3321233100184_C/mol`.
+
 Faraday constant. In physical chemistry, the Faraday constant is a
 physical constant defined as the quotient of the total electric charge
 (`qe`) by the amount (`n`) of elementary charge carriers in any given
 sample of matter. It's an exact constant. [CODATA](#codata)
 
 ### StdT constant
+
+
+**OS84 nominal value:** `273.15_K`.
 
 Standard temperature as defined by IUPAC in 1982.
 
@@ -220,6 +300,9 @@ definitions. By convention, it is chosen as the exact value `StdT=273.15_K`.
 
 ### StdP constant
 
+
+**OS84 nominal value:** `101.325_kPa`.
+
 Standard pressure as defined by IUPAC in 1982, corresponding to 1 atm
 
 Standard temperature and pressure (STP) or Standard conditions for temperature
@@ -231,6 +314,9 @@ and Technology (NIST). Other organizations have established a variety of other
 definitions. By convention, it is chosen as the exact value `StdP=101.325_kPa`.
 
 ### Mu constant
+
+
+**OS84 nominal value:** `1.00000000105_g/mol`.
 
 Molar mass constant, defined as one twelfth of the molar mass of carbon-12.
 
@@ -246,6 +332,9 @@ calculated by the following expression: `NA·u`. [CODATA](#codata)
 
 ### MC12 constant
 
+
+**OS84 nominal value:** `12.0000000126_g/mol`.
+
 Molar mass of carbon-12. Since 1960, mole is the amount of substance of
 a system which contains as many elementary entities as there are atoms in
 12 gram of carbon-12. Since 2019, the SI definition of mole changed such
@@ -256,11 +345,17 @@ expression: `12·Mu`. [CODATA](#codata)
 
 ### Da constant
 
+
+**OS84 nominal value:** `1.66053906892E-27_kg`.
+
 The Dalton constant is the unit mass defined as one twelfth the mass of an
 unbound neutral atom of carbon-12 in its nuclear and electronic ground state and
 at rest. [CODATA](#codata)
 
 ### n0 constant
+
+
+**OS84 nominal value:** `2.68678011179844382244815E+25_m^-3`.
 
 Loschmidt constant or Loschmidt's number is the number of particles
 (atoms or molecules) of an ideal gas per volume (the number density),
@@ -268,6 +363,9 @@ and usually quoted at standard temperature and pressure. Since 2019 with
 the redifinition of the mole, it is calculated exactly as: `NA·Vm`. [CODATA](#codata)
 
 ### SoR constant
+
+
+**OS84 nominal value:** `-1.16487052149`.
 
 Sakur-Tetrode constant gives the absolute entropy at an absolute temperature
 of `T=1_K` and standard atmospheric pressure `StdP` for one mole of an ideal
@@ -278,6 +376,9 @@ monoatomic ideal gas in terms of its thermodynamic state. [CODATA](#codata)
 
 ### kq constant
 
+
+**OS84 nominal value:** `0.0000861733326214517743366366_V/K`.
+
 This constant expresses the ratio of Boltzmann constant [k](#k-constant) to the
 elementary charge [qe](#qe-constant). It has the exact value `kq=k/qe`.
 
@@ -286,9 +387,15 @@ elementary charge [qe](#qe-constant). It has the exact value `kq=k/qe`.
 
 ### ⅉ constant
 
+
+**OS84 nominal value:** `0+ⅈ1`.
+
 Notation often used in physics for the imaginary verifying  `ⅉ²=-1`.
 
 ### c constant
+
+
+**OS84 nominal value:** `299792458_m/s`.
 
 Speed of light in vaccuum, a universal physical constant that is exactly equal
 to 299,792,458 metres per second (by definition of the metre).
@@ -308,6 +415,9 @@ devised by the primary author of DB48X.
 
 ### G constant
 
+
+**OS84 nominal value:** `6.67430E-11_m^3/(s²*kg)`.
+
 The gravitational constant is an empirical physical constant involved in the
 calculation of gravitational effects in Sir Isaac Newton's law of universal
 gravitation and in Albert Einstein's theory of general relativity.
@@ -322,11 +432,17 @@ directed along the line connecting their centres of mass [CODATA](#codata):
 
 ### g constant
 
+
+**OS84 nominal value:** `9.80665_m/s²`.
+
 Acceleration of Earth gravity, equivalent to the free-fall acceleration.
 Its value is exactly defined by convention as `g=9.80665_m/s²`.  It is also
 a comparative units for the common concept of g-force.
 
 ### σ constant
+
+
+**OS84 nominal value:** `5.67037441918442945397100E-8_W/(m²*K^4)`.
 
 Stefan-Boltzmann constant, the factor of proportionality in the Stefan-Boltzmann
 law describing the intensity of the thermal radiation emitted by matter in terms
@@ -339,6 +455,9 @@ black body's temperature, T:`M°=σ·T⁴`. [CODATA](#codata)
 
 ### ε₀ constant
 
+
+**OS84 nominal value:** `8.8541878188E-12_F/m`.
+
 Vacuum permittivity, commonly denoted ε₀ (pronounced "epsilon nought" or
 "epsilon zero"), is the value of the absolute dielectric permittivity of
 classical vacuum. It may also be referred to as the permittivity of free space,
@@ -350,6 +469,9 @@ Its value depends on the vaccuum permeability constant `μ0`. [CODATA](#codata)
 
 ### μ₀ constant
 
+
+**OS84 nominal value:** `1.25663706127E-6_H/m`.
+
 The vacuum magnetic permeability (variously vacuum permeability, permeability of
 free space, permeability of vacuum, magnetic constant) is the magnetic
 permeability in a classical vacuum. It is a physical constant, conventionally
@@ -359,10 +481,16 @@ fine structure constant measurement `α`. [CODATA](#codata)
 
 ### ke constant
 
+
+**OS84 nominal value:** `8987551786.2_N*(m/C)²`.
+
 Coulomb constant as it appears in the expression of the Coulomb force:
 `Fe=ke·q1·q2/r^2`. Its value depends on the vacuum permittivity `ε0`. [CODATA](#codata)
 
 ### Z₀ constant
+
+
+**OS84 nominal value:** `376.730313412_Ω`.
 
 Vaccuum characteristic impedance, also called impedance of free space.
 
@@ -372,15 +500,24 @@ value depends on the vacuum permittivity `μ0`. [CODATA](#codata)
 
 ### ε₀q constant
 
+
+**OS84 nominal value:** `55263493.618_F/(m*C)`.
+
 Ratio of the vacuum permittivity to the elementary charge: `ε₀q=ε₀/qe`.
 Its uncertainty is inherited from `ε₀`. [CODATA](#codata)
 
 ### qε₀ constant
 
+
+**OS84 nominal value:** `1.4185972836E-30_F*C/m`.
+
 Product of the vacuum permittivity by the elementary charge: `qε₀=ε₀·qe`.
 Its uncertainty inherited from `ε₀`. [CODATA](#codata)
 
 ### I₀ constant
+
+
+**OS84 nominal value:** `1E-12_W/m²`.
 
 The reference sound intensity corresponds to the level of the intensity
 of a sound relative to a minimal reference value, most often expressed
@@ -394,6 +531,9 @@ This section documents the mass of fundamental particles.
 
 ### u constant
 
+
+**OS84 nominal value:** `1.66053906892E-27_kg`.
+
 Unified atomic mass unit.
 
 A unit of mass defined as one twelfth of the mass of an unbound neutral atom of
@@ -403,6 +543,9 @@ unit accepted for use with SI. It is identical to the
 
 ### uc² constant
 
+
+**OS84 nominal value:** `1.49241808768E-10_J`.
+
 Energy equivalent of the atomic mass unit. This is the energy equivalent of
 one atomic mass unit (u) according to Einstein's mass-energy equivalence
 E = mc². The value is calculated exactly as `u·c²` where c is the speed of
@@ -411,6 +554,9 @@ units in nuclear and particle physics, with a value of approximately
 1.492×10⁻¹⁰ J or about 931.5 MeV. [CODATA](#codata)
 
 ### me constant
+
+
+**OS84 nominal value:** `9.1093837139E-31_kg`.
 
 Electron mass. In particle physics, the electron mass is the mass of a
 stationary electron, also known as the invariant mass of the electron and it is
@@ -422,15 +568,24 @@ calculated with the fine structure constant `α` and the Rysberg constant `R∞`
 
 ### mn constant
 
+
+**OS84 nominal value:** `1.67492750056E-27_kg`.
+
 Neutron mass measurement. Its value is determined experimentally by mass
 spectrometry. [CODATA](#codata)
 
 ### mp constant
 
+
+**OS84 nominal value:** `1.67262192595E-27_kg`.
+
 Proton mass measurement which is the hydrogen H-1 nucleus. Its value is
 determined by particle drag race experiments. [CODATA](#codata)
 
 ### mH constant
+
+
+**OS84 nominal value:** `1.00782503223_u`.
 
 Hydrogen mass measurement. The electrically neutral hydrogen H-1
 atom contains a single positively charged proton in the nucleus, and
@@ -444,6 +599,9 @@ atomic mass constant). [CODATA](#codata)
 
 ### mD constant
 
+
+**OS84 nominal value:** `2.01410177812_u`.
+
 Mass of the neutral deuterium atom which is a stable isotope of hydrogen.
 The electrically neutral deuterium atom H-2 (also known as heavy hydrogen)
 contains a single positively charged proton and a neutron in the nucleus,
@@ -453,12 +611,18 @@ spectrometry. [CODATA](#codata)
 
 ### mT constant
 
+
+**OS84 nominal value:** `3.0160492779_u`.
+
 Mass of the neutral tritium atom which is an unstable isotope of hydrogen
 H-3 . Its nucleus contains a single positively charged proton and two
 neutrons, surrounded by a single negatively charged electron bound to
 the nucleus by the Coulomb force. Its mass is measured by spectrometry. [CODATA](#codata)
 
 ### mHe constant
+
+
+**OS84 nominal value:** `4.00260325413_u`.
 
 Mass of the neutral helium atom. The electrically neutral helium atom
 He-4 contains two positively charged protons and two neutrons, and two
@@ -467,12 +631,18 @@ Its mass is measured by spectrometry. [CODATA](#codata)
 
 ### mμ constant
 
+
+**OS84 nominal value:** `0.1134289257_u`.
+
 Mass of the muon which is an unstable elementary particle similar
 to the electron (both are classified as leptons), with an electric
 charge of `−qe` and spin -1/2, but with a much greater mass. Its mass
 is evaluated from energy conservation budget in pair creation reaction. [CODATA](#codata)
 
 ### mτ constant
+
+
+**OS84 nominal value:** `1.90754_u`.
 
 Mass of the tau which is an elementary particle similar to the
 electron (both are classidief as leptons), with an electric charge
@@ -481,12 +651,18 @@ evaluated from energy conservation budget in pair creation reaction. [CODATA](#c
 
 ### mpme constant
 
+
+**OS84 nominal value:** `1836.152673426`.
+
 Dimensionless ratio between the mass of the proton `mp` and the mass
 of the electron `me`. Currently, the most precise measurements of the
 charge-to-mass ratio of a proton still use a magnetic field like Thompson
 did, but rely on measuring (cyclotron) frequencies rather than deflection. [CODATA](#codata)
 
 ### mnmp constant
+
+
+**OS84 nominal value:** `1.00137841946`.
 
 Neutron-to-proton mass ratio. This dimensionless constant represents
 the ratio of the neutron mass `mn` to the proton mass `mp`, with a value
@@ -498,6 +674,9 @@ while protons bound in nuclei are stable. [CODATA](#codata)
 
 ### Are constant
 
+
+**OS84 nominal value:** `5.485799090441E-4`.
+
 Electron relative atomic mass. The experimental value of the electron
 relative atomic mass is an important dimensionless constant (usually noted
 as `Ar(e)`) which is needed to calculate the unit mass value `u`
@@ -506,11 +685,17 @@ is determined iteratively by frequency measurements using Penning trap. [CODATA]
 
 ### mQtop constant
 
+
+**OS84 nominal value:** `172.60_GeV`.
+
 The top quark is the heaviest known elementary particle and decays before
 it can hadronize. Its mass is measured at particle colliders via decay
 product reconstruction. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQbot constant
+
+
+**OS84 nominal value:** `4.186_GeV`.
 
 Bottom quark mass (also called beauty quark). It is a heavy quark whose
 mass is determined from quarkonium spectroscopy and lattice QCD
@@ -518,36 +703,40 @@ calculations. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQcha constant
 
+
+**OS84 nominal value:** `1.2729_GeV`.
+
 Charm quark mass. A heavy quark whose mass is determined from charmonium
 spectroscopy and QCD sum rules. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQstr constant
+
+
+**OS84 nominal value:** `92.9_MeV`.
 
 Strange quark mass. A light quark whose mass is determined from QCD sum
 rules and lattice calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQdwn constant
 
+
+**OS84 nominal value:** `4.70_MeV`.
+
 Down quark mass. One of the two lightest quarks forming ordinary matter.
 Its mass is determined from lattice QCD calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQup constant
 
+
+**OS84 nominal value:** `2.16_MeV`.
+
 Up quark mass. The lightest quark and a constituent of protons and neutrons.
 Its mass is determined from lattice QCD calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
-### mνmax constant
-
-Maximum neutrino mass upper bound from the KATRIN experiment (April 2025),
-expressed in `eV/c²`. Neutrino mass is non-zero but extremely small; only
-upper bounds are currently measurable. [Particle Data Group 2024](#particle-data-group-2024)
-
-### mνmin constant
-
-Minimum neutrino mass lower bound consistent with neutrino oscillation
-experiments, expressed in `eV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
-
 ### mHig constant
+
+
+**OS84 nominal value:** `125.13_GeV`.
 
 Combined measurement of the Higgs boson mass from the `H → γγ` and
 `H → ZZ* → 4ℓ` (4 leptons) decay channels with the ATLAS detector using 7,
@@ -555,11 +744,17 @@ Combined measurement of the Higgs boson mass from the `H → γγ` and
 
 ### mW constant
 
+
+**OS84 nominal value:** `80.3625_GeV`.
+
 The new 2026 CMS measurement, the W boson mass is considered the most precise
 single measurement to date at the LHC and strongly confirms the Standard Model,
 decreasing the likelihood that the 2022 CDF II result indicated new physics. [Reference 16](#reference-16)
 
 ### mZ° constant
+
+
+**OS84 nominal value:** `91.1879_GeV`.
 
 The measured value of the Z° boson mass is determined primarily by the scan
 method performed at e+e- colliders (LEP) using: resonance scan, cross-section
@@ -569,6 +764,9 @@ mapping & Breit-Wigner fit. [Reference 17](#reference-17)
 ## Electromagnetism constants
 
 ### qe constant
+
+
+**OS84 nominal value:** `1.602176634E-19_C`.
 
 The elementary electric charge is a fundamental physical constant, defined as
 the electric charge carried by a single proton or, equivalently, the magnitude
@@ -584,6 +782,9 @@ with value `1.60217733⁳⁻¹⁹` coulombs. [CODATA](#codata)
 
 ### λ₀ constant
 
+
+**OS84 nominal value:** `1239.84198433200262237753_nm`.
+
 Photon wavelength. Photon energy can be expressed using any unit of energy
 such as the electronvolt (eV) or the Joule (J). For short wavelength sources,
 researchers often discuss photon energies in units of eV (or keV for hard
@@ -594,10 +795,16 @@ exact constant.
 
 ### f₀ constant
 
+
+**OS84 nominal value:** `241798924208491.816223829_Hz`.
+
 Photon frequency. This is the exact frequency associated to the
 [photon wavelength λ0][#λ₀-constant].
 
 ### ge constant
+
+
+**OS84 nominal value:** `-2.00231930436092`.
 
 Electron g-factor. It is a dimensionless quantity that characterizes
 the magnetic moment and angular momentum of an electron. It is the
@@ -607,6 +814,9 @@ charge and angular momentum. The electron g-factor is one of the most
 precisely measured values in physics. [CODATA](#codata)
 
 ### R∞ constant
+
+
+**OS84 nominal value:** `10973731.568157_m⁻¹`.
 
 Rydberg constant. In spectroscopy, the Rydberg constant is a physical
 constant relating to the electromagnetic spectra of an atom. The constant
@@ -619,10 +829,16 @@ and antiprotonic helium). [CODATA](#codata)
 
 ### qme constant
 
+
+**OS84 nominal value:** `175882000838_C/kg`.
+
 Ratio between the electron charge `qe` and its mass `me`. The uncertainty
 of `qme` dépends on the one of `me`. [CODATA](#codata)
 
 ### μe constant
+
+
+**OS84 nominal value:** `-9.2847646917E-24_J/T`.
 
 Electron magnetic moment. The electron magnetic moment, or more
 specifically the electron magnetic dipole moment, is the magnetic
@@ -633,6 +849,9 @@ exerts a torque on the electron magnetic moment revealing its existence.
 It's a measured quantity. [CODATA](#codata)
 
 ### μeμB constant
+
+
+**OS84 nominal value:** `-1.00115965218046`.
 
 Electron magnetic moment to Bohr magneton ratio. This dimensionless
 constant represents the ratio of the electron magnetic moment `μe` to
@@ -645,6 +864,9 @@ as one of the most stringent tests of QED theory. [CODATA](#codata)
 
 ### μp constant
 
+
+**OS84 nominal value:** `1.41060679545E-26_J/T`.
+
 Proton magnetic moment. It is the magnetic dipole moment of the proton
 resulting from its intrinsic properties of spin and electric charge. Its
 angular momentum comes from two types of rotation: spin and orbital motion.
@@ -652,6 +874,9 @@ Therefore an external magnetic field exerts a torque on the proton magnetic
 moment revealing its existence. It's a measured quantity.
 
 ### μn constant
+
+
+**OS84 nominal value:** `-9.6623653E-27_J/T`.
 
 Neutron magnetic moment. It is the magnetic dipole moment of the meutron
 resulting from its intrinsic properties of spin. Normally it sould be
@@ -664,6 +889,9 @@ It's a measured quantity. [CODATA](#codata)
 
 ### μμ constant
 
+
+**OS84 nominal value:** `-4.49044830E-26_J/T`.
+
 Muon magnetic moment. It is the magnetic dipole moment of the meutron
 resulting from its intrinsic properties of spin and electric charge.
 Its angular momentum comes from two types of rotation: spin and orbital
@@ -672,12 +900,18 @@ magnetic moment revealing its existence. It's a measured quantity. [CODATA](#cod
 
 ### μB constant
 
+
+**OS84 nominal value:** `9.2740100657E-24_J/T`.
+
 Bohr magneton. In atomic physics, the Bohr magneton is a physical constant
 and the natural unit for expressing the magnetic moment of an electron caused
 by its orbital or spin angular momentum. In SI units, the Bohr magneton
 depends on the electron mass `me`. [CODATA](#codata)
 
 ### μN constant
+
+
+**OS84 nominal value:** `5.0507837393E-27_J/T`.
 
 The nuclear magneton is a physical constant of magnetic moment. It
 is the standard unit used to measure the magnetic dipole moment of
@@ -687,12 +921,18 @@ it depends on the measured value of the proton mass `mp`. [CODATA](#codata)
 
 ### γe constant
 
+
+**OS84 nominal value:** `1.76085962784E11_1/(s*T)`.
+
 Electron gyromagnetic ratio. It is the ratio of the electron's magnetic
 moment to its angular momentum. It can be used to determine the direction
 of precession and the resonance frequency of an electron in a magnetic
 field. Its value depends on the electron magnetic moment `μe`. [CODATA](#codata)
 
 ### γp constant
+
+
+**OS84 nominal value:** `2.6752218708E8_1/(s*T)`.
 
 Proton gyromagnetic ratio. It is the ratio of the proton's magnetic
 moment to its angular momentum. It can be used to determine the direction
@@ -701,6 +941,9 @@ Its value depends on the proton magnetic moment `μp`. [CODATA](#codata)
 
 ### γn constant
 
+
+**OS84 nominal value:** `1.83247174E8_1/(s*T)`.
+
 Neutron gyromagnetic ratio. It is the ratio of the Neutron's magnetic
 moment to its angular momentum. It is a characteristic of the neutron's
 nuclear spin and its sign determines the direction of precession. Its
@@ -708,17 +951,26 @@ value depends on the neutron magnetic moment `μn`. [CODATA](#codata)
 
 ### c1 constant
 
+
+**OS84 nominal value:** `3.74177185219275801136716E-16_W*m²`.
+
 First radiation constant. This constant appears in the Radiance
 expression of the Planck's law: `Bλ(λ;T)=c1/λ^5/EXPM1(c2/λT)`.
 It's an exact constant. [CODATA](#codata)
 
 ### c2 constant
 
+
+**OS84 nominal value:** `0.0143877687750393380214667_m*K`.
+
 Second radiation constant. This constant appears in the Radiance
 expression of the Planck's law: `Bλ(λ;T)=c1/λ^5/EXPM1(c2/λT)`.
 It's an exact constant. [CODATA](#codata)
 
 ### c3 constant
+
+
+**OS84 nominal value:** `2.89777195518517266147861_mm*K`.
 
 Wien's constant also knowm as the third radiation constant. In physics, Wien's
 displacement law states that the black-body radiation curve for different
@@ -738,6 +990,9 @@ expression (using Lambert W function), it's an exact constant. [CODATA](#codata)
 
 ### c3f constant
 
+
+**OS84 nominal value:** `0.0587892575764682494660613_THz/K`.
+
 Wien's frequency constant is the frequency version of the third radiation
 constant. In physics, Wien's frequency displacement law states that the
 black-body radiation curve for different temperatures will peak at different
@@ -753,6 +1008,9 @@ expression (using Lambert W function), it's an exact constant. [CODATA](#codata)
 
 ### Rk constant
 
+
+**OS84 nominal value:** `25812.8074593045066600455_Ω`.
+
 Von Klitzing constant. It appears in the expression of the Hall resistance
 `Rxy=Rk/ν` (`ν` being either an integer or a fraction) of the quantum Hall
 effect, a quantized version of the Hall effect which is observed in
@@ -761,6 +1019,9 @@ magnetic fields. It's an exact constant. [CODATA](#codata)
 
 ### G0 constant
 
+
+**OS84 nominal value:** `0.0000774809172986365064668082_S`.
+
 Conductance quantum constant. It is the quantized unit of electrical
 conductance. It is required when measuring the conductance of a quantum
 point contact, and also, it appears explicitly in the Landauer formula:
@@ -768,6 +1029,9 @@ point contact, and also, it appears explicitly in the Landauer formula:
 a quantum conductor to its quantum properties. It's an exact constant. [CODATA](#codata)
 
 ### G0F constant
+
+
+**OS84 nominal value:** `1.1663787E-5_GeV^-2`.
 
 Fermi reduced coupling constant. It is a fundamental physical constant
 that represents the strength of the weak nuclear interaction, essentially
@@ -779,12 +1043,18 @@ decay. It's a measured quantity. [CODATA](#codata)
 
 ### ø constant
 
+
+**OS84 nominal value:** `2.06783384846192932308112E-15_Wb`.
+
 Magnetic flux quantum. The (superconducting) magnetic flux quantum is a
 combination of fundamental physical constants: the Planck constant `h`
 and the electron charge `qe`. Its value is, therefore, the same for
 any superconductor. It's an exact constant. [CODATA](#codata)
 
 ### KJ constant
+
+
+**OS84 nominal value:** `483597848416983.632447658_Hz/V`.
 
 Josephson constant. The Josephson constant is a constant of
 proportionality that relates the potential difference across a
@@ -793,6 +1063,9 @@ the inverse of the magnetic flux quantum `ø`. It's an exact
 constant. [CODATA](#codata)
 
 ### Kc constant
+
+
+**OS84 nominal value:** `3.6369475467E-4_m²/s`.
 
 Quantum of circulation constant. It represents the discrete unit
 of circulation in a superfluid, meaning that such circulation around
@@ -808,10 +1081,16 @@ Consants describing the size of fundamental particles
 
 ### re constant
 
+
+**OS84 nominal value:** `2.8179403205E-15_m`.
+
 The classical electron radius. Through the Bohr radius `a0`, it
 depends on fine structure constant `α`. [CODATA](#codata)
 
 ### rp constant
+
+
+**OS84 nominal value:** `8.4075E-16_m`.
 
 Proton charge radius. A direct measure of the proton radius. Since 2010,
 the measure was done using either spectroscopy method with muonic hydrogen,
@@ -819,6 +1098,9 @@ and then with deuterium atom, or either using a more recent electron-proton
 scattering experiment. [CODATA](#codata)
 
 ### a0 constant
+
+
+**OS84 nominal value:** `0.0529177210544_nm`.
 
 Bohr radius. The Bohr radius is a physical constant, approximately equal to
 the most probable distance between the nucleus and the electron in a hydrogen
@@ -832,6 +1114,9 @@ Scattering constants for the Compton effect.
 
 ### σe constant
 
+
+**OS84 nominal value:** `6.6524587051E-29_m²`.
+
 The Thomson cross-section. This type of scattering is valid when the field
 energy `h·ν` is much less than the rest mass of the electron `m0·c^2`, the
 electric field of the incident wave accelerates the charged target-particle,
@@ -840,6 +1125,9 @@ incident wave, hence the scattering of the wave. Through the classical
 electron radius `re`, its value depends on fine structure constant `α`. [CODATA](#codata)
 
 ### λc constant
+
+
+**OS84 nominal value:** `0.00242631023538_nm`.
 
 Electron Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of a
@@ -851,6 +1139,9 @@ mass `me`. [CODATA](#codata)
 
 ### λcp constant
 
+
+**OS84 nominal value:** `1.32140985360E-15_m`.
+
 Proton Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
 a photon whose energy is the same as the rest energy of that particle
@@ -860,6 +1151,9 @@ defined here for the proton, it depends on the measured value of the
 proton mass `mp`. [CODATA](#codata)
 
 ### λcn constant
+
+
+**OS84 nominal value:** `1.31959090382E-15_m`.
 
 Neutron Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
@@ -871,6 +1165,9 @@ neutron mass `mn`. [CODATA](#codata)
 
 ### λcμ constant
 
+
+**OS84 nominal value:** `1.173444110E-14_m`.
+
 Muon Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
 a photon whose energy is the same as the rest energy of that particle
@@ -880,6 +1177,9 @@ defined here for the muon particle, it depends on the measured value of
 the muon mass `mμ`. [CODATA](#codata)
 
 ### λcτ constant
+
+
+**OS84 nominal value:** `6.97771E-16_m`.
 
 Tau Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
@@ -894,6 +1194,9 @@ the tau mass `mτ`. [CODATA](#codata)
 
 ### h constant
 
+
+**OS84 nominal value:** `6.62607015E-34_J*s`.
+
 The Planck constant is a fundamental physical constant that appears in quantum
 mechanics. A photon's energy is equal to its frequency multiplied by the Planck
 constant (`E=h·ν`), and the wavelength of a matter wave equals the Planck
@@ -902,10 +1205,16 @@ SI redefinition, it has an exact value. [CODATA](#codata)
 
 ### ℏ constant
 
+
+**OS84 nominal value:** `1.05457181764615639126243E-34_J*s`.
+
 The reduced Planck constant, ℏ, also known as the Dirac Constant, is
 exactly defined as `ℏ=h/2π`. [CODATA](#codata)
 
 ### α constant
+
+
+**OS84 nominal value:** `7.2973525643E-3`.
 
 Fine-structure constant. In physics, the fine-structure constant, also known as
 the Sommerfeld constant, commonly denoted by α (the Greek letter alpha), is a
@@ -922,6 +1231,9 @@ the electromagnetic field. [CODATA](#codata)
 
 ### ΔfCs constant
 
+
+**OS84 nominal value:** `9192631770_Hz`.
+
 Caesium (Cs) hyperfine transition. It is the transition between the two
 hyperfine ground states of the caesium atom. The frequency `ΔfCs` of this
 transition is used to define the second as the official time unit of the
@@ -931,6 +1243,9 @@ of an extremely accurate atomic clock based on the properties of the
 Caesium atom. By convention this constant is exact. [CODATA](#codata)
 
 ### θw constant
+
+
+**OS84 nominal value:** `28.18_°`.
 
 The weak mixing angle or Weinberg angle. It is a parameter in the
 Weinberg–Salam theory of the electroweak interaction, part of the
@@ -942,6 +1257,9 @@ for the W and Z bosons: `(sinθw)^2 = 1 - (mW/mZ)^2 = 0.22305 ± 0.00023`. [CODA
 
 ### Lpl constant
 
+
+**OS84 nominal value:** `1.616255E-35_m`.
+
 Planck length unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants. It
 is the smallest distance that can be measured, and it represents the
@@ -950,6 +1268,9 @@ travelled by light during one Planck time `Tpl`. Its value depends on the
 measured value of the gravitational constant `G`. [CODATA](#codata)
 
 ### Tpl constant
+
+
+**OS84 nominal value:** `5.391247E-44_s`.
 
 Planck time unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
@@ -960,6 +1281,9 @@ of the gravitational constant `G`. [CODATA](#codata)
 
 ### Mpl constant
 
+
+**OS84 nominal value:** `2.176434E-8_kg`.
+
 Planck mass unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
 It can be viewed as the mass of a black hole with a Swarzhchild radius
@@ -969,6 +1293,9 @@ Its value depends on the measured value of the gravitational constant
 `G`. [CODATA](#codata)
 
 ### Epl constant
+
+
+**OS84 nominal value:** `1.220890E19_GeV`.
 
 Planck energy unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
@@ -983,6 +1310,9 @@ value of the gravitational constant `G`. [CODATA](#codata)
 
 ### T°pl constant
 
+
+**OS84 nominal value:** `1.416784E32_K`.
+
 Planck temperature unit. As an attempt to devise a universal and natural
 units system, the Planck units are combinations of basic universal constants.
 It is the highest temperature that conventional physics can describe. It's a
@@ -993,6 +1323,9 @@ constant `G`. [CODATA](#codata)
 
 ### qpl constant
 
+
+**OS84 nominal value:** `1.8755460384E-18_C`.
+
 Planck charge
 
 The Planck charge unit is the natural unit of electric charge in Planck units,
@@ -1000,12 +1333,18 @@ defined as `qpl=√(4π·ε₀·ℏ·c)`. Its value depends on the vacuum permit
 
 ### ppl constant
 
+
+**OS84 nominal value:** `6.524786_kg·m/s`.
+
 Planck momentum
 
 The Planck momentum unit is the natural unit of momentum in Planck units, defined
 as `ppl=√(ℏ·c³/G)`. Its value depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### Fpl constant
+
+
+**OS84 nominal value:** `1.210256E+44_N`.
 
 Planck force
 
@@ -1015,12 +1354,18 @@ depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### ρvpl constant
 
+
+**OS84 nominal value:** `5.15485E+96_kg/m³`.
+
 Planck density
 
 The Planck density unit is the natural unit of density in Planck units, defined
 as `ρvpl=c⁵/(ℏ·G²)`. Its value depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### Eh constant
+
+
+**OS84 nominal value:** `4.3597447222060E-18_J`.
 
 Hartree energy constant. It is a unit of energy used in atomic physics
 and computational chemistry, which is also used in molecular orbital
@@ -1036,11 +1381,17 @@ measured value of the Rydberg constant `R∞`. [CODATA](#codata)
 
 ### GM☿ constant
 
+
+**OS84 nominal value:** `22031868551000.000000_m³/s²`.
+
 Mercury gravitational parameter
 
 It is measured by radio tracking of spacecraft (Mariner 10, MESSENGER). [Reference 4](#reference-4)
 
 ### M☿ constant
+
+
+**OS84 nominal value:** `3.30103E23_kg`.
 
 Mercury mass
 
@@ -1050,11 +1401,17 @@ gravitational constant `G` as `GM☿/G`. The relative uncertainty is carried as
 
 ### Req☿ constant
 
+
+**OS84 nominal value:** `2440.53_km`.
+
 Mercury equatorial radius
 
 It is measured by radar altimetry and spacecraft imaging. [Reference 22](#reference-22)
 
 ### Rp☿ constant
+
+
+**OS84 nominal value:** `2438.3_km`.
 
 Mercury polar radius
 
@@ -1063,12 +1420,18 @@ spherical; equatorial and polar radii are equal within measurement precision. [R
 
 ### f☿ constant
 
+
+**OS84 nominal value:** `0.0009`.
+
 Mercury oblateness
 
 Mercury's oblateness is calculated from its equatorial and polar radii measurement.
 Due to Mercury's near-spherical shape, this value is effectively zero. [Reference 22](#reference-22)
 
 ### ρv☿ constant
+
+
+**OS84 nominal value:** `5.4289_g/cm³`.
 
 Mercury mean density
 
@@ -1077,12 +1440,18 @@ Its high density indicates a large metallic core. [Reference 4](#reference-4) [R
 
 ### g☿ constant
 
+
+**OS84 nominal value:** `3.70_m/s²`.
+
 Mercury surface gravity
 
 It is calculated from measurement of `GM☿` and the equatorial radius
 `Req☿`. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve☿ constant
+
+
+**OS84 nominal value:** `4.25_km/s`.
 
 Mercury escape velocity
 
@@ -1092,6 +1461,9 @@ Mercury's gravitational pull and never return. [Reference 4](#reference-4) [Refe
 
 ### Prot☿ constant
 
+
+**OS84 nominal value:** `5067031.6800_s`.
+
 Mercury sidereal rotation period
 
 Mercury's sidereal rotation period is a measured quantity. It is the true time
@@ -1100,6 +1472,9 @@ the Sun, rotating three times for every two orbits. [Reference 22](#reference-22
 
 ### ωrot☿ constant
 
+
+**OS84 nominal value:** `0.00000124001_r/s`.
+
 Mercury rotation angular velocity
 
 Mercury's sidereal rotation angular velocity, computed as `2π/Prot☿` from the
@@ -1107,52 +1482,19 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 22]
 
 ### ϵ☿ constant
 
+
+**OS84 nominal value:** `0.034_°`.
+
 Mercury axial tilt
 
 Mercury's axial tilt (obliquity) is measured from spacecraft observations.
 The nearly zero value is consistent with its spin-orbit resonance. It is the
 angle of the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a☿ constant
-
-Mercury semi-major axis
-
-Mercury's orbital semi-major axis is a measured quantity. It is half the length
-of the longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e☿ constant
-
-Mercury orbital eccentricity
-
-Mercury's orbital eccentricity is a measured quantity, it is the largest of
-all major planets. When different from 0, it is a measure of how much a
-planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i☿ constant
-
-Mercury orbital inclination
-
-Mercury's orbital inclination with respect to the ecliptic plane is a measured
-angle. [Reference 23](#reference-23)
-
-### Ω☿ constant
-
-Mercury longitude of ascending node
-
-Mercury's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Mercury crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω☿ constant
-
-Mercury argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb☿ constant
+
+
+**OS84 nominal value:** `7600543.819920000_s`.
 
 Mercury orbital period
 
@@ -1163,21 +1505,12 @@ Horizons. The stored value is a mean orbital period, used as an approximation of
 the anomalistic period that governs the recurrence of the perihelion passages
 exposed by `T₀☿`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀☿ constant
-
-Mercury time of perihelion passage
-
-Computed, not stored: `T₀☿` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb☿`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`, so the constant displays as a date but tracks "now". Mercury passes
-perihelion roughly four times per year. [Reference 27](#reference-27)
-
-
 ## Venus constants
 
 ### GM♀ constant
+
+
+**OS84 nominal value:** `324858592000000.000000_m³/s²`.
 
 Venus gravitational parameter
 
@@ -1185,6 +1518,9 @@ Venus's gravitational parameter, measured by radio tracking of spacecraft
 (Magellan, Venus Express). [Reference 4](#reference-4)
 
 ### M♀ constant
+
+
+**OS84 nominal value:** `4.86731E24_kg`.
 
 Venus mass
 
@@ -1194,12 +1530,18 @@ gravitational constant `G` as `GM♀/G`. The relative uncertainty is carried as
 
 ### Req♀ constant
 
+
+**OS84 nominal value:** `6051.8_km`.
+
 Venus equatorial radius
 
 Venus's equatorial radius is a measured quantity. Venus is essentially spherical.
 [Reference 22](#reference-22)
 
 ### Rp♀ constant
+
+
+**OS84 nominal value:** `6051.8_km`.
 
 Venus polar radius
 
@@ -1208,12 +1550,18 @@ radius. [Reference 22](#reference-22)
 
 ### f♀ constant
 
+
+**OS84 nominal value:** `0.000`.
+
 Venus oblateness
 
 Venus's oblateness obtained from measurement is effectively zero given its near-
 spherical shape. [Reference 22](#reference-22)
 
 ### ρv♀ constant
+
+
+**OS84 nominal value:** `5.243_g/cm³`.
 
 Venus mean density
 
@@ -1222,12 +1570,18 @@ volume. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g♀ constant
 
+
+**OS84 nominal value:** `8.87_m/s²`.
+
 Venus surface gravity
 
 Venus's surface gravity is calculated from measurement of `GM♀` and `Req♀`.
 [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♀ constant
+
+
+**OS84 nominal value:** `10.36_km/s`.
 
 Venus escape velocity
 
@@ -1237,6 +1591,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♀ constant
 
+
+**OS84 nominal value:** `20996755.200_s`.
+
 Venus sidereal rotation period
 
 Measured. Venus's sidereal rotation period is the true time it takes to spin 360°
@@ -1244,6 +1601,9 @@ on its axis. Venus rotates retrograde (opposite to its orbital motion), with a
 rotation period longer than its orbital period. [Reference 22](#reference-22)
 
 ### ωrot♀ constant
+
+
+**OS84 nominal value:** `-2.99246E-7_r/s`.
 
 Venus rotation angular velocity
 
@@ -1254,49 +1614,18 @@ The unit is radians per second (`r/s`). [Reference 22](#reference-22)
 
 ### ϵ♀ constant
 
+
+**OS84 nominal value:** `177.36_°`.
+
 Venus axial tilt
 
 Measured. Venus's axial tilt. The near-180° value reflects its retrograde rotation.
 It is the angle of the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♀ constant
-
-Venus semi-major axis
-
-Measured. Venus's orbital semi-major axis is half the length of the longest
-diameter of the elliptical orbit, which is also the average distance from one
-of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♀ constant
-
-Venus orbital eccentricity
-
-Measured. Venus's orbital eccentricity, nearly circular (therefore, near 0). [Reference 23](#reference-23)
-
-### i♀ constant
-
-Venus orbital inclination
-
-Venus's orbital inclination with respect to the ecliptic plane is a measured angle.
-[Reference 23](#reference-23)
-
-### Ω♀ constant
-
-Venus longitude of ascending node
-
-Venus's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Venus crosses northward
-through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♀ constant
-
-Venus argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the Sun),
-measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♀ constant
+
+
+**OS84 nominal value:** `19414149.0521760000_s`.
 
 Venus orbital period
 
@@ -1307,20 +1636,12 @@ The stored value is a mean orbital period, used as an approximation of the
 anomalistic period that governs the recurrence of the perihelion passages
 exposed by `T₀♀`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♀ constant
-
-Venus time of perihelion passage
-
-Computed, not stored: `T₀♀` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♀`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Venus passes perihelion about twice per year. [Reference 27](#reference-27)
-
-
 ## Earth constants
 
 ### GM♁ constant
+
+
+**OS84 nominal value:** `398600435507000.000000_m³/s²`.
 
 Earth gravitational parameter
 
@@ -1328,6 +1649,9 @@ Exact nominal value (IAU 2015). Earth's gravitational parameter. An exact nomina
 value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### M♁ constant
+
+
+**OS84 nominal value:** `5.97217E24_kg`.
 
 Earth mass
 
@@ -1337,6 +1661,9 @@ gravitational constant `G` as `GM♁/G`. The relative uncertainty is carried as
 
 ### Req♁ constant
 
+
+**OS84 nominal value:** `6378.1366_km`.
+
 Earth equatorial radius
 
 Exact nominal value (IAU 2015). Earth's equatorial radius. An exact nominal value
@@ -1344,12 +1671,18 @@ defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Rp♁ constant
 
+
+**OS84 nominal value:** `6356.8_km`.
+
 Earth polar radius
 
 Exact nominal value (IAU 2015). Earth's polar radius. An exact nominal value
 defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### f♁ constant
+
+
+**OS84 nominal value:** `0.00335281066474748071984553`.
 
 Earth oblateness
 
@@ -1360,12 +1693,18 @@ describes how much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♁ constant
 
+
+**OS84 nominal value:** `5.5134_g/cm³`.
+
 Earth mean density
 
 Calculated from nominal value. Earth's mean density, calculated from its gravitational
 parameter and volume. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### g♁ constant
+
+
+**OS84 nominal value:** `9.80_m/s²`.
 
 Earth surface gravity
 
@@ -1374,12 +1713,18 @@ from `GM♁` and `Req♁`. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve♁ constant
 
+
+**OS84 nominal value:** `11.19_km/s`.
+
 Earth escape velocity
 
 Calculated from nominal value, it is valid at the equatorial surface. It is the
 minimum speed needed to break free from Earth's gravitational pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Prot♁ constant
+
+
+**OS84 nominal value:** `86164.10035200_s`.
 
 Earth sidereal rotation period
 
@@ -1388,6 +1733,9 @@ rotation relative to the fixed stars. [Reference 24](#reference-24)
 
 ### ωrot♁ constant
 
+
+**OS84 nominal value:** `0.000072921150_r/s`.
+
 Earth rotation angular velocity
 
 Earth's sidereal rotation angular velocity, computed as `2π/Prot♁` from the
@@ -1395,55 +1743,19 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 24]
 
 ### ϵ♁ constant
 
+
+**OS84 nominal value:** `23.439281_°`.
+
 Earth axial tilt
 
 Measured. Earth's axial tilt (obliquity of the ecliptic), the primary driver of the
 seasons. It is the angle of the planet's rotational axis relative to its orbital plane.
 [Reference 24](#reference-24)
 
-### a♁ constant
-
-Earth semi-major axis
-
-Exact nominal value (1 AU by definition). Earth's orbital semi-major axis, defined
-as exactly 1 astronomical unit (AU). It is half the length of the longest diameter
-of the elliptical orbit, which is also the average distance from one of the radii
-to the orbit. [Particle Data Group 2023](#particle-data-group-2023)
-
-### e♁ constant
-
-Earth orbital eccentricity
-
-Measured. Earth's orbital eccentricity (low since the orbit is nearly circular) . [Reference 23](#reference-23)
-
-### i♁ constant
-
-Earth orbital inclination
-
-Measured (reference plane constant
-
-near zero relative to the J2000.0 ecliptic plane).
-The Earth's orbital inclination is often defined by convention with respect to
-the reference plane (effectively zero) as being the ecliptic plane (in such case
-this angle is zero). [Reference 23](#reference-23)
-
-### Ω♁ constant
-
-Earth longitude of ascending node
-
-Earth’s longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where the Earth crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♁ constant
-
-Earth argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♁ constant
+
+
+**OS84 nominal value:** `31558149.102240000_s`.
 
 Earth orbital period
 
@@ -1453,18 +1765,10 @@ from Meeus' Chapter 38 orbital elements and cross-checked against JPL Horizons.
 The stored value is the mean (anomalistic) year used to advance `T₀♁` between
 successive perihelion passages. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♁ constant
-
-Earth time of perihelion passage
-
-Computed, not stored: `T₀♁` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♁`, the
-anomalistic year) and returns the most recent perihelion passage at or before
-the current date (early January each year). The computation is carried out in
-Julian Day Number and converted to a date with `JDN→`. [Reference 27](#reference-27)
-
-
 ### a♁GPS constant
+
+
+**OS84 nominal value:** `6378137_m`.
 
 Earth equatorial radius (WGS-84)
 
@@ -1473,6 +1777,9 @@ World Geodetic System 1984 used by GPS. Exact by definition. [WGS-84](#wgs-84)
 
 ### f♁GPS constant
 
+
+**OS84 nominal value:** `0.00335281066474748071984553`.
+
 Earth flattening (WGS-84)
 
 The flattening of the WGS-84 reference ellipsoid, `1/298.257223563`, a defining
@@ -1480,12 +1787,18 @@ constant. Exact by definition. [WGS-84](#wgs-84)
 
 ### ω♁GPS constant
 
+
+**OS84 nominal value:** `7.292115E-5_r/s`.
+
 Earth nominal mean angular velocity (WGS-84)
 
 The nominal mean angular velocity of the Earth in the WGS-84 system. Exact by
 definition, and distinct from the sidereal value `ωrot♁` derived from `Prot♁`. [WGS-84](#wgs-84)
 
 ### GM♁GPS constant
+
+
+**OS84 nominal value:** `3.986004418E14_m³/s²`.
 
 Earth gravitational parameter (WGS-84)
 
@@ -1495,6 +1808,9 @@ the Earth's atmosphere. Exact by definition, and distinct from the IAU nominal
 
 ### e12♁GPS constant
 
+
+**OS84 nominal value:** `0.00669437999014131699613723`.
+
 Earth first eccentricity squared (WGS-84)
 
 The square of the first eccentricity of the WGS-84 reference ellipsoid, computed
@@ -1502,6 +1818,9 @@ from the flattening as `2·f♁GPS−f♁GPS²`. This is an ellipsoid (shape) ec
 not the orbital eccentricity `e♁`. [WGS-84](#wgs-84)
 
 ### e22♁GPS constant
+
+
+**OS84 nominal value:** `0.00673949674227643495478216`.
 
 Earth second eccentricity squared (WGS-84)
 
@@ -1511,6 +1830,9 @@ the orbital eccentricity `e♁`. [WGS-84](#wgs-84)
 
 ### Ytrop♁ constant
 
+
+**OS84 nominal value:** `365.24219_d`.
+
 Tropical year
 
 The tropical (seasonal) year, equinox to equinox, about 365.24219 days at J2000.
@@ -1519,12 +1841,18 @@ by `T₀♁`) and from the calendar years `YJul♁` and `YGreg♁`. [Reference 2
 
 ### YJul♁ constant
 
+
+**OS84 nominal value:** `365.25_d`.
+
 Julian year
 
 The Julian year, exactly 365.25 days. It is the year used to define the
 light-year. [Reference 24](#reference-24)
 
 ### YGreg♁ constant
+
+
+**OS84 nominal value:** `365.2425_d`.
 
 Gregorian mean year
 
@@ -1536,12 +1864,18 @@ The mean year of the Gregorian calendar, exactly 365.2425 days
 
 ### GM☽ constant
 
+
+**OS84 nominal value:** `4902800118000.000000_m³/s²`.
+
 Moon gravitational parameter
 
 Measured. Moon's gravitational parameter, measured by lunar laser ranging
 and spacecraft radio tracking. [Reference 4](#reference-4)
 
 ### M☽ constant
+
+
+**OS84 nominal value:** `7.346E22_kg`.
 
 Moon mass
 
@@ -1551,17 +1885,26 @@ gravitational constant `G` as `GM☽/G`. The relative uncertainty is carried as
 
 ### Req☽ constant
 
+
+**OS84 nominal value:** `1738.1_km`.
+
 Moon equatorial radius
 
 Measured. Moon's equatorial radius, measured by laser altimetry (LRO mission). [Reference 22](#reference-22)
 
 ### Rp☽ constant
 
+
+**OS84 nominal value:** `1736.0_km`.
+
 Moon polar radius
 
 Measured. Moon's polar radius. [Reference 22](#reference-22)
 
 ### f☽ constant
+
+
+**OS84 nominal value:** `0.0012`.
 
 Moon oblateness
 
@@ -1572,6 +1915,9 @@ much a celestial body deviates from a perfect sphere, forming an "oblate spheroi
 
 ### ρv☽ constant
 
+
+**OS84 nominal value:** `3344_kg/m³`.
+
 Moon mean density
 
 Calculated from measurement. Moon's mean density, reflecting its predominantly
@@ -1579,12 +1925,18 @@ silicate composition with a small iron core. [Reference 4](#reference-4) [Refere
 
 ### g☽ constant
 
+
+**OS84 nominal value:** `1.62_m/s²`.
+
 Moon surface gravity
 
 Calculated from measurement. Moon's surface gravity, approximately one sixth
 of Earth's. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve☽ constant
+
+
+**OS84 nominal value:** `2380_m/s`.
 
 Moon escape velocity
 
@@ -1594,6 +1946,9 @@ never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot☽ constant
 
+
+**OS84 nominal value:** `2360592_s`.
+
 Moon sidereal rotation period
 
 Measured. Moon's sidereal rotation period is the true time it takes to spin
@@ -1601,6 +1956,9 @@ Measured. Moon's sidereal rotation period is the true time it takes to spin
 equals its orbital period. [Reference 22](#reference-22)
 
 ### ωrot☽ constant
+
+
+**OS84 nominal value:** `0.00000266170_r/s`.
 
 Moon rotation angular velocity
 
@@ -1610,51 +1968,18 @@ orbital mean motion. The unit is radians per second (`r/s`). [Reference 22](#ref
 
 ### ϵ☽ constant
 
+
+**OS84 nominal value:** `6.68_°`.
+
 Moon axial tilt
 
 Measured. Moon's axial tilt is the angle of the planet's rotational axis
 relative to its orbital plane. [Reference 22](#reference-22)
 
-### a☽ constant
-
-Moon semi-major axis
-
-Measured. Moon's orbital semi-major axis (mean Earth-Moon distance). It is half
-the length of the longest diameter of the elliptical orbit, which is also the
-average distance from one of the radii to the orbit. [Reference 25](#reference-25)
-
-### e☽ constant
-
-Moon orbital eccentricity
-
-Measured. Moon's orbital eccentricity. The Moon's elliptical orbit causes
-noticeable variation in its apparent size (supermoon and micromoon effects).
-When different from 0, it is a measure of how much the moon's elliptical path
-deviates from a perfect circle. [Reference 25](#reference-25)
-
-### i☽ constant
-
-Moon orbital inclination
-
-Moon's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 25](#reference-25)
-
-### Ω☽ constant
-
-Moon longitude of ascending node
-
-Moon's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where the Moon crosses
-northward through Earth's orbital plane.. [Reference 25](#reference-25)
-
-### ω☽ constant
-
-Moon argument of perigee
-
-Measured. Moon's argument of perigee. It is the most recent point in its
-orbit when it was closest to the Earth. [Reference 25](#reference-25)
-
 ### Porb☽ constant
+
+
+**OS84 nominal value:** `2360594.88_s`.
 
 Moon orbital period
 
@@ -1665,29 +1990,12 @@ spread of real perigee-to-perigee intervals over 2000–2050, made large by the
 solar perturbation; this variability is why the Moon differs from the planets.
 The value is the standard anomalistic month used by `ⓁPeriSel`. [Reference 27](#reference-27)
 
-### T₀☽ constant
-
-Moon time of perigee passage
-
-Computed, not stored: `T₀☽` evaluates `JDN→(ⓁPeriSel(→Num(JDN(DateTime))))`,
-calling the library routine `ⓁPeriSel` on the current date to obtain the nearest
-lunar perigee, then converting the Julian Day Number to a date. `ⓁPeriSel`
-implements Meeus' Chapter 50 perigee formula in full — all 60 Table 50.A periodic
-terms, including the time-dependent coefficients — and matches the PyMeeus
-reference implementation to better than 0.001 minute over 1950–2100. The accuracy
-of the perigee *instant* against the true Earth–Moon distance minimum is limited by
-the Chapter 50 method itself: about 5 minutes typical (1σ), up to ~30 minutes in
-rare cases; this is the basis for the ±5 minutes (`300_s`) uncertainty. `ⓁPeriSel`
-accepts either a date or a Julian Day Number as input. The perigee recurs about
-every 27.55 days (`Porb☽`). Validated against observed perigees: JDN 2457706.5 →
-2457706.974818 (2016-Nov-14, k=224) and 2464291.5 → 2464292.421948 (2034-Nov-25,
-k=463). Note: Meeus' worked example at p.357 (JDN 2447442.35) is an apogee, not a
-perigee, and must not be used to check this value. [Reference 27](#reference-27)
-
-
 ## Mars constants
 
 ### GM♂ constant
+
+
+**OS84 nominal value:** `42828373620000.00000_m³/s²`.
 
 Mars gravitational parameter
 
@@ -1695,6 +2003,9 @@ Measured. Mars system gravitational parameter, including the contribution of
 its moons Phobos and Deimos, measured by spacecraft radio tracking. [Reference 4](#reference-4)
 
 ### M♂ constant
+
+
+**OS84 nominal value:** `6.41691E23_kg`.
 
 Mars mass
 
@@ -1704,17 +2015,26 @@ gravitational constant `G` as `GM♂/G`. The relative uncertainty is carried as
 
 ### Req♂ constant
 
+
+**OS84 nominal value:** `3396.19_km`.
+
 Mars equatorial radius
 
 Measured. Mars's equatorial radius. [Reference 22](#reference-22)
 
 ### Rp♂ constant
 
+
+**OS84 nominal value:** `3376.2_km`.
+
 Mars polar radius
 
 Measured. Mars's polar radius. Mars is noticeably oblate due to its rotation. [Reference 22](#reference-22)
 
 ### f♂ constant
+
+
+**OS84 nominal value:** `0.00589`.
 
 Mars oblateness
 
@@ -1723,6 +2043,9 @@ celestial body deviates from a perfect sphere, forming an "oblate spheroid". [Re
 
 ### ρv♂ constant
 
+
+**OS84 nominal value:** `3.9340_g/cm³`.
+
 Mars mean density
 
 Calculated from measurement. Mars's mean density, intermediate between rocky
@@ -1730,12 +2053,18 @@ and metallic compositions. [Reference 4](#reference-4) [Reference 22](#reference
 
 ### g♂ constant
 
+
+**OS84 nominal value:** `3.71_m/s²`.
+
 Mars surface gravity
 
 Calculated from measurement. Mars's surface gravity, approximately 38% of
 Earth's. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♂ constant
+
+
+**OS84 nominal value:** `5.03_km/s`.
 
 Mars escape velocity
 
@@ -1745,6 +2074,9 @@ return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♂ constant
 
+
+**OS84 nominal value:** `88642.66406400_s`.
+
 Mars sidereal rotation period
 
 Measured. Mars's sidereal rotation period is the true time it takes to spin
@@ -1753,6 +2085,9 @@ Measured. Mars's sidereal rotation period is the true time it takes to spin
 
 ### ωrot♂ constant
 
+
+**OS84 nominal value:** `0.0000708821804_r/s`.
+
 Mars rotation angular velocity
 
 Mars's sidereal rotation angular velocity, computed as `2π/Prot♂` from the
@@ -1760,50 +2095,18 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 22]
 
 ### ϵ♂ constant
 
+
+**OS84 nominal value:** `25.19_°`.
+
 Mars axial tilt
 Measured. Mars's axial tilt, similar to Earth's, gives Mars comparable
 seasonal variations. It is the angle of the planet's rotational axis
 relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♂ constant
-
-Mars semi-major axis
-
-Measured. Mars's orbital semi-major axis is half the length of the longest
-diameter of the elliptical orbit, which is also the average distance from
-one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♂ constant
-
-Mars orbital eccentricity
-
-Measured. Mars's orbital eccentricity, significantly larger than Earth's.
-When different from 0, it is a measure of how much a planet's elliptical
-path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i♂ constant
-
-Mars orbital inclination
-
-Mars's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 23](#reference-23)
-
-### Ω♂ constant
-
-Mars longitude of ascending node
-Mars's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Mars crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♂ constant
-
-Mars argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♂ constant
+
+
+**OS84 nominal value:** `59355036.221760000_s`.
 
 Mars orbital period
 
@@ -1814,20 +2117,12 @@ against JPL Horizons. The stored value is a mean orbital period, used as an
 approximation of the anomalistic period that governs the recurrence of the
 perihelion passages exposed by `T₀♂`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♂ constant
-
-Mars time of perihelion passage
-
-Computed, not stored: `T₀♂` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♂`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Mars's orbital period is approximately 1.88 years. [Reference 27](#reference-27)
-
-
 ## Jupiter constants
 
 ### GM♃ constant
+
+
+**OS84 nominal value:** `126686531900000000.0_m³/s²`.
 
 Jupiter gravitational parameter
 
@@ -1835,6 +2130,9 @@ Exact nominal value (IAU 2015). Jupiter system gravitational parameter.
 An exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### M♃ constant
+
+
+**OS84 nominal value:** `1.898125E27_kg`.
 
 Jupiter mass
 
@@ -1844,6 +2142,9 @@ gravitational constant `G` as `GM♃/G`. The relative uncertainty is carried as
 
 ### Req♃ constant
 
+
+**OS84 nominal value:** `71492_km`.
+
 Jupiter equatorial radius
 
 Exact nominal value (IAU 2015). Jupiter's equatorial radius. An exact
@@ -1851,12 +2152,18 @@ nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-da
 
 ### Rp♃ constant
 
+
+**OS84 nominal value:** `66854_km`.
+
 Jupiter polar radius
 
 Exact nominal value (IAU 2015). Jupiter's polar radius. An exact nominal
 value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### f♃ constant
+
+
+**OS84 nominal value:** `0.06487`.
 
 Jupiter oblateness
 
@@ -1867,6 +2174,9 @@ how much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♃ constant
 
+
+**OS84 nominal value:** `1.3262_g/cm³`.
+
 Jupiter mean density
 
 Calculated from nominal value. Jupiter's mean density, lower than water
@@ -1874,12 +2184,18 @@ due to its gaseous composition. [Particle Data Group 2023](#particle-data-group-
 
 ### g♃ constant
 
+
+**OS84 nominal value:** `24.79_m/s²`.
+
 Jupiter surface gravity
 
 Calculated from nominal value. Jupiter's surface gravity at the 1-bar
 pressure level. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve♃ constant
+
+
+**OS84 nominal value:** `60.20_km/s`.
 
 Jupiter escape velocity
 
@@ -1889,6 +2205,9 @@ pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Prot♃ constant
 
+
+**OS84 nominal value:** `35729.85600_s`.
+
 Jupiter sidereal rotation period
 
 Measured. Jupiter's sidereal rotation period is the true time it takes to
@@ -1897,6 +2216,9 @@ magnetosphere). [Reference 22](#reference-22)
 
 ### ωrot♃ constant
 
+
+**OS84 nominal value:** `0.00017585_r/s`.
+
 Jupiter rotation angular velocity
 
 Jupiter's sidereal rotation angular velocity, computed as `2π/Prot♃` from the
@@ -1904,75 +2226,21 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♃ constant
 
+
+**OS84 nominal value:** `3.13_°`.
+
 Jupiter axial tilt
 
 Measured. Jupiter's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. It is very small compared to Earth's.
 [Reference 22](#reference-22)
 
-### a♃ constant
-
-Jupiter semi-major axis
-
-Measured. Jupiter's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♃ constant
-
-Jupiter orbital eccentricity
-
-Measured. Jupiter's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i♃ constant
-
-Jupiter orbital inclination
-
-Jupiter's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♃ constant
-
-Jupiter longitude of ascending node
-
-Jupiter's longitude of the ascending node is a measured angle
-quantifying the horizontal orientation of the orbit. It represents
-where Jupiter crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♃ constant
-
-Jupiter argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb♃ constant
-
-Jupiter orbital period
-
-Jupiter's orbital period — the time to complete one revolution around the Sun
-(about 11.86 years). It is distinct from the rotation period `Prot♃` (the ~10 h
-spin period). The value is the anomalistic period (perihelion to perihelion),
-computed from Meeus' Chapter 38, which governs the recurrence of the perihelion
-passages exposed by `T₀♃`. [Reference 27](#reference-27)
-
-### T₀♃ constant
-
-Jupiter time of perihelion passage
-
-Computed, not stored: `T₀♃` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♃`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Jupiter's orbital period is approximately 11.86 years. [Reference 27](#reference-27)
-
-
 ## Saturn constants
 
 ### GM♄ constant
+
+
+**OS84 nominal value:** `37931206230000000.00_m³/s²`.
 
 Saturn gravitational parameter
 
@@ -1980,6 +2248,9 @@ Measured. Saturn system gravitational parameter, measured by radio
 tracking of the Cassini spacecraft. [Reference 4](#reference-4)
 
 ### M♄ constant
+
+
+**OS84 nominal value:** `5.68317E26_kg`.
 
 Saturn mass
 
@@ -1989,17 +2260,26 @@ gravitational constant `G` as `GM♄/G`. The relative uncertainty is carried as
 
 ### Req♄ constant
 
+
+**OS84 nominal value:** `60268_km`.
+
 Saturn equatorial radius
 
 Measured. Saturn's equatorial radius at the 1-bar pressure level. [Reference 22](#reference-22)
 
 ### Rp♄ constant
 
+
+**OS84 nominal value:** `54364_km`.
+
 Saturn polar radius
 
 Measured. Saturn's polar radius at the 1-bar pressure level. [Reference 22](#reference-22)
 
 ### f♄ constant
+
+
+**OS84 nominal value:** `0.09796`.
 
 Saturn oblateness
 
@@ -2008,6 +2288,9 @@ When greater than 0, it describes how much a celestial body deviates
 from a perfect sphere, forming an "oblate spheroid". [Reference 22](#reference-22)
 
 ### ρv♄ constant
+
+
+**OS84 nominal value:** `0.6871_g/cm³`.
 
 Saturn mean density
 
@@ -2018,12 +2301,18 @@ less than that of water. [Reference 4](#reference-4) [Reference 22](#reference-2
 
 ### g♄ constant
 
+
+**OS84 nominal value:** `10.44_m/s²`.
+
 Saturn surface gravity
 
 Calculated from measurement. Saturn's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♄ constant
+
+
+**OS84 nominal value:** `36.09_km/s`.
 
 Saturn escape velocity
 
@@ -2033,6 +2322,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♄ constant
 
+
+**OS84 nominal value:** `38362.46400_s`.
+
 Saturn sidereal rotation period
 
 Measured. Saturn's sidereal rotation period is the true time it takes
@@ -2041,6 +2333,9 @@ measurements). [Reference 22](#reference-22)
 
 ### ωrot♄ constant
 
+
+**OS84 nominal value:** `0.00016378_r/s`.
+
 Saturn rotation angular velocity
 
 Saturn's sidereal rotation angular velocity, computed as `2π/Prot♄` from the
@@ -2048,75 +2343,21 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♄ constant
 
+
+**OS84 nominal value:** `26.73_°`.
+
 Saturn axial tilt
 
 Measured. Saturn's axial tilt, which causes its rings to appear at
 varying angles from Earth, It is the angle of the planet's rotational
 axis relative to its orbital plane.. [Reference 22](#reference-22)
 
-### a♄ constant
-
-Saturn semi-major axis
-
-Measured. Saturn's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♄ constant
-
-Saturn orbital eccentricity
-
-Measured. Saturn's orbital eccentricity. When different from 0, it is
-a measure of how much a planet's elliptical path deviates from a perfect
-circle. [Reference 23](#reference-23)
-
-### i♄ constant
-
-Saturn orbital inclination
-
-Saturn's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♄ constant
-
-Saturn longitude of ascending node
-
-Saturn's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Saturn
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♄ constant
-
-Saturn argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb♄ constant
-
-Saturn orbital period
-
-Saturn's orbital period — the time to complete one revolution around the Sun
-(about 29.46 years). It is distinct from the rotation period `Prot♄` (the ~10.7 h
-spin period). The value is the anomalistic period (perihelion to perihelion),
-computed from Meeus' Chapter 38, which governs the recurrence of the perihelion
-passages exposed by `T₀♄`. [Reference 27](#reference-27)
-
-### T₀♄ constant
-
-Saturn time of perihelion passage
-
-Computed, not stored: `T₀♄` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♄`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Saturn's orbital period is approximately 29.46 years. [Reference 27](#reference-27)
-
-
 ## Uranus constants
 
 ### GM⛢ constant
+
+
+**OS84 nominal value:** `5793951300000000.0_m³/s²`.
 
 Uranus gravitational parameter
 
@@ -2124,6 +2365,9 @@ Measured. Uranus system gravitational parameter, measured by Voyager
 2 radio tracking. [Reference 4](#reference-4)
 
 ### M⛢ constant
+
+
+**OS84 nominal value:** `8.68099E25_kg`.
 
 Uranus mass
 
@@ -2133,6 +2377,9 @@ gravitational constant `G` as `GM⛢/G`. The relative uncertainty is carried as
 
 ### Req⛢ constant
 
+
+**OS84 nominal value:** `25559_km`.
+
 Uranus equatorial radius
 
 Measured. Uranus's equatorial radius, measured by Voyager 2 and stellar
@@ -2140,11 +2387,17 @@ occultations. [Reference 22](#reference-22)
 
 ### Rp⛢ constant
 
+
+**OS84 nominal value:** `24973_km`.
+
 Uranus polar radius
 
 Measured. Uranus's polar radius. [Reference 22](#reference-22)
 
 ### f⛢ constant
+
+
+**OS84 nominal value:** `0.02293`.
 
 Uranus oblateness
 
@@ -2154,6 +2407,9 @@ spheroid". [Reference 22](#reference-22)
 
 ### ρv⛢ constant
 
+
+**OS84 nominal value:** `1.270_g/cm³`.
+
 Uranus mean density
 
 Calculated from measurement. Uranus's mean density, characteristic of
@@ -2161,12 +2417,18 @@ an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g⛢ constant
 
+
+**OS84 nominal value:** `8.87_m/s²`.
+
 Uranus surface gravity
 
 Calculated from measurement. Uranus's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve⛢ constant
+
+
+**OS84 nominal value:** `21.38_km/s`.
 
 Uranus escape velocity
 
@@ -2176,6 +2438,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot⛢ constant
 
+
+**OS84 nominal value:** `62063.71200_s`.
+
 Uranus sidereal rotation period
 
 Measured. Uranus's sidereal rotation period is the true time it takes
@@ -2183,6 +2448,9 @@ to spin 360° on its axis. Uranus rotates retrograde relative to its
 orbital motion. [Reference 22](#reference-22)
 
 ### ωrot⛢ constant
+
+
+**OS84 nominal value:** `-0.00010124_r/s`.
 
 Uranus rotation angular velocity
 
@@ -2193,77 +2461,21 @@ unit is radians per second (`r/s`). [Reference 22](#reference-22)
 
 ### ϵ⛢ constant
 
+
+**OS84 nominal value:** `97.77_°`.
+
 Uranus axial tilt
 
 Measured. Uranus's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. Its extreme obliquity (≈98°) means
 it rotates almost on its side. [Reference 22](#reference-22)
 
-### a⛢ constant
-
-Uranus semi-major axis
-
-Measured. Uranus's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e⛢ constant
-
-Uranus orbital eccentricity
-
-Measured. Uranus's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i⛢ constant
-
-Uranus orbital inclination
-
-Uranus's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω⛢ constant
-
-Uranus longitude of ascending node
-
-Uranus's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Uranus
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω⛢ constant
-
-Uranus argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb⛢ constant
-
-Uranus orbital period
-
-Uranus's orbital period — the time to complete one revolution around the Sun
-(about 84 years). It is distinct from the rotation period `Prot⛢` (the ~17 h spin
-period). The value is the anomalistic period (perihelion to perihelion), computed
-from Meeus' Chapter 38, which governs the recurrence of the perihelion passages
-exposed by `T₀⛢`. [Reference 27](#reference-27)
-
-### T₀⛢ constant
-
-Uranus time of perihelion passage
-
-Computed, not stored: `T₀⛢` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb⛢`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Uranus's orbital period is approximately 84 years; the last perihelion
-was in 1966 and the next is around 2050, so the returned value can be decades in
-the past. [Reference 27](#reference-27)
-
-
 ## Neptune constants
 
 ### GM♆ constant
+
+
+**OS84 nominal value:** `6835099970000000.00_m³/s²`.
 
 Neptune gravitational parameter
 
@@ -2271,6 +2483,9 @@ Measured. Neptune system gravitational parameter, measured by Voyager
 2 radio tracking and Hubble Space Telescope astrometry of Triton. [Reference 4](#reference-4)
 
 ### M♆ constant
+
+
+**OS84 nominal value:** `1.024092E26_kg`.
 
 Neptune mass
 
@@ -2280,6 +2495,9 @@ gravitational constant `G` as `GM♆/G`. The relative uncertainty is carried as
 
 ### Req♆ constant
 
+
+**OS84 nominal value:** `24764_km`.
+
 Neptune equatorial radius
 
 Measured. Neptune's equatorial radius, measured by Voyager 2 and stellar
@@ -2287,11 +2505,17 @@ occultations. [Reference 22](#reference-22)
 
 ### Rp♆ constant
 
+
+**OS84 nominal value:** `24341_km`.
+
 Neptune polar radius
 
 Measured. Neptune's polar radius. [Reference 22](#reference-22)
 
 ### f♆ constant
+
+
+**OS84 nominal value:** `0.01708`.
 
 Neptune oblateness
 
@@ -2301,6 +2525,9 @@ much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♆ constant
 
+
+**OS84 nominal value:** `1.638_g/cm³`.
+
 Neptune mean density
 
 Calculated from measurement. Neptune's mean density, characteristic of
@@ -2308,12 +2535,18 @@ an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g♆ constant
 
+
+**OS84 nominal value:** `11.15_m/s²`.
+
 Neptune surface gravity
 
 Calculated from measurement. Neptune's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♆ constant
+
+
+**OS84 nominal value:** `23.56_km/s`.
 
 Neptune escape velocity
 
@@ -2323,6 +2556,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♆ constant
 
+
+**OS84 nominal value:** `57996.00000_s`.
+
 Neptune sidereal rotation period
 
 Measured. Neptune's sidereal rotation period is the true time it takes
@@ -2331,6 +2567,9 @@ to spin 360° on its axis (System III, from Voyager 2 radio measurements).
 
 ### ωrot♆ constant
 
+
+**OS84 nominal value:** `0.00010834_r/s`.
+
 Neptune rotation angular velocity
 
 Neptune's sidereal rotation angular velocity, computed as `2π/Prot♆` from the
@@ -2338,51 +2577,18 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♆ constant
 
+
+**OS84 nominal value:** `28.32_°`.
+
 Neptune axial tilt
 
 Measured. Neptune's axial tilt, comparable to Earth's, is the angle of
 the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♆ constant
-
-Neptune semi-major axis
-
-Measured. Neptune's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♆ constant
-
-Neptune orbital eccentricity
-
-Measured. Neptune's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i♆ constant
-
-Neptune orbital inclination
-
-Neptune's orbital inclination is a measured angle with respect to
-the ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♆ constant
-
-Neptune longitude of ascending node
-
-Neptune's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Neptune
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♆ constant
-
-Neptune argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♆ constant
+
+
+**OS84 nominal value:** `5200418560.0320000_s`.
 
 Neptune orbital period
 
@@ -2392,23 +2598,12 @@ the Sun (about 165 years). It is distinct from the rotation period `Prot♆` (th
 used as an approximation of the anomalistic period that governs the recurrence
 of the perihelion passages exposed by `T₀♆`. [Reference 28](#reference-28)
 
-### T₀♆ constant
-
-Neptune time of perihelion passage
-
-Computed, not stored: `T₀♆` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♆`) and returns
-the most recent perihelion passage at or before the current date, carried out in
-Julian Day Number and converted to a date with `JDN→`. Neptune is a deliberate
-exception to the "most recent past perihelion" convention: its true last
-perihelion (~1876) is uninformative and hard to source, so Tp is set to the next
-perihelion (2042-09-04). Because that date is in the future, the floor-IFTE
-returns it unchanged, giving the useful upcoming date. [Reference 4](#reference-4)
-
-
 ## Pluto constants
 
 ### GM♇ constant
+
+
+**OS84 nominal value:** `975500000000.000000_m³/s²`.
 
 Pluto gravitational parameter
 
@@ -2416,6 +2611,9 @@ Measured. Pluto system gravitational parameter, measured by New Horizons
 radio tracking. [Reference 4](#reference-4)
 
 ### M♇ constant
+
+
+**OS84 nominal value:** `1.30246E22_kg`.
 
 Pluto mass
 
@@ -2425,6 +2623,9 @@ gravitational constant `G` as `GM♇/G`. The relative uncertainty is carried as
 
 ### Req♇ constant
 
+
+**OS84 nominal value:** `1188.3_km`.
+
 Pluto equatorial radius
 
 Measured. Pluto's equatorial radius, measured by New Horizons occultation
@@ -2432,11 +2633,17 @@ and imaging. [Reference 26](#reference-26)
 
 ### Rp♇ constant
 
+
+**OS84 nominal value:** `1188_km`.
+
 Pluto polar radius
 
 Measured. Pluto's polar radius. Pluto is essentially spherical. [Reference 26](#reference-26)
 
 ### f♇ constant
+
+
+**OS84 nominal value:** `0.0000`.
 
 Pluto oblateness
 
@@ -2445,6 +2652,9 @@ effectively zero. [Reference 26](#reference-26)
 
 ### ρv♇ constant
 
+
+**OS84 nominal value:** `1.853_g/cm³`.
+
 Pluto mean density
 
 Calculated from measurement. Pluto's mean density, consistent with
@@ -2452,11 +2662,17 @@ a mixture of rock and ice. [Reference 4](#reference-4) [Reference 26](#reference
 
 ### g♇ constant
 
+
+**OS84 nominal value:** `0.62_m/s²`.
+
 Pluto surface gravity
 
 Calculated from measurement. Pluto's surface gravity. [Reference 4](#reference-4) [Reference 26](#reference-26)
 
 ### Ve♇ constant
+
+
+**OS84 nominal value:** `1.21_km/s`.
 
 Pluto escape velocity
 
@@ -2466,6 +2682,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 26](#reference-26)
 
 ### Prot♇ constant
 
+
+**OS84 nominal value:** `551854.0800_s`.
+
 Pluto sidereal rotation period
 
 Measured. Pluto's sidereal rotation period is the true time it takes to
@@ -2473,6 +2692,9 @@ spin 360° on its axis. Pluto rotates retrograde and is tidally locked to
 its moon Charon. [Reference 26](#reference-26)
 
 ### ωrot♇ constant
+
+
+**OS84 nominal value:** `-0.000011386_r/s`.
 
 Pluto rotation angular velocity
 
@@ -2483,51 +2705,18 @@ the uncertainty uses the positive magnitude. The unit is radians per second
 
 ### ϵ♇ constant
 
+
+**OS84 nominal value:** `119.51_°`.
+
 Pluto axial tilt
 
 Measured. Pluto's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. [Reference 26](#reference-26)
 
-### a♇ constant
-
-Pluto semi-major axis
-
-Measured. Pluto's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♇ constant
-
-Pluto orbital eccentricity
-
-Measured. Pluto's orbital eccentricity, large enough to bring it inside
-Neptune's orbit near perihelion. When different from 0, it is a measure
-of how much a planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i♇ constant
-
-Pluto orbital inclination
-
-Pluto's orbital inclination is a measured angle with respect to the ecliptic
-plane, ir is the highest of any solar system body traditionally listed. [Reference 23](#reference-23)
-
-### Ω♇ constant
-
-Pluto longitude of ascending node
-
-Pluto's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Pluto crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♇ constant
-
-Pluto argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♇ constant
+
+
+**OS84 nominal value:** `7823780704.4400000_s`.
 
 Pluto orbital period
 
@@ -2537,21 +2726,12 @@ Sun (about 248 years). It is distinct from the rotation period `Prot♇` (the
 Sheet, used as an approximation of the anomalistic period that governs the
 recurrence of the perihelion passages exposed by `T₀♇`. [Reference 28](#reference-28)
 
-### T₀♇ constant
-
-Pluto time of perihelion passage
-
-Computed, not stored: `T₀♇` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♇`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Pluto's orbital period is approximately 248 years; the last perihelion
-was in 1989 (Sep 05) and the next is around 2237, so the returned value can be
-decades in the past. [Reference 4](#reference-4)
-
 ## Sun constants
 
 ### M☉ constant
+
+
+**OS84 nominal value:** `1.988400E30_kg`.
 
 Solar mass
 
@@ -2560,6 +2740,9 @@ It is derived from the exact nominal solar gravitational parameter
 
 ### GM☉ constant
 
+
+**OS84 nominal value:** `1.3271244E20_m³/s²`.
+
 Solar gravitational parameter
 
 It is an exact nominal value defined by the International Astronomical
@@ -2567,34 +2750,26 @@ Union (IAU 2015 Resolution B3). [Particle Data Group 2023](#particle-data-group-
 
 ### L☉ constant
 
+
+**OS84 nominal value:** `3.828E26_W`.
+
 Solar luminosity
 
 It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Req☉ constant
 
+
+**OS84 nominal value:** `695700_km`.
+
 Solar equatorial radius
 
 It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
-### Rp☉ constant
-
-Solar polar radius
-
-It is measured by helioseismology and limb-darkening observations.
-[Reference 18](#reference-18) [Reference 19](#reference-19)
-
-### f☉ constant
-
-Solar oblateness
-
-The Solar oblateness (or flattening) is calculated from the nominal
-equatorial radius and the polar radius measurement as
-`f☉=1−Rp☉/Req☉`. Its uncertainty is inherited from Jupiter `♃Rp☉`.
-When greater than 0, it describes how much a celestial body deviates
-from a perfect sphere, forming an "oblate spheroid". [Reference 18](#reference-18) [Reference 19](#reference-19)
-
 ### ρv☉ constant
+
+
+**OS84 nominal value:** `1408_kg/m³`.
 
 Solar mean density
 
@@ -2603,12 +2778,18 @@ gravitational constant `G`, and the solar radii measurement. [Particle Data Grou
 
 ### g☉ constant
 
+
+**OS84 nominal value:** `274.0_m/s²`.
+
 Solar surface gravity
 
 The Solar surface gravity at the equator is calculated from `GM☉`
 and the measurement of the equatorial radius `Req☉`. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve☉ constant
+
+
+**OS84 nominal value:** `617.6_km/s`.
 
 Solar escape velocity
 
@@ -2618,6 +2799,9 @@ to break free from Sun's gravitational pull and never return. [Particle Data Gro
 
 ### Prot☉ constant
 
+
+**OS84 nominal value:** `2192832_s`.
+
 Solar sidereal rotation period
 
 The Solar sidereal rotation period at the equator (System I) is measured
@@ -2626,6 +2810,9 @@ time it takes to spin 360° on its axis. [Reference 20](#reference-20) [Referenc
 
 
 ### ωrot☉ constant
+
+
+**OS84 nominal value:** `0.0000028653_r/s`.
 
 Solar rotation angular velocity
 
@@ -2637,6 +2824,9 @@ as `2π/Prot☉` from the sidereal rotation period. The unit is radians per seco
 
 ### Λ constant
 
+
+**OS84 nominal value:** `1.089E-52_1/m²`.
+
 Cosmological constant
 
 It represents the measured energy density of empty space (dark energy)
@@ -2644,6 +2834,9 @@ in Einstein's field equations. Its value is inferred from observations
 of the large-scale structure and expansion of the universe. [Planck 2020](#planck-2020) [Particle Data Group 2024](#particle-data-group-2024)
 
 ### H₀ constant
+
+
+**OS84 nominal value:** `67.36_km/(s·Mpc)`.
 
 Hubble constant
 
@@ -2653,6 +2846,9 @@ microwave background and Type Ia supernovae. [Planck 2020](#planck-2020)
 
 ### ωb constant
 
+
+**OS84 nominal value:** `0.02237`.
+
 Baryon density parameter
 
 It is the measured physical density of baryonic matter (ordinary matter)
@@ -2661,12 +2857,18 @@ spectrum. [Planck 2020](#planck-2020)
 
 ### ωc constant
 
+
+**OS84 nominal value:** `0.1200`.
+
 Dark matter density parameter
 
 It is the measured physical density of cold dark matter in the universe,
 measured from the cosmic microwave background power spectrum. [Planck 2020](#planck-2020)
 
 ### 100θ* constant
+
+
+**OS84 nominal value:** `1.04110`.
 
 CMB acoustic scale
 
@@ -2676,6 +2878,9 @@ the position of the first acoustic peak in the CMB power spectrum. [Planck 2020]
 
 ### τr constant
 
+
+**OS84 nominal value:** `0.0544`.
+
 Reionization optical depth
 
 It is the measured integrated optical depth to Thomson scattering from
@@ -2683,6 +2888,9 @@ the epoch of reionization, measured from the CMB polarization spectrum.
 [Planck 2020](#planck-2020)
 
 ### ns constant
+
+
+**OS84 nominal value:** `0.9649`.
 
 Scalar spectral index
 
@@ -2692,6 +2900,9 @@ Zel'dovich spectrum. [Planck 2020](#planck-2020)
 
 ### (ln(10¹⁰As)) constant
 
+
+**OS84 nominal value:** `3.044`.
+
 Power spectrum amplitude
 
 Measured amplitude of the primordial power spectrum. The logarithm
@@ -2700,28 +2911,19 @@ of `0.05 Mpc⁻¹`. [Planck 2020](#planck-2020)
 
 ### MG constant
 
+
+**OS84 nominal value:** `1.5E12_M☉`.
+
 Milky Way total mass
 
 Measured total mass of the Milky Way galaxy, including baryonic
 and dark matter components, estimated from stellar kinematics and
 satellite galaxy dynamics. [Reference 8](#reference-8) [Reference 9](#reference-9) [Reference 10](#reference-10)
 
-### fDMG constant
-
-Milky Way dark matter fraction
-
-Measured fraction of dark matter in the Milky Way galaxy. Estimated
-from rotation curves, satellite dynamics, and gravitational lensing.
-[Reference 9](#reference-9) [Reference 32](#reference-32)
-
-### RG constant
-
-Milky Way disk radius
-
-Measure of the equatorial radius of the Milky Way galaxy's disk,
-estimated from star count surveys and kinematic models. [Reference 8](#reference-8) [Reference 9](#reference-9)
-
 ### D●SgrA* constant
+
+
+**OS84 nominal value:** `8277_pc`.
 
 Distance to Sgr A*
 
@@ -2731,6 +2933,9 @@ GRAVITY instrument. [Reference 6](#reference-6) [Reference 7](#reference-7)
 
 ### R●SgrA* constant
 
+
+**OS84 nominal value:** `1.269e+7_km`.
+
 Sgr A* Schwarzschild radius
 
 Measured Schwarzschild radius of the black hole Sagittarius A*, derived
@@ -2738,6 +2943,9 @@ from its mass measurement by the Event Horizon Telescope collaboration.
 [Reference 7](#reference-7)
 
 ### M●SgrA* constant
+
+
+**OS84 nominal value:** `4.297E6_M☉`.
 
 Sgr A* black hole mass
 
@@ -2747,27 +2955,19 @@ Galactic centre, measured from the orbits of stars in its immediate vicinity.
 
 ### MNGC224 constant
 
+
+**OS84 nominal value:** `1.4E12_M☉`.
+
 Andromeda galaxy total mass
 
 Measure of the total mass of the Andromeda galaxy (M31, NGC 224), including
 dark matter, estimated from satellite galaxy kinematics and gravitational
 timing arguments. [Reference 35](#reference-35) [Reference 36](#reference-36)
 
-### fDMNGC224 constant
-
-Andromeda dark matter fraction
-
-Measured fraction of dark matter in the Andromeda galaxy (M31), estimated
-from dynamical modelling of its halo. [Reference 31](#reference-31) [Reference 35](#reference-35)
-
-### RNGC224 constant
-
-Andromeda galaxy disk radius
-
-Measurement of the mean equatorial radius of the Andromeda galaxy (M31),
-estimated from stellar population surveys. [Reference 34](#reference-34)
-
 ### DNGC224 constant
+
+
+**OS84 nominal value:** `761_kpc`.
 
 Distance to Andromeda galaxy
 
@@ -2777,6 +2977,9 @@ giant branch. [Reference 29](#reference-29)
 
 ### GM★Vega constant
 
+
+**OS84 nominal value:** `3.05E+20_m³/s²`.
+
 Vega gravitational parameter
 
 Measurement of the gravitational parameter of the star Vega (mass times
@@ -2784,6 +2987,9 @@ gravitational constant `G`). Measured by interferometry and spectral
 analysis. [Reference 13](#reference-13) [Reference 14](#reference-14)
 
 ### L★Vega constant
+
+
+**OS84 nominal value:** `1.42E+28_W`.
 
 Vega luminosity
 
@@ -2807,6 +3013,9 @@ Gas
 
 ### ρvAir constant
 
+
+**OS84 nominal value:** `1.2929821_kg/m³`.
+
 Dry air density
 
 Measured. Volumetric density of dry air at standard temperature (0°C)
@@ -2816,6 +3025,9 @@ and pressure (101.325 kPa).
 
 ### nAir constant
 
+
+**OS84 nominal value:** `1.000292423`.
+
 Refractive index of dry air
 
 Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
@@ -2824,6 +3036,9 @@ Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
 
 ### cpAir constant
 
+
+**OS84 nominal value:** `1006.3739_J/(kg*K)`.
+
 Specific heat cp of dry air
 
 Measured. Specific heat of dry air at constant pressure at 300 K.
@@ -2831,6 +3046,9 @@ Measured. Specific heat of dry air at constant pressure at 300 K.
 [Materials 2](#materials-2)
 
 ### cvAir constant
+
+
+**OS84 nominal value:** `717.97156_J/(kg*K)`.
 
 Specific heat cv of dry air
 
@@ -2841,6 +3059,9 @@ Specific heat of dry air at constant volume, calculated as
 
 ### γAir constant
 
+
+**OS84 nominal value:** `1.4016905`.
+
 Adiabatic index of dry air
 
 Calculated from measurement. Adiabatic index (heat capacity ratio) of
@@ -2850,12 +3071,18 @@ dry air, `γ=cp/cv`, at 300 K.
 
 ### RAir constant
 
+
+**OS84 nominal value:** `287.06096_J/(kg*K)`.
+
 Specific gas constant of dry air
 
 Exact calculation: `R/M_Air`. Specific gas constant of dry air,
 `RAir=R/M_Air`, where `M_Air=28.9647 g/mol`. [Materials 1](#materials-1)
 
 ### εAir constant
+
+
+**OS84 nominal value:** `8.8592e-12_F/m`.
 
 Electric permittivity of dry air
 
@@ -2866,43 +3093,14 @@ form in response to electric charges.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
-### μAir constant
-
-Magnetic permeability of dry air
-
-Measured. Magnetic permeability of dry air at STP. The relative
-permeability `μr≈1.0000004`, essentially identical to `μ₀`. It
-quantifies the strength of the magnetic field induced by an electric
-current.
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
-### ρAir constant
-
-Resistivity of dry air
-
-Measured. Electrical resistivity of dry air at STP. Dry air is an
-excellent insulator; resistivity ranges from 10¹³ to 10¹⁶ Ω·m
-depending on ionisation level. It quantifies how strongly a material
-opposes the flow of electric current.
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
-### EdAir constant
-
-Dielectric rigidity of dry air
-
-Measured. Dielectric breakdown field strength of dry air at STP.
-Above this threshold, dry air undergoes avalanche ionisation
-(lightning, spark discharge).
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
 ## N2 constants
 
 Gas
 
 ### ρvN2 constant
+
+
+**OS84 nominal value:** `1.2503861_kg/m³`.
 
 Dinitrogen N2 density
 
@@ -2914,6 +3112,9 @@ Measured. Volumetric density of dinitrogen (N2) at `0°C`,
 
 ### cpN2 constant
 
+
+**OS84 nominal value:** `1041.419_J/(kg*K)`.
+
 Dinitrogen N2 specific heat cp
 
 Measured. Specific heat of N2 at constant pressure.
@@ -2922,6 +3123,9 @@ Measured. Specific heat of N2 at constant pressure.
 
 
 ### cvN2 constant
+
+
+**OS84 nominal value:** `742.88482_J/(kg*K)`.
 
 Dinitrogen N2 specific heat cv
 
@@ -2932,6 +3136,9 @@ Measured. Specific heat of N2 at constant volume.
 
 ### γN2 constant
 
+
+**OS84 nominal value:** `1.401858`.
+
 Dinitrogen N2 adiabatic index
 
 Measured. Adiabatic index of N2, γ=cp/cv.
@@ -2941,12 +3148,18 @@ Measured. Adiabatic index of N2, γ=cp/cv.
 
 ### RN2 constant
 
+
+**OS84 nominal value:** `296.803_J/(kg*K)`.
+
 Dinitrogen N2 specific gas constant
 
 Exact calculation: `R/M_N2`. Specific gas constant of N2, `RN2=R/M_N2`,
 where `M_N2=28.014 g/mol`. [Materials 2](#materials-2)
 
 ### εN2 constant
+
+
+**OS84 nominal value:** `8.8593008E-12_F/m`.
 
 Electric permittivity of N2
 
@@ -2955,35 +3168,14 @@ Measured. Electric permittivity of N2 at STP. Relative permittivity
 equipment. It is a measure of how dense an electric field is "permitted"
 to form in response to electric charges. [Materials 2](#materials-2)
 
-### μN2 constant
-
-Magnetic permeability of N2
-
-Measured. Magnetic permeability of N2 at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρN2 constant
-
-Resistivity of N2
-
-Measured. Electrical resistivity of dry N2 at STP. Excellent insulator
-used in purged electrical enclosures. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdN2 constant
-
-Dielectric rigidity of N2
-
-Measured. Dielectric breakdown field of N2 at STP. Slightly higher
-than dry air; preferred for high-voltage insulation. It is the electric
-field threshold above which an avalanche ionisation occurs. [Materials 2](#materials-2)
-
 ## O2 constants
 
 Gas
 
 ### ρvO2 constant
+
+
+**OS84 nominal value:** `1.4290328_kg/m³`.
 
 Dioxygen O2 density
 
@@ -2995,6 +3187,9 @@ Measured. Volumetric density of dioxygen (O2) at `0°C`,
 
 ### cpO2 constant
 
+
+**OS84 nominal value:** `916.71102_J/(kg*K)`.
+
 Dioxygen O2 specific heat cp
 
 Measured. Specific heat of O2 at constant pressure.
@@ -3003,6 +3198,9 @@ Measured. Specific heat of O2 at constant pressure.
 
 
 ### cvO2 constant
+
+
+**OS84 nominal value:** `655.22125_J/(kg*K)`.
 
 Dioxygen O2 specific heat cv
 
@@ -3013,6 +3211,9 @@ Measured. Specific heat of O2 at constant volume.
 
 ### γO2 constant
 
+
+**OS84 nominal value:** `1.3990862`.
+
 Dioxygen O2 adiabatic index
 
 Measured. Adiabatic index of O2, `γ=cp/cv`, at `300 K`.
@@ -3022,12 +3223,18 @@ Measured. Adiabatic index of O2, `γ=cp/cv`, at `300 K`.
 
 ### RO2 constant
 
+
+**OS84 nominal value:** `259.837_J/(kg*K)`.
+
 Dioxygen O2 specific gas constant
 
 Exact calculation: `R/M_O2`. Specific gas constant of O2, `RO2=R/M_O2`,
 where `M_O2=31.999 g/mol`. [Materials 2](#materials-2)
 
 ### εO2 constant
+
+
+**OS84 nominal value:** `8.8588582E-12_F/m`.
 
 Electric permittivity of O2
 
@@ -3037,32 +3244,23 @@ field is "permitted" to form in response to electric charges. [Materials 2](#mat
 
 ### μO2 constant
 
+
+**OS84 nominal value:** `1.2566393e-6_H/m`.
+
 Magnetic permeability of O2
 
 Measured. Magnetic permeability of O2 at STP. Paramagnetic with
 `μr≈1.0000019` due to its unpaired electrons. It quantifies the strength
 of the magnetic field induced by an electric current. [Materials 2](#materials-2)
 
-### ρO2 constant
-
-Resistivity of O2
-
-Measured. Electrical resistivity of dry O2 at STP. Good insulator
-under standard conditions. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdO2 constant
-
-Dielectric rigidity of O2
-
-Measured. Dielectric breakdown electric field of O2 at STP.
-Slightly lower than N2. [Materials 2](#materials-2)
-
 ## Argon constants
 
 Gas
 
 ### ρvAr constant
+
+
+**OS84 nominal value:** `1.7839561_kg/m³`.
 
 Argon density
 
@@ -3071,12 +3269,18 @@ Measured. Volumetric density of argon (Ar) at `0°C`,
 
 ### cpAr constant
 
+
+**OS84 nominal value:** `520.33_J/(kg*K)`.
+
 Argon specific heat cp
 
 Exact calculation: `(5/2)·R/M_Ar` (monatomic ideal gas). Specific
 heat of argon at constant pressure. [Materials 2](#materials-2)
 
 ### cvAr constant
+
+
+**OS84 nominal value:** `312.20_J/(kg*K)`.
 
 Argon specific heat cv
 
@@ -3085,11 +3289,17 @@ a monatomic ideal gas. [Materials 2](#materials-2)
 
 ### γAr constant
 
+
+**OS84 nominal value:** `1.66666666666666666666667`.
+
 Argon adiabatic index
 
 Adiabatic index of argon. Exactly `5/3` for any monatomic ideal gas. [Materials 2](#materials-2)
 
 ### RAr constant
+
+
+**OS84 nominal value:** `208.13_J/(kg*K)`.
 
 Argon specific gas constant
 
@@ -3098,6 +3308,9 @@ Exact calculation. Specific gas constant of argon, `RAr=R/M_Ar`, where
 
 ### εAr constant
 
+
+**OS84 nominal value:** `8.8591632E-12_F/m`.
+
 Electric permittivity of Ar
 
 Measured. Electric permittivity of Ar at STP. Relative permittivity
@@ -3105,34 +3318,14 @@ Measured. Electric permittivity of Ar at STP. Relative permittivity
 dense an electric field is "permitted" to form in response to electric charges.
 [Materials 2](#materials-2)
 
-### μAr constant
-
-Magnetic permeability of Ar
-
-Measured. Magnetic permeability of Ar at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρAr constant
-
-Resistivity of Ar
-
-Measured. Electrical resistivity of argon at STP. Excellent insulator; used
-in plasma physics and dielectric studies. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdAr constant
-
-Dielectric rigidity of Ar
-
-Measured. Dielectric breakdown electric field of argon at STP. Lower than
-air due to absence of polar molecules. [Materials 2](#materials-2)
-
 ## CO2 constants
 
 Gas
 
 ### ρvCO2 constant
+
+
+**OS84 nominal value:** `1.9768127_kg/m³`.
 
 Carbon dioxide CO2 density
 
@@ -3144,6 +3337,9 @@ Measured. Volumetric density of carbon dioxide (CO2) at `0°C`,
 
 ### cpCO2 constant
 
+
+**OS84 nominal value:** `852.62329_J/(kg*K)`.
+
 Carbon dioxide CO2 specific heat cp
 
 Measured. Specific heat of CO2 at constant pressure at `300 K`.
@@ -3154,6 +3350,9 @@ Strongly temperature-dependent.
 
 ### cvCO2 constant
 
+
+**OS84 nominal value:** `659.34744_J/(kg*K)`.
+
 Carbon dioxide CO2 specific heat cv
 
 Measured. Specific heat of CO2 at constant volume at `300 K`.
@@ -3162,6 +3361,9 @@ Measured. Specific heat of CO2 at constant volume at `300 K`.
 
 
 ### γCO2 constant
+
+
+**OS84 nominal value:** `1.293132`.
 
 Carbon dioxide CO2 adiabatic index
 
@@ -3173,12 +3375,18 @@ due to its additional vibrational modes.
 
 ### RCO2 constant
 
+
+**OS84 nominal value:** `188.924_J/(kg*K)`.
+
 Carbon dioxide CO2 specific gas constant
 
 Exact calculation. Specific gas constant of CO2, `RCO2=R/M_CO2`,
 where `M_CO2=44.010 g/mol`. [Materials 2](#materials-2)
 
 ### εCO2 constant
+
+
+**OS84 nominal value:** `8.8616845E-12_F/m`.
 
 Electric permittivity of CO2
 
@@ -3188,30 +3396,6 @@ of how dense an electric field is "permitted" to form in response to electric
 charges.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
-
-### μCO2 constant
-
-Magnetic permeability of CO2
-
-Measured. Magnetic permeability of CO2 at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρCO2 constant
-
-Resistivity of CO2
-
-Measured. Electrical resistivity of CO2 at STP. Lower than N2 and Ar; sometimes
-used as arc-quenching medium in circuit breakers. It quantifies how strongly
-a material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdCO2 constant
-
-Dielectric rigidity of CO2
-
-Measured. Dielectric breakdown electric field of CO2 at STP. Comparable to dry
-air. [Materials 2](#materials-2)
-
 
 ## B. LIQUIDS (at `T = 293.15 K = 0°C`, `StdP = 101.325 kPa`)
   Parameters: `ρv`, `n`, `cp`, `ρ`
@@ -3224,6 +3408,9 @@ Liquid
 
 ### ρvH2O constant
 
+
+**OS84 nominal value:** `998.20715_kg/m³`.
+
 Liquid water density
 
 Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
@@ -3232,12 +3419,18 @@ Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
 
 ### nH2O constant
 
+
+**OS84 nominal value:** `1.33336`.
+
 Refractive index of liquid water
 
 Measured. Refractive index of liquid water at `589 nm` (sodium D line), `20°C`.
 [Materials 4](#materials-4)
 
 ### cpH2O constant
+
+
+**OS84 nominal value:** `4184.0509_J/(kg*K)`.
 
 Specific heat cp of liquid water
 
@@ -3246,6 +3439,9 @@ at `20°C`. Near its minimum value in the `0–100°C` range. [Materials 4](#mat
 [Materials 2](#materials-2)
 
 ### ρH2O constant
+
+
+**OS84 nominal value:** `181800_Ω·m`.
 
 Resistivity of liquid water
 
@@ -3266,6 +3462,9 @@ Dielectric
 
 ### ρvSi constant
 
+
+**OS84 nominal value:** `2330_kg/m³`.
+
 Crystalline silicon density
 
 Measured. Volumetric density of crystalline silicon, the foundation
@@ -3274,6 +3473,9 @@ material. [Materials 10](#materials-10) [Materials 11](#materials-11)
 
 ### nSi constant
 
+
+**OS84 nominal value:** `3.53`.
+
 Refractive index of crystalline silicon
 
 Measured (Silicon is transparent only for `λ > 1.1 µm`). Refractive
@@ -3281,11 +3483,17 @@ index of crystalline silicon at `1150 nm`, `20°C`. [Materials 11](#materials-11
 
 ### cpSi constant
 
+
+**OS84 nominal value:** `703_J/(kg*K)`.
+
 Specific heat of silicon
 
 Measured. Specific heat of crystalline silicon at `300 K`. [Materials 10](#materials-10)
 
 ### εsi constant
+
+
+**OS84 nominal value:** `11.9`.
 
 Dielectric constant of silicon
 
@@ -3293,20 +3501,14 @@ Exact convention. Dielectric constant of silicon. The relative permittivity
 measures how well an applied electric field penetrates the material
 compared to vacuum. Has an exact value by convention. [HP50g Manual]
 
-### ρSi constant
-
-Resistivity of crystalline silicon
-
-Measured. Electrical resistivity of intrinsic crystalline silicon at `300 K`.
-Semiconductor; resistivity varies over many orders of magnitude with doping.
-It quantifies how strongly a material opposes the flow of electric current.
-[Materials 10](#materials-10) [Materials 11](#materials-11)
-
 ## SiO2 constants
 
 Dielectric
 
 ### ρvSiO2 constant
+
+
+**OS84 nominal value:** `2200_kg/m³`.
 
 Fused silica density
 
@@ -3314,6 +3516,9 @@ Measured. Volumetric density of amorphous fused silica (vitreous SiO2),
 the primary material for standard optical fibers. [Materials 7](#materials-7)
 
 ### nSiO2 constant
+
+
+**OS84 nominal value:** `1.45840`.
 
 Refractive index of fused silica
 
@@ -3323,11 +3528,17 @@ from Malitson (1965) is the standard reference for fiber optic design. [Material
 
 ### cpSiO2 constant
 
+
+**OS84 nominal value:** `770_J/(kg*K)`.
+
 Specific heat of fused silica
 
 Measured. Specific heat of fused silica at `20°C`. [Materials 7](#materials-7)
 
 ### εox constant
+
+
+**OS84 nominal value:** `3.9`.
 
 Dielectric constant of SiO2
 
@@ -3335,104 +3546,6 @@ Exact convention. Dielectric constant of SiO2 (silicon dioxide). The relative
 permittivity of thermally grown or deposited silicon dioxide, used in MOS
 device modelling. Has an exact value by convention. It measures how well
 an applied electric field penetrates the material compared to vacuum. [HP50g Manual]
-
-### ρSiO2 constant
-
-Resistivity of fused silica
-
-Measured. Electrical resistivity of fused silica at `20°C`. Among the best
-solid insulators; used in high-voltage isolation and MEMS. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 7](#materials-7)
-
-### EdSiO2 constant
-
-Dielectric rigidity of fused silica
-
-Measured. Dielectric breakdown electric field of fused silica. Very high;
-SiO2 is the standard gate dielectric in MOSFET technology. [Materials 7](#materials-7)
-
-## GeO2 constants
-
-Dielectric
-
-### ρvGeO2 constant
-
-Germanate glass density
-
-Measured. Volumetric density of germanate glass (GeO2), used as a dopant
-in the core of standard single-mode optical fibers to raise the refractive
-index. [Materials 8](#materials-8) [Materials 9](#materials-9)
-
-### nGeO2 constant
-
-Refractive index of germanate glass
-
-Measured. Refractive index of pure GeO2 glass at `589 nm`, `20°C`. The
-actual core index of a doped fiber is interpolated between nSiO2
-and nGeO2. [Materials 8](#materials-8)
-
-### cpGeO2 constant
-
-Specific heat of germanate glass
-
-Measured. Specific heat of germanate glass. [Materials 9](#materials-9)
-
-### ρGeO2 constant
-
-Resistivity of germanate glass
-
-Measured. Electrical resistivity of pure GeO2 glass at `20°C`. Lower
-than fused silica but still an excellent insulator. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 9](#materials-9)
-
-### EdGeO2 constant
-
-Dielectric rigidity of germanate glass
-
-Measured. Dielectric breakdown electric field of GeO2 glass. Similar
-order of magnitude to SiO2; varies with purity. [Materials 9](#materials-9)
-
-## Si3N4 constants
-
-Dielectric
-
-### ρvSi3N4 constant
-
-Silicon nitride density
-
-Measured. Volumetric density of silicon nitride (Si3N4) deposited by
-LPCVD, the standard platform for integrated photonic waveguides.
-[Materials 18](#materials-18) [Materials 19](#materials-19)
-
-### nSi3N4 constant
-
-Refractive index of LPCVD Si3N4
-
-Measured; depends on deposition conditions. Refractive index of LPCVD Si3N4
-at `633 nm` (He-Ne laser), `20°C`. The value depends on deposition conditions
-and stoichiometry. [Materials 18](#materials-18)
-
-### cpSi3N4 constant
-
-Specific heat of Si3N4
-
-Measured. Specific heat of silicon nitride. [Materials 19](#materials-19)
-
-### ρSi3N4 constant
-
-Resistivity of Si3N4
-
-Measured. Electrical resistivity of LPCVD Si3N4 at `20°C`. Excellent insulator
-used for passivation and etch-stop layers in integrated circuits. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 19](#materials-19)
-
-### EdSi3N4 constant
-
-Dielectric rigidity of Si3N4
-
-Measured. Dielectric breakdown electric field of Si3N4 thin films. Higher than
-SiO2; used as storage dielectric in SONOS flash memory. [Materials 19](#materials-19)
-
 
 ## C2. Reference optical glasses
 
@@ -3442,12 +3555,18 @@ Dielectric
 
 ### ρvBK7 constant
 
+
+**OS84 nominal value:** `2510_kg/m³`.
+
 Schott BK7 glass density
 
 Measured. Volumetric density of Schott BK7 borosilicate glass, the
 most widely used optical glass for visible-range optics. [Materials 15](#materials-15)
 
 ### nBK7 constant
+
+
+**OS84 nominal value:** `1.51680`.
 
 Refractive index of Schott BK7 glass
 
@@ -3457,25 +3576,12 @@ optical design. [Materials 15](#materials-15)
 
 ### cpBK7 constant
 
+
+**OS84 nominal value:** `858_J/(kg*K)`.
+
 Specific heat of BK7 glass
 
 Measured. Specific heat of BK7 glass. [Materials 15](#materials-15)
-
-### ρBK7 constant
-
-Resistivity of BK7 glass
-
-Measured. Electrical resistivity of BK7 borosilicate glass at `20°C`. Used
-in high-voltage optical isolators. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 15](#materials-15)
-
-### EdBK7 constant
-
-Dielectric rigidity of BK7 glass
-
-Measured. Dielectric breakdown electric field of BK7 glass. Lower than
-crystalline dielectrics due to its amorphous microstructure. [Materials 15](#materials-15)
-
 
 ## C3. Optical crystals (UV & IR)
 
@@ -3485,46 +3591,31 @@ Dielectric
 
 ### ρvAl2O3 constant
 
+
+**OS84 nominal value:** `3970_kg/m³`.
+
 Sapphire density
 
 Measured. Volumetric density of single-crystal sapphire (alpha-Al2O3),
 used for UV-to-IR windows, substrates, and high-power laser rods. [Materials 16](#materials-16)
 
-### nAl2O3 constant
-
-Ordinary refractive index of sapphire
-
-Measured (ordinary axis; birefringent material). Ordinary refractive index
-of sapphire at `589 nm`, `20°C`. Sapphire is birefringent; the extraordinary
-index is slightly higher. [Materials 16](#materials-16)
-
 ### cpAl2O3 constant
+
+
+**OS84 nominal value:** `763_J/(kg*K)`.
 
 Specific heat of sapphire
 
 Measured. Specific heat of sapphire at `300 K`. [Materials 16](#materials-16) [Materials 2](#materials-2)
-
-### ρAl2O3 constant
-
-Resistivity of sapphire
-
-Measured. Electrical resistivity of single-crystal sapphire at `20°C`. One
-of the best insulating substrates; used in power electronics and RF
-substrates. It quantifies how strongly a material opposes the flow of electric
-current. [Materials 16](#materials-16)
-
-### EdAl2O3 constant
-
-Dielectric rigidity of sapphire
-
-Measured. Dielectric breakdown electric field of sapphire. High strength;
-enables use in high-field capacitors and microwave devices. [Materials 16](#materials-16)
 
 ## CaF2 constants
 
 Dielectric
 
 ### ρvCaF2 constant
+
+
+**OS84 nominal value:** `3180_kg/m³`.
 
 Calcium fluoride density
 
@@ -3534,6 +3625,9 @@ windows. [Materials 17](#materials-17) [Materials 15](#materials-15)
 
 ### nCaF2 constant
 
+
+**OS84 nominal value:** `1.43381`.
+
 Refractive index of CaF2
 
 Measured. Refractive index of CaF2 at `589 nm`, `20°C`. CaF2 is transparent
@@ -3542,30 +3636,21 @@ from `130 nm` to `10 µm`, making it useful across a very wide spectral range.
 
 ### cpCaF2 constant
 
+
+**OS84 nominal value:** `854_J/(kg*K)`.
+
 Specific heat of CaF2
 
 Measured. Specific heat of calcium fluoride. [Materials 15](#materials-15)
-
-### ρCaF2 constant
-
-Resistivity of CaF2
-
-Measured. Electrical resistivity of single-crystal CaF2 at `20°C` . Excellent
-insulator; ionic crystal structure provides high purity. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 17](#materials-17)
-
-### EdCaF2 constant
-
-Dielectric rigidity of CaF2
-
-Measured. Dielectric breakdown electric field of CaF2 crystal. Very high;
-consistent with use in high-power UV laser optics. [Materials 17](#materials-17)
 
 ## C Diamond constants
 
 Dielectric
 
 ### ρvC constant
+
+
+**OS84 nominal value:** `3510_kg/m³`.
 
 Diamond density
 
@@ -3575,6 +3660,9 @@ temperature. [Materials 13](#materials-13) [Materials 14](#materials-14)
 
 ### nC constant
 
+
+**OS84 nominal value:** `2.4175`.
+
 Refractive index of diamond
 
 Measured (type IIa diamond). Refractive index of diamond at `589 nm`,
@@ -3582,26 +3670,12 @@ Measured (type IIa diamond). Refractive index of diamond at `589 nm`,
 
 ### cpC constant
 
+
+**OS84 nominal value:** `502_J/(kg*K)`.
+
 Specific heat of diamond
 
 Measured. Specific heat of diamond at `300 K`. [Materials 13](#materials-13)
-
-### ρC constant
-
-Resistivity of diamond
-
-Measured (type IIa natural diamond). Electrical resistivity of type IIa diamond
-at `20°C`. Resistivity varies strongly with crystal purity. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 13](#materials-13) [Materials 14](#materials-14)
-
-### EdC constant
-
-Dielectric rigidity of diamond
-
-Measured (type IIa diamond). Dielectric breakdown electric field of diamond.
-Highest of any known solid; enables use in next-generation high-power
-electronics. [Materials 13](#materials-13) [Materials 14](#materials-14)
-
 
 ## C4. Reference metals (thermal and mechanical engineering)
     Parameters: `ρv`, `cp`
@@ -3614,12 +3688,18 @@ Metal
 
 ### ρvAl constant
 
+
+**OS84 nominal value:** `2699_kg/m³`.
+
 Aluminium density
 
 Measured. Volumetric density of pure aluminium, a standard reference
 material in mechanical and thermal engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpAl constant
+
+
+**OS84 nominal value:** `893_J/(kg*K)`.
 
 Specific heat of aluminium
 
@@ -3631,12 +3711,18 @@ Metal
 
 ### ρvCu constant
 
+
+**OS84 nominal value:** `8960_kg/m³`.
+
 Copper density
 
 Measured. Volumetric density of copper, the reference material for
 thermal and electrical conductivity in engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpCu constant
+
+
+**OS84 nominal value:** `384_J/(kg*K)`.
 
 Specific heat of copper
 
@@ -3648,6 +3734,9 @@ Metal
 
 ### ρvFe constant
 
+
+**OS84 nominal value:** `7874_kg/m³`.
+
 Iron density (alpha phase)
 
 Measured (alpha phase, BCC). Volumetric density of iron in its alpha
@@ -3655,74 +3744,42 @@ phase (body-centred cubic), stable below `912°C`. [Materials 12](#materials-12)
 
 ### cpFe constant
 
+
+**OS84 nominal value:** `447.0_J/(kg*K)`.
+
 Specific heat of iron (alpha phase, BCC)
 
 Measured (alpha phase). Specific heat of iron (alpha phase) at `20°C`.
 [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 
-## Dates constants
-
-### America constants
-
-[IndigenousPeoplesDay](#indigenouspeoplesday-constant).
-
-### IndigenousPeoplesDay constant
-
-Indigenous Peoples' Day recalls the arrival of Christopher Columbus in the
-Americas on October 12, 1492, and honours the peoples who lived there.
-
-### Australia constants
-
-[AustraliaDay](#australiaday-constant).
-
-### AustraliaDay constant
-
-Australia Day commemorates the arrival of the First Fleet at Sydney Cove on
-January 26, 1788.
-
-### France constants
-
-[BastilleDay](#bastilleday-constant).
-
-### USA constants
-
-[IndependenceDay](#independenceday-constant) and
-[MartinLutherKingDeath](#martinlutherkingdeath-constant).
-
-### BastilleDay constant
-
-French national day
-
-### MartinLutherKingDeath constant
-
-Martin Luther King Jr., an African-American clergyman and civil rights movement
-leader, was fatally shot at the Lorraine Motel in Memphis, Tennessee, on April
-4, 1968, at 6:01 p.m.
-
-### IndependenceDay constant
-
-Independence Day, known colloquially as the Fourth of July, is a federal holiday
-in the United States which commemorates the ratification of the Declaration of
-Independence by the Second Continental Congress on July 4, 1776, establishing
-the United States of America.
-
-
 ## Computing constants
 
 ### No constant
+
+
+**OS84 nominal value:** `False`.
 
 The value of "No" is false
 
 ### Yes constant
 
+
+**OS84 nominal value:** `True`.
+
 The value of "Yes" is true
 
 ### UnixEpoch constant
 
+
+**OS84 nominal value:** `19700101_date`.
+
 Date from which all dates are counted in Unix computer systems.
 
 ### SinclairZX81RAM constant
+
+
+**OS84 nominal value:** `1_KiB`.
 
 Amount of memory in the Sinclair ZX81 personal computer.
 This is also the amount of memory used in the video memory for the mouse cursor
@@ -3730,14 +3787,11 @@ at its smallest size on modern computers.
 
 ### PageSize constant
 
+
+**OS84 nominal value:** `4_KiB`.
+
 Base page size in the virtual memory system of most modern computers. Note that
 for performance reason, many modern computers now support multiple page sizes.
-
-### HelloWorld constant
-
-A constant often used in computer programs to denote joy, happiness and the
-emergence into the world of some new computer language.
-
 
 ## Primary physics data reference
 
