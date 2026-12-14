@@ -110,8 +110,8 @@ const size_t object::spelling_count  = sizeof(spellings) / sizeof(*spellings);
 
 static bool retired_path_id(object::id t)
 {
-    return (t >= object::ID_DirPathOff && t <= object::ID_DirectoryPathMode) ||
-           t == object::ID_DirPathMenu;
+    // The former softkey submenu remains retired; modes are native settings.
+    return t == object::ID_DirPathMenu;
 }
 
 

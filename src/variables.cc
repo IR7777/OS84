@@ -421,6 +421,7 @@ object_p directory::store(object_g name, object_g value)
 
     // Adjust all directory sizes
      adjust_sizes(thisdir, delta);
+    ++rt.directory_path_revision;
 
     // Refresh the variables menu
     ui.menu_refresh(ID_VariablesMenu);
@@ -831,6 +832,7 @@ size_t directory::purge(object_p name, bool allowdir)
         }
 
         adjust_sizes(thisdir, -int(purged));
+        ++rt.directory_path_revision;
 
         // Adjust variables menu
         ui.menu_refresh(ID_VariablesMenu);

@@ -1519,10 +1519,15 @@ MENU(SeparatorModesMenu,
      "1→1.0",           ID_ShowAsDecimal,
      "Fixed0",          ID_FixedWidthDigits);
 
-MENU(UserInterfaceModesMenu,
+MENU_BODY(UserInterfaceModesMenu)
 // ----------------------------------------------------------------------------
 //   Mode setting for user interface
 // ----------------------------------------------------------------------------
+{
+    // Preserve all existing positions, including Static on the last page.
+    // The retired programmable-header controls have no label or action.
+    items_init(mi, 48);
+    items(mi,
      "GrRes",                                   ID_GraphicResultDisplay,
      "GrStk",                                   ID_GraphicStackDisplay,
      "Beep",                                    ID_BeepOn,
@@ -1575,12 +1580,12 @@ MENU(UserInterfaceModesMenu,
      GraphRenderingSizeLimit::label,            ID_GraphRenderingSizeLimit,
      PlotRefreshRate::label,                    ID_PlotRefreshRate,
      "AllVars",                                 ID_AllEquationVariables,
-     "SIPrefixCycle",                           ID_UnitsSIPrefixCycle,
-
-     "Header",                                  ID_Header,
-     CustomHeaderRefresh::label,                ID_CustomHeaderRefresh,
-     "Static",                                  ID_StaticMenuLabels
-);
+     "SIPrefixCycle",                           ID_UnitsSIPrefixCycle);
+    items(mi, cstring(nullptr), object_p(nullptr));
+    items(mi, cstring(nullptr), object_p(nullptr));
+    items(mi, "Static", ID_StaticMenuLabels);
+    return OK;
+}
 
 
 MENU(UserModeMenu,

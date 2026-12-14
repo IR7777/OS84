@@ -175,6 +175,7 @@ const uint8_t status_bar_menu_items[] =
     MI_48STATUS_DATE_SEPARATOR, // Select date separator
     MI_48STATUS_SHORT_MONTH,    // Short month
     MI_48STATUS_VOLTAGE,        // Display voltage
+    MI_48STATUS_DIRECTORY_PATH, // Directory path presentation
     0
 }; // Terminator
 
@@ -783,6 +784,12 @@ int menu_item_run(uint8_t menu_id)
         Settings.Time24H(!Settings.Time24H());                          break;
     case MI_48STATUS_VOLTAGE:
         Settings.ShowVoltage(!Settings.ShowVoltage());                  break;
+    case MI_48STATUS_DIRECTORY_PATH:
+        Settings.DirectoryPathMode(
+            Settings.DirectoryPathMode() == object::ID_DirPathOff  ? object::ID_DirPathLine :
+            Settings.DirectoryPathMode() == object::ID_DirPathLine ? object::ID_DirPathHead :
+                                                                    object::ID_DirPathOff);
+        break;
     default:
         ret = MRET_UNIMPL; break;
     }
@@ -862,6 +869,12 @@ cstring menu_item_description(uint8_t menu_id, char *s, const int UNUSED len)
         ln = flag_str(s, "Show 24h time", Settings.Time24H());          break;
     case MI_48STATUS_VOLTAGE:
         ln = flag_str(s, "Voltage", Settings.ShowVoltage());            break;
+    case MI_48STATUS_DIRECTORY_PATH:
+        snprintf(s, 40, "[%s] Directory path",
+                 Settings.DirectoryPathMode() == object::ID_DirPathLine ? "Line" :
+                 Settings.DirectoryPathMode() == object::ID_DirPathHead ? "Header" : "Off");
+        ln = s;
+        break;
 
     default:                            ln = NULL;                      break;
     }

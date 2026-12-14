@@ -1073,6 +1073,9 @@ void tests::data_types()
     step("Directory with native special names and nested keymap")
         .test(CLEAR, "DIR { KeyMap DIR { 40 1 } Header 'M·X+B' }", ENTER)
         .type(ID_directory).noerror();
+    step("Legacy programmable header remains readable as saved data")
+        .test(CLEAR, "DIR { Header 5.444 A 42 }", ENTER)
+        .type(ID_directory).noerror();
     step("Directory with native unit-prefix setting name")
         .test(CLEAR, "DIR { UnitsSIPrefixCycle { 1 2 } }", ENTER)
         .type(ID_directory).noerror();
@@ -2426,6 +2429,13 @@ void tests::global_variables()
         .test(CLEAR, "DirTest", ENTER).noerror();
     step("Path function")
         .test(CLEAR, "PATH", ENTER).expect("{ HomeDirectory DirTest }");
+    step("Directory path display modes preserve native PATH")
+        .test(CLEAR, "DirPathOff PATH", ENTER).expect("{ HomeDirectory DirTest }")
+        .test(CLEAR, "DirPathHead PATH", ENTER).expect("{ HomeDirectory DirTest }")
+        .test(CLEAR, "DirPathLine PATH", ENTER).expect("{ HomeDirectory DirTest }");
+    step("Directory path display modes preserve the RPL stack")
+        .test(CLEAR, "1 2 3 4 5 6 DirPathLine DirPathHead DirPathOff DirPathLine", ENTER)
+        .got("6", "5", "4", "3", "2", "1");
     step("Vars command")
         .test(CLEAR, "VARS", ENTER).expect("{ }");
     step("Updir function")

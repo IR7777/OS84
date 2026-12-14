@@ -60,6 +60,7 @@ enum menu_item
     MI_48STATUS_SECONDS,        // Show seconds
     MI_48STATUS_24H,            // Show 24-hours time
     MI_48STATUS_VOLTAGE,        // Display voltage
+    MI_48STATUS_DIRECTORY_PATH, // Cycle the directory path display
 };
 
 

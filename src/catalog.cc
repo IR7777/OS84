@@ -83,6 +83,15 @@ static uint matches(utf8 start, size_t size, utf8 name)
 
 
 
+// Keep old state files and programs parseable without advertising retired
+// programmable-header controls in the command catalog.
+static bool catalog_command(object::id ty)
+{
+    return object::is_command(ty) && ty != object::ID_Header &&
+           ty != object::ID_CustomHeaderRefresh;
+}
+
+
 uint Catalog::count_commands()
 // ----------------------------------------------------------------------------
 //    Count the commands to display in the catalog
@@ -96,7 +105,7 @@ uint Catalog::count_commands()
     for (size_t i = 0; i < spelling_count; i++)
     {
         object::id ty = object::spellings[i].type;
-        if (!object::is_command(ty))
+        if (!catalog_command(ty))
             continue;
 
         if (cstring name = spellings[i].name)
@@ -129,6 +138,8 @@ void Catalog::list_commands(info &mi)
                 uint16_t j = sorted_ids[i];
                 auto &s = object::spellings[j];
                 id ty  = s.type;
+                if (!catalog_command(ty))
+                    continue;
                 if (cstring name = s.name)
                 {
                     uint ok = !filter;
@@ -150,7 +161,7 @@ void Catalog::list_commands(info &mi)
         for (size_t i = 0; i < spelling_count; i++)
         {
             object::id ty = object::spellings[i].type;
-            if (object::is_command(ty))
+            if (catalog_command(ty))
                 if (cstring name = spellings[i].name)
                     if (!filter || matches(start, size, utf8(name)))
                         menu::items(mi, name, command::static_object(ty));

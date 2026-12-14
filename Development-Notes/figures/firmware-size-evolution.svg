@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="772" viewBox="0 0 1200 772" role="img" aria-labelledby="title desc">
+<title id="title">OS84 firmware size evolution</title>
+<desc id="desc">Native DM32 firmware file sizes and signed incremental changes. OS84 hd3 is 61,568 bytes smaller than the original DB48X v0.10.0 build, a 5.258 percent reduction.</desc>
+<rect width="1200" height="772" rx="18" fill="#f7f9fc"/>
+<text x="44" y="48" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#1e2c3b" font-weight="700" text-anchor="start">OS84  /  Firmware size evolution</text>
+<text x="44" y="77" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#596b7c" font-weight="400" text-anchor="start">SwissMicros DM32  •  Native builds  •  14 December 2026</text>
+<rect x="44.00" y="100.00" width="1112.00" height="112.00" rx="12" fill="#e5f2ee"/>
+<text x="68" y="146" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#17664c" font-weight="700" text-anchor="start">−5.258%</text>
+<text x="68" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#365c52" font-weight="400" text-anchor="start">Combined firmware size</text>
+<text x="1140" y="145" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#17664c" font-weight="700" text-anchor="end">61,568 bytes saved</text>
+<text x="1140" y="180" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#365c52" font-weight="400" text-anchor="end">vs. original DB48X v0.10.0</text>
+<rect x="44.00" y="233.00" width="18.00" height="18.00" rx="3" fill="#285c98"/>
+<text x="72" y="248" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1e2c3b" font-weight="400" text-anchor="start">PG5  /  internal flash</text>
+<rect x="296.00" y="233.00" width="18.00" height="18.00" rx="3" fill="#8bc2ce"/>
+<text x="324" y="248" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#1e2c3b" font-weight="400" text-anchor="start">QSPI  /  external flash</text>
+<text x="1156" y="248" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#596b7c" font-weight="500" text-anchor="end">Combined bytes</text>
+<text x="44" y="292" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e2c3b" font-weight="700" text-anchor="start">DB48X v0.10.0</text>
+<rect x="255.00" y="270.00" width="485.44" height="31.00" rx="3" fill="#285c98"/>
+<rect x="740.44" y="270.00" width="189.56" height="31.00" rx="3" fill="#8bc2ce"/>
+<text x="497.7210233057072" y="291" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">842,060</text>
+<text x="835.2210233057073" y="291" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#153641" font-weight="700" text-anchor="middle">328,812</text>
+<text x="1156" y="292" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1e2c3b" font-weight="700" text-anchor="end">1,170,872</text>
+<text x="44" y="342" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e2c3b" font-weight="500" text-anchor="start">OS84 hw3</text>
+<rect x="255.00" y="320.00" width="447.54" height="31.00" rx="3" fill="#285c98"/>
+<rect x="702.54" y="320.00" width="190.95" height="31.00" rx="3" fill="#8bc2ce"/>
+<text x="478.76822573261643" y="341" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">776,308</text>
+<text x="798.0118322071073" y="341" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#153641" font-weight="700" text-anchor="middle">331,228</text>
+<text x="1156" y="342" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1e2c3b" font-weight="700" text-anchor="end">1,107,536</text>
+<text x="44" y="392" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e2c3b" font-weight="500" text-anchor="start">OS84 hd1</text>
+<rect x="255.00" y="370.00" width="448.80" height="31.00" rx="3" fill="#285c98"/>
+<rect x="703.80" y="370.00" width="191.02" height="31.00" rx="3" fill="#8bc2ce"/>
+<text x="479.40006251750833" y="391" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">778,500</text>
+<text x="799.312401355571" y="391" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#153641" font-weight="700" text-anchor="middle">331,356</text>
+<text x="1156" y="392" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1e2c3b" font-weight="700" text-anchor="end">1,109,856</text>
+<text x="44" y="442" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e2c3b" font-weight="500" text-anchor="start">OS84 hd2</text>
+<rect x="255.00" y="420.00" width="448.87" height="31.00" rx="3" fill="#285c98"/>
+<rect x="703.87" y="420.00" width="191.02" height="31.00" rx="3" fill="#8bc2ce"/>
+<text x="479.4346521225207" y="441" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">778,620</text>
+<text x="799.3792745919282" y="441" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#153641" font-weight="700" text-anchor="middle">331,348</text>
+<text x="1156" y="442" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1e2c3b" font-weight="700" text-anchor="end">1,109,968</text>
+<text x="44" y="492" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#1e2c3b" font-weight="700" text-anchor="start">OS84 hd3</text>
+<rect x="255.00" y="470.00" width="448.49" height="31.00" rx="3" fill="#285c98"/>
+<rect x="703.49" y="470.00" width="191.02" height="31.00" rx="3" fill="#8bc2ce"/>
+<text x="479.2432563081191" y="491" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">777,956</text>
+<text x="798.996482963125" y="491" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#153641" font-weight="700" text-anchor="middle">331,348</text>
+<text x="1156" y="492" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1e2c3b" font-weight="700" text-anchor="end">1,109,304</text>
+<path d="M44 526 H1156" stroke="#d3dde7"/>
+<text x="44" y="558" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e2c3b" font-weight="700" text-anchor="start">Incremental effects</text>
+<text x="1156" y="558" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#596b7c" font-weight="500" text-anchor="end">Change in combined image bytes</text>
+<text x="44" y="590" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e2c3b" font-weight="400" text-anchor="start">Earlier OS84 work (cumulative)</text>
+<text x="1156" y="590" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#17664c" font-weight="700" text-anchor="end">-63,336 B</text>
+<text x="44" y="622" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e2c3b" font-weight="400" text-anchor="start">Directory path + whole stack rows</text>
+<text x="1156" y="622" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#a45522" font-weight="700" text-anchor="end">+2,320 B</text>
+<text x="44" y="654" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e2c3b" font-weight="400" text-anchor="start">Adaptive layout / fallback removal</text>
+<text x="1156" y="654" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#a45522" font-weight="700" text-anchor="end">+112 B</text>
+<text x="44" y="686" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e2c3b" font-weight="400" text-anchor="start">Retire programmable Header</text>
+<text x="1156" y="686" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#17664c" font-weight="700" text-anchor="end">-664 B</text>
+<text x="44" y="735" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#596b7c" font-weight="400" text-anchor="start">Comparison uses matched PG5 + QSPI file sizes; earlier improvements are a cumulative interval.</text>
+<text x="44" y="754" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#596b7c" font-weight="400" text-anchor="start">Same recorded toolchain and dependency pins across two local runs. Not a runtime RAM or battery-life measurement.</text>
+</svg>

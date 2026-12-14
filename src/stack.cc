@@ -95,10 +95,16 @@ uint stack::draw_stack()
     uint   digits     = countDigits(depth);
     coord  hdrx       = idxfont->width('0') * digits + 2;
     size   avail      = LCD_W - hdrx - 5;
+    const bool wholeRows = ui.directory_path_line();
 
+    // The editor can temporarily occupy all the available stack space.
+    if (wholeRows && bottom <= top)
+        return top;
     Screen.fill(0, top, LCD_W, bottom, Settings.StackBackground());
     if (rt.editing())
     {
+        if (wholeRows && bottom - top < 2)
+            return top;
         bottom--;
         Screen.fill(0, bottom, LCD_W, bottom, Settings.EditorLineForeground());
         bottom--;
@@ -108,7 +114,12 @@ uint stack::draw_stack()
 
     if (interactive)
     {
-        uint irows = (bottom - top) / font->height();
+        uint rowHeight = font->height();
+        if (wholeRows && rowHeight < idxHeight)
+            rowHeight = idxHeight;
+        uint irows = (bottom - top) / rowHeight;
+        if (wholeRows && !irows)
+            return bottom;
         if (interactive < interactive_base + 1)
             interactive_base = interactive - 1;
         else if (interactive > interactive_base + irows)
@@ -164,6 +175,11 @@ uint stack::draw_stack()
 
         font = (interactive || level != 0) ? Settings.stack_font() : Settings.result_font();
         lineHeight = font->height();
+        if (wholeRows && lineHeight < idxHeight)
+            lineHeight = idxHeight;
+        // Avoid graphing an upper level that cannot even fit its text row.
+        if (wholeRows && lineHeight > size(y - top) && level != 0)
+            break;
 
         obj        = rt.stack(level);
         cached     = rt.cached(level == 0, +obj);
@@ -225,6 +241,16 @@ uint stack::draw_stack()
             }
         }
 
+        // Do not paint a partial upper row. Keep the inherited viewport
+        // clipping of a raw, oversized level-1 graphic (GROB/bitmap).
+        if (wholeRows)
+        {
+            if (lineHeight > size(y - top) &&
+                !(level == 0 && graph && obj->is_graph()))
+                break;
+            idxOffset = lineHeight > idxHeight + 4
+                      ? (lineHeight - idxHeight) / 2 - 2 : 0;
+        }
         y -= lineHeight;
         coord ytop = y < top ? top : y;
         coord yb   = y + lineHeight-1;
@@ -292,12 +318,16 @@ uint stack::draw_stack()
             if (w >= avail || memchr(out, '\n', len))
             {
                 uint availRows = (y + lineHeight - 1 - top) / lineHeight;
+                if (wholeRows)
+                    availRows = 1 + uint(y - top) / lineHeight;
                 bool dots      = !ml || w >= avail * availRows;
 
                 if (!dots)
                 {
                     // Try to split into lines
                     size_t rlen[16];
+                    if (wholeRows && availRows > sizeof(rlen) / sizeof(*rlen))
+                        availRows = sizeof(rlen) / sizeof(*rlen);
                     uint   rows = 0;
                     utf8   end  = out + len;
                     utf8   rs   = out;
@@ -326,6 +356,9 @@ uint stack::draw_stack()
                     if (rx < rw)
                         rx = rw;
 
+                    // The final segment also consumes a complete row.
+                    if (wholeRows && end > rs && rows >= availRows)
+                        dots = true;
                     if (!dots)
                     {
                         if (end > rs)
@@ -378,7 +411,7 @@ uint stack::draw_stack()
         }
 
         // Draw index
-        Screen.clip(0, ytop, hdrx, bottom);
+        Screen.clip(0, ytop, hdrx, wholeRows ? yb : bottom);
         snprintf(buf, sizeof(buf), "%u", level + 1);
         size hw = idxfont->width(utf8(buf));
         if (interactive == level + 1)
@@ -386,7 +419,7 @@ uint stack::draw_stack()
             uint half = idxHeight / 2;
             Screen.fill(0, y + idxOffset, hdrx, y + idxOffset + idxHeight,
                         Settings.StackLevelForeground());
-            Screen.clip(0, ytop, hdrx + half, bottom);
+            Screen.clip(0, ytop, hdrx + half, wholeRows ? yb : bottom);
             for (uint i = 0; i < half; i++)
                 Screen.fill(hdrx, y + idxOffset + half - i - 1,
                             hdrx + half - i - 1, y + idxOffset + half + i,

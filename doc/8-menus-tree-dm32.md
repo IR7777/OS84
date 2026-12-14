@@ -954,7 +954,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) |   |   | ▶ |
+|   |   | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 

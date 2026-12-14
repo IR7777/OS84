@@ -158,6 +158,7 @@ struct user_interface
     void        editing_mode(modes m)   { mode = m; }
     void        stack_screen_top(int s) { stackTop = s; }
     int         stack_screen_top()      { return stackTop; }
+    bool        directory_path_line() const { return pathLineVisible && !freezeHeader; }
     int         stack_screen_bottom()   { return stackBottom; }
     int         menu_screen_bottom()    { return menuHeight; }
     bool        showing_help()          { return help + 1 != 0; }
@@ -302,7 +303,6 @@ protected:
     bool     menuScrollingEnabled;
     uint     menuDrawn;         // Last time the menu was drawn
     uint     cursorDrawn;       // Last time the cursor was drawn
-    uint     customHeaderDrawn; // Last time the custom header was drawn
     uint     day, month, year;  // Date shown in header
     uint     dow;               // Day of week shown in header
     uint     hour, minute;      // Hour and minute shown
@@ -347,6 +347,7 @@ protected:
     bool     adjustSeps   : 1;  // Need to adjust separators
     bool     graphics     : 1;  // Displaying user-defined graphics screen
     bool     plotGraphics : 1;  // Displaying the retained plot instead of Pict
+    bool     pathLineVisible : 1; // Built-in two-row header is actually drawn
     bool     freezeHeader : 1;  // Freeze the header area
     bool     freezeStack  : 1;  // Freeze the stack area
     bool     freezeMenu   : 1;  // Freeze the menu area

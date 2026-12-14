@@ -1313,11 +1313,11 @@ SETTING(ErrorBeepDuration,      0, 500,         50)
 SETTING(RandomGeneratorOrder, 10U,  256U,       32U)
 SETTING(RandomGeneratorBits,  32U, 4096U,      128U)
 
-// CR-00004 deferred: keep retired opcode positions, no active setting.
-RETIRED_ID(DirPathOff)
-RETIRED_ID(DirPathLine)
-RETIRED_ID(DirPathHead)
-RETIRED_ID(DirectoryPathMode)
+// CR-00004: restore native persistent modes at their original opcode positions.
+SETTING_ENUM(DirPathOff,  nullptr, DirectoryPathMode)
+SETTING_ENUM(DirPathLine, nullptr, DirectoryPathMode)
+SETTING_ENUM(DirPathHead, nullptr, DirectoryPathMode)
+SETTING_BITS(DirectoryPathMode, id, 2, ID_DirPathOff, ID_DirPathHead, ID_DirPathLine)
 
 
 

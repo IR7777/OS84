@@ -921,6 +921,7 @@ struct runtime
         return depth;
     }
 
+    uint directory_path_revision = 0; // CR-00004: invalidate the path display.
     bool is_active_directory(object_p obj) const;
     bool enter(directory_p dir);
     bool updir(size_t count = 1);

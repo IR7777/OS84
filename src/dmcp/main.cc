@@ -212,6 +212,25 @@ void set_timer(uint timerid, uint period)
 }
 
 
+static void redraw_content()
+// ----------------------------------------------------------------------------
+//   Redraw the regions whose geometry depends on the header and menus.
+// ----------------------------------------------------------------------------
+{
+    ui.draw_menus();
+    if (!ui.draw_help())
+    {
+        ui.draw_editor();
+        ui.draw_cursor(true, ui.cursor_position());
+        ui.draw_stack();
+        if (!ui.draw_stepping_object())
+            ui.draw_command();
+
+    }
+    ui.draw_error();
+}
+
+
 void redraw_lcd(bool force)
 // ----------------------------------------------------------------------------
 //   Redraw the whole LCD
@@ -226,17 +245,7 @@ void redraw_lcd(bool force)
     ui.draw_header();
     ui.draw_battery();
     ui.draw_annunciators();
-    ui.draw_menus();
-    if (!ui.draw_help())
-    {
-        ui.draw_editor();
-        ui.draw_cursor(true, ui.cursor_position());
-        ui.draw_stack();
-        if (!ui.draw_stepping_object())
-            ui.draw_command();
-
-    }
-    ui.draw_error();
+    redraw_content();
 
     // Refresh the screen
     ui.refresh();
@@ -274,12 +283,22 @@ static void redraw_periodics(bool clock = false)
 
     record(main, "Periodics %u", start);
     ui.draw_start(false);
+    bool had_path_line = ui.directory_path_line();
     ui.draw_header();
     ui.draw_battery();
-    if (program::animated())
-        ui.draw_cursor(false, ui.cursor_position());
-
-    ui.draw_menus();
+    if (had_path_line != ui.directory_path_line())
+    {
+        // A change in displayed clock width may add or remove a path row.
+        // Refresh the dependent geometry now, not only at the next keypress.
+        ui.draw_annunciators();
+        redraw_content();
+    }
+    else
+    {
+        if (program::animated())
+            ui.draw_cursor(false, ui.cursor_position());
+        ui.draw_menus();
+    }
     ui.refresh();
 
     // Slow things down if inactive for long enough

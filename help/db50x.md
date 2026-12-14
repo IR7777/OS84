@@ -5268,7 +5268,6 @@ spellings.
 * `CursorForeground`
 * `CursorSelBackground`
 * `CurveFilling`
-* `CustomHeaderRefresh`
 * `Cycle`
 * `C→R`
 * `Date`
@@ -31548,35 +31547,17 @@ labels, rounded or square.
 
 ## Header
 
-The `Header` command updates a special variable also called `Header`.
-
-When that variable is present, it must evaluate to something that can render
-graphically, either directly a graphic object or a (possibly multi-line) text.
-
-When a header is provided, the normal content of the header, i.e. date, time and
-name of the state file, is no longer shown.  However, annunciators and battery
-status are still overimposed.
-
-It is the responsibility of the programmer to ensure that the header program
-does not draw important data at these locations, and also to make sure that the
-header program is "well behaved", i.e. does not leave things on stack. If the
-header program generates an error, then that error may get in the way of normal
-calculator operations.
-
-For example, the following shows the current time, the current path, the date
-and free memory in a two-line header, with a 10 second `CustomHeaderRefresh`.
-
-```rpl
-« TIME " " PATH TAIL TOTEXT + + "
-" + DATE + " Mem: " + MEM + »
-HEADER
-10000 CustomHeaderRefresh
-```
+OS84 uses the configured status bar (Setup > Status bar). The inherited
+programmable header is retired. Existing `Header` objects remain saved data
+and are never evaluated automatically for display. The legacy command still
+stores the supplied object for compatibility with saved programs and states;
+it cannot override the status bar. The command is not offered in the menus
+or command catalog.
 
 ## CustomHeaderRefresh
 
-This setting indicates how frequently a custom `Header` should be evaluated. The
-time interval is expressed in milliseconds.
+Legacy compatibility setting. It has no effect on the OS84 status bar and no
+longer schedules a program evaluation. Saved values remain readable.
 
 ## ThreeRowsMenus
 
@@ -35645,7 +35626,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Header](#header) | [CustomHeaderRefresh](#customheaderrefresh) | [Static](#staticmenulabels) |   |   | ▶ |
+|   |   | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 
