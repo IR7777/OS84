@@ -46,7 +46,7 @@ The independent development direction emphasizes:
 | Power management | Reduced unnecessary redraws and wakeups, with diagnostic facilities to help assess activity. No battery-life improvement is quantified. |
 | Reliability | Corrected saved-directory parsing for native special names and strengthened verification of matched firmware images. |
 
-The current candidate has been built and evaluated on physical DM32 hardware; preliminary observations are encouraging, but full regression testing and state-recovery verification remain open. The inherited custom-header behavior also remains under investigation. No claim of complete HP48 compatibility or complete firmware acceptance is made.
+The current candidate has been built and evaluated on physical DM32 hardware; preliminary observations are encouraging, but full regression testing and state-recovery verification remain open. The inherited custom-header behavior also remains under investigation. 
 
 ## Hardware and availability
 
@@ -98,4 +98,3 @@ The DB48X project's original authors, history, copyright notices and [AUTHORS](A
 
 The covered core software is distributed under the inherited [GNU LGPL v3](LICENSE.txt), incorporating the [GNU GPL v3](LICENSE-GPL-3.0.txt). Dependencies and assets retain their own applicable terms and notices; this statement does not grant additional rights in third-party material. Pinned dependencies retain their original repositories and licenses. The historical upstream engineering and other documentation remains available, but may describe earlier candidates rather than the hw3 evaluation checkpoint.
 
-Provided as-is, without warranty, subject to applicable license terms.
