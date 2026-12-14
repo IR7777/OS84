@@ -1,17 +1,63 @@
 # OS84
 
-Independent RPL calculator firmware derived from [DB48X](https://github.com/c3d/db48x), for the SwissMicros DM32.
+**An independent RPL scientific and engineering calculator firmware for the SwissMicros DM32.**
 
-**Evaluation source: 0.10.0-0.2-hw3.** This is a development checkpoint, not a formally accepted firmware release. It is provided for independent use, building and experimentation. DM32 is the acceptance platform; DM42n compatibility is maintained without formal hardware verification; the original DM42 is unsupported by OS84.
+Inspired by the HP 48SX and HP 48GX, OS84 aims to carry the traditional HP48 calculator experience forward: mathematical depth, a powerful stack-based programming environment and intuitive everyday operation on modern hardware.
 
-OS84 is maintained by its owner. This repository is provided without a support service, issue tracker, solicitation of contributions, or commitment to further releases. Users are free to copy, modify and redistribute covered material under its applicable licenses. Independent forks are welcome as permitted by those licenses.
+[Project history](#heritage-and-lineage) · [Development philosophy](#why-os84) · [Current changes](#whats-different-so-far) · [Build instructions](#build-for-dm32)
 
-## Source lineage
+> **Current evaluation: `0.10.0-0.2-hw3`** — source available for independent building and experimentation. This is not a formally accepted firmware release.
 
-- Upstream: [DB48X v0.10.0](https://github.com/c3d/db48x/tree/5d5a638a5b7f56bfdcdbae55dfa726dcbd18de4f), `stable`, commit `5d5a638a5b7f56bfdcdbae55dfa726dcbd18de4f`.
-- Original OS84 hw3 build base: `3626b04e5d3b56308c30939f6e4890683e561ff7`. The equivalent published parent `25b5a991ab6657155885544c1c2265182907bf33` preserves the upstream ancestry and OS84 implementation; two OS84 history entries have narrowly sanitized documentation paths.
-- Evaluation source applies CR-00009, CR-00004 deferral, CR-00001/CR-00009/CR-00008 follow-up, and CR-00010 recovery, in that order. The 23 changed-source SHA-256 entries in `OS84-hw3-source.sha256` describe the pre-build checkpoint. They are checked before publication; the build may regenerate help and QSPI metadata.
-- The original local DM32 build reported matching PG5/QSPI IDs 27/27 and same-ELF verification. This is historical evidence, not a guarantee that an independent build is byte-identical or that the full regression suite has passed. CR-00004 and CR-00007 remain deferred; release integrity, state recovery, custom-header investigation and remaining regressions are open. No firmware binaries are distributed here as part of this source checkpoint.
+## Heritage and lineage
+
+The name **OS84** commemorates 1984, when Hewlett-Packard began designing the operating system that became RPL. The HP 48 series subsequently established the calculator experience that inspires OS84.
+
+OS84 was established in 2026 as an independent derivative of Christophe de Dinechin's [DB48X](https://github.com/c3d/db48x), branching from its [v0.10.0](https://github.com/c3d/db48x/tree/v0.10.0) codebase. It preserves the original software ancestry, authorship and attribution while pursuing a different product direction.
+
+<p align="center">
+  <img src="Engineering/figures/OS84-project-lineage.jpg" alt="Calculator software lineage from the HP-42S and HP 48 series through WP34S, WP43, C47/R47, newRPL and DB48X to OS84 in 2026" width="850">
+</p>
+
+*Historical and technical lineage. Solid connectors indicate inherited or shared software; dashed connectors indicate technical influence. This is a conceptual history, not a literal Git commit graph.*
+
+The HP48 tradition also inspired [newRPL](https://sourceforge.net/projects/newrpl/). The WP calculator projects and [C47/R47](https://47calc.com/) represent a separate lineage that has contributed ideas and techniques to the broader calculator firmware community. DB48X acknowledges influences from both; OS84 directly inherits DB48X rather than the WP/C47 codebase.
+
+## Why OS84?
+
+DB48X pursues a broad, self-contained scientific and engineering computing environment. OS84 shares that foundation but places greater emphasis on the traditional scientific calculator experience: **mathematical depth without unnecessary operational complexity**.
+
+The independent development direction emphasizes:
+
+- **Core mathematics:** exact and numerical computation, symbolic algebra, calculus, equation solving, linear algebra, statistics, probability and complex numbers.
+- **Practical scientific and engineering workflows:** units, dimensional analysis, plotting, useful reference constants and equations, and RPL programmability.
+- **Ease of use:** consistent menus, familiar HP48-style interactions and a restrained display, without sacrificing existing useful functionality.
+- **Efficient and reliable operation:** responsiveness, sensible use of limited hardware resources and careful regression testing.
+- **Independent evolution:** selectively incorporate relevant DB48X improvements while developing capabilities aligned with OS84's own objectives.
+
+These are development priorities, not a claim that every mathematical capability has already been implemented. The difference between the projects is one of priorities, not a judgment of DB48X's quality or mathematical capability.
+
+## What's different so far?
+
+| Area | Changes in the current evaluation source |
+| --- | --- |
+| Interface and navigation | Shorter, more readable scientific and engineering softkey names, including 68 display-only catalog label changes; optional static labels and improved scrolling behavior. |
+| Constants | A curated catalog of 333 reference constants, with reviewed nominal values and units. Native constant actions and the configurable numerical precision are retained; the default remains 24 significant digits. Shipped historical/holiday date entries are removed without removing calendar arithmetic. |
+| Equation library | Retains the focused DB48X v0.9.20 library scope of 163 equation sets and 673 equations, with more compact menu labels. |
+| Plotting | Reorganized plot controls, retained curves on common axes when ranges change, and explicit clearing of retained plots without switching the current display. |
+| Power management | Reduced unnecessary redraws and wakeups, with diagnostic facilities to help assess activity. No battery-life improvement is quantified. |
+| Reliability | Corrected saved-directory parsing for native special names and strengthened verification of matched firmware images. |
+
+The current candidate has been built and evaluated on physical DM32 hardware; preliminary observations are encouraging, but full regression testing and state-recovery verification remain open. The inherited custom-header behavior also remains under investigation. No claim of complete HP48 compatibility or complete firmware acceptance is made.
+
+## Hardware and availability
+
+| Platform | Status |
+| --- | --- |
+| SwissMicros DM32 | Primary development and hardware acceptance platform |
+| SwissMicros DM42n | Compatibility maintained at risk; not formally hardware-verified |
+| Original SwissMicros DM42 | Outside OS84 support scope |
+
+OS84 is an owner-maintained, public source project. Anyone may obtain the source and independently build, experiment with, modify or redistribute covered material under its applicable licenses. This repository is not a community-support or collaborative-development service: it does not accept bug reports, pull requests or requests for assistance, and makes no commitment to future releases. No new firmware binaries are distributed as part of this evaluation checkpoint.
 
 ## Build for DM32
 
@@ -39,6 +85,13 @@ python3 tools/verify-os84-pair.py . 0.10.0-0.2-hw3
 On Linux substitute `make` if it is GNU Make. Keep the version string within 15 characters to fit the native program metadata. Do not invoke installation targets merely to build. Preserve build output, map, linked ELF and both firmware images. A fresh build generates its own matching build IDs. The native build may retry after QSPI metadata changes; do not suppress this check.
 
 **Never mix `db50x.pg5` and `db50x_qspi.bin` from different builds.** Back up calculator state and programs before any experimental installation. Only use a pair that passes the same-ELF verification. Follow the relevant DM32 installation guidance in [INSTALL.md](INSTALL.md); do not follow the upstream instructions for an original DM42. No installation, warranty or support is implied.
+
+## Technical provenance
+
+- Upstream: [DB48X v0.10.0](https://github.com/c3d/db48x/tree/5d5a638a5b7f56bfdcdbae55dfa726dcbd18de4f), `stable`, commit `5d5a638a5b7f56bfdcdbae55dfa726dcbd18de4f`.
+- Original OS84 hw3 build base: `3626b04e5d3b56308c30939f6e4890683e561ff7`. The equivalent published parent `25b5a991ab6657155885544c1c2265182907bf33` preserves the upstream ancestry and OS84 implementation; two OS84 history entries have narrowly sanitized documentation paths.
+- Evaluation source applies CR-00009, CR-00004 deferral, CR-00001/CR-00009/CR-00008 follow-up, and CR-00010 recovery, in that order. The 23 changed-source SHA-256 entries in `OS84-hw3-source.sha256` describe the pre-build checkpoint. They are checked before publication; the build may regenerate help and QSPI metadata.
+- The original local DM32 build reported matching PG5/QSPI IDs 27/27 and same-ELF verification. This is historical evidence, not a guarantee that an independent build is byte-identical or that the full regression suite has passed. CR-00004 and CR-00007 remain deferred; release integrity, state recovery, custom-header investigation and remaining regressions are open. No firmware binaries are distributed here as part of this source checkpoint.
 
 ## Attribution and licenses
 
