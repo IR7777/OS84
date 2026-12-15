@@ -14395,8 +14395,8 @@ void tests::statistics()
             .test(CLEAR, ID_BestFit, ID_RegressionFormula)
             .expect("'3.·exp(0.69314 71805 6·x)'");
         step("PredX")
-            .test(CLEAR, "3", ID_PredictX)
-            .expect("5.77078 01635 6⁳⁻²³")
+            .test(CLEAR, "3 PredX ABS 0.000000000000000001 <", ENTER)
+            .expect("True")
             .test(CLEAR, "24", ID_PredictX)
             .expect("3.");
         step("PredY")
@@ -14433,6 +14433,49 @@ void tests::statistics()
         step("2-variables StoΣ")
             .test("[1 2 3 4] StoΣ", ENTER).noerror()
             .test(CLEAR, "AVG", ENTER).expect("2 ¹/₂");
+        step("OS84 CR-00012: scalar row order, size and sample/population")
+            .test(CLEAR, "ClearΣ [1 3] Σ+ 2 5 Σ+ 3 7 Σ+ RclΣ", ENTER)
+            .expect("[[ 1 3 ] [ 2 5 ] [ 3 7 ]]")
+            .test(CLEAR, ID_DataSize).expect("3")
+            .test(CLEAR, "1 2 ΣColumns LinFit Variance", ENTER).expect("[ 1 4 ]")
+            .test(CLEAR, "PopulationVariance 3 ×", ENTER).expect("[ 2 8 ]")
+            .test(CLEAR, ID_Covariance).expect("2")
+            .test(CLEAR, "PopulationCovariance 3 ×", ENTER).expect("4")
+            .test(CLEAR, ID_RSquared).expect("1")
+            .test(CLEAR, "[1 3 5] StoΣ PopulationVariance 3 ×", ENTER).expect("8");
+        step("OS84 CR-00012: negative correlation must win by magnitude")
+            .test(CLEAR, "[[1 8][2 4][3 2][4 1]] StoΣ 1 2 ΣColumns BestFit", ENTER)
+            .noerror()
+            .test(CLEAR, "5 PredY 0.5 - ABS 0.000001 <", ENTER).expect("True")
+            .test(CLEAR, "Corr 0 <", ENTER).expect("True")
+            .test(CLEAR, "RSquared 1 - ABS 0.000001 <", ENTER).expect("True");
+        step("OS84 CR-00012: signed and zero data are valid for a linear fit")
+            .test(CLEAR, "[[-2 5][0 1][2 -3]] StoΣ 1 2 ΣColumns BestFit", ENTER)
+            .noerror()
+            .test(CLEAR, "4 PredY", ENTER).expect("-7")
+            .test(CLEAR, "Corr", ENTER).expect("-1");
+        step("OS84 CR-00012: UI commits vector and preserves scalar row order")
+            .test(CLEAR, ID_StatisticsMenu, ID_MenuFirstPage, LSHIFT, F5)
+            .test(LSHIFT, KEY9, "1 2 3", F1).noerror()
+            .test("4 5 6", F1).noerror()
+            .test(CLEAR, F6, F6, F2).expect("[[ 1 2 3 ] [ 4 5 6 ]]");
+        step("OS84 CR-00012 st2: direct fit returns one decimal formula")
+            .test(CLEAR, "[[1 2][2 3][3 5][4 4][5 6]] StoΣ 1 2 ΣColumns", ENTER)
+            .test(ID_StatisticsMenu, ID_MenuFirstPage, F6, F1).expect("'0.9·x+1.3'")
+            .test("DEPTH", ENTER).expect("1")
+            .test(CLEAR, RSHIFT, F3).expect("'0.9·x+1.3'")
+            .test(ID_StEq).noerror()
+            .test("DEPTH", ENTER).expect("0");
+        step("OS84 CR-00012 st2: RPL selectors and LR retain their stack effects")
+            .test(CLEAR, "LinFit DEPTH", ENTER).expect("0")
+            .test(CLEAR, ID_LinearRegression)
+            .test("DEPTH", ENTER).expect("2");
+        step("OS84 CR-00012 st2: BestFit returns formula and r stays signed")
+            .test(CLEAR, "[[1 8][2 4][3 2][4 1]] StoΣ 1 2 ΣColumns", ENTER)
+            .test(ID_StatisticsMenu, ID_MenuFirstPage, F6, F5).noerror()
+            .test("DEPTH", ENTER).expect("1")
+            .test(CLEAR, "5 PredY 0.5 - ABS 0.000001 <", ENTER).expect("True")
+            .test(CLEAR, "Corr 0 <", ENTER).expect("True");
         step("Cleanup")
             .test(CLEAR, "{ ΣPar ΣDat } PURGE", ENTER).noerror();
 

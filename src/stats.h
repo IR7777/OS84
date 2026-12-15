@@ -108,9 +108,9 @@ struct StatsAccess : StatsParameters::Access, StatsData::Access
     typedef algebraic_p (*sxy_fn)(algebraic_r s, algebraic_r x, algebraic_r y);
     algebraic_p         total(sum_fn op) const;
     algebraic_p         total(sxy_fn op, algebraic_r arg) const;
-    algebraic_p         sum(sum_fn op, uint xcol) const;
-    algebraic_p         sum(sxy_fn op, uint xcol, uint ycol) const;
-    algebraic_p         fit_transform(algebraic_r x, uint scol) const;
+    algebraic_p         sum(sum_fn op, bool independent) const;
+    algebraic_p         sum(sxy_fn op) const;
+    algebraic_p         fit_transform(algebraic_r x, bool independent) const;
 
     algebraic_p         num_rows() const;
     algebraic_p         sum_x() const;
@@ -124,15 +124,26 @@ struct StatsAccess : StatsParameters::Access, StatsData::Access
     algebraic_p         max() const;
     algebraic_p         average() const;
     algebraic_p         median() const;
-    algebraic_p         variance() const;
-    algebraic_p         standard_deviation() const;
+    algebraic_p         variance(bool population) const;
+    algebraic_p         variance() const { return variance(false); }
+    algebraic_p         standard_deviation(bool population) const;
+    algebraic_p         standard_deviation() const { return standard_deviation(false); }
     algebraic_p         correlation() const;
-    algebraic_p         covariance(bool pop) const;
+    bool                moments(algebraic_g &mx, algebraic_g &my, algebraic_g &cross,
+                                algebraic_g &xx, algebraic_g &yy, bool norms) const;
+    algebraic_p         covariance(bool pop, bool corr = false) const;
+    algebraic_p         r_squared() const;
+    bool                pair(object_p row, algebraic_g &x, algebraic_g &y) const;
+    bool                bounds(algebraic_g &xmin, algebraic_g &xmax,
+                               algebraic_g &ymin, algebraic_g &ymax) const;
     algebraic_p         covariance() const;
-    algebraic_p         population_variance() const;
-    algebraic_p         population_standard_deviation() const;
+    algebraic_p         population_variance() const { return variance(true); }
+    algebraic_p         population_standard_deviation() const { return standard_deviation(true); }
     algebraic_p         population_covariance() const;
-    algebraic_p         regression_formula() const;
+    algebraic_p         regression_formula(bool numeric) const;
+    algebraic_p         regression_formula() const { return regression_formula(false); }
+    algebraic_p         regression_formula_decimal() const { return regression_formula(true); }
+    bool                push_formula() const;
     algebraic_p         regression_formula_inverse() const;
     algebraic_p         predict(bool predx) const;
     algebraic_p         predict_x() const;
@@ -156,7 +167,9 @@ struct StatsAccess : StatsParameters::Access, StatsData::Access
                                        array_g    &outliers);
 
     typedef algebraic_p (StatsAccess::*eval_fn)() const;
-    static object::result evaluate(eval_fn op, bool two_columns);
+    static object::result evaluate(eval_fn op, bool two_columns, bool fresh = false);
+    static object::result fit(object::id type, bool equation = false);
+    static object::result best_fit(bool equation = false);
 
     operator bool() const
     {
@@ -178,7 +191,7 @@ struct StatsAccess : StatsParameters::Access, StatsData::Access
 };
 
 
-COMMAND_DECLARE(AddData,1);
+COMMAND_DECLARE(AddData,-1);
 COMMAND_DECLARE(RemoveData,0);
 COMMAND_DECLARE(RecallData,0);
 COMMAND_DECLARE(StoreData,1);
@@ -196,6 +209,7 @@ COMMAND_DECLARE(SumOfXSquares,0);
 COMMAND_DECLARE(SumOfYSquares,0);
 COMMAND_DECLARE(Variance,0);
 COMMAND_DECLARE(Correlation,0);
+COMMAND_DECLARE(RSquared,0);
 COMMAND_DECLARE(Covariance,0);
 COMMAND_DECLARE(StandardDeviation,0);
 COMMAND_DECLARE(PopulationVariance,0);

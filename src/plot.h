@@ -42,6 +42,10 @@ COMMAND_DECLARE(Histogram,1);
 COMMAND_DECLARE(Draw,0);
 COMMAND_DECLARE(ClrPlot,0);
 COMMAND_DECLARE(DrawRetained,0);
+COMMAND_DECLARE(StatsScatter,0);
+COMMAND_DECLARE(StatsFitPlot,0);
+COMMAND_DECLARE(StatsJoinPlot,0);
+object::result plot_menu_draw(object::id type);
 COMMAND_DECLARE(PlotBitmap,0);
 COMMAND_DECLARE(PlotGeometry,0);
 

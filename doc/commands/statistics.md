@@ -52,7 +52,7 @@ The `xcol` value is an integer starting at 1, indicating the independent column.
 The `ycol` value similarly indicates the dependent column.
 
 The `intercept` and `slope` are the parameters for the linear regression.
-The `fit` value is the type of fit being used:
+The `fit` value is the regression model:
 (`LinFit`, `ExpFit`, `PwrFit`, `LogFit`);
 
 *Note*: The `ΣParameters` name is considered a command internally, and as such,
@@ -60,12 +60,10 @@ is subject to `CommandDisplayMode` and not `NamesDisplayMode`.
 
 ## Σ+
 
-Add data to the statistics data array `ΣData`.
-
-* If data is a real or complex number, statistics data is single-column
-
-* If data is a vector, statistics data has the same number of columns as the
-  size of the vector.
+Append a row to `ΣData`. Enter the first row as a number (one column) or
+vector (multiple columns). Later rows can use a vector or the established
+number of stack values in column order. The STAT Σ+ key commits a vector
+editor directly. Invalid rows leave the data and stack unchanged.
 
 ## Σ-
 
@@ -81,7 +79,8 @@ Stores an array from the stack as statistics data in the `ΣData` variable.
 
 ## ClearΣ (CLΣ)
 
-Clear statistics data.
+Clear statistics data. The STAT ClrΣ and StoΣ keys also reset the fit and
+columns to linear, X=1, Y=2. Programmatic commands preserve the parameters.
 
 ## Average
 
@@ -144,36 +143,27 @@ Returns the sum of all columns in the statistics data array `ΣData`.
 
 ## Variance
 
-Calculates the sample variance of the coordinate values in each of the columns
-in the current statistics matrix (`ΣData`).
+Sample variance per column (s²), dividing by n-1. Population variance (σ²) divides by n.
 
 ## Correlation
 
-Returns the correlation coefficient of the independent and dependent data
-columns in the current statistics matrix (reserved variable `ΣData`).
+Pearson correlation of the selected X/Y columns in the fitted coordinates.
+For ExpFit and PwrFit the response is ln(y); for LogFit and PwrFit the
+predictor is ln(x). RawΣ affects only the five selected-column sums.
 
-The columns are specified by the first two elements in the reserved variable
-`ΣParameters`, set by `XCol` and `YCol`, respectively. If `ΣParameters` does not
-exist, `Correlation` creates it and sets the elements to their default values
-(1 and 2).
+## RSquared
+
+R²: square of correlation in the fitted coordinates, not original-scale
+residual R² for log-transformed responses.
 
 ## Covariance
 
-Returns the sample covariance of the independent and dependent data columns in
-the current statistics matrix (reserved variable `ΣData`).
-
-The columns are specified by the first two elements in the reserved variable
-`ΣParameters`, set by `XCol` and `YCol`, respectively. If `ΣParameters` does not
-exist, `Correlation` creates it and sets the elements to their default values
-(1 and 2).
+Sample covariance (sCOV), divisor n-1, in the fitted coordinates. σCOV
+uses n. XCol/YCol select the columns (defaults 1 and 2).
 
 ## StandardDeviation
 
-Calculates the sample standard deviation of each of the columns of coordinate values in the current statistics matrix (reserved variable `ΣData`).
-
-`StandardDeviation`  returns a vector of numbers, or a single number there is only one column of data.
-
-The standard deviation is the square root of the `Variance`.
+s and σ are square roots of sample and population variance.
 
 ## LinearRegression
 
@@ -185,9 +175,14 @@ The columns of independent and dependent data are specified by the first two
 elements in the reserved variable `ΣParameters`, set by `XCol` and `YCol`, respectively.
 The default independent and dependent columns are 1 and 2.
 
-The selected statistical model is the fifth element in `ΣParameters`.
-LR stores the intercept and slope (untagged) as the third and fourth elements,
-respectively, in `ΣParameters`.
+LR stores intercept and slope in `ΣParameters`. The STAT LinFit, LogFit,
+ExpFit, PwrFit and BestFit softkeys return a single fitted expression with
+numerical coefficients, ready for StEq (>EQ). Equation refits the selected
+model and returns the same form. Coeffs (LR) returns both coefficients;
+m and b retrieve slope and intercept separately. The selected fit is stored,
+but EQ and numerical settings are not changed by the fit action. The
+programmed model selectors, BestFit and ΣLine retain their RPL behavior.
+The STAT prediction and individual coefficient keys refit current data.
 
 The coefficients of the exponential (`ExpFit`), logarithmic (`LogFit`),
 and power (`PwrFit`) models are calculated using transformations that allow
@@ -200,9 +195,7 @@ The equations for these transformations are:
 * `ExpFit`: `y = intercept * exp(slope * x)`
 * `PwrFit`: `y = intercept * x ^ slope`
 
-where b is the intercept and m is the slope. The logarithmic model requires
-positive x-values (XCOL), the exponential model requires positive y-values
-(YCOL), and the power model requires positive x- and y-values.
+LogFit requires x>0, ExpFit y>0, PwrFit both. Linear fit accepts signed data.
 
 ## Intercept
 
@@ -219,7 +212,8 @@ This is a DB48X extension, not present on HP calculators
 ## BestFit
 
 Select the best linear regression mode based on current data, i.e. the
-regression mode where the correlation value is the highest.
+eligible model with the largest absolute correlation on its fitted scale.
+Models with invalid logarithm domains are skipped.
 
 ## LinearFit
 
@@ -274,29 +268,28 @@ than the maximum value 13.
 
 ## PopulationVariance
 
-Calculates the population variance of the coordinate values in each of the m
-columns in the current statistics matrix (`ΣData`).
-
-The population variance (equal to the square of the population standard
-deviation) is returned as a vector of m real numbers, or as a single real number
-if there is a single column of data.
+PopVar: variance per column, divisor n, scalar for one column.
 
 ## PopulationStandardDeviation
 
-Calculates the population standard deviation of each of the m columns of
-coordinate values in the current statistics matrix (reserved variable `ΣData`).
-
-The command returns a vector of m real numbers, or a single real number if there
-is a single column of data.
+PopSD: square root of PopVar.
 
 ## PopulationCovariance
 
-Computes the population covariance of the independent and dependent data columns
-in the current statistics matrix (reserved variable `ΣData`).
+PopCov: selected-column covariance, divisor n.
 
-The columns are specified by the first two elements in reserved variable
-`ΣParameters`, set by `XCol` and `YCol` respectively. If `ΣParameters` does not
-exist, `PCOV` creates it and sets the elements to their default values, 1 and 2.
+## StatsScatter
+
+STAT Scatter: auto-range selected columns, disconnected visible markers.
+
+## StatsFitPlot
+
+FitPlot: scatter plus selected regression curve. Neither changes LineWidth.
+
+## StatsJoinPlot
+
+JoinPts: connected selected data in entry order. All three retain plot
+snapshots; Draw rescales them and ClrPlot clears them. EQ is untouched.
 
 ## IndependentColumn
 

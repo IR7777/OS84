@@ -102,6 +102,7 @@ uint draw_data(array::iterator &it, array::iterator &end,
     if (data->is_real())
     {
         y = algebraic_p(data);
+        if (xcol == 1 && ycol == 1) { x = y; return 2; }
         return 1;
     }
     else if (data->type() == object::ID_array)
@@ -111,8 +112,8 @@ uint draw_data(array::iterator &it, array::iterator &end,
         size_t col = 1;
         for (object_p cdata : *row)
         {
-            if (!cdata->is_real())
-                return false;
+            if ((col == xcol || col == ycol) && !cdata->is_real())
+                return 0;
             if (col == xcol)
                 xx = algebraic_p(cdata);
             if (col == ycol)
@@ -295,7 +296,8 @@ object::result draw_plot(object::id                  kind,
     }
     else if (dname == object::ID_StatsData)
     {
-        if (to_plot->type() != object::ID_array)
+        if (to_plot->type() != object::ID_array ||
+            (managed && !to_plot->as<array>()->items()))
         {
             rt.invalid_plot_data_error();
             return object::ERROR;
@@ -441,9 +443,17 @@ object::result draw_plot(object::id                  kind,
         }
         else
         {
+            if (it == end) break;
             dcount = draw_data(it, end, x, y, xcol, ycol);
-            if (!dcount)
+            if (!dcount || (managed && kind == object::ID_Scatter && dcount != 2))
+            {
+                if (managed)
+                {
+                    rt.invalid_plot_data_error();
+                    return object::ERROR;
+                }
                 break;
+            }
         }
 
         if (y)
@@ -715,31 +725,27 @@ COMMAND_BODY(Draw)
 // Capture the plotted object rather than retaining a reference to EQ.  The
 // common display geometry is supplied at replay time; each entry keeps its
 // own sampling parameters and monochrome drawing style.
-static list_p plot_entry(const PlotParametersAccess &ppar)
+static list_p plot_entry(const PlotParametersAccess &ppar, object_g input,
+                         size_t xc, size_t yc, bool stats_style = false,
+                         bool joined = false)
 {
     using O = object;
     bool stats = ppar.type == O::ID_Scatter || ppar.type == O::ID_Bar ||
                  ppar.type == O::ID_Histogram;
     object_g kind = O::static_object(ppar.type);
-    object_g input = directory::recall_all(O::static_object(
-        stats ? O::ID_StatsData : O::ID_Equation), false);
     if (!input)
     {
         if (stats) rt.no_data_error();
         else rt.no_equation_error();
         return nullptr;
     }
-    size_t xc = 1, yc = 2;
     if (stats)
     {
-        if (input->type() != O::ID_array)
+        if (input->type() != O::ID_array || !input->as<array>()->items())
         {
             rt.invalid_plot_data_error();
             return nullptr;
         }
-        StatsAccess access;
-        xc = access.xcol;
-        yc = access.ycol;
     }
     else
     {
@@ -753,8 +759,12 @@ static list_p plot_entry(const PlotParametersAccess &ppar)
     }
     integer_g xcol = integer::make(xc), ycol = integer::make(yc);
     integer_g fg = integer::make(Settings.Foreground());
-    integer_g lw = integer::make(Settings.LineWidth());
-    integer_g split = integer::make(Settings.NoCurveFilling() ? 1 : 0);
+    // Statistical markers and fitted curves use per-entry appearance, not
+    // the user's global line-width or connecting-lines settings.
+    integer_g lw = integer::make(stats_style ? (ppar.type == O::ID_Scatter && !joined ? 4 : 1)
+                                             : Settings.LineWidth());
+    integer_g split = integer::make(stats_style ? (ppar.type == O::ID_Scatter && !joined)
+                                                : Settings.NoCurveFilling());
     integer_g sb = integer::make(Settings.StatsPlotBins());
     integer_g xb = integer::make(Settings.XYPlotBins());
     integer_g ebg = integer::make(Settings.PlotErrorBackground());
@@ -803,28 +813,25 @@ static object::result replay_plot(list_g entry, const PlotParametersAccess &comm
 }
 
 
-COMMAND_BODY(DrawRetained)
+static object::result retain_draw(const PlotParametersAccess &ppar,
+                                  list_g entry, list_g curve = nullptr)
 // ----------------------------------------------------------------------------
-//   Add a plot, or redraw all retained plots with the new geometry.
+//   Render one or two new snapshots on the common retained canvas.
 // ----------------------------------------------------------------------------
 {
-    if (!user_display_enable || plot_display_target)
-        return draw_current_plot();
+    using O = object;
     if (!rt.homedir())
     {
         rt.no_directory_error();
-        return ERROR;
+        return O::ERROR;
     }
-
-    PlotParametersAccess ppar;
-    if (rt.error() || !ppar.check_validity())
+    if (!entry || rt.error() || !ppar.check_validity())
     {
         if (!rt.error()) rt.invalid_ppar_error();
-        return ERROR;
+        return O::ERROR;
     }
-    list_g entry = plot_entry(ppar);
     list_g geometry = plot_geometry(ppar);
-    if (!entry || !geometry || rt.error()) return ERROR;
+    if (!geometry || rt.error()) return O::ERROR;
 
     list_g previous = plot_state();
     list_g entries = previous ? previous->at(2)->as<list>() : nullptr;
@@ -838,21 +845,29 @@ COMMAND_BODY(DrawRetained)
                 duplicate = true;
                 break;
             }
-    bool overlay = entries && old_picture && !duplicate &&
+    bool overlay = entries && old_picture && !duplicate && !curve &&
         old_picture->width() == Screen.width() &&
         old_picture->height() == Screen.height() &&
         same_plot_geometry(old_geometry, geometry);
-    if (rt.error()) return ERROR;
+    if (rt.error()) return O::ERROR;
     if (!entries)
         entries = list::make(entry);
     else if (!duplicate)
         entries = entries->append(object_p(+entry));
-    if (!entries) return ERROR;
+    if (!entries) return O::ERROR;
+    if (curve)
+    {
+        bool present = false;
+        for (object_p item : *entries)
+            if (item->is_same_as(+curve)) { present = true; break; }
+        if (!present) entries = entries->append(object_p(+curve));
+        if (!entries) return O::ERROR;
+    }
 
     // Render on a temporary bitmap. Commit bitmap and entries together only
     // after successful drawing, so cancel/error cannot discard old curves.
     grob_g picture = bitmap::make(Screen.width(), Screen.height());
-    if (!picture) return ERROR;
+    if (!picture) return O::ERROR;
     if (overlay)
     {
         size_t n = 0;
@@ -872,10 +887,10 @@ COMMAND_BODY(DrawRetained)
         uint refresh_start = sys_current_ms();
         if (overlay)
         {
-            if (replay_plot(entry, ppar, refresh_start) != OK || program::halted || rt.error())
+            if (replay_plot(entry, ppar, refresh_start) != O::OK || program::halted || rt.error())
             {
                 ui.show_graphics(false);
-                return ERROR;
+                return O::ERROR;
             }
         }
         else
@@ -883,10 +898,10 @@ COMMAND_BODY(DrawRetained)
             for (object_p item : *entries)
             {
                 list_g saved = item->as<list>();
-                if (replay_plot(saved, ppar, refresh_start) != OK || program::halted || rt.error())
+                if (replay_plot(saved, ppar, refresh_start) != O::OK || program::halted || rt.error())
                 {
                     ui.show_graphics(false);
-                    return ERROR;
+                    return O::ERROR;
                 }
             }
         }
@@ -897,17 +912,162 @@ COMMAND_BODY(DrawRetained)
         if (program::halted || rt.error())
         {
             ui.show_graphics(false);
-            return ERROR;
+            return O::ERROR;
         }
         list_g state = list::make(picture, geometry, entries);
-        if (!state || !rt.homedir()->store(static_object(ID_PlotBitmap), +state))
+        if (!state || !rt.homedir()->store(O::static_object(O::ID_PlotBitmap), +state))
         {
             ui.show_graphics(false);
-            return ERROR;
+            return O::ERROR;
         }
     }
-    return OK;
+    return O::OK;
 }
+
+
+COMMAND_BODY(DrawRetained)
+{
+    if (!user_display_enable || plot_display_target)
+        return draw_current_plot();
+    PlotParametersAccess ppar;
+    list_g entry;
+    if (ppar.type == ID_Scatter || ppar.type == ID_Bar || ppar.type == ID_Histogram)
+    {
+        StatsAccess stats;
+        if (!stats || (ppar.type == ID_Scatter && !stats.two_columns()))
+            return ERROR;
+        entry = plot_entry(ppar, +stats.data, stats.xcol, stats.ycol,
+                           ppar.type == ID_Scatter);
+    }
+    else
+        entry = plot_entry(ppar, directory::recall_all(static_object(ID_Equation), false), 1, 2);
+    return retain_draw(ppar, entry);
+}
+
+
+// Interactive PLOT > Types uses the same retained canvas. Programmatic
+// stack-based plots and explicit Pict drawing retain their legacy behavior.
+object::result plot_menu_draw(object::id type)
+{
+    using O = object;
+    if (!user_display_enable || plot_display_target || user_display())
+        return draw_plot(type);
+    if (!rt.args(1)) return O::ERROR;
+    object_g input = rt.top();
+    PlotParametersAccess ppar;
+    ppar.type = type;
+    size_t xc = 1, yc = 2;
+    if (type == O::ID_Scatter)
+    {
+        StatsParameters::Access stats;
+        xc = stats.xcol; yc = stats.ycol;
+        size_t rows = 0, cols = 0;
+        array_g data = input->as<array>();
+        if (!data || !data->is_matrix(&rows, &cols, false) || !rows ||
+            !xc || !yc || xc > cols || yc > cols)
+        {
+            rt.invalid_plot_data_error();
+            return O::ERROR;
+        }
+    }
+    list_g entry = plot_entry(ppar, input, xc, yc, type == O::ID_Scatter);
+    if (!entry) return O::ERROR;
+    // Preserve the old evaluation stack layout while drawing; restore input
+    // if the managed operation fails. No extra persistent stack buffer.
+    rt.drop();
+    O::result result = retain_draw(ppar, entry);
+    if (result != O::OK) rt.push(input);
+    return result;
+}
+
+
+static bool autoscale(algebraic_g &min, algebraic_g &max,
+                      algebraic_g &origin, algebraic_g &ticks)
+// ----------------------------------------------------------------------------
+//   Five percent margin; even constant data get a nonzero plotting range.
+//   Axis origins/ticks follow the visible range to avoid off-screen loops.
+// ----------------------------------------------------------------------------
+{
+    algebraic_g span = max - min;
+    if (!span) return false;
+    if (span->is_zero(false))
+    {
+        span = abs::evaluate(min);
+        if (!span) return false;
+        if (span->is_zero(false)) span = integer::make(1);
+    }
+    algebraic_g margin = span / integer::make(20);
+    if (!margin || margin->is_zero(false)) return false;
+    min = min - margin;
+    max = max + margin;
+    if (!min || !max) return false;
+    if (algebraic::compare(origin, min) < 0 || algebraic::compare(origin, max) > 0)
+        origin = min;
+    ticks = (max - min) / integer::make(5);
+    return ticks && !rt.error();
+}
+
+
+static object::result plot_statistics(bool fit, bool joined)
+// ----------------------------------------------------------------------------
+//   Plot current selected data, with optional freshly fitted curve, no EQ or
+//   stack entry required. Both snapshots are retained on identical axes.
+// ----------------------------------------------------------------------------
+{
+    using O = object;
+    if (!user_display_enable || plot_display_target)
+    {
+        rt.invalid_plot_data_error();
+        return O::ERROR;
+    }
+    StatsAccess stats;
+    PlotParametersAccess ppar;
+    algebraic_g xmin, xmax, ymin, ymax;
+    if (!stats || !stats.bounds(xmin, xmax, ymin, ymax)) return O::ERROR;
+    algebraic_g first_x = xmin;
+    if (!autoscale(xmin, xmax, ppar.xorigin, ppar.xticks) ||
+        !autoscale(ymin, ymax, ppar.yorigin, ppar.yticks)) return O::ERROR;
+    if (fit && (stats.model == O::ID_LogarithmicFit || stats.model == O::ID_PowerFit) &&
+        !first_x->is_negative(false) && !first_x->is_zero(false) &&
+        (xmin->is_negative(false) || xmin->is_zero(false)))
+    {
+        xmin = first_x / integer::make(2);
+        if (!xmin) return O::ERROR;
+        ppar.xorigin = xmin;
+        ppar.xticks = (xmax - xmin) / integer::make(5);
+        if (!ppar.xticks) return O::ERROR;
+    }
+    ppar.xmin = xmin; ppar.xmax = xmax;
+    ppar.ymin = ymin; ppar.ymax = ymax;
+    // Keep the original plot type, resolution and independent symbol in PPAR.
+    // The stored entries use their own type and function sampling parameters.
+    PlotParametersAccess plot = ppar;
+    plot.type = O::ID_Scatter;
+    plot.resolution = integer::make(0);
+    list_g points = plot_entry(plot, +stats.data, stats.xcol, stats.ycol, true, joined);
+    if (!points) return O::ERROR;
+    list_g curve;
+    if (fit)
+    {
+        if (!stats.linear_regression()) return O::ERROR;
+        algebraic_g formula = stats.regression_formula();
+        if (!formula) return O::ERROR;
+        plot.type = O::ID_Function;
+        plot.independent = symbol::make("x");
+        curve = plot_entry(plot, +formula, 1, 2, true);
+        if (!curve) return O::ERROR;
+    }
+    // Save the automatically chosen geometry so a later Draw can rescale
+    // every retained snapshot. Do not replace EQ or global line settings.
+    O::result result = retain_draw(ppar, points, curve);
+    if (result != O::OK) return result;
+    return ppar.write() ? O::OK : O::ERROR;
+}
+
+
+COMMAND_BODY(StatsScatter) { return plot_statistics(false, false); }
+COMMAND_BODY(StatsFitPlot) { return plot_statistics(true, false); }
+COMMAND_BODY(StatsJoinPlot) { return plot_statistics(false, true); }
 
 
 COMMAND_BODY(Drax)

@@ -1,5 +1,17 @@
 # OS84 changelog
 
+## 0.10.0-0.2-st2 — 2026-12-15 (evaluation)
+
+- Reorganize STAT into three task-oriented pages: descriptive statistics, regression/plots, and data management. Preserve the original 35 menu actions and expose 45 in total.
+- Simplify Σ+ entry: first row establishes its width; enter later observations as ordinary stack values.
+- Use familiar statistical symbols, sample/population standard deviation and variance, covariance, correlation and R².
+- Return one numerical-coefficient expression from each interactive model-fit key; retain separate coefficient retrieval and programmed RPL semantics.
+- Correct BestFit to compare correlation magnitude; reuse shared statistical calculations and skip invalid logarithmic domains.
+- Retain Scatter, FitPlot and JoinPts with independent marker/curve styles, common-axis rescaling and background ClrPlot.
+- Measured combined native image size: 1,113,344 bytes (+4,040 (+0.364%) versus hd3). Matched build IDs 42/42.
+
+Owner-approved STAT source publication. Full native runtime, state and hardware regression remain open. See the [statistics article](Development-Notes/statistics.md) and [firmware-size measurements](Development-Notes/firmware-size.md).
+
 ## 0.10.0-0.2-hd3 — 2026-12-14 (evaluation)
 
 - Native configurable directory path under Setup → Status bar (CR-00004).

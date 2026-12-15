@@ -35,6 +35,7 @@
 #include "dmcp.h"
 #include "expression.h"
 #include "integer.h"
+#include "program.h"
 #include "recorder.h"
 #include "tag.h"
 #include "variables.h"
@@ -215,7 +216,7 @@ bool StatsData::Access::parse(array_p values)
                 if (!column->is_real() && !column->is_complex())
                     goto err;
             }
-            if (rows > 0 && columns != ccount)
+            if (!ccount || (rows > 0 && columns != ccount))
                 goto err;
             columns = ccount;
         }
@@ -300,85 +301,100 @@ bool StatsData::Access::write(object_p name) const
 
 COMMAND_BODY(AddData)
 // ----------------------------------------------------------------------------
-//   Add data to the stats data
+//   Add a vector, or collect the established number of scalar columns.
 // ----------------------------------------------------------------------------
 {
-    if (object_p value = rt.top())
+    StatsData::Access stats;
+    if (rt.error())
+        return ERROR;
+    object_g value = rt.top();
+    if (!value)
+        return ERROR;
+    size_t columns = 0, count = 1;
+    if (array_g row = value->as<array>())
     {
-        size_t columns = 1;
-        if (array_p row = value->as<array>())
+        if (!rt.args(1)) return ERROR;
+        for (object_p item : *row)
         {
-            columns = 0;
-            for (object_p item : *row)
+            columns++;
+            if (!item->is_real() && !item->is_complex())
             {
-                columns++;
-                if (!item->is_real() && !item->is_complex())
-                {
-                    rt.invalid_stats_data_error();
-                    return ERROR;
-                }
+                rt.invalid_stats_data_error();
+                return ERROR;
             }
         }
-        else if (value->is_real() || value->is_complex())
-        {
-            value = array::wrap(value);
-        }
-        else
-        {
-            rt.type_error();
-            return ERROR;
-        }
-
-        StatsData::Access stats;
-        if (stats.rows && columns != stats.columns)
-        {
-            rt.invalid_stats_data_error();
-            return ERROR;
-        }
-
-        if (!stats.data)
-            stats.data = array_p(array::make(ID_array, nullptr, 0));
-        stats.data = stats.data->append(value);
-        rt.drop();
-        return OK;
     }
-    return ERROR;
+    else
+    {
+        columns = count = stats.rows ? stats.columns : 1;
+        if (!count || !rt.args(count))
+            return ERROR;
+        scribble scr;
+        for (size_t i = count; i-- > 0;)
+        {
+            object_g item = rt.stack(i);
+            if (!item || (!item->is_real() && !item->is_complex()))
+            {
+                rt.invalid_stats_data_error();
+                return ERROR;
+            }
+            if (!scr.append(item))
+                return ERROR;
+        }
+        value = array::make(ID_array, scr.scratch(), scr.growth());
+        if (!value)
+            return ERROR;
+    }
+    if (!columns || (stats.rows && columns != stats.columns))
+    {
+        rt.invalid_stats_data_error();
+        return ERROR;
+    }
+    if (!stats.data)
+        stats.data = array_p(array::make(ID_array, nullptr, 0));
+    array_g added = stats.data ? stats.data->append(value) : nullptr;
+    if (!added)
+        return ERROR;
+    stats.data = added;
+    if (!stats.write())
+    {
+        stats.data = stats.original_data;
+        return ERROR;
+    }
+    stats.original_data = stats.data;
+    return rt.drop(count) ? OK : ERROR;
 }
 
 
 COMMAND_BODY(RemoveData)
 // ----------------------------------------------------------------------------
-//   Remove data from the statistics data
+//   Remove the last row, without changing data on allocation/store failure.
 // ----------------------------------------------------------------------------
 {
     StatsData::Access stats;
-    if (stats.rows >= 1)
+    if (!stats.rows || rt.error())
     {
-        size_t   size   = 0;
-        object_p first  = stats.data->objects(&size);
-        size_t   offset = 0;
-        object_p last   = first;
-        object_p obj    = first;
-        while (offset < size)
-        {
-            size_t osize = obj->size();
-            last = obj;
-            obj += osize;
-            offset += osize;
-        }
-
-        object_g removed = rt.clone(last);
-        if (!rt.push(removed))
-            return ERROR;
-
-        size = last - first;
-        stats.data = array_p(array::make(ID_array, byte_p(first), size));
-        return OK;
+        if (!rt.error()) rt.invalid_stats_data_error();
+        return ERROR;
     }
-    rt.invalid_stats_data_error();
-    return ERROR;
+    object_g removed = rt.clone(stats.data->at(stats.rows - 1));
+    if (!removed) return ERROR;
+    size_t sz = 0;
+    object_p first = stats.data->objects(&sz);
+    sz -= removed->size();
+    array_g shorter = array_p(array::make(ID_array, byte_p(first), sz));
+    if (!shorter || !rt.push(removed))
+        return ERROR;
+    stats.data = shorter;
+    if (!stats.write())
+    {
+        stats.data = stats.original_data;
+        rt.drop();
+        return ERROR;
+    }
+    stats.original_data = stats.data;
+    return OK;
 }
-
 
 
 COMMAND_BODY(RecallData)
@@ -400,17 +416,22 @@ COMMAND_BODY(StoreData)
 //   Store stats data
 // ----------------------------------------------------------------------------
 {
-    if (object_p obj = rt.top())
+    if (object_g obj = rt.top())
     {
         id ty = obj->type();
         if (ty == ID_array)
         {
             StatsData::Access stats;
-            if (stats.parse(array_p(obj)))
+            if (stats.parse(array_p(+obj)))
             {
                 rt.clear_error();
-                rt.drop();
-                return OK;
+                if (+stats.data != +stats.original_data && !stats.write())
+                {
+                    stats.data = stats.original_data;
+                    return ERROR;
+                }
+                stats.original_data = stats.data;
+                return rt.drop() ? OK : ERROR;
             }
         }
         else if (ty == ID_text || ty == ID_symbol)
@@ -439,7 +460,17 @@ COMMAND_BODY(ClearData)
 // ----------------------------------------------------------------------------
 {
     StatsData::Access stats;
-    stats.data = array_p(array::make(ID_array, nullptr, 0));
+    array_g empty = array_p(array::make(ID_array, nullptr, 0));
+    if (!empty)
+        return ERROR;
+    rt.clear_error(); // An explicit clear also recovers malformed stored data.
+    stats.data = empty;
+    if (!stats.write())
+    {
+        stats.data = stats.original_data;
+        return ERROR;
+    }
+    stats.original_data = stats.data;
     return OK;
 }
 
@@ -451,7 +482,7 @@ COMMAND_BODY(ClearData)
 //
 // ============================================================================
 
-algebraic_p StatsAccess::fit_transform(algebraic_r x, uint col) const
+algebraic_p StatsAccess::fit_transform(algebraic_r x, bool independent) const
 // ----------------------------------------------------------------------------
 //   Adjust data to be able to perform standard linear interpolation
 // ----------------------------------------------------------------------------
@@ -472,12 +503,19 @@ algebraic_p StatsAccess::fit_transform(algebraic_r x, uint col) const
     {
     default:
     case object::ID_LinearFit:                                          break;
-    case object::ID_ExponentialFit: dolog = col == ycol;                break;
-    case object::ID_LogarithmicFit: dolog = col == xcol;                break;
-    case object::ID_PowerFit:       dolog = col == xcol || col == ycol; break;
+    case object::ID_ExponentialFit: dolog = !independent; break;
+    case object::ID_LogarithmicFit: dolog = independent;  break;
+    case object::ID_PowerFit:       dolog = true;         break;
     }
     if (dolog)
+    {
+        if (!x || !x->is_real() || x->is_zero(false) || x->is_negative(false))
+        {
+            rt.domain_error();
+            return nullptr;
+        }
         return ln::evaluate(x);
+    }
     return x;
 }
 
@@ -491,113 +529,47 @@ algebraic_p StatsAccess::num_rows() const
 }
 
 
-algebraic_p StatsAccess::sum(sum_fn op, uint scol) const
+algebraic_p StatsAccess::sum(sum_fn op, bool independent) const
 // ----------------------------------------------------------------------------
-//   Run a sum on a single column
+//   Run a sum on the selected independent or dependent column.
 // ----------------------------------------------------------------------------
 {
     cleaner purge;
-    algebraic_g s = integer::make(0);
-    algebraic_g x;
-    for (object_p row : *data)
+    algebraic_g s = integer::make(0), x;
+    size_t col = independent ? xcol : ycol;
+    for (object_g row : *data)
     {
+        object_p item = row;
         if (array_p a = row->as<array>())
+            item = a->at(col - 1);
+        else if (col != 1)
+            item = nullptr;
+        if (!item || (!item->is_real() && !item->is_complex()))
         {
-            uint col = 1;
-            for (object_p item : *a)
-            {
-                if (!item->is_real() && !item->is_complex())
-                {
-                    rt.invalid_stats_data_error();
-                    return nullptr;
-                }
-                if (col == scol)
-                {
-                    x = algebraic_p(item);
-                    x = fit_transform(x, scol);
-                    s = op(s, x);
-                    break;
-                }
-                col++;
-            }
+            rt.invalid_stats_data_error();
+            return nullptr;
         }
-        else if (scol == 1)
-        {
-            if (!row->is_real() && !row->is_complex())
-            {
-                rt.invalid_stats_data_error();
-                return nullptr;
-            }
-            x = algebraic_p(row);
-            x = fit_transform(x, scol);
-            s = op(s, x);
-        }
-        else
-        {
-            break;
-        }
+        x = algebraic_p(item);
+        x = fit_transform(x, independent);
+        if (!x || !(s = op(s, x))) return nullptr;
     }
     return purge(s);
 }
 
 
-algebraic_p StatsAccess::sum(sxy_fn op, uint xcol, uint ycol) const
+algebraic_p StatsAccess::sum(sxy_fn op) const
 // ----------------------------------------------------------------------------
-//   Run a sum on a single column
+//   Run a sum on the selected pair; reuse the common row reader.
 // ----------------------------------------------------------------------------
 {
     cleaner purge;
-    algebraic_g s = integer::make(0);
-    algebraic_g x, y;
-    for (object_p row : *data)
+    algebraic_g s = integer::make(0), x, y;
+    for (object_g row : *data)
     {
-        if (array_p a = row->as<array>())
-        {
-            size_t col = 1;
-            x = nullptr;
-            y = nullptr;
-            for (object_p item : *a)
-            {
-                if (!item->is_real() && !item->is_complex())
-                {
-                    rt.invalid_stats_data_error();
-                    return nullptr;
-                }
-                if (col == xcol)
-                {
-                    x = algebraic_p(item);
-                    x = fit_transform(x, col);
-                }
-                if (col == ycol)
-                {
-                    y = algebraic_p(item);
-                    y = fit_transform(y, col);
-                }
-                if (x && y)
-                {
-                    s = op(s, x, y);
-                    break;
-                }
-                col++;
-            }
-        }
-        else if (xcol == 1 && ycol == 1)
-        {
-            if (!row->is_real() && !row->is_complex())
-            {
-                rt.invalid_stats_data_error();
-                return nullptr;
-            }
-            x = algebraic_p(row);
-            y = x;
-            x = fit_transform(x, 1);
-            y = fit_transform(y, 1);
-            s = op(s, x, y);
-        }
-        else
-        {
-            break;
-        }
+        if (!pair(row, x, y)) return nullptr;
+        x = fit_transform(x, true);
+        y = fit_transform(y, false);
+        if (!x || !y || !(s = op(s, x, y))) return nullptr;
     }
     return purge(s);
 }
@@ -657,7 +629,7 @@ algebraic_p StatsAccess::sum_x() const
 //   Return the sum of values in the X column
 // ----------------------------------------------------------------------------
 {
-    return sum(sum1, xcol);
+    return sum(sum1, true);
 }
 
 
@@ -666,7 +638,7 @@ algebraic_p StatsAccess::sum_y() const
 //   Return the sum of values in the Y column
 // ----------------------------------------------------------------------------
 {
-    return sum(sum1, ycol);
+    return sum(sum1, false);
 }
 
 
@@ -675,7 +647,7 @@ algebraic_p StatsAccess::sum_xy() const
 //   Return the sum of product of values in X and Y column
 // ----------------------------------------------------------------------------
 {
-    return sum(sumxy, xcol, ycol);
+    return sum(sumxy);
 }
 
 
@@ -684,7 +656,7 @@ algebraic_p StatsAccess::sum_x2() const
 //   Return the sum of squares of values in the X column
 // ----------------------------------------------------------------------------
 {
-    return sum(sum2, xcol);
+    return sum(sum2, true);
 }
 
 
@@ -693,7 +665,7 @@ algebraic_p StatsAccess::sum_y2() const
 //   Return the sum of squares of values in the Y column
 // ----------------------------------------------------------------------------
 {
-    return sum(sum2, ycol);
+    return sum(sum2, false);
 }
 
 
@@ -956,12 +928,12 @@ static algebraic_p do_variance(algebraic_r s, algebraic_r x, algebraic_r mean)
 }
 
 
-algebraic_p StatsAccess::variance() const
+algebraic_p StatsAccess::variance(bool population) const
 // ----------------------------------------------------------------------------
-//   Compute the variance (used for `Variance` and `StandardDeviation`)
+//   Use one centered sum with the appropriate sample/population divisor.
 // ----------------------------------------------------------------------------
 {
-    if (rows <= 1)
+    if (rows <= size_t(!population))
     {
         rt.insufficient_stats_data_error();
         return nullptr;
@@ -969,20 +941,19 @@ algebraic_p StatsAccess::variance() const
     if (algebraic_g mean = average())
     {
         algebraic_g sum = total(do_variance, mean);
-        algebraic_g num = integer::make(rows - 1);
-        sum = sum / num;
-        return sum;
+        if (!sum) return nullptr;
+        return sum / integer::make(rows - !population);
     }
     return nullptr;
 }
 
 
-algebraic_p StatsAccess::standard_deviation() const
+algebraic_p StatsAccess::standard_deviation(bool population) const
 // ----------------------------------------------------------------------------
-//   Compute the standard deviation
+//   Compute sample or population standard deviation.
 // ----------------------------------------------------------------------------
 {
-    if (algebraic_g var = variance())
+    if (algebraic_g var = variance(population))
     {
         if (array_p vara = var->as<array>())
             return vara->map(sqrt::evaluate);
@@ -992,115 +963,125 @@ algebraic_p StatsAccess::standard_deviation() const
 }
 
 
-algebraic_p StatsAccess::correlation() const
+bool StatsAccess::moments(algebraic_g &avg_x, algebraic_g &avg_y,
+                          algebraic_g &cross, algebraic_g &xx, algebraic_g &yy,
+                          bool norms) const
 // ----------------------------------------------------------------------------
-//   Compute the correlation
+//   Centered moments in the selected fit coordinates, shared by LR and r.
 // ----------------------------------------------------------------------------
 {
-    if (rows <= 0)
+    if (!rows)
     {
         rt.insufficient_stats_data_error();
-        return nullptr;
+        return false;
     }
-
-    algebraic_g n     = integer::make(rows);
-    algebraic_g avg_x = sum_x() / n;
-    algebraic_g avg_y = sum_y() / n;
-    algebraic_g num   = integer::make(0);
-    algebraic_g den_x = num;
-    algebraic_g den_y = num;
-    algebraic_g x, y, sq;
-
+    algebraic_g n = integer::make(rows);
+    avg_x = sum_x(); avg_y = sum_y();
+    if (!avg_x || !avg_y || !(avg_x = avg_x / n) || !(avg_y = avg_y / n))
+        return false;
+    cross = xx = yy = integer::make(0);
+    algebraic_g x, y;
     for (object_g row : *data)
     {
-        array_g ra = row->as<array>();
-        if (!ra)
-        {
-            rt.insufficient_stats_data_error();
-            return nullptr;
-        }
-        size_t col = 1;
-        x = nullptr;
-        y = nullptr;
-        for (object_g cobj : *ra)
-        {
-            if (col == xcol)
-            {
-                x = cobj->as_algebraic();
-                x = fit_transform(x, col);
-            }
-            if (col == ycol)
-            {
-                y = cobj->as_algebraic();
-                y = fit_transform(y, col);
-            }
-            if (x && y)
-            {
-                num = num + (x - avg_x) * (y - avg_y);
-                sq = x - avg_x;
-                den_x = den_x + sq * sq;
-                sq = y - avg_y;
-                den_y = den_y + sq * sq;
-                break;
-            }
-            col++;
-        }
+        if (!pair(row, x, y)) return false;
+        x = fit_transform(x, true);
+        y = fit_transform(y, false);
+        if (!x || !y || !(x = x - avg_x) || !(y = y - avg_y) ||
+            !(cross = cross + x * y)) return false;
+        if (norms && (!(xx = xx + x * x) || !(yy = yy + y * y))) return false;
     }
-
-    return num / sqrt::evaluate(den_x * den_y);
+    return !rt.error();
 }
 
 
-algebraic_p StatsAccess::covariance(bool population) const
-// ----------------------------------------------------------------------------
-//   Compute the covariance
-// ----------------------------------------------------------------------------
+algebraic_p StatsAccess::covariance(bool population, bool corr) const
 {
-    if (rows <= 1)
+    if (rows <= size_t(corr || !population))
     {
         rt.insufficient_stats_data_error();
         return nullptr;
     }
-    algebraic_g n     = integer::make(rows);
-    algebraic_g avg_x = sum_x() / n;
-    algebraic_g avg_y = sum_y() / n;
-    algebraic_g num   = integer::make(0);
-    algebraic_g x, y;
-
-    for (object_g row : *data)
+    algebraic_g mx, my, cross, xx, yy;
+    if (!moments(mx, my, cross, xx, yy, corr)) return nullptr;
+    if (!corr) return cross / integer::make(rows - !population);
+    if (xx->is_zero(false) || yy->is_zero(false))
     {
-        array_g ra = row->as<array>();
-        if (!ra)
+        rt.domain_error();
+        return nullptr;
+    }
+    return cross / sqrt::evaluate(xx * yy);
+}
+
+
+algebraic_p StatsAccess::correlation() const
+{
+    return covariance(true, true);
+}
+
+
+algebraic_p StatsAccess::r_squared() const
+{
+    if (algebraic_g r = correlation())
+    {
+        if (r->is_real()) return r * r;
+        rt.domain_error();
+    }
+    return nullptr;
+}
+
+
+bool StatsAccess::pair(object_p row, algebraic_g &x, algebraic_g &y) const
+// ----------------------------------------------------------------------------
+//   Read the selected columns without changing stack or statistics settings.
+// ----------------------------------------------------------------------------
+{
+    if (array_p a = row->as<array>())
+    {
+        object_p xo = a->at(xcol - 1), yo = a->at(ycol - 1);
+        if (xo && yo)
         {
-            rt.insufficient_stats_data_error();
-            return nullptr;
-        }
-        size_t col = 1;
-        x = nullptr;
-        y = nullptr;
-        for (object_g cobj : *ra)
-        {
-            if (col == xcol)
-            {
-                x = cobj->as_algebraic();
-                x = fit_transform(x, col);
-            }
-            if (col == ycol)
-            {
-                y = cobj->as_algebraic();
-                y = fit_transform(y, col);
-            }
-            if (x && y)
-            {
-                num = num + (x - avg_x) * (y - avg_y);
-                break;
-            }
-            col++;
+            x = xo->as_algebraic();
+            y = yo->as_algebraic();
+            if (x && y) return true;
         }
     }
+    else if (xcol == 1 && ycol == 1 && (row->is_real() || row->is_complex()))
+    {
+        x = y = algebraic_p(row);
+        return true;
+    }
+    rt.invalid_stats_data_error();
+    return false;
+}
 
-    n = integer::make(rows - !population);
-    return num / n;
+
+bool StatsAccess::bounds(algebraic_g &xmin, algebraic_g &xmax,
+                         algebraic_g &ymin, algebraic_g &ymax) const
+// ----------------------------------------------------------------------------
+//   Real selected-column bounds shared by BestFit and statistical plotting.
+// ----------------------------------------------------------------------------
+{
+    if (!two_columns() || !rows)
+    {
+        if (!rt.error()) rt.insufficient_stats_data_error();
+        return false;
+    }
+    algebraic_g x, y;
+    for (object_g row : *data)
+    {
+        if (!pair(row, x, y)) return false;
+        if (!x->is_real() || !y->is_real())
+        {
+            rt.invalid_stats_data_error();
+            return false;
+        }
+        if (!xmin || algebraic::compare(x, xmin) < 0) xmin = x;
+        if (!xmax || algebraic::compare(x, xmax) > 0) xmax = x;
+        if (!ymin || algebraic::compare(y, ymin) < 0) ymin = y;
+        if (!ymax || algebraic::compare(y, ymax) > 0) ymax = y;
+        if (rt.error()) return false;
+    }
+    return xmin && xmax && ymin && ymax;
 }
 
 
@@ -1122,7 +1103,7 @@ algebraic_p StatsAccess::population_covariance() const
 }
 
 
-algebraic_p StatsAccess::regression_formula() const
+algebraic_p StatsAccess::regression_formula(bool numeric) const
 // ----------------------------------------------------------------------------
 //   Return the regression formula
 // ----------------------------------------------------------------------------
@@ -1130,6 +1111,9 @@ algebraic_p StatsAccess::regression_formula() const
     algebraic_g x = +symbol::make("x");
     algebraic_g a = slope;
     algebraic_g b = intercept;
+    // Convert only the returned expression's coefficients, never saved values.
+    if (numeric && (!algebraic::to_decimal(a, true) || !algebraic::to_decimal(b, true)))
+        return nullptr;
     switch(model)
     {
     default:
@@ -1184,11 +1168,11 @@ algebraic_p StatsAccess::predict(bool predx) const
 //   Compute predicted X value
 // ----------------------------------------------------------------------------
 {
-    if (object_g obj = rt.pop())
+    if (object_g obj = rt.top())
     {
         if (obj->is_algebraic())
         {
-            if (algebraic_p formula = predx
+            if (algebraic_g formula = predx
                 ? regression_formula_inverse()
                 : regression_formula())
             {
@@ -1199,6 +1183,7 @@ algebraic_p StatsAccess::predict(bool predx) const
                     save<object_g *> ival(expression::independent_value, &obj);
                     return expr->evaluate();
                 }
+                return formula;
             }
         }
         else
@@ -1212,91 +1197,57 @@ algebraic_p StatsAccess::predict(bool predx) const
 
 bool StatsAccess::linear_regression()
 // ----------------------------------------------------------------------------
-//   Compute linear regression, return true if successful
+//   Compute coefficients in the selected model; commit only on success.
 // ----------------------------------------------------------------------------
 {
-    StatsAccess stats;
     if (!*this || !two_columns())
         return false;
-    algebraic_g n = num_rows();
-    algebraic_g sx2 = sum_x2();
-    algebraic_g sx = sum_x();
-    algebraic_g sy = sum_y();
-    algebraic_g sxy = sum_xy();
-    algebraic_g ssxx = sx2 - sx * sx / n;
-    algebraic_g ssxy = sxy - sx * sy / n;
-    slope = ssxy / ssxx;
-    intercept = (sy - slope * sx) / n;
-    if (model == object::ID_ExponentialFit || model == object::ID_PowerFit)
-        intercept = exp::evaluate(intercept);
-    if (!intercept || !slope)
+    if (rows < 2)
+    {
+        rt.insufficient_stats_data_error();
         return false;
+    }
+    algebraic_g mx, my, cross, xx, yy;
+    if (!moments(mx, my, cross, xx, yy, true)) return false;
+    if (xx->is_zero(false))
+    {
+        rt.domain_error();
+        return false;
+    }
+    algebraic_g a = cross / xx;
+    if (!a) return false;
+    algebraic_g b = my - a * mx;
+    if (b && (model == object::ID_ExponentialFit || model == object::ID_PowerFit))
+        b = exp::evaluate(b);
+    if (!b || rt.error()) return false;
+    slope = a;
+    intercept = b;
     return true;
 }
 
 
-static algebraic_p do_popvar(algebraic_r s, algebraic_r x, algebraic_r mean)
-// ----------------------------------------------------------------------------
-//   Compute the terms of the population variance
-// ----------------------------------------------------------------------------
-{
-    algebraic_g xdev = (x - mean);
-    return s + xdev * xdev;
-}
-
-
-algebraic_p StatsAccess::population_variance() const
-// ----------------------------------------------------------------------------
-//   Compute the population variance
-// ----------------------------------------------------------------------------
-{
-    if (rows <= 0)
-    {
-        rt.insufficient_stats_data_error();
-        return nullptr;
-    }
-    if (algebraic_g mean = average())
-    {
-        algebraic_g sum = total(do_popvar, mean);
-        algebraic_g num = integer::make(rows);
-        sum = sum / num;
-        return sum;
-    }
-    return nullptr;
-}
-
-
-algebraic_p StatsAccess::population_standard_deviation() const
-// ----------------------------------------------------------------------------
-//   Compute the population variance
-// ----------------------------------------------------------------------------
-{
-    if (algebraic_g pvar = population_variance())
-    {
-        if (array_p pvara = pvar->as<array>())
-            return pvara->map(sqrt::evaluate);
-        return sqrt::evaluate(pvar);
-    }
-    return nullptr;
-}
-
-
-object::result StatsAccess::evaluate(eval_fn op, bool two_columns)
+object::result StatsAccess::evaluate(eval_fn op, bool two_columns, bool fresh)
 // ----------------------------------------------------------------------------
 //   Evaluate a a given statistical function for RPL
 // ----------------------------------------------------------------------------
 {
     StatsAccess stats;
-    if (!stats || (two_columns && !stats.two_columns()))
+    if (!stats || rt.error() || (two_columns && !stats.two_columns()))
         return object::ERROR;
 
-    algebraic_g value;
+    bool pred = op == &StatsAccess::predict_x || op == &StatsAccess::predict_y;
+    if ((pred && !rt.args(1)) || (fresh && !stats.linear_regression()))
+        return object::ERROR;
     object::id fit = stats.model;
-    if (fit != object::ID_LinearFit && Settings.LinearFitSums())
+    if (Settings.LinearFitSums() &&
+        (op == &StatsAccess::sum_x || op == &StatsAccess::sum_y ||
+         op == &StatsAccess::sum_xy || op == &StatsAccess::sum_x2 ||
+         op == &StatsAccess::sum_y2))
         stats.model = object::ID_LinearFit;
-    value = (stats.*op)();
+    algebraic_g value = (stats.*op)();
     stats.model = fit;
-    return value && rt.push(+value) ? object::OK : object::ERROR;
+    if (!value || rt.error()) return object::ERROR;
+    return (pred ? rt.top(+value) : rt.push(+value)) ? object::OK : object::ERROR;
 }
 
 
@@ -1585,7 +1536,7 @@ COMMAND_BODY(PopulationVariance)
 //  Compute the population variance
 // ----------------------------------------------------------------------------
 {
-    return StatsAccess::evaluate(&StatsAccess::population_variance, true);
+    return StatsAccess::evaluate(&StatsAccess::population_variance, false);
 }
 
 
@@ -1641,24 +1592,15 @@ static object::result set_columns(bool setx, bool sety)
     StatsParameters::Access stats;
     if (!stats)
         return object::ERROR;
-    if (setx)
+    size_t xc = stats.xcol, yc = stats.ycol;
+    if (setx) xc = rt.stack(sety)->as_uint32(1, true);
+    if (sety) yc = rt.top()->as_uint32(2, true);
+    if (!xc || !yc || rt.error())
     {
-        if (object_p arg = rt.stack(sety))
-        {
-            stats.xcol = arg->as_uint32(1, true);
-            if (rt.error())
-                return object::ERROR;
-        }
+        if (!rt.error()) rt.invalid_stats_parameters_error();
+        return object::ERROR;
     }
-    if (sety)
-    {
-        if (object_p arg = rt.stack(0))
-        {
-            stats.ycol = arg->as_uint32(2, true);
-            if (rt.error())
-                return object::ERROR;
-        }
-    }
+    stats.xcol = xc; stats.ycol = yc;
     rt.drop(setx + sety);
     return object::OK;
 }
@@ -1714,21 +1656,50 @@ COMMAND_BODY(Slope)
 
 
 
-COMMAND_BODY(LinearRegression)
+bool StatsAccess::push_formula() const
+{
+    algebraic_g formula = regression_formula_decimal();
+    return formula && !rt.error() && rt.push(+formula);
+}
+
+
+object::result StatsAccess::fit(object::id type, bool equation)
 // ----------------------------------------------------------------------------
-//   Compute linear regression
+//   Fit a model; STAT returns one formula, RPL LR returns coefficients.
 // ----------------------------------------------------------------------------
 {
     StatsAccess stats;
-    if (!stats.linear_regression())
-        return ERROR;
-    tag_g itag = tag::make("Intercept", +stats.intercept);
-    tag_g stag = tag::make("Slope", +stats.slope);
-    if (!itag || !stag)
-        return ERROR;
-    if (!rt.push(+itag) || !rt.push(+stag))
-        return ERROR;
-    return OK;
+    object::id prior = stats.model;
+    algebraic_g old_a = stats.slope, old_b = stats.intercept;
+    if (type != object::ID_LinearRegression)
+        stats.model = type;
+    if (stats.linear_regression())
+    {
+        if (equation)
+        {
+            if (stats.push_formula()) return object::OK;
+        }
+        else
+        {
+            tag_g itag = tag::make("Intercept", +stats.intercept);
+            tag_g stag = tag::make("Slope", +stats.slope);
+            if (itag && stag && rt.push(+itag))
+            {
+                if (rt.push(+stag)) return object::OK;
+                rt.drop();
+            }
+        }
+    }
+    stats.model = prior;
+    stats.slope = old_a;
+    stats.intercept = old_b;
+    return object::ERROR;
+}
+
+
+COMMAND_BODY(LinearRegression)
+{
+    return StatsAccess::fit(ID_LinearRegression);
 }
 
 
@@ -1759,47 +1730,65 @@ COMMAND_BODY(PredictY)
 }
 
 
-COMMAND_BODY(BestFit)
+object::result StatsAccess::best_fit(bool equation)
 // ----------------------------------------------------------------------------
-//  Try the four fit modes, and select the one with the highest correlation
+//   Rank eligible models by absolute r (equivalently r squared).
 // ----------------------------------------------------------------------------
 {
     StatsAccess stats;
-    if (!stats)
-        return ERROR;
-
-    algebraic_g best_correlation, correlation, test;
-    algebraic_g best_slope, best_intercept;
-    object::id  best_model = ID_LinearFit;
-    for (uint type = ID_LinearFit; type <= ID_LogarithmicFit; type++)
+    algebraic_g xmin, xmax, ymin, ymax;
+    if (!stats || !stats.bounds(xmin, xmax, ymin, ymax))
+        return object::ERROR;
+    if (stats.rows < 2 || algebraic::compare(xmin, xmax) == 0 ||
+        algebraic::compare(ymin, ymax) == 0)
     {
-        stats.model = object::id(type);
-        if (!stats.linear_regression())
-            continue;
-        correlation = stats.correlation();
-        bool is_best = !best_correlation;
-        if (!is_best)
-        {
-            test = correlation > best_correlation;
-            if (!test)
-                return ERROR;
-            is_best = test->as_truth(false);
-        }
-        if (is_best)
-        {
-            best_correlation = correlation;
-            best_model = stats.model;
-            best_slope = stats.slope;
-            best_intercept = stats.intercept;
-        }
+        rt.domain_error();
+        return object::ERROR;
     }
-    if (stats.model != best_model)
+    bool xpos = !xmin->is_negative(false) && !xmin->is_zero(false);
+    bool ypos = !ymin->is_negative(false) && !ymin->is_zero(false);
+    object::id prior = stats.model, best_model = prior;
+    algebraic_g old_a = stats.slope, old_b = stats.intercept;
+    algebraic_g best;
+    bool complete = true;
+    for (uint type = object::ID_LinearFit; type <= object::ID_LogarithmicFit; type++)
+    {
+        if ((type == object::ID_LogarithmicFit || type == object::ID_PowerFit) && !xpos)
+            continue;
+        if ((type == object::ID_ExponentialFit || type == object::ID_PowerFit) && !ypos)
+            continue;
+        stats.model = object::id(type);
+        algebraic_g score = stats.r_squared();
+        if (!score || rt.error()) { complete = false; break; }
+        if (!best || algebraic::compare(score, best) > 0)
+        {
+            best = score;
+            best_model = stats.model;
+        }
+        if (rt.error() || program::interrupted()) { complete = false; break; }
+    }
+    if (complete && !rt.error() && !program::halted && best)
     {
         stats.model = best_model;
-        stats.slope = best_slope;
-        stats.intercept = best_intercept;
+        if (stats.linear_regression() && (!equation || stats.push_formula())) return object::OK;
     }
-    return OK;
+    stats.model = prior;
+    stats.slope = old_a;
+    stats.intercept = old_b;
+    if (!rt.error()) rt.domain_error();
+    return object::ERROR;
+}
+
+
+COMMAND_BODY(BestFit)
+{
+    return StatsAccess::best_fit();
+}
+
+
+COMMAND_BODY(RSquared)
+{
+    return StatsAccess::evaluate(&StatsAccess::r_squared, true);
 }
 
 

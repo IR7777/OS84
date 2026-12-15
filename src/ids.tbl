@@ -138,9 +138,9 @@ ID_RANGE(is_range,         range,          uncertain)
 ID_RANGE(is_strict_range,  range,          prange)
 ID_RANGE(is_algebraic_num, unit,           neg_decimal,   range, uncertain)
 ID_RANGE(is_program_cmd,   Drop,           IfErrThenElse,
-                           ClrPlot,        DrawRetained)
+                           ClrPlot,        StatsJoinPlot)
 ID_RANGE(is_command,       Drop,           ToQuotient,  ToList, LastMenu,
-                           ClrPlot,        DrawRetained)
+                           ClrPlot,        StatsJoinPlot)
 ID_RANGE(is_symbolic,      expression,     xlib,
                            polynomial,     relative_uncertainty)
 ID_RANGE(is_immediate,     MainMenu,       SelfInsert,
@@ -1716,6 +1716,11 @@ MENU(PlotOptionsMenu)
 CMD(PlotBitmap)
 CMD(PlotGeometry)
 CMD(DrawRetained)
+// OS84 CR-00012: append only, preserving every existing saved opcode.
+CMD(RSquared) ALIAS(RSquared, "R²")
+CMD(StatsScatter)
+CMD(StatsFitPlot)
+CMD(StatsJoinPlot)
 
 #undef ID
 #undef RETIRED_ID

@@ -49,6 +49,7 @@
 #include "runtime.h"
 #include "settings.h"
 #include "stack.h"
+#include "stats.h"
 #include "symbol.h"
 #include "sysmenu.h"
 #include "target.h"
@@ -1918,7 +1919,26 @@ bool user_interface::draw_menus()
                     x = (mrect.x1 + mrect.x2 - tw) / 2;
                 }
                 coord ty = mrect.y1 - 1;
-                x = Screen.text(x, ty, label, len, font, color);
+                // The bitmap font does not position combining accents over
+                // their base glyph. Compose only the three STAT labels here.
+                id stat = !help && !Stack.interactive &&
+                    menuStack[0] == object::ID_StatisticsMenu && function[plane][m]
+                    ? function[plane][m]->type() : object::ID_object;
+                if (stat == object::ID_Average)
+                {
+                    coord yx = x + font->width(utf8("x,"));
+                    Screen.fill(x+1, ty+4, x+5, ty+4, color);
+                    Screen.fill(yx+1, ty+4, yx+5, ty+4, color);
+                    x = Screen.text(x, ty, utf8("x,y"), 3, font, color);
+                }
+                else if (stat == object::ID_PredictX || stat == object::ID_PredictY)
+                {
+                    Screen.line(x+1, ty+5, x+3, ty+2, 1, color);
+                    Screen.line(x+3, ty+2, x+5, ty+5, 1, color);
+                    x = Screen.glyph(x, ty, stat == object::ID_PredictX ? 'x' : 'y', font, color);
+                }
+                else
+                    x = Screen.text(x, ty, label, len, font, color);
                 if (marker)
                 {
                     Screen.clip(mrect);
@@ -7178,6 +7198,10 @@ bool user_interface::handle_functions(int key, object_p objp, bool user)
     bool editing = rt.editing();
     bool skipcmd = false;
     bool ac      = autoComplete;
+    menu_p active = menu();
+    bool softkey = !user && !ac && key >= KEY_F1 && key <= KEY_F6;
+    bool statkey = softkey && active && active->type() == object::ID_StatisticsMenu;
+    bool plotkey = softkey && active && active->type() == object::ID_PlotTypesMenu;
     if (editing && !imm)
     {
         if (key == KEY_ENTER || key == KEY_BSP)
@@ -7222,6 +7246,11 @@ bool user_interface::handle_functions(int key, object_p objp, bool user)
             return true;
         }
 
+        // A top-level vector entered for statistics is data, not a program.
+        // Keep editing-level, program, algebraic and prompted input behavior.
+        if (statkey && ty == object::ID_AddData && mode == MATRIX &&
+            !validate_input && !editingLevel && rt.editor()[0] == '[')
+            goto direct;
         switch (mode)
         {
         case ALGEBRAIC:
@@ -7293,7 +7322,47 @@ bool user_interface::handle_functions(int key, object_p objp, bool user)
     bool usr = Settings.UserMode();
     if (!skipcmd)
     {
-        obj->evaluate();
+        if (statkey && !editing && ty >= object::ID_LinearFit && ty <= object::ID_LogarithmicFit)
+        {
+            rt.command(+obj);
+            StatsAccess::fit(ty, true);
+        }
+        else if (statkey && !editing && ty == object::ID_BestFit)
+        {
+            rt.command(+obj);
+            StatsAccess::best_fit(true);
+        }
+        else if (statkey && !editing && (ty == object::ID_RegressionFormula ||
+                                        ty == object::ID_PredictX || ty == object::ID_PredictY ||
+                                        ty == object::ID_Slope || ty == object::ID_Intercept))
+        {
+            rt.command(+obj);
+            StatsAccess::evaluate(ty == object::ID_RegressionFormula ? &StatsAccess::regression_formula_decimal :
+                                  ty == object::ID_PredictX ? &StatsAccess::predict_x :
+                                  ty == object::ID_PredictY ? &StatsAccess::predict_y :
+                                  ty == object::ID_Slope ? &StatsAccess::slope_value : &StatsAccess::intercept_value,
+                                  true, true);
+        }
+        else if (plotkey && !editing && (object::is_plot(ty) || ty == object::ID_Truth ||
+                 ty == object::ID_Scatter || ty == object::ID_Bar || ty == object::ID_Histogram))
+        {
+            rt.command(+obj);
+            plot_menu_draw(ty);
+        }
+        else
+        {
+            result rc = obj->evaluate();
+            // Starting/replacing data through STAT restores ordinary defaults.
+            // RPL commands and explicit column overrides within a dataset stay intact.
+            if (statkey && !editing && rc == object::OK &&
+                (ty == object::ID_ClearData || ty == object::ID_StoreData))
+            {
+                StatsParameters::Access stats;
+                stats.xcol = 1; stats.ycol = 2;
+                stats.model = object::ID_LinearFit;
+                stats.intercept = stats.slope = integer::make(0);
+            }
+        }
         if (ac)
             menu_refresh(menu::ID_Catalog);
     }

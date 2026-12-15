@@ -602,7 +602,7 @@ Access: 🟦 E (1/x); [RealMenu](#realmenu) 🟦 F6
 
 ### PlotMenu
 
-Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F2; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
+Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F2; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -692,7 +692,7 @@ Access: 🟨 E (1/x); [MathMenu](#mathmenu-reference) F4; [RealMenu](#realmenu) 
 
 ### ProbabilitiesMenu
 
-Access: 🟨 W (×); [MathMenu](#mathmenu-reference) 🟨 F2; [RealMenu](#realmenu) 🟦 F4; [StatisticsMenu](#statisticsmenu) 🟦 F4
+Access: 🟨 W (×); [MathMenu](#mathmenu-reference) 🟨 F2; [RealMenu](#realmenu) 🟦 F4; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F4
 
 *2 pages · 22 items total*
 
@@ -800,31 +800,32 @@ Access: I (R↓); [MainMenu](#mainmenu-reference) 🟨 F5; [ProgramMenu](#progra
 
 Access: 🟨 S (÷); [MathMenu](#mathmenu-reference) 🟨 F3
 
-*3 pages · 35 items total*
+*3 pages · 45 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| StoΣ | RclΣ | ClrΣ | \[[Proba](#probabilitiesmenu)\] | \[[Plot](#plotmenu)\] |   |
-| [XCol](#independentcolumn) | [YCol](#dependentcolumn) | [MinΣ](#min) | [MaxΣ](#max) | [ΣSize](#size) | ◀ |
-| [Σ+](#) | [Σ-](#-) | Total | [Mean](#average) | [StdDev](#standarddeviation) | ▶ |
+| Σx² | Σy² | Min | Max | Σxy |  |
+| Σx | Σy | s | σ | ClrΣ | ◀ |
+| Σ+ | Σ− | n | x̄,ȳ | Med | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [ΣX](#x) | [ΣY](#y) | [ΣXY](#xy) | [ΣX²](#x-1) | [ΣY²](#y-1) |   |
-| [BestFit](#bestfit) | [LinFit](#linearfit) | [ExpFit](#exponentialfit) | [LogFit](#logarithmicfit) | [PwrFit](#powerfit) | ◀ |
-| [LR](#linearregression) | ΣLine | PredX | PredY | [Corr](#correlation) | ▶ |
+| Scatter | FitPlot | Equation | m | b |  |
+| r | x̂ | ŷ | sCOV | σCOV | ◀ |
+| LinFit | LogFit | ExpFit | PwrFit | BestFit | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-|   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| [Median](#median) | [Bins](#frequencybins) | [PopVar](#populationvariance) | [PopSDev](#populationstandarddeviation) | [PCovar](#populationcovariance) | ▶ |
+| RawΣ | Bins | JoinPts | Prob | Plot |  |
+| s² | σ² | R² | Cols | Coeffs | ◀ |
+| StoΣ | RclΣ | Σ | XCol | YCol | ▶ |
+
 
 ### SymbolicMenu
 
