@@ -90,7 +90,8 @@ Missing metadata reports an error.
 Returns the value of a library equation from the equation library.
 The name can be given as a symbol or as text.
 
-`"RelativityMassEnergy"` ▶ `"'E=m*c^2'"`
+For example, `"LinMotion" LibEq` retrieves the Linear Motion equation set.
+Text names are matched to the catalog, including names with punctuation.
 
 
 ## LibraryItem
@@ -125,6 +126,10 @@ Return the value for a given constant
 
 This also works for library items, library equations, standard and relative
 uncertainties.
+
+The legacy ConstantRange command can still construct a range from a constant
+with explicit uncertainty metadata supplied by a user CSV. A built-in nominal
+constant without that metadata reports Invalid constant; no range is fabricated.
 
 # Precision control
 

@@ -475,8 +475,7 @@ example, `7 Precision` will ensure at least 7 decimal digits for computation,
 and `1.0 3 /` will compute `0.3333333` in that case.
 
 DB48X supports an arbitrary precision for [decimal numbers](#decimal-numbers),
-limited only by memory, performance and the size of built-in constants needed
-for the computation of transcendental functions.
+with a configurable range of 3 to 9999 digits and a default of 24. Memory, performance and the available precision of constants also matter.
 
 ## SolverImprecision
 
@@ -667,8 +666,32 @@ Display menus using square white tabs.
 
 Keep soft-key labels still. A label that fits is centered. A label that is too
 wide starts at the left edge of the tab so its first characters are visible.
-The `Static` key under Modes → UI toggles this setting. A filled circle means
+Open MAIN (blue A, gear key), then UI (yellow F6). In the standard three-row menu, go to page 4 and press F3 (Static). Blue +/- (N, UI) also opens UI directly. The Static key toggles this setting. A filled circle means
 it is enabled, and a hollow circle means it is disabled. It is off by default.
+
+## NoStaticMenuLabels
+
+Disable StaticMenuLabels and restore the native animated softkey label behavior.
+
+## DirPathOff
+
+Hide the current directory path. Leave the selected date and time status bar unchanged.
+
+## DirPathLine
+
+Show the current directory path on its own line below the status bar. The line
+uses a whole stack row. This is the Line option in Setup > Status bar > Directory path.
+
+## DirPathHead
+
+Show the directory path in the status bar instead of its date and time.
+Battery and other native status indicators are retained.
+
+## DirectoryPathMode
+
+Setting for the directory path display: DirPathOff, DirPathLine, or DirPathHead.
+The corresponding Off, Line, and Header choices are in Setup > Status bar.
+The default is Line. Long paths are truncated on the left; the actual directory is unchanged.
 
 ## CursorBlinkRate
 
@@ -854,9 +877,8 @@ SiDensity
 
 ## LinearFitSums
 
-When this setting is active, statistics functions that return sums, such as
-`ΣXY` or `ΣX²`, operate without any adjustment to the data, i.e. as if the
-fitting model in `ΣParameters` was `LinearFit`.
+When this setting is active, the five selected-column sums (ΣX, ΣY, ΣXY, ΣX², ΣY²) operate without any adjustment to the data, i.e. as if the
+fitting model in `ΣParameters` was `LinearFit`. STAT RawΣ selects this mode; it does not change regression or the chosen model.
 
 ## CurrentFitSums
 
@@ -1110,3 +1132,5 @@ The following information is stored in state files:
 * Global variables
 * Stack contents
 * Settings
+
+Saved directory objects can include native special names such as EQ, PPAR, ΣData, ΣParameters, Pict, PlotBitmap, Header and KeyMap. OS84 restores these names in nested directory literals, including legacy Header data, without treating an arbitrary argument-taking command as a variable name. A normal state load replaces current state; save before loading or merging.

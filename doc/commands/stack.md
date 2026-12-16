@@ -102,11 +102,13 @@ Move object from level 1 to level 3
 
 
 ## IFT
-Evaluate objects on the stack conditionally
+Evaluate objects on the stack conditionally. This is the stack operation,
+not the [IfThen program structure](#if) inserted by the Tests menu.
 
 
 ## IFTE
-Evaluate objects on the stack conditionally
+Evaluate objects on the stack conditionally. This is the stack operation,
+not the [IfElse program structure](#if) inserted by the Tests menu.
 
 
 ## STKPUSH

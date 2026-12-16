@@ -18,6 +18,7 @@
 # ****************************************************************************
 
 import argparse
+import collections
 import re
 import sys
 from pathlib import Path
@@ -50,22 +51,8 @@ KEY_LABELS = {
         'KEY_0':     '0',    'KEY_DOT':   '.',    'KEY_RUN':   'R/S',
         'KEY_ADD':   '+',
     },
-    'dm32': {
-        # Row 1 is reordered vs DM42: √x eˣ 10ˣ yˣ 1/x Σ+
-        'KEY_SIGMA': '√x',  'KEY_INV':   'eˣ',  'KEY_SQRT':  '10ˣ',
-        'KEY_LOG':   'yˣ',  'KEY_LN':    '1/x',  'KEY_XEQ':   'Σ+',
-        'KEY_STO':   'STO',  'KEY_RCL':   'RCL',  'KEY_RDN':   'R↓',
-        'KEY_SIN':   'SIN',  'KEY_COS':   'COS',  'KEY_TAN':   'TAN',
-        'KEY_ENTER': 'ENTER','KEY_SWAP':  'x⇆y', 'KEY_CHS':   '+/-',
-        'KEY_E':     'EEX',  'KEY_BSP':   '⌫',   'KEY_UP':    '▲',
-        'KEY_7':     '7',    'KEY_8':     '8',    'KEY_9':     '9',
-        'KEY_DIV':   '÷',   'KEY_DOWN':  '▼',   'KEY_4':     '4',
-        'KEY_5':     '5',    'KEY_6':     '6',    'KEY_MUL':   '×',
-        'KEY_SHIFT': '🟦',  'KEY_1':     '1',    'KEY_2':     '2',
-        'KEY_3':     '3',    'KEY_SUB':   '-',    'KEY_EXIT':  'ON',
-        'KEY_0':     '0',    'KEY_DOT':   '.',    'KEY_RUN':   'R/S',
-        'KEY_ADD':   '+',
-    },
+    'dm32': {},  # populated from native access descriptor below
+
 }
 KEY_LABELS['dm42n'] = KEY_LABELS['dm42']   # DM42N shares DM42 key labels
 
@@ -90,9 +77,10 @@ SHIFT_SYMBOLS = ['', '🟨 ', '🟦 ']   # plane 0/1/2
 
 def strip_c_comments(text):
     """Remove // and /* */ C/C++ comments."""
-    text = re.sub(r'/\*.*?\*/', ' ', text, flags=re.DOTALL)
-    text = re.sub(r'//[^\n]*',  ' ', text)
-    return text
+    # Keep quoted text intact, including strings containing // or /*.
+    pattern = r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|/\*.*?\*/|//[^\n]*'
+    return re.sub(pattern, lambda m: m[0] if m[0][0] in '\"\'' else
+                  ' ' + '\n' * m[0].count('\n'), text, flags=re.DOTALL)
 
 
 def split_top_level(text):
@@ -124,18 +112,47 @@ def extract_c_string(tok):
 
 # ───────────────────────── ids.tbl parsing ──────────────────────────────────
 
+def ascii_key(text):
+    return text.translate(str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                                         'abcdefghijklmnopqrstuvwxyz'))
+
+
+class CommandNames(dict):
+    def __init__(self):
+        super().__init__()
+        self.aliases = collections.defaultdict(list)
+        self.owners = collections.defaultdict(set)
+
+    def register(self, ident, spelling, canonical=False):
+        if canonical:
+            self[ident] = spelling
+        if spelling not in self.aliases[ident]:
+            self.aliases[ident].append(spelling)
+        self.owners[ascii_key(spelling)].add(ident)
+
+
 def parse_ids_tbl(path):
-    """
-    Return dict  cpp_name → canonical_display_name.
-    CMD(X)           → X → 'X'
-    NAMED(X, "y")    → X → 'y'
+    """Canonical spellings and aliases, keyed by actual object identity.
+
+    This is a source index, not a replacement for native command::lookup.
+    Ambiguous spellings are never assigned to the first matching command.
     """
     text = strip_c_comments(path.read_text(encoding=TEXT_ENCODING))
-    names = {}
-    for m in re.finditer(r'\bCMD\s*\(\s*(\w+)\s*\)', text):
-        names.setdefault(m.group(1), m.group(1))
-    for m in re.finditer(r'\bNAMED\s*\(\s*(\w+)\s*,\s*"([^"]+)"\s*\)', text):
-        names[m.group(1)] = m.group(2)
+    text = re.sub(r'^\s*#.*(?:\\\n.*)*$', '', text, flags=re.MULTILINE)
+    names = CommandNames()
+    for m in re.finditer(r'\b(CMD|OP|NAMED|ALIAS|SETTING_ENUM|SETTING_VALUE|SETTING|SETTING_BITS|FLAG|MENU)\s*\(\s*(\w+)\s*(?:,\s*("(?:[^"\\]|\\.)*"|\w+))?', text):
+        kind, ident, arg = m.groups()
+        if kind in ('OP', 'NAMED', 'ALIAS', 'SETTING_ENUM', 'SETTING_VALUE'):
+            if arg and arg.startswith('"'):
+                names.register(ident, extract_c_string(arg), kind != 'ALIAS')
+                if kind != 'ALIAS':
+                    names.register(ident, ident)
+        elif kind == 'FLAG':
+            names.register(ident, ident, True)
+            if arg:
+                names.register(arg, arg, True)
+        else:
+            names.register(ident, ident, True)
     return names
 
 
@@ -159,87 +176,100 @@ def _find_balanced(text, start):
 
 
 def parse_menu_items(body):
-    """
-    Parse the argument list of a MENU() body (after the menu name and comma).
-    Returns  list[tuple[str|None, str]]  = [(label_or_None, id_name), …]
-    """
+    """Parse the supported literal menu item forms, rejecting silent omissions."""
     items = []
-    tokens = split_top_level(body)
+    tokens = [t.strip() for t in split_top_level(body) if t.strip()]
     i = 0
     while i < len(tokens):
-        raw = tokens[i].strip()
-        i  += 1
-        if not raw:
-            continue
-
-        # ── string literal → explicit label, next token must be ID_xxx ──
-        if raw.startswith('"') or ('?' in raw and '"' in raw):
-            label = extract_c_string(raw)
-            if label is None:
-                continue
-            if i < len(tokens):
-                nxt = tokens[i].strip()
-                i  += 1
-                if nxt.startswith('ID_'):
-                    items.append((label, nxt[3:]))
-            continue
-
-        # ── bare ID_xxx → no explicit label ──
-        if raw.startswith('ID_'):
+        raw = tokens[i]
+        i += 1
+        if re.fullmatch(r'ID_\w+', raw):
             items.append((None, raw[3:]))
             continue
-
-        # ── SomeClass::label,  ID_xxx → use class name as placeholder ──
-        if '::label' in raw:
-            cls   = raw.split('::')[0].strip()
-            label = f'[{cls}]'
-            if i < len(tokens):
-                nxt = tokens[i].strip()
-                i  += 1
-                if nxt.startswith('ID_'):
-                    items.append((label, nxt[3:]))
+        if raw == 'cstring(nullptr)' and i < len(tokens) and tokens[i] == 'object_p(nullptr)':
+            items.append(('', ''))
+            i += 1
             continue
-
-        # ── anything else: skip ──
-
+        if raw.startswith('"'):
+            label = extract_c_string(raw)
+        elif re.fullmatch(r'\w+::label', raw):
+            label = f'[{raw.split("::")[0]}]'
+        elif re.fullmatch(r'Settings\.DecimalComma\(\)\s*\?\s*"[^"]*"\s*:\s*"[^"]*"', raw):
+            # Preserve both runtime alternatives, not a guessed current state.
+            label = ' / '.join(re.findall(r'"([^"]*)"', raw))
+        else:
+            raise ValueError(f'Unsupported menu item: {raw!r}')
+        if i == len(tokens) or not re.fullmatch(r'ID_\w+', tokens[i]):
+            raise ValueError(f'Expected command ID after {raw!r}')
+        items.append((label, tokens[i][3:]))
+        i += 1
     return items
 
 
-def parse_menu_cc(path):
-    """
-    Return  OrderedDict  menu_name → [(label|None, id_name), …]
-    """
-    from collections import OrderedDict
-    menus = OrderedDict()
-    text  = strip_c_comments(path.read_text(encoding=TEXT_ENCODING))
+def parse_linear_body(body, name):
+    """Handle the literal items_init/items sequence used by OS84 UI modes.
 
-    macro_re = re.compile(r'\bMENU\s*\(')
-    pos = 0
+    Reject any control flow or unknown statements; do not approximate a dynamic
+    menu as static. Null positions count as ordinary positions in native code.
+    """
+    init = re.match(r'\s*items_init\(mi,\s*(\d+)\s*\)\s*;', body)
+    if not init:
+        raise ValueError(f'{name}: unsupported custom menu initialization')
+    pos, expected, items = init.end(), int(init[1]), []
     while True:
-        m = macro_re.search(text, pos)
-        if not m:
+        rest = body[pos:]
+        if re.fullmatch(r'\s*return\s+(?:OK|true)\s*;\s*', rest):
             break
+        call = re.match(r'\s*items\(mi,\s*', rest)
+        if not call:
+            raise ValueError(f'{name}: unsupported custom menu body at {rest[:80]!r}')
+        start = pos + call.end()
+        end = _find_balanced(body, start)
+        items.extend(parse_menu_items(body[start:end]))
+        semi = re.match(r'\s*;', body[end+1:])
+        if not semi:
+            raise ValueError(f'{name}: missing items terminator')
+        pos = end + 1 + semi.end()
+    if len(items) != expected:
+        raise ValueError(f'{name}: expected {expected} items, found {len(items)}')
+    return items
 
-        # Skip #define lines
-        line_start = text.rfind('\n', 0, m.start()) + 1
-        prefix     = text[line_start : m.start()].strip()
-        if '#' in prefix:
-            pos = m.end(); continue
 
-        close = _find_balanced(text, m.end())
-        body  = text[m.end() : close].strip()
+def parse_menu_cc(path, color=False):
+    """Extract literal MENU and supported MENU_BODY definitions.
 
-        # First identifier is the menu name
-        nm = re.match(r'(\w+)\s*,?\s*', body)
-        if not nm:
-            pos = close + 1; continue
-
-        menu_name = nm.group(1)
-        rest      = body[nm.end():]
-        items     = parse_menu_items(rest) or []
-        menus[menu_name] = items
-        pos = close + 1
-
+    Native monochrome menus are the default. CONFIG_COLOR is the only
+    conditional inside the current literal menu region; fail on other forms.
+    """
+    menus = collections.OrderedDict()
+    text = strip_c_comments(path.read_text(encoding=TEXT_ENCODING))
+    start = re.search(r'^MENU\(\w+,', text, re.MULTILINE)
+    if not start:
+        raise ValueError('No literal menus found')
+    text = text[start.start():]
+    text = re.sub(r'^#ifdef CONFIG_COLOR\s*\n(.*?)^#endif[^\n]*',
+                  lambda m: m[1] if color else '', text, flags=re.MULTILINE | re.DOTALL)
+    if re.search(r'^\s*#\s*(?:if|else|elif|endif)', text, re.MULTILINE):
+        raise ValueError('Unrecognized conditional menu definition')
+    for m in re.finditer(r'^(MENU|MENU_BODY)\s*\(\s*(\w+)\s*(,|\))', text, re.MULTILINE):
+        kind, name, ending = m.groups()
+        if name in menus:
+            raise ValueError(f'Duplicate menu definition: {name}')
+        if kind == 'MENU' and ending == ',':
+            close = _find_balanced(text, m.end())
+            menus[name] = parse_menu_items(text[m.end():close])
+        elif kind == 'MENU_BODY' and ending == ')':
+            opening = re.match(r'\s*\{', text[m.end():])
+            if not opening:
+                raise ValueError(f'{name}: no body')
+            start = m.end() + opening.end()
+            # Literal body has no nested braces. Reject nested code explicitly.
+            end = text.find('}', start)
+            if end < 0 or '{' in text[start:end]:
+                raise ValueError(f'{name}: unsupported nested body')
+            menus[name] = parse_linear_body(text[start:end], name)
+        else:
+            raise ValueError(f'Unsupported menu declaration: {name}')
     return menus
 
 
@@ -259,64 +289,110 @@ def _gh_anchor(heading):
     return s
 
 
-def build_conflicts(doc_root, menu_names):
-    """
-    Scan all doc/**/*.md (except 8-menus-tree-*.md) for headings that match
-    a menu name.  Returns dict: menu_name → existing_anchor.
-    """
+def help_sources(doc_root):
+    """Match the authored Markdown inputs of Makefile HELP_SOURCES."""
+    return [p for pattern in ('*.md', 'calc-help/*.md', 'commands/*.md')
+            for p in sorted(doc_root.glob(pattern))
+            if not p.name.startswith('8-menus-tree-')]
+
+
+def build_conflicts(doc_root, menu_names, model='dm32'):
+    """Avoid collisions in the assembled help, not unrelated source documents."""
     conflicts = {}
-    for md in sorted(doc_root.glob('**/*.md')):
-        if md.name.startswith('8-menus-tree-'):
-            continue
-        for m in re.finditer(r'^#{1,3} (.+)$',
-                             md.read_text(encoding=TEXT_ENCODING),
-                             re.MULTILINE):
-            h = m.group(1).strip()
-            if h in menu_names and h not in conflicts:
-                conflicts[h] = _gh_anchor(h)
+    names = {name.lower(): name for name in menu_names}
+    for md in help_sources(doc_root):
+        for _, heading in document_headings(md, model):
+            if heading.lower() in names:
+                conflicts[names[heading.lower()]] = native_anchor(heading)
     return conflicts
 
 
-def build_doc_index(doc_dir):
+def native_anchor(heading):
+    """Native help follows topic text, not a GitHub slug.
+
+    Only emit links representable in the existing native 60-byte buffer and
+    Markdown link syntax. Preserve non-ASCII bytes and use ASCII case folding.
     """
-    Scan doc/commands/*.md; return dict  key → (rel_path, anchor).
-    Keys: heading text (as-is and lowercased), plus common aliases.
-    Handles duplicate anchors per file the same way GitHub does (append -N).
+    if any(c in heading for c in '()#\\') or not heading or len(heading.encode('utf-8')) > 58:
+        return None
+    return ascii_key(heading).replace(' ', '-')
+
+
+def document_headings(path, model):
+    active, fence = True, None
+    model = 'DM42' if model == 'dm42n' else model.upper()
+    for line in path.read_text(encoding=TEXT_ENCODING).splitlines():
+        marker = re.fullmatch(r'<!--- (\!?DM\w+) --->', line)
+        if marker:
+            tag = marker[1]
+            active = True if tag.startswith('!') else tag == model
+            continue
+        if not active:
+            continue
+        fm = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if fm:
+            mark = fm[1]
+            if fence is None:
+                fence = mark
+            elif mark[0] == fence[0] and len(mark) >= len(fence):
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        m = re.match(r'^(#{1,6}) (.+)$', line)
+        if m:
+            yield len(m[1]), m[2].strip()
+
+
+def build_doc_index(doc_dir, model='dm32'):
+    """Index unambiguous native topics and retain heading provenance.
+
+    Exact headings and exact aliases only; no matching by display label. A
+    duplicate heading anywhere in the combined help is not a safe direct link.
+    Parenthetical heading variants are deliberately not guessed.
     """
-    idx = {}
-
-    def add(key, path, anchor):
-        k = key.lower().strip()
-        if k and k not in idx:
-            idx[k] = (path, anchor)
-
-    for md in sorted(doc_dir.glob('*.md')):
-        rel    = f'commands/{md.name}'
-        seen   = {}   # base_anchor → count, for deduplication within this file
-        for m in re.finditer(r'^#{1,3} (.+)$',
-                             md.read_text(encoding=TEXT_ENCODING),
-                             re.MULTILINE):
-            h        = m.group(1).strip()
-            base_anc = _gh_anchor(h)
-            # GitHub dedup: first occurrence is plain, then -1, -2, ...
-            cnt = seen.get(base_anc, 0)
-            seen[base_anc] = cnt + 1
-            anc = base_anc if cnt == 0 else f'{base_anc}-{cnt}'
-
-            add(h,  rel, anc)
-            # Also index without leading arrow characters (→ ← ↑ ↓ ▶ ◀)
-            add(re.sub(r'^[→←↑↓▶◀]+\s*', '', h), rel, anc)
-
-    return idx
+    idx = collections.defaultdict(list)
+    paths = help_sources(doc_dir.parent)
+    all_topics = collections.Counter()
+    for path in paths:
+        for level, heading in document_headings(path, model):
+            anchor = native_anchor(heading)
+            if anchor:
+                all_topics[anchor] += 1
+            if path.parent == doc_dir and level >= 2 and anchor:
+                idx[ascii_key(heading)].append((str(path.relative_to(doc_dir.parent)), anchor))
+    return {key: entries[0] for key, entries in idx.items()
+            if len(entries) == 1 and all_topics[entries[0][1]] == 1}
 
 
 # ─────────────────────── link resolution ────────────────────────────────────
 
 # IDs whose `do_menu()` body lives in another .cc file (external menus)
 EXTERNAL_MENUS = {
-    'ConstantsMenu', 'EquationsMenu', 'Library',
-    'UnitsMenu', 'CharactersMenu',
+    'ConstantsMenu', 'EquationsMenu', 'Library', 'UnitsMenu', 'CharactersMenu',
+    'Catalog', 'CustomMenu', 'FinanceSolverMenu', 'SolvingMenu', 'VariablesMenu',
+    'ToolsMenu',
 }
+
+
+def check_menu_coverage(src, menus):
+    """Every public MENU_BODY must be extracted or explicitly dynamic."""
+    internal = {'object', 'character_menu', 'constant_menu', 'equation_menu',
+                'library_menu', 'unit_menu', 'SysMenu'}
+    bodies = set()
+    for path in src.glob('*.cc'):
+        bodies.update(re.findall(r'^MENU_BODY\(\s*(\w+)\s*\)',
+                                 strip_c_comments(path.read_text(encoding=TEXT_ENCODING)),
+                                 re.MULTILINE))
+    missing = bodies - internal - set(menus) - EXTERNAL_MENUS
+    if missing:
+        raise ValueError(f'Unclassified menu bodies: {sorted(missing)}')
+    declared = set(re.findall(r'^MENU\(\s*(\w+)\s*\)',
+                              strip_c_comments((src / 'ids.tbl').read_text(encoding=TEXT_ENCODING)),
+                              re.MULTILINE))
+    missing = declared - set(menus) - EXTERNAL_MENUS
+    if missing:
+        raise ValueError(f'Unclassified menu IDs: {sorted(missing)}')
 
 
 def resolve(label, id_name, name_map, doc_index, menu_names, conflicts=None):
@@ -324,9 +400,9 @@ def resolve(label, id_name, name_map, doc_index, menu_names, conflicts=None):
     Return  (display_text, url_or_None, kind)
     kind ∈ {'menu', 'command', 'unimplemented', 'selfinsert', 'external'}
     """
-    is_menu = (id_name in menu_names or
-               id_name in EXTERNAL_MENUS or
-               id_name.endswith('Menu'))
+    if not id_name:
+        return '', None, 'empty'
+    is_menu = id_name in menu_names
 
     # Display text
     if label is not None:
@@ -354,28 +430,35 @@ def resolve(label, id_name, name_map, doc_index, menu_names, conflicts=None):
         kind = 'external' if id_name in EXTERNAL_MENUS else 'menu'
         return display, f'#{anchor}', kind
 
-    # Command: try several lookup keys
-    keys = []
-    if label:
-        # class::label placeholder like [Base] → try without brackets
-        clean_label = re.sub(r'^\[(.+)\]$', r'\1', label)
-        keys.append(clean_label.lower())
-        if clean_label != label:
-            keys.append(label.lower())
-    keys.append(id_name.lower())
-    if id_name in name_map:
-        keys.append(name_map[id_name].lower())
-    # Strip leading arrow-like prefixes
-    for k in list(keys):
-        stripped = re.sub(r'^[→←↑↓▶◀]+\s*', '', k)
-        if stripped != k:
-            keys.append(stripped)
+    # Source-reviewed compound structures and graphics actions share native
+    # parser spellings with other commands/equation sets. An explicit,
+    # unique topic link is safe; default native long-press is a separate path.
+    contextual_topics = {
+        'IfThen': 'if', 'IfThenElse': 'if',
+        'Circle': 'graphics circle operation',
+        'Ellipse': 'graphics ellipse operation',
+        'Rect': 'graphics rectangle operation',
+    }
+    if id_name in contextual_topics:
+        target = contextual_topics[id_name]
+        if target not in doc_index:
+            raise ValueError(f'Missing or ambiguous reviewed topic for {id_name}: {target}')
+        return display, '#' + doc_index[target][1], 'command'
 
-    for k in keys:
-        if k in doc_index:
-            _path, anchor = doc_index[k]
-            return display, f'#{anchor}', 'command'
-
+    # Resolve by source command identity, not a context-dependent softkey label.
+    spellings = [name_map.get(id_name, id_name), id_name]
+    spellings += name_map.aliases.get(id_name, [])
+    candidates = set()
+    for spelling in spellings:
+        key = ascii_key(spelling)
+        if name_map.owners.get(key, {id_name}) != {id_name}:
+            continue
+        if key in doc_index:
+            candidates.add(doc_index[key])
+    if len(candidates) == 1:
+        _path, anchor = candidates.pop()
+        return display, f'#{anchor}', 'command'
+    # Missing and ambiguous topics remain visible but unlinked for review.
     return display, None, 'command'
 
 
@@ -475,6 +558,16 @@ def menu_table(menu_name, items, name_map, doc_index, menu_names, conflicts=None
 
 # ────────────────────── keymap parsing ──────────────────────────────────────
 
+def native_key_labels(path):
+    """Use the actual native access descriptor, not a guessed DM32 legend."""
+    text = path.read_text(encoding=TEXT_ENCODING)
+    body = text.split('auto key_label =', 1)[1].split('};', 1)[0]
+    labels = dict(re.findall(r'case (KEY_\w+):\s*return "([^"]+)";', body))
+    if not labels:
+        raise ValueError("Native key labels not found")
+    return labels
+
+
 def parse_keymap(path):
     """
     Parse the three default keymap tables in user_interface.cc.
@@ -539,7 +632,7 @@ def item_key_str(idx, total):
 
 
 def format_access_line(menu_name, direct_keys, parents, menus,
-                       key_labels, conflicts=None):
+                       key_labels, conflicts=None, native_labels=False):
     """
     Return the 'Access: …\\n' markdown line, or '' if none found.
 
@@ -550,9 +643,13 @@ def format_access_line(menu_name, direct_keys, parents, menus,
 
     # Direct keyboard shortcuts (shortest first)
     def fmt_key(p, k):
-        label  = key_labels.get(k, k)
+        if k not in key_labels:
+            raise ValueError(f'Missing physical label: {k}')
+        label = key_labels[k]
         letter = KEY_LETTERS.get(k)
-        key    = f'{letter} ({label})' if letter else f'({label})'
+        # Native DM32 labels already include their alpha letters.
+        key = label if native_labels else (
+            f'{letter} ({label})' if letter else f'({label})')
         return f'{SHIFT_SYMBOLS[p]}{key}'
 
     direct = sorted(
@@ -579,19 +676,22 @@ def format_access_line(menu_name, direct_keys, parents, menus,
 def main():
     parser = argparse.ArgumentParser(
         description='Generate DB48X menu tree documentation')
+    parser.add_argument('--check', action='store_true', help='Check without rewriting output')
+    parser.add_argument('--color', action='store_true', help='Include color-only entries; write a separate reference')
     parser.add_argument('--model', choices=list(KEY_LABELS), default='dm42',
                         help='Calculator model (default: dm42)')
     args = parser.parse_args()
 
     model      = args.model
-    key_labels = KEY_LABELS[model]
-    output     = ROOT / 'doc' / f'8-menus-tree-{model}.md'
+    key_labels = native_key_labels(UI_CC) if model == 'dm32' else KEY_LABELS[model]
+    output     = ROOT / 'doc' / f'8-menus-tree-{model}{"-color" if args.color else ""}.md'
 
     print(f'Reading {IDS_TBL.relative_to(ROOT)} …',  file=sys.stderr)
     name_map = parse_ids_tbl(IDS_TBL)
 
     print(f'Reading {MENU_CC.relative_to(ROOT)} …',  file=sys.stderr)
-    menus    = parse_menu_cc(MENU_CC)
+    menus    = parse_menu_cc(MENU_CC, color=args.color)
+    check_menu_coverage(MENU_CC.parent, menus)
     menu_names = set(menus) | EXTERNAL_MENUS
 
     print(f'Reading {UI_CC.relative_to(ROOT)} …',    file=sys.stderr)
@@ -599,8 +699,8 @@ def main():
     parents     = build_parents(menus)
 
     print(f'Indexing {DOC_CMDS.relative_to(ROOT)}/ …', file=sys.stderr)
-    doc_index  = build_doc_index(DOC_CMDS)
-    conflicts  = build_conflicts(ROOT / 'doc', menu_names)
+    doc_index  = build_doc_index(DOC_CMDS, model)
+    conflicts  = build_conflicts(ROOT / 'doc', menu_names, model)
 
     # ── file header ──────────────────────────────────────────────────────────
     out = []
@@ -612,6 +712,7 @@ def main():
         '\n'
         'Buttons are shown as they appear on the calculator screen:\n'
         '**6 columns** (F1–F6) and **3 rows** per page.\n'
+        'This reference describes the standard three-row layout and default DB48X keymap; labels and dynamic menus can vary with settings or custom bindings.\n'
     )
     out.append('**Legend**\n')
     out.append(
@@ -619,12 +720,12 @@ def main():
         '|:------|:--------|\n'
         '| \\[Menu\\] | Opens a sub-menu (defined in this document) |\n'
         '| [Command](#add) | Executes a command — link leads to the reference doc |\n'
-        '| Command | Command with no documentation entry found |\n'
+        '| Command | No unambiguous source-identity topic link generated |\n'
         '| _Unimplemented_ | Not yet implemented |\n'
         '| `text` | Inserts literal text in the command line |\n'
-        '| 🟨 KEY | Press the yellow shift key once, then KEY |\n'
-        '| 🟦 KEY | Press the yellow shift key twice, then KEY |\n'
-        '| ▶ Fn | Navigate to next page, then press Fn |\n'
+        '| 🟨 KEY | Select the yellow shift plane, then press KEY |\n'
+        '| 🟦 KEY | Select the blue shift plane, then press KEY |\n'
+        '| ▶ Fn | Press unshifted F6 (next page), then select the indicated key |\n'
     )
     out.append('---\n')
 
@@ -649,7 +750,7 @@ def main():
         else:
             out.append(f'### {name}\n')
         access = format_access_line(name, direct_keys, parents, menus,
-                                    key_labels, conflicts)
+                                    key_labels, conflicts, native_labels=model == 'dm32')
         if access:
             out.append(access)
         out.append(menu_table(name, items, name_map, doc_index, menu_names, conflicts))
@@ -661,9 +762,17 @@ def main():
             out.append(f'See also: [{name}](#{conflicts[name]}) user documentation\n')
         else:
             out.append(f'### {name}\n')
-        out.append('_Content loaded dynamically at runtime._\n')
+        access = format_access_line(name, direct_keys, parents, menus, key_labels, conflicts, native_labels=model == 'dm32')
+        if access:
+            out.append(access)
+        out.append('_Content selected or populated dynamically at runtime; fixed key positions are not asserted._\n')
 
-    output.write_text('\n'.join(out) + '\n', encoding=TEXT_ENCODING)
+    result = '\n'.join(out).rstrip() + '\n'
+    if args.check:
+        if not output.exists() or output.read_text(encoding=TEXT_ENCODING) != result:
+            raise SystemExit(f'Stale generated reference: {output.relative_to(ROOT)}')
+    else:
+        output.write_text(result, encoding=TEXT_ENCODING)
     print(f'→ {output.relative_to(ROOT)}  ({len(menus)} menus)', file=sys.stderr)
 
 

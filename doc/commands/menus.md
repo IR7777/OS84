@@ -18,7 +18,7 @@ from predefined categories.
 
 ## CharactersMenu
 
-The `CharactersMenu`, which can be accessed using 🟦 _2_ (_CHAR_), presents a
+The `CharactersMenu`, which can be accessed using 🟦 _F (letter key)_ (_CHAR_), presents a
 convenient way to insert characters.
 
 While entering text, the [Catalog](#Catalog) also presents matching characters,
@@ -43,11 +43,9 @@ options, in that case `ά` and `a` before cycling back to `α`.
 
 The `ConstantsMenu` gives access to numerous [constants](#constants), shown in
 various categories. This includes basic mathematical constants such as `π` or
-`e`, as well as constants related to chemistry, physics, computer science or
-history.
+`e`, as well as constants related to chemistry, physics, astronomy, materials and computer science.
 
-The constants menu is defined by the `config/constants.csv` file. You are
-encouraged to tailor this file to suit your own needs.
+The built-in catalog is nominal-only and provides Name and Value actions. The optional `config/constants.csv` file extends or overrides built-in entries. Display abbreviations may differ from the canonical names.
 
 
 ## ToggleCustomMenu

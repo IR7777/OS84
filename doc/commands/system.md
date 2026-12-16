@@ -243,7 +243,7 @@ spelling is what `TypeName` returns:
 * local (local variable name)
 * symbol (global variable name)
 * constant (reference to constant library, e.g. `ⒸNA`)
-* equation (reference to equation library, e.g. `ⒺSimple Shear`)
+* equation (reference to equation library, e.g. `ⒺSimShear`)
 * xlib (reference to library, e.g. `ⓁDedicace`)
 * array
 * menu
@@ -397,3 +397,36 @@ This is the default setting, and presumably should use less energy.
 
 On hardware calculator, use the software display refresh.
 This should be used for debugging purpose only.
+
+## PowerView
+
+Power Stats displays battery/USB on time, active ticks, derived other time,
+return counts, off time, recorded voltages and clock-error count. It does not
+reset statistics or measure battery current directly.
+
+## PowerDiag
+
+Displays off-state return and flag-rise counters, tick time, timers, interval
+refresh counters and pending/lost history-record counts.
+
+## PowerHistory
+
+Shows up to five most recent recorded intervals with ending time, battery/USB/
+off state, duration and start/end voltage, plus pending and lost record counts.
+
+## PowerSave
+
+Finishes the current interval, begins a new one and requests a power-log flush.
+Requires USB power and a ready USB power state. The CSV file is DB50X-power-v2.csv at the disk root. A failed write reports an error.
+
+## PowerStats
+
+Power Raw returns an array of tagged passive diagnostic readings. Time values
+use ms, voltage values use mV, and counters are integers. This is a snapshot,
+not a reset; other time is derived from elapsed time minus active ticks.
+
+## PowerReset
+
+Ends the current interval, resets cumulative elapsed/active times, return
+counts, selected diagnostic counters and voltage extrema, then begins a new
+interval. It is not a command to erase the CSV history file.

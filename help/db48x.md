@@ -1373,7 +1373,7 @@ Large numbers are automatically formatted with separators for readability. The n
 
 ### Built-in functions: example of 1/x
 
-Many mathematical functions work on integers. Type _2_, _ENTER_, then _1/x_ (🟨 _F1_) to get `¹/₂` (1/2). This maintains exact arithmetic by creating fractions rather than decimal approximations.
+Many mathematical functions work on integers. Type _2_, _ENTER_, then the unshifted _1/x_ (B) key to get `¹/₂` (1/2). This maintains exact arithmetic by creating fractions rather than decimal approximations.
 
 
 ## Using the shift key
@@ -1386,11 +1386,11 @@ The primary function is accessed without pressing the shift key. For example, th
 
 ### First shifted function: y^x and square
 
-Press the shift key once (🟨) to access the first shifted function. For example, with the _1/x_ key, pressing 🟨 _1/x_ gives you the power function (y^x). Type _2_, _ENTER_, _3_, then 🟨 _1/x_ to compute 2^3 = 8.
+Select the yellow shift plane for yellow legends: yellow B (1/x) computes the exponential, and yellow C (√x) squares. For a general power, use the unshifted y^x key (D): type 2 ENTER 3, then D to compute 8.
 
 ### Second shifted function: Help
 
-Press the shift key twice (🟦) to access the second shifted function. With the _1/x_ key, pressing 🟦 _1/x_ provides help about the reciprocal function. This is a quick way to get context-sensitive help for any function.
+Select the blue shift plane for blue legends: blue B (1/x) computes the natural logarithm. Blue + opens Help; hold a function key to request its own help topic.
 
 ### The shift annunciator
 
@@ -1561,7 +1561,7 @@ DB48X provides a comprehensive set of scientific functions for mathematical calc
 
 ### Square and power
 
-Use _x²_ (🟨 _C_) to square a number. Type _5_, _ENTER_, then _x²_ to get 25. For other powers, use _↑_ (🟨 _1/x_). Type _2_, _ENTER_, _3_, _↑_ to compute 2^3 = 8.
+Use _x²_ (🟨 _C_) to square a number. Type _5_, _ENTER_, then _x²_ to get 25. For other powers, use the unshifted y^x key (D). Type _2_, _ENTER_, _3_, _↑_ to compute 2^3 = 8.
 
 ### Square root and xroot
 
@@ -2217,7 +2217,7 @@ The variables menu provides quick access to all your stored variables and progra
 
 ### Showing the variables menu
 
-Press _VARS_ (🟨 _F5_) to display the variables menu. This shows all your stored variables and programs in an organized list.
+Press the unshifted VAR key (H) to display the variables menu. This shows all your stored variables and programs in an organized list.
 
 ### Evaluating a variable with F1
 
@@ -2250,7 +2250,7 @@ As you add more variables and programs, they may exceed the space available on a
 
 ### Going from 6 to 7 entries
 
-When you have more than 6 entries in a menu, the display automatically shows navigation options to access additional entries.
+In the standard three-row layout, up to 18 entries fit without navigation. Longer menus reserve F6 for navigation and use 15 entries per page. Flat menus use a single row.
 
 ### No next key, using F6 and shift F6 for next and previous
 
@@ -2275,7 +2275,7 @@ You can load a previously saved state file to restore your calculator to a previ
 
 ### Merging states
 
-The merge state function allows you to combine the contents of a saved state file with your current state, adding new variables and programs without overwriting existing ones.
+Merge state evaluates the selected state into the current state rather than clearing the current workspace first. Existing names may be affected by the loaded state; save your current state before merging.
 
 ### Returning to the calculator
 
@@ -2304,7 +2304,7 @@ Parametric functions allow you to plot curves defined by x and y as functions of
 
 ### Drawing two functions on the same screen
 
-You can plot multiple functions simultaneously on the same graph, making it easy to compare different functions or see their relationships.
+PLOT Draw retains each distinct current EQ and redraws the retained curves on common axes when the scale changes. PLOT > Types plots the top stack object using the selected type and retains the plot in normal interactive use. Use CLR > ClrPlot to clear retained curves without changing EQ or stack.
 
 ### Changing line width
 
@@ -2312,7 +2312,7 @@ The line width can be adjusted to make plots more visible or to distinguish betw
 
 ### Changing line pattern
 
-Different line patterns (solid, dashed, dotted) can be used to distinguish between multiple functions plotted on the same screen.
+PLOT > Options > Lines controls curve filling; LineWdth controls stroke width. STAT Scatter, FitPlot and JoinPts have their own marker/line behavior.
 
 ## Plotting data
 
@@ -5259,6 +5259,7 @@ spellings.
 * `CursorForeground`
 * `CursorSelBackground`
 * `CurveFilling`
+* `CustomHeaderRefresh`
 * `Cycle`
 * `C→R`
 * `Date`
@@ -6801,12 +6802,19 @@ liftoff, at sea level:
 
 See also: the Takeoff Ground Roll and Wind on Runway Distances equations of
 the Equation Library.
-mple # Constants library
+# Constants library
 
 The DB48X calculator features a library of constants covering mathematics,
 physics, chemistry, astronomy, materials science and computer science.
 The built-in constants can be extended using the `config/constants.csv`
 configuration file.
+
+The OS84 built-in catalog contains nominal values only. The Name and Value
+softkeys are the two logical action levels. The former Range level is not
+available. Published uncertainty evidence is maintained separately. Numerical
+values shown as **OS84 nominal value** below supersede numerical examples in
+upstream explanatory text. The scientific derivations and reference uncertainties describe the source quantities, not runtime formulas or metadata. The independent range and uncertainty arithmetic
+commands remain available for user-supplied data.
 
 ## Configuration file
 
@@ -6833,7 +6841,8 @@ Only the deepest menu level may contain constants.
 Constants on intermediate levels are ignored.
 
 
-The constant value can be a single value, as above, or an array containing:
+Built-in entries are nominal scalars. For user-defined CSV constants only,
+the value can be a single value, as above, or an array containing:
 * value;
 * standard uncertainty;
 * relative uncertainty;
@@ -6858,17 +6867,26 @@ cache the value of constants on first use.
 
 ### π constant
 
+
+**OS84 nominal value:** `NATIVE π evaluator (decimal::pi())`.
+
 The ratio between the circumference and the diameter of a circle.
 
 ![Definition of π](img/definition_of_pi.bmp)
 
 ### e constant
 
+
+**OS84 nominal value:** `NATIVE e evaluator (decimal::e())`.
+
 Euler's constant is the base for the natural logarithm.
 
 ![Definition of e](img/definition_of_e.bmp)
 
 ### ⅈ constant
+
+
+**OS84 nominal value:** `0+ⅈ1`.
 
 The imaginary unit, such that ⅈ²=-1.
 
@@ -6880,26 +6898,44 @@ vertical axis.
 
 ### ⅉ constant
 
+
+**OS84 nominal value:** `0+ⅈ1`.
+
 An alternative notation, often preferred by physicists, for the imaginary unit ⅈ, verifying ⅉ²=-1.
 
 ### ∞ constant
+
+
+**OS84 nominal value:** `9.99999E999999 (existing sentinel)`.
 
 Infinity is something that is larger than any natural number.
 Its numerical value is an arbitrary large number that is not really infinite.
 
 ### ? constant
 
+
+**OS84 nominal value:** `Undefined (internal ? lookup)`.
+
 The undefined constant is used to represent undefined values, such as the result of undefined operations.
 
 ### rad constant
+
+
+**OS84 nominal value:** `1_r`.
 
 This constant defines corresponds to one radian.
 
 ### twoπ constant
 
+
+**OS84 nominal value:** `6.28318530717958647692529_r`.
+
 This constant holds the value of two times [π](#π-constant).
 
 ### τ constant
+
+
+**OS84 nominal value:** `6.28318530717958647692529_r`.
 
 The circle constant tau, equal to 2π (approximately 6.28318). An alias for
 [twoπ](#twoπ-constant), tau represents the ratio of a circle's circumference
@@ -6908,15 +6944,24 @@ formulas, particularly in trigonometry and angular mathematics.
 
 ### angl constant
 
+
+**OS84 nominal value:** `180_°`.
+
 This constants holds one half-turn expressed in degrees.
 
 ### −∞ constant
+
+
+**OS84 nominal value:** `-9.99999E999999 (existing sentinel)`.
 
 Minus infinity, the negative counterpart of ∞.
 Its numerical value is an arbitrary large negative number that
 is not really infinite.
 
 ### γ constant
+
+
+**OS84 nominal value:** `0.5772156649015328606065120900824024`.
 
 The Euler-Mascheroni constant is a mathematical constant
 approximately equal to 0.5772, appearing in analysis and
@@ -6926,6 +6971,9 @@ Its exact nature (rational or irrational) remains unknown.
 
 ### ϕ constant
 
+
+**OS84 nominal value:** `1.618033988749894848204586834365638`.
+
 The golden ratio, approximately 1.618033988749895. This is the positive solution
 to the equation x² = x + 1, which can also be expressed as (1 + √5)/2. The golden
 ratio appears frequently in geometry, art, architecture, and nature. It is the
@@ -6934,12 +6982,18 @@ converging continued fraction expansion.
 
 ### Gⓒ constant
 
+
+**OS84 nominal value:** `9.159655941772190150546035149323841E-1`.
+
 Catalan's constant, approximately 0.9159655941772191. This constant appears in
 combinatorics and is defined as the alternating sum: G = 1 - 1/9 + 1/25 - 1/49 + ...
 = Σ((-1)ⁿ/(2n+1)²). It appears in various mathematical contexts including the
 evaluation of certain integrals and series.
 
 ### K₀ constant
+
+
+**OS84 nominal value:** `2.685452001065306445309714835481796`.
 
 Khinchin's constant, approximately 2.6854520010653. For almost all real numbers,
 the geometric mean of the first n terms in the continued fraction representation
@@ -6948,11 +7002,17 @@ in number theory discovered by Aleksandr Khinchin.
 
 ### Fα constant
 
+
+**OS84 nominal value:** `2.502907875095892822283902873218216`.
+
 Feigenbaum's alpha constant, approximately 2.5029078750959. This is the
 ratio between the diameters of successive circles in the bifurcation diagram
 of the logistic map. It is one of the two Feigenbaum constants in chaos theory.
 
 ### Fδ constant
+
+
+**OS84 nominal value:** `4.669201609102990671853203820466202`.
 
 Feigenbaum's delta constant, approximately 4.6692016091030. This is the
 limiting ratio of each bifurcation interval to the next in the period-doubling
@@ -6960,6 +7020,9 @@ cascade of the logistic map. Together with Fα, this universal constant appears
 in many chaotic systems, not just the logistic map.
 
 ### δₛ constant
+
+
+**OS84 nominal value:** `2.414213562373095048801688724209698`.
 
 The silver ratio, approximately 2.4142135623731, equal to 1 + √2. Like the golden
 ratio, the silver ratio appears in various geometric and mathematical contexts.
@@ -6971,12 +7034,18 @@ a silver rectangle.
 
 ### NA constant
 
+
+**OS84 nominal value:** `6.02214076E23_mol⁻¹`.
+
 Avogradro constant is the number of constituent particles per mole.
 
 Since the redefinition of the mole in 2019, the `NA` constant is therefore
 defined as an exact value. [CODATA](#codata)
 
 ### k constant
+
+
+**OS84 nominal value:** `1.380649E-23_J/K`.
 
 The Boltzmann constant is the proportionality factor that relates the average relative thermal
 energy of particles in a gas with the thermodynamic temperature of the gas.
@@ -6986,11 +7055,17 @@ defined as an exact value. [CODATA](#codata)
 
 ### Vm constant
 
+
+**OS84 nominal value:** `0.0224139695450141377350111_m^3/mol`.
+
 Molar volume of an ideal gas at 1 atmosphere of pressure and 0°C.
 
 By convention, it is chosen as to be the exact result of `R·StdT/StdP`.
 
 ### R constant
+
+
+**OS84 nominal value:** `8.31446261815324_J/(mol*K)`.
 
 The universal gas constant is the molar equivalent to the Boltzmann constant,
 expressed in units of energy per temperature increment per amount of substance,
@@ -7004,12 +7079,18 @@ exact result. [CODATA](#codata)
 
 ### F constant
 
+
+**OS84 nominal value:** `96485.3321233100184_C/mol`.
+
 Faraday constant. In physical chemistry, the Faraday constant is a
 physical constant defined as the quotient of the total electric charge
 (`qe`) by the amount (`n`) of elementary charge carriers in any given
 sample of matter. It's an exact constant. [CODATA](#codata)
 
 ### StdT constant
+
+
+**OS84 nominal value:** `273.15_K`.
 
 Standard temperature as defined by IUPAC in 1982.
 
@@ -7023,6 +7104,9 @@ definitions. By convention, it is chosen as the exact value `StdT=273.15_K`.
 
 ### StdP constant
 
+
+**OS84 nominal value:** `101.325_kPa`.
+
 Standard pressure as defined by IUPAC in 1982, corresponding to 1 atm
 
 Standard temperature and pressure (STP) or Standard conditions for temperature
@@ -7034,6 +7118,9 @@ and Technology (NIST). Other organizations have established a variety of other
 definitions. By convention, it is chosen as the exact value `StdP=101.325_kPa`.
 
 ### Mu constant
+
+
+**OS84 nominal value:** `1.00000000105_g/mol`.
 
 Molar mass constant, defined as one twelfth of the molar mass of carbon-12.
 
@@ -7049,6 +7136,9 @@ calculated by the following expression: `NA·u`. [CODATA](#codata)
 
 ### MC12 constant
 
+
+**OS84 nominal value:** `12.0000000126_g/mol`.
+
 Molar mass of carbon-12. Since 1960, mole is the amount of substance of
 a system which contains as many elementary entities as there are atoms in
 12 gram of carbon-12. Since 2019, the SI definition of mole changed such
@@ -7059,11 +7149,17 @@ expression: `12·Mu`. [CODATA](#codata)
 
 ### Da constant
 
+
+**OS84 nominal value:** `1.66053906892E-27_kg`.
+
 The Dalton constant is the unit mass defined as one twelfth the mass of an
 unbound neutral atom of carbon-12 in its nuclear and electronic ground state and
 at rest. [CODATA](#codata)
 
 ### n0 constant
+
+
+**OS84 nominal value:** `2.68678011179844382244815E+25_m^-3`.
 
 Loschmidt constant or Loschmidt's number is the number of particles
 (atoms or molecules) of an ideal gas per volume (the number density),
@@ -7071,6 +7167,9 @@ and usually quoted at standard temperature and pressure. Since 2019 with
 the redifinition of the mole, it is calculated exactly as: `NA·Vm`. [CODATA](#codata)
 
 ### SoR constant
+
+
+**OS84 nominal value:** `-1.16487052149`.
 
 Sakur-Tetrode constant gives the absolute entropy at an absolute temperature
 of `T=1_K` and standard atmospheric pressure `StdP` for one mole of an ideal
@@ -7081,6 +7180,9 @@ monoatomic ideal gas in terms of its thermodynamic state. [CODATA](#codata)
 
 ### kq constant
 
+
+**OS84 nominal value:** `0.0000861733326214517743366366_V/K`.
+
 This constant expresses the ratio of Boltzmann constant [k](#k-constant) to the
 elementary charge [qe](#qe-constant). It has the exact value `kq=k/qe`.
 
@@ -7089,9 +7191,15 @@ elementary charge [qe](#qe-constant). It has the exact value `kq=k/qe`.
 
 ### ⅉ constant
 
+
+**OS84 nominal value:** `0+ⅈ1`.
+
 Notation often used in physics for the imaginary verifying  `ⅉ²=-1`.
 
 ### c constant
+
+
+**OS84 nominal value:** `299792458_m/s`.
 
 Speed of light in vaccuum, a universal physical constant that is exactly equal
 to 299,792,458 metres per second (by definition of the metre).
@@ -7111,6 +7219,9 @@ devised by the primary author of DB48X.
 
 ### G constant
 
+
+**OS84 nominal value:** `6.67430E-11_m^3/(s²*kg)`.
+
 The gravitational constant is an empirical physical constant involved in the
 calculation of gravitational effects in Sir Isaac Newton's law of universal
 gravitation and in Albert Einstein's theory of general relativity.
@@ -7125,11 +7236,17 @@ directed along the line connecting their centres of mass [CODATA](#codata):
 
 ### g constant
 
+
+**OS84 nominal value:** `9.80665_m/s²`.
+
 Acceleration of Earth gravity, equivalent to the free-fall acceleration.
 Its value is exactly defined by convention as `g=9.80665_m/s²`.  It is also
 a comparative units for the common concept of g-force.
 
 ### σ constant
+
+
+**OS84 nominal value:** `5.67037441918442945397100E-8_W/(m²*K^4)`.
 
 Stefan-Boltzmann constant, the factor of proportionality in the Stefan-Boltzmann
 law describing the intensity of the thermal radiation emitted by matter in terms
@@ -7142,6 +7259,9 @@ black body's temperature, T:`M°=σ·T⁴`. [CODATA](#codata)
 
 ### ε₀ constant
 
+
+**OS84 nominal value:** `8.8541878188E-12_F/m`.
+
 Vacuum permittivity, commonly denoted ε₀ (pronounced "epsilon nought" or
 "epsilon zero"), is the value of the absolute dielectric permittivity of
 classical vacuum. It may also be referred to as the permittivity of free space,
@@ -7153,6 +7273,9 @@ Its value depends on the vaccuum permeability constant `μ0`. [CODATA](#codata)
 
 ### μ₀ constant
 
+
+**OS84 nominal value:** `1.25663706127E-6_H/m`.
+
 The vacuum magnetic permeability (variously vacuum permeability, permeability of
 free space, permeability of vacuum, magnetic constant) is the magnetic
 permeability in a classical vacuum. It is a physical constant, conventionally
@@ -7162,10 +7285,16 @@ fine structure constant measurement `α`. [CODATA](#codata)
 
 ### ke constant
 
+
+**OS84 nominal value:** `8987551786.2_N*(m/C)²`.
+
 Coulomb constant as it appears in the expression of the Coulomb force:
 `Fe=ke·q1·q2/r^2`. Its value depends on the vacuum permittivity `ε0`. [CODATA](#codata)
 
 ### Z₀ constant
+
+
+**OS84 nominal value:** `376.730313412_Ω`.
 
 Vaccuum characteristic impedance, also called impedance of free space.
 
@@ -7175,15 +7304,24 @@ value depends on the vacuum permittivity `μ0`. [CODATA](#codata)
 
 ### ε₀q constant
 
+
+**OS84 nominal value:** `55263493.618_F/(m*C)`.
+
 Ratio of the vacuum permittivity to the elementary charge: `ε₀q=ε₀/qe`.
 Its uncertainty is inherited from `ε₀`. [CODATA](#codata)
 
 ### qε₀ constant
 
+
+**OS84 nominal value:** `1.4185972836E-30_F*C/m`.
+
 Product of the vacuum permittivity by the elementary charge: `qε₀=ε₀·qe`.
 Its uncertainty inherited from `ε₀`. [CODATA](#codata)
 
 ### I₀ constant
+
+
+**OS84 nominal value:** `1E-12_W/m²`.
 
 The reference sound intensity corresponds to the level of the intensity
 of a sound relative to a minimal reference value, most often expressed
@@ -7197,6 +7335,9 @@ This section documents the mass of fundamental particles.
 
 ### u constant
 
+
+**OS84 nominal value:** `1.66053906892E-27_kg`.
+
 Unified atomic mass unit.
 
 A unit of mass defined as one twelfth of the mass of an unbound neutral atom of
@@ -7206,6 +7347,9 @@ unit accepted for use with SI. It is identical to the
 
 ### uc² constant
 
+
+**OS84 nominal value:** `1.49241808768E-10_J`.
+
 Energy equivalent of the atomic mass unit. This is the energy equivalent of
 one atomic mass unit (u) according to Einstein's mass-energy equivalence
 E = mc². The value is calculated exactly as `u·c²` where c is the speed of
@@ -7214,6 +7358,9 @@ units in nuclear and particle physics, with a value of approximately
 1.492×10⁻¹⁰ J or about 931.5 MeV. [CODATA](#codata)
 
 ### me constant
+
+
+**OS84 nominal value:** `9.1093837139E-31_kg`.
 
 Electron mass. In particle physics, the electron mass is the mass of a
 stationary electron, also known as the invariant mass of the electron and it is
@@ -7225,15 +7372,24 @@ calculated with the fine structure constant `α` and the Rysberg constant `R∞`
 
 ### mn constant
 
+
+**OS84 nominal value:** `1.67492750056E-27_kg`.
+
 Neutron mass measurement. Its value is determined experimentally by mass
 spectrometry. [CODATA](#codata)
 
 ### mp constant
 
+
+**OS84 nominal value:** `1.67262192595E-27_kg`.
+
 Proton mass measurement which is the hydrogen H-1 nucleus. Its value is
 determined by particle drag race experiments. [CODATA](#codata)
 
 ### mH constant
+
+
+**OS84 nominal value:** `1.00782503223_u`.
 
 Hydrogen mass measurement. The electrically neutral hydrogen H-1
 atom contains a single positively charged proton in the nucleus, and
@@ -7247,6 +7403,9 @@ atomic mass constant). [CODATA](#codata)
 
 ### mD constant
 
+
+**OS84 nominal value:** `2.01410177812_u`.
+
 Mass of the neutral deuterium atom which is a stable isotope of hydrogen.
 The electrically neutral deuterium atom H-2 (also known as heavy hydrogen)
 contains a single positively charged proton and a neutron in the nucleus,
@@ -7256,12 +7415,18 @@ spectrometry. [CODATA](#codata)
 
 ### mT constant
 
+
+**OS84 nominal value:** `3.0160492779_u`.
+
 Mass of the neutral tritium atom which is an unstable isotope of hydrogen
 H-3 . Its nucleus contains a single positively charged proton and two
 neutrons, surrounded by a single negatively charged electron bound to
 the nucleus by the Coulomb force. Its mass is measured by spectrometry. [CODATA](#codata)
 
 ### mHe constant
+
+
+**OS84 nominal value:** `4.00260325413_u`.
 
 Mass of the neutral helium atom. The electrically neutral helium atom
 He-4 contains two positively charged protons and two neutrons, and two
@@ -7270,12 +7435,18 @@ Its mass is measured by spectrometry. [CODATA](#codata)
 
 ### mμ constant
 
+
+**OS84 nominal value:** `0.1134289257_u`.
+
 Mass of the muon which is an unstable elementary particle similar
 to the electron (both are classified as leptons), with an electric
 charge of `−qe` and spin -1/2, but with a much greater mass. Its mass
 is evaluated from energy conservation budget in pair creation reaction. [CODATA](#codata)
 
 ### mτ constant
+
+
+**OS84 nominal value:** `1.90754_u`.
 
 Mass of the tau which is an elementary particle similar to the
 electron (both are classidief as leptons), with an electric charge
@@ -7284,12 +7455,18 @@ evaluated from energy conservation budget in pair creation reaction. [CODATA](#c
 
 ### mpme constant
 
+
+**OS84 nominal value:** `1836.152673426`.
+
 Dimensionless ratio between the mass of the proton `mp` and the mass
 of the electron `me`. Currently, the most precise measurements of the
 charge-to-mass ratio of a proton still use a magnetic field like Thompson
 did, but rely on measuring (cyclotron) frequencies rather than deflection. [CODATA](#codata)
 
 ### mnmp constant
+
+
+**OS84 nominal value:** `1.00137841946`.
 
 Neutron-to-proton mass ratio. This dimensionless constant represents
 the ratio of the neutron mass `mn` to the proton mass `mp`, with a value
@@ -7301,6 +7478,9 @@ while protons bound in nuclei are stable. [CODATA](#codata)
 
 ### Are constant
 
+
+**OS84 nominal value:** `5.485799090441E-4`.
+
 Electron relative atomic mass. The experimental value of the electron
 relative atomic mass is an important dimensionless constant (usually noted
 as `Ar(e)`) which is needed to calculate the unit mass value `u`
@@ -7309,11 +7489,17 @@ is determined iteratively by frequency measurements using Penning trap. [CODATA]
 
 ### mQtop constant
 
+
+**OS84 nominal value:** `172.60_GeV`.
+
 The top quark is the heaviest known elementary particle and decays before
 it can hadronize. Its mass is measured at particle colliders via decay
 product reconstruction. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQbot constant
+
+
+**OS84 nominal value:** `4.186_GeV`.
 
 Bottom quark mass (also called beauty quark). It is a heavy quark whose
 mass is determined from quarkonium spectroscopy and lattice QCD
@@ -7321,36 +7507,40 @@ calculations. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQcha constant
 
+
+**OS84 nominal value:** `1.2729_GeV`.
+
 Charm quark mass. A heavy quark whose mass is determined from charmonium
 spectroscopy and QCD sum rules. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQstr constant
+
+
+**OS84 nominal value:** `92.9_MeV`.
 
 Strange quark mass. A light quark whose mass is determined from QCD sum
 rules and lattice calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQdwn constant
 
+
+**OS84 nominal value:** `4.70_MeV`.
+
 Down quark mass. One of the two lightest quarks forming ordinary matter.
 Its mass is determined from lattice QCD calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
 ### mQup constant
 
+
+**OS84 nominal value:** `2.16_MeV`.
+
 Up quark mass. The lightest quark and a constituent of protons and neutrons.
 Its mass is determined from lattice QCD calculations. Value in `MeV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
 
-### mνmax constant
-
-Maximum neutrino mass upper bound from the KATRIN experiment (April 2025),
-expressed in `eV/c²`. Neutrino mass is non-zero but extremely small; only
-upper bounds are currently measurable. [Particle Data Group 2024](#particle-data-group-2024)
-
-### mνmin constant
-
-Minimum neutrino mass lower bound consistent with neutrino oscillation
-experiments, expressed in `eV/c²`. [Particle Data Group 2024](#particle-data-group-2024)
-
 ### mHig constant
+
+
+**OS84 nominal value:** `125.13_GeV`.
 
 Combined measurement of the Higgs boson mass from the `H → γγ` and
 `H → ZZ* → 4ℓ` (4 leptons) decay channels with the ATLAS detector using 7,
@@ -7358,11 +7548,17 @@ Combined measurement of the Higgs boson mass from the `H → γγ` and
 
 ### mW constant
 
+
+**OS84 nominal value:** `80.3625_GeV`.
+
 The new 2026 CMS measurement, the W boson mass is considered the most precise
 single measurement to date at the LHC and strongly confirms the Standard Model,
 decreasing the likelihood that the 2022 CDF II result indicated new physics. [Reference 16](#reference-16)
 
 ### mZ° constant
+
+
+**OS84 nominal value:** `91.1879_GeV`.
 
 The measured value of the Z° boson mass is determined primarily by the scan
 method performed at e+e- colliders (LEP) using: resonance scan, cross-section
@@ -7372,6 +7568,9 @@ mapping & Breit-Wigner fit. [Reference 17](#reference-17)
 ## Electromagnetism constants
 
 ### qe constant
+
+
+**OS84 nominal value:** `1.602176634E-19_C`.
 
 The elementary electric charge is a fundamental physical constant, defined as
 the electric charge carried by a single proton or, equivalently, the magnitude
@@ -7387,6 +7586,9 @@ with value `1.60217733⁳⁻¹⁹` coulombs. [CODATA](#codata)
 
 ### λ₀ constant
 
+
+**OS84 nominal value:** `1239.84198433200262237753_nm`.
+
 Photon wavelength. Photon energy can be expressed using any unit of energy
 such as the electronvolt (eV) or the Joule (J). For short wavelength sources,
 researchers often discuss photon energies in units of eV (or keV for hard
@@ -7397,10 +7599,16 @@ exact constant.
 
 ### f₀ constant
 
+
+**OS84 nominal value:** `241798924208491.816223829_Hz`.
+
 Photon frequency. This is the exact frequency associated to the
 [photon wavelength λ0][#λ₀-constant].
 
 ### ge constant
+
+
+**OS84 nominal value:** `-2.00231930436092`.
 
 Electron g-factor. It is a dimensionless quantity that characterizes
 the magnetic moment and angular momentum of an electron. It is the
@@ -7410,6 +7618,9 @@ charge and angular momentum. The electron g-factor is one of the most
 precisely measured values in physics. [CODATA](#codata)
 
 ### R∞ constant
+
+
+**OS84 nominal value:** `10973731.568157_m⁻¹`.
 
 Rydberg constant. In spectroscopy, the Rydberg constant is a physical
 constant relating to the electromagnetic spectra of an atom. The constant
@@ -7422,10 +7633,16 @@ and antiprotonic helium). [CODATA](#codata)
 
 ### qme constant
 
+
+**OS84 nominal value:** `175882000838_C/kg`.
+
 Ratio between the electron charge `qe` and its mass `me`. The uncertainty
 of `qme` dépends on the one of `me`. [CODATA](#codata)
 
 ### μe constant
+
+
+**OS84 nominal value:** `-9.2847646917E-24_J/T`.
 
 Electron magnetic moment. The electron magnetic moment, or more
 specifically the electron magnetic dipole moment, is the magnetic
@@ -7436,6 +7653,9 @@ exerts a torque on the electron magnetic moment revealing its existence.
 It's a measured quantity. [CODATA](#codata)
 
 ### μeμB constant
+
+
+**OS84 nominal value:** `-1.00115965218046`.
 
 Electron magnetic moment to Bohr magneton ratio. This dimensionless
 constant represents the ratio of the electron magnetic moment `μe` to
@@ -7448,6 +7668,9 @@ as one of the most stringent tests of QED theory. [CODATA](#codata)
 
 ### μp constant
 
+
+**OS84 nominal value:** `1.41060679545E-26_J/T`.
+
 Proton magnetic moment. It is the magnetic dipole moment of the proton
 resulting from its intrinsic properties of spin and electric charge. Its
 angular momentum comes from two types of rotation: spin and orbital motion.
@@ -7455,6 +7678,9 @@ Therefore an external magnetic field exerts a torque on the proton magnetic
 moment revealing its existence. It's a measured quantity.
 
 ### μn constant
+
+
+**OS84 nominal value:** `-9.6623653E-27_J/T`.
 
 Neutron magnetic moment. It is the magnetic dipole moment of the meutron
 resulting from its intrinsic properties of spin. Normally it sould be
@@ -7467,6 +7693,9 @@ It's a measured quantity. [CODATA](#codata)
 
 ### μμ constant
 
+
+**OS84 nominal value:** `-4.49044830E-26_J/T`.
+
 Muon magnetic moment. It is the magnetic dipole moment of the meutron
 resulting from its intrinsic properties of spin and electric charge.
 Its angular momentum comes from two types of rotation: spin and orbital
@@ -7475,12 +7704,18 @@ magnetic moment revealing its existence. It's a measured quantity. [CODATA](#cod
 
 ### μB constant
 
+
+**OS84 nominal value:** `9.2740100657E-24_J/T`.
+
 Bohr magneton. In atomic physics, the Bohr magneton is a physical constant
 and the natural unit for expressing the magnetic moment of an electron caused
 by its orbital or spin angular momentum. In SI units, the Bohr magneton
 depends on the electron mass `me`. [CODATA](#codata)
 
 ### μN constant
+
+
+**OS84 nominal value:** `5.0507837393E-27_J/T`.
 
 The nuclear magneton is a physical constant of magnetic moment. It
 is the standard unit used to measure the magnetic dipole moment of
@@ -7490,12 +7725,18 @@ it depends on the measured value of the proton mass `mp`. [CODATA](#codata)
 
 ### γe constant
 
+
+**OS84 nominal value:** `1.76085962784E11_1/(s*T)`.
+
 Electron gyromagnetic ratio. It is the ratio of the electron's magnetic
 moment to its angular momentum. It can be used to determine the direction
 of precession and the resonance frequency of an electron in a magnetic
 field. Its value depends on the electron magnetic moment `μe`. [CODATA](#codata)
 
 ### γp constant
+
+
+**OS84 nominal value:** `2.6752218708E8_1/(s*T)`.
 
 Proton gyromagnetic ratio. It is the ratio of the proton's magnetic
 moment to its angular momentum. It can be used to determine the direction
@@ -7504,6 +7745,9 @@ Its value depends on the proton magnetic moment `μp`. [CODATA](#codata)
 
 ### γn constant
 
+
+**OS84 nominal value:** `1.83247174E8_1/(s*T)`.
+
 Neutron gyromagnetic ratio. It is the ratio of the Neutron's magnetic
 moment to its angular momentum. It is a characteristic of the neutron's
 nuclear spin and its sign determines the direction of precession. Its
@@ -7511,17 +7755,26 @@ value depends on the neutron magnetic moment `μn`. [CODATA](#codata)
 
 ### c1 constant
 
+
+**OS84 nominal value:** `3.74177185219275801136716E-16_W*m²`.
+
 First radiation constant. This constant appears in the Radiance
 expression of the Planck's law: `Bλ(λ;T)=c1/λ^5/EXPM1(c2/λT)`.
 It's an exact constant. [CODATA](#codata)
 
 ### c2 constant
 
+
+**OS84 nominal value:** `0.0143877687750393380214667_m*K`.
+
 Second radiation constant. This constant appears in the Radiance
 expression of the Planck's law: `Bλ(λ;T)=c1/λ^5/EXPM1(c2/λT)`.
 It's an exact constant. [CODATA](#codata)
 
 ### c3 constant
+
+
+**OS84 nominal value:** `2.89777195518517266147861_mm*K`.
 
 Wien's constant also knowm as the third radiation constant. In physics, Wien's
 displacement law states that the black-body radiation curve for different
@@ -7541,6 +7794,9 @@ expression (using Lambert W function), it's an exact constant. [CODATA](#codata)
 
 ### c3f constant
 
+
+**OS84 nominal value:** `0.0587892575764682494660613_THz/K`.
+
 Wien's frequency constant is the frequency version of the third radiation
 constant. In physics, Wien's frequency displacement law states that the
 black-body radiation curve for different temperatures will peak at different
@@ -7556,6 +7812,9 @@ expression (using Lambert W function), it's an exact constant. [CODATA](#codata)
 
 ### Rk constant
 
+
+**OS84 nominal value:** `25812.8074593045066600455_Ω`.
+
 Von Klitzing constant. It appears in the expression of the Hall resistance
 `Rxy=Rk/ν` (`ν` being either an integer or a fraction) of the quantum Hall
 effect, a quantized version of the Hall effect which is observed in
@@ -7564,6 +7823,9 @@ magnetic fields. It's an exact constant. [CODATA](#codata)
 
 ### G0 constant
 
+
+**OS84 nominal value:** `0.0000774809172986365064668082_S`.
+
 Conductance quantum constant. It is the quantized unit of electrical
 conductance. It is required when measuring the conductance of a quantum
 point contact, and also, it appears explicitly in the Landauer formula:
@@ -7571,6 +7833,9 @@ point contact, and also, it appears explicitly in the Landauer formula:
 a quantum conductor to its quantum properties. It's an exact constant. [CODATA](#codata)
 
 ### G0F constant
+
+
+**OS84 nominal value:** `1.1663787E-5_GeV^-2`.
 
 Fermi reduced coupling constant. It is a fundamental physical constant
 that represents the strength of the weak nuclear interaction, essentially
@@ -7582,12 +7847,18 @@ decay. It's a measured quantity. [CODATA](#codata)
 
 ### ø constant
 
+
+**OS84 nominal value:** `2.06783384846192932308112E-15_Wb`.
+
 Magnetic flux quantum. The (superconducting) magnetic flux quantum is a
 combination of fundamental physical constants: the Planck constant `h`
 and the electron charge `qe`. Its value is, therefore, the same for
 any superconductor. It's an exact constant. [CODATA](#codata)
 
 ### KJ constant
+
+
+**OS84 nominal value:** `483597848416983.632447658_Hz/V`.
 
 Josephson constant. The Josephson constant is a constant of
 proportionality that relates the potential difference across a
@@ -7596,6 +7867,9 @@ the inverse of the magnetic flux quantum `ø`. It's an exact
 constant. [CODATA](#codata)
 
 ### Kc constant
+
+
+**OS84 nominal value:** `3.6369475467E-4_m²/s`.
 
 Quantum of circulation constant. It represents the discrete unit
 of circulation in a superfluid, meaning that such circulation around
@@ -7611,10 +7885,16 @@ Consants describing the size of fundamental particles
 
 ### re constant
 
+
+**OS84 nominal value:** `2.8179403205E-15_m`.
+
 The classical electron radius. Through the Bohr radius `a0`, it
 depends on fine structure constant `α`. [CODATA](#codata)
 
 ### rp constant
+
+
+**OS84 nominal value:** `8.4075E-16_m`.
 
 Proton charge radius. A direct measure of the proton radius. Since 2010,
 the measure was done using either spectroscopy method with muonic hydrogen,
@@ -7622,6 +7902,9 @@ and then with deuterium atom, or either using a more recent electron-proton
 scattering experiment. [CODATA](#codata)
 
 ### a0 constant
+
+
+**OS84 nominal value:** `0.0529177210544_nm`.
 
 Bohr radius. The Bohr radius is a physical constant, approximately equal to
 the most probable distance between the nucleus and the electron in a hydrogen
@@ -7635,6 +7918,9 @@ Scattering constants for the Compton effect.
 
 ### σe constant
 
+
+**OS84 nominal value:** `6.6524587051E-29_m²`.
+
 The Thomson cross-section. This type of scattering is valid when the field
 energy `h·ν` is much less than the rest mass of the electron `m0·c^2`, the
 electric field of the incident wave accelerates the charged target-particle,
@@ -7643,6 +7929,9 @@ incident wave, hence the scattering of the wave. Through the classical
 electron radius `re`, its value depends on fine structure constant `α`. [CODATA](#codata)
 
 ### λc constant
+
+
+**OS84 nominal value:** `0.00242631023538_nm`.
 
 Electron Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of a
@@ -7654,6 +7943,9 @@ mass `me`. [CODATA](#codata)
 
 ### λcp constant
 
+
+**OS84 nominal value:** `1.32140985360E-15_m`.
+
 Proton Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
 a photon whose energy is the same as the rest energy of that particle
@@ -7663,6 +7955,9 @@ defined here for the proton, it depends on the measured value of the
 proton mass `mp`. [CODATA](#codata)
 
 ### λcn constant
+
+
+**OS84 nominal value:** `1.31959090382E-15_m`.
 
 Neutron Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
@@ -7674,6 +7969,9 @@ neutron mass `mn`. [CODATA](#codata)
 
 ### λcμ constant
 
+
+**OS84 nominal value:** `1.173444110E-14_m`.
+
 Muon Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
 a photon whose energy is the same as the rest energy of that particle
@@ -7683,6 +7981,9 @@ defined here for the muon particle, it depends on the measured value of
 the muon mass `mμ`. [CODATA](#codata)
 
 ### λcτ constant
+
+
+**OS84 nominal value:** `6.97771E-16_m`.
 
 Tau Compton wavelength. The Compton wavelength is a quantum
 mechanical property of a particle, defined as the wavelength of
@@ -7697,6 +7998,9 @@ the tau mass `mτ`. [CODATA](#codata)
 
 ### h constant
 
+
+**OS84 nominal value:** `6.62607015E-34_J*s`.
+
 The Planck constant is a fundamental physical constant that appears in quantum
 mechanics. A photon's energy is equal to its frequency multiplied by the Planck
 constant (`E=h·ν`), and the wavelength of a matter wave equals the Planck
@@ -7705,10 +8009,16 @@ SI redefinition, it has an exact value. [CODATA](#codata)
 
 ### ℏ constant
 
+
+**OS84 nominal value:** `1.05457181764615639126243E-34_J*s`.
+
 The reduced Planck constant, ℏ, also known as the Dirac Constant, is
 exactly defined as `ℏ=h/2π`. [CODATA](#codata)
 
 ### α constant
+
+
+**OS84 nominal value:** `7.2973525643E-3`.
 
 Fine-structure constant. In physics, the fine-structure constant, also known as
 the Sommerfeld constant, commonly denoted by α (the Greek letter alpha), is a
@@ -7725,6 +8035,9 @@ the electromagnetic field. [CODATA](#codata)
 
 ### ΔfCs constant
 
+
+**OS84 nominal value:** `9192631770_Hz`.
+
 Caesium (Cs) hyperfine transition. It is the transition between the two
 hyperfine ground states of the caesium atom. The frequency `ΔfCs` of this
 transition is used to define the second as the official time unit of the
@@ -7734,6 +8047,9 @@ of an extremely accurate atomic clock based on the properties of the
 Caesium atom. By convention this constant is exact. [CODATA](#codata)
 
 ### θw constant
+
+
+**OS84 nominal value:** `28.18_°`.
 
 The weak mixing angle or Weinberg angle. It is a parameter in the
 Weinberg–Salam theory of the electroweak interaction, part of the
@@ -7745,6 +8061,9 @@ for the W and Z bosons: `(sinθw)^2 = 1 - (mW/mZ)^2 = 0.22305 ± 0.00023`. [CODA
 
 ### Lpl constant
 
+
+**OS84 nominal value:** `1.616255E-35_m`.
+
 Planck length unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants. It
 is the smallest distance that can be measured, and it represents the
@@ -7753,6 +8072,9 @@ travelled by light during one Planck time `Tpl`. Its value depends on the
 measured value of the gravitational constant `G`. [CODATA](#codata)
 
 ### Tpl constant
+
+
+**OS84 nominal value:** `5.391247E-44_s`.
 
 Planck time unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
@@ -7763,6 +8085,9 @@ of the gravitational constant `G`. [CODATA](#codata)
 
 ### Mpl constant
 
+
+**OS84 nominal value:** `2.176434E-8_kg`.
+
 Planck mass unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
 It can be viewed as the mass of a black hole with a Swarzhchild radius
@@ -7772,6 +8097,9 @@ Its value depends on the measured value of the gravitational constant
 `G`. [CODATA](#codata)
 
 ### Epl constant
+
+
+**OS84 nominal value:** `1.220890E19_GeV`.
 
 Planck energy unit. As an attempt to devise a universal and natural units
 system, the Planck units are combinations of basic universal constants.
@@ -7786,6 +8114,9 @@ value of the gravitational constant `G`. [CODATA](#codata)
 
 ### T°pl constant
 
+
+**OS84 nominal value:** `1.416784E32_K`.
+
 Planck temperature unit. As an attempt to devise a universal and natural
 units system, the Planck units are combinations of basic universal constants.
 It is the highest temperature that conventional physics can describe. It's a
@@ -7796,6 +8127,9 @@ constant `G`. [CODATA](#codata)
 
 ### qpl constant
 
+
+**OS84 nominal value:** `1.8755460384E-18_C`.
+
 Planck charge
 
 The Planck charge unit is the natural unit of electric charge in Planck units,
@@ -7803,12 +8137,18 @@ defined as `qpl=√(4π·ε₀·ℏ·c)`. Its value depends on the vacuum permit
 
 ### ppl constant
 
+
+**OS84 nominal value:** `6.524786_kg·m/s`.
+
 Planck momentum
 
 The Planck momentum unit is the natural unit of momentum in Planck units, defined
 as `ppl=√(ℏ·c³/G)`. Its value depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### Fpl constant
+
+
+**OS84 nominal value:** `1.210256E+44_N`.
 
 Planck force
 
@@ -7818,12 +8158,18 @@ depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### ρvpl constant
 
+
+**OS84 nominal value:** `5.15485E+96_kg/m³`.
+
 Planck density
 
 The Planck density unit is the natural unit of density in Planck units, defined
 as `ρvpl=c⁵/(ℏ·G²)`. Its value depends on the gravitational constant `G`. [CODATA](#codata)
 
 ### Eh constant
+
+
+**OS84 nominal value:** `4.3597447222060E-18_J`.
 
 Hartree energy constant. It is a unit of energy used in atomic physics
 and computational chemistry, which is also used in molecular orbital
@@ -7839,25 +8185,36 @@ measured value of the Rydberg constant `R∞`. [CODATA](#codata)
 
 ### GM☿ constant
 
+
+**OS84 nominal value:** `22031868551000.000000_m³/s²`.
+
 Mercury gravitational parameter
 
 It is measured by radio tracking of spacecraft (Mariner 10, MESSENGER). [Reference 4](#reference-4)
 
 ### M☿ constant
 
+
+**OS84 nominal value:** `3.30103E23_kg`.
+
 Mercury mass
 
 Mercury's mass, derived from the gravitational parameter `GM☿` and the measured
-gravitational constant `G` as `GM☿/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM☿/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req☿ constant
+
+
+**OS84 nominal value:** `2440.53_km`.
 
 Mercury equatorial radius
 
 It is measured by radar altimetry and spacecraft imaging. [Reference 22](#reference-22)
 
 ### Rp☿ constant
+
+
+**OS84 nominal value:** `2438.3_km`.
 
 Mercury polar radius
 
@@ -7866,12 +8223,18 @@ spherical; equatorial and polar radii are equal within measurement precision. [R
 
 ### f☿ constant
 
+
+**OS84 nominal value:** `0.0009`.
+
 Mercury oblateness
 
 Mercury's oblateness is calculated from its equatorial and polar radii measurement.
 Due to Mercury's near-spherical shape, this value is effectively zero. [Reference 22](#reference-22)
 
 ### ρv☿ constant
+
+
+**OS84 nominal value:** `5.4289_g/cm³`.
 
 Mercury mean density
 
@@ -7880,12 +8243,18 @@ Its high density indicates a large metallic core. [Reference 4](#reference-4) [R
 
 ### g☿ constant
 
+
+**OS84 nominal value:** `3.70_m/s²`.
+
 Mercury surface gravity
 
 It is calculated from measurement of `GM☿` and the equatorial radius
 `Req☿`. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve☿ constant
+
+
+**OS84 nominal value:** `4.25_km/s`.
 
 Mercury escape velocity
 
@@ -7895,6 +8264,9 @@ Mercury's gravitational pull and never return. [Reference 4](#reference-4) [Refe
 
 ### Prot☿ constant
 
+
+**OS84 nominal value:** `5067031.6800_s`.
+
 Mercury sidereal rotation period
 
 Mercury's sidereal rotation period is a measured quantity. It is the true time
@@ -7903,6 +8275,9 @@ the Sun, rotating three times for every two orbits. [Reference 22](#reference-22
 
 ### ωrot☿ constant
 
+
+**OS84 nominal value:** `0.00000124001_r/s`.
+
 Mercury rotation angular velocity
 
 Mercury's sidereal rotation angular velocity, computed as `2π/Prot☿` from the
@@ -7910,52 +8285,19 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 22]
 
 ### ϵ☿ constant
 
+
+**OS84 nominal value:** `0.034_°`.
+
 Mercury axial tilt
 
 Mercury's axial tilt (obliquity) is measured from spacecraft observations.
 The nearly zero value is consistent with its spin-orbit resonance. It is the
 angle of the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a☿ constant
-
-Mercury semi-major axis
-
-Mercury's orbital semi-major axis is a measured quantity. It is half the length
-of the longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e☿ constant
-
-Mercury orbital eccentricity
-
-Mercury's orbital eccentricity is a measured quantity, it is the largest of
-all major planets. When different from 0, it is a measure of how much a
-planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i☿ constant
-
-Mercury orbital inclination
-
-Mercury's orbital inclination with respect to the ecliptic plane is a measured
-angle. [Reference 23](#reference-23)
-
-### Ω☿ constant
-
-Mercury longitude of ascending node
-
-Mercury's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Mercury crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω☿ constant
-
-Mercury argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb☿ constant
+
+
+**OS84 nominal value:** `7600543.819920000_s`.
 
 Mercury orbital period
 
@@ -7966,21 +8308,12 @@ Horizons. The stored value is a mean orbital period, used as an approximation of
 the anomalistic period that governs the recurrence of the perihelion passages
 exposed by `T₀☿`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀☿ constant
-
-Mercury time of perihelion passage
-
-Computed, not stored: `T₀☿` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb☿`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`, so the constant displays as a date but tracks "now". Mercury passes
-perihelion roughly four times per year. [Reference 27](#reference-27)
-
-
 ## Venus constants
 
 ### GM♀ constant
+
+
+**OS84 nominal value:** `324858592000000.000000_m³/s²`.
 
 Venus gravitational parameter
 
@@ -7989,13 +8322,18 @@ Venus's gravitational parameter, measured by radio tracking of spacecraft
 
 ### M♀ constant
 
+
+**OS84 nominal value:** `4.86731E24_kg`.
+
 Venus mass
 
 Venus's mass, derived from the gravitational parameter `GM♀` and the measured
-gravitational constant `G` as `GM♀/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♀/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♀ constant
+
+
+**OS84 nominal value:** `6051.8_km`.
 
 Venus equatorial radius
 
@@ -8004,12 +8342,18 @@ Venus's equatorial radius is a measured quantity. Venus is essentially spherical
 
 ### Rp♀ constant
 
+
+**OS84 nominal value:** `6051.8_km`.
+
 Venus polar radius
 
 Venus's polar radius is a measured quantity, essentially equal to the equatorial
 radius. [Reference 22](#reference-22)
 
 ### f♀ constant
+
+
+**OS84 nominal value:** `0.000`.
 
 Venus oblateness
 
@@ -8018,6 +8362,9 @@ spherical shape. [Reference 22](#reference-22)
 
 ### ρv♀ constant
 
+
+**OS84 nominal value:** `5.243_g/cm³`.
+
 Venus mean density
 
 Venus's mean density, calculated from measurement of its gravitational parameter and
@@ -8025,12 +8372,18 @@ volume. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g♀ constant
 
+
+**OS84 nominal value:** `8.87_m/s²`.
+
 Venus surface gravity
 
 Venus's surface gravity is calculated from measurement of `GM♀` and `Req♀`.
 [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♀ constant
+
+
+**OS84 nominal value:** `10.36_km/s`.
 
 Venus escape velocity
 
@@ -8040,6 +8393,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♀ constant
 
+
+**OS84 nominal value:** `20996755.200_s`.
+
 Venus sidereal rotation period
 
 Measured. Venus's sidereal rotation period is the true time it takes to spin 360°
@@ -8047,6 +8403,9 @@ on its axis. Venus rotates retrograde (opposite to its orbital motion), with a
 rotation period longer than its orbital period. [Reference 22](#reference-22)
 
 ### ωrot♀ constant
+
+
+**OS84 nominal value:** `-2.99246E-7_r/s`.
 
 Venus rotation angular velocity
 
@@ -8057,49 +8416,18 @@ The unit is radians per second (`r/s`). [Reference 22](#reference-22)
 
 ### ϵ♀ constant
 
+
+**OS84 nominal value:** `177.36_°`.
+
 Venus axial tilt
 
 Measured. Venus's axial tilt. The near-180° value reflects its retrograde rotation.
 It is the angle of the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♀ constant
-
-Venus semi-major axis
-
-Measured. Venus's orbital semi-major axis is half the length of the longest
-diameter of the elliptical orbit, which is also the average distance from one
-of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♀ constant
-
-Venus orbital eccentricity
-
-Measured. Venus's orbital eccentricity, nearly circular (therefore, near 0). [Reference 23](#reference-23)
-
-### i♀ constant
-
-Venus orbital inclination
-
-Venus's orbital inclination with respect to the ecliptic plane is a measured angle.
-[Reference 23](#reference-23)
-
-### Ω♀ constant
-
-Venus longitude of ascending node
-
-Venus's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Venus crosses northward
-through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♀ constant
-
-Venus argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the Sun),
-measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♀ constant
+
+
+**OS84 nominal value:** `19414149.0521760000_s`.
 
 Venus orbital period
 
@@ -8110,20 +8438,12 @@ The stored value is a mean orbital period, used as an approximation of the
 anomalistic period that governs the recurrence of the perihelion passages
 exposed by `T₀♀`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♀ constant
-
-Venus time of perihelion passage
-
-Computed, not stored: `T₀♀` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♀`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Venus passes perihelion about twice per year. [Reference 27](#reference-27)
-
-
 ## Earth constants
 
 ### GM♁ constant
+
+
+**OS84 nominal value:** `398600435507000.000000_m³/s²`.
 
 Earth gravitational parameter
 
@@ -8132,13 +8452,18 @@ value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group
 
 ### M♁ constant
 
+
+**OS84 nominal value:** `5.97217E24_kg`.
+
 Earth mass
 
 Earth's mass, derived from the gravitational parameter `GM♁` and the measured
-gravitational constant `G` as `GM♁/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♁/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
 
 ### Req♁ constant
+
+
+**OS84 nominal value:** `6378.1366_km`.
 
 Earth equatorial radius
 
@@ -8147,12 +8472,18 @@ defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Rp♁ constant
 
+
+**OS84 nominal value:** `6356.8_km`.
+
 Earth polar radius
 
 Exact nominal value (IAU 2015). Earth's polar radius. An exact nominal value
 defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### f♁ constant
+
+
+**OS84 nominal value:** `0.00335281066474748071984553`.
 
 Earth oblateness
 
@@ -8163,12 +8494,18 @@ describes how much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♁ constant
 
+
+**OS84 nominal value:** `5.5134_g/cm³`.
+
 Earth mean density
 
 Calculated from nominal value. Earth's mean density, calculated from its gravitational
 parameter and volume. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### g♁ constant
+
+
+**OS84 nominal value:** `9.80_m/s²`.
 
 Earth surface gravity
 
@@ -8177,12 +8514,18 @@ from `GM♁` and `Req♁`. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve♁ constant
 
+
+**OS84 nominal value:** `11.19_km/s`.
+
 Earth escape velocity
 
 Calculated from nominal value, it is valid at the equatorial surface. It is the
 minimum speed needed to break free from Earth's gravitational pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Prot♁ constant
+
+
+**OS84 nominal value:** `86164.10035200_s`.
 
 Earth sidereal rotation period
 
@@ -8191,6 +8534,9 @@ rotation relative to the fixed stars. [Reference 24](#reference-24)
 
 ### ωrot♁ constant
 
+
+**OS84 nominal value:** `0.000072921150_r/s`.
+
 Earth rotation angular velocity
 
 Earth's sidereal rotation angular velocity, computed as `2π/Prot♁` from the
@@ -8198,55 +8544,19 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 24]
 
 ### ϵ♁ constant
 
+
+**OS84 nominal value:** `23.439281_°`.
+
 Earth axial tilt
 
 Measured. Earth's axial tilt (obliquity of the ecliptic), the primary driver of the
 seasons. It is the angle of the planet's rotational axis relative to its orbital plane.
 [Reference 24](#reference-24)
 
-### a♁ constant
-
-Earth semi-major axis
-
-Exact nominal value (1 AU by definition). Earth's orbital semi-major axis, defined
-as exactly 1 astronomical unit (AU). It is half the length of the longest diameter
-of the elliptical orbit, which is also the average distance from one of the radii
-to the orbit. [Particle Data Group 2023](#particle-data-group-2023)
-
-### e♁ constant
-
-Earth orbital eccentricity
-
-Measured. Earth's orbital eccentricity (low since the orbit is nearly circular) . [Reference 23](#reference-23)
-
-### i♁ constant
-
-Earth orbital inclination
-
-Measured (reference plane constant
-
-near zero relative to the J2000.0 ecliptic plane).
-The Earth's orbital inclination is often defined by convention with respect to
-the reference plane (effectively zero) as being the ecliptic plane (in such case
-this angle is zero). [Reference 23](#reference-23)
-
-### Ω♁ constant
-
-Earth longitude of ascending node
-
-Earth’s longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where the Earth crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♁ constant
-
-Earth argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♁ constant
+
+
+**OS84 nominal value:** `31558149.102240000_s`.
 
 Earth orbital period
 
@@ -8256,18 +8566,10 @@ from Meeus' Chapter 38 orbital elements and cross-checked against JPL Horizons.
 The stored value is the mean (anomalistic) year used to advance `T₀♁` between
 successive perihelion passages. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♁ constant
-
-Earth time of perihelion passage
-
-Computed, not stored: `T₀♁` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♁`, the
-anomalistic year) and returns the most recent perihelion passage at or before
-the current date (early January each year). The computation is carried out in
-Julian Day Number and converted to a date with `JDN→`. [Reference 27](#reference-27)
-
-
 ### a♁GPS constant
+
+
+**OS84 nominal value:** `6378137_m`.
 
 Earth equatorial radius (WGS-84)
 
@@ -8276,6 +8578,9 @@ World Geodetic System 1984 used by GPS. Exact by definition. [WGS-84](#wgs-84)
 
 ### f♁GPS constant
 
+
+**OS84 nominal value:** `0.00335281066474748071984553`.
+
 Earth flattening (WGS-84)
 
 The flattening of the WGS-84 reference ellipsoid, `1/298.257223563`, a defining
@@ -8283,12 +8588,18 @@ constant. Exact by definition. [WGS-84](#wgs-84)
 
 ### ω♁GPS constant
 
+
+**OS84 nominal value:** `7.292115E-5_r/s`.
+
 Earth nominal mean angular velocity (WGS-84)
 
 The nominal mean angular velocity of the Earth in the WGS-84 system. Exact by
 definition, and distinct from the sidereal value `ωrot♁` derived from `Prot♁`. [WGS-84](#wgs-84)
 
 ### GM♁GPS constant
+
+
+**OS84 nominal value:** `3.986004418E14_m³/s²`.
 
 Earth gravitational parameter (WGS-84)
 
@@ -8298,6 +8609,9 @@ the Earth's atmosphere. Exact by definition, and distinct from the IAU nominal
 
 ### e12♁GPS constant
 
+
+**OS84 nominal value:** `0.00669437999014131699613723`.
+
 Earth first eccentricity squared (WGS-84)
 
 The square of the first eccentricity of the WGS-84 reference ellipsoid, computed
@@ -8305,6 +8619,9 @@ from the flattening as `2·f♁GPS−f♁GPS²`. This is an ellipsoid (shape) ec
 not the orbital eccentricity `e♁`. [WGS-84](#wgs-84)
 
 ### e22♁GPS constant
+
+
+**OS84 nominal value:** `0.00673949674227643495478216`.
 
 Earth second eccentricity squared (WGS-84)
 
@@ -8314,6 +8631,9 @@ the orbital eccentricity `e♁`. [WGS-84](#wgs-84)
 
 ### Ytrop♁ constant
 
+
+**OS84 nominal value:** `365.24219_d`.
+
 Tropical year
 
 The tropical (seasonal) year, equinox to equinox, about 365.24219 days at J2000.
@@ -8322,12 +8642,18 @@ by `T₀♁`) and from the calendar years `YJul♁` and `YGreg♁`. [Reference 2
 
 ### YJul♁ constant
 
+
+**OS84 nominal value:** `365.25_d`.
+
 Julian year
 
 The Julian year, exactly 365.25 days. It is the year used to define the
 light-year. [Reference 24](#reference-24)
 
 ### YGreg♁ constant
+
+
+**OS84 nominal value:** `365.2425_d`.
 
 Gregorian mean year
 
@@ -8339,6 +8665,9 @@ The mean year of the Gregorian calendar, exactly 365.2425 days
 
 ### GM☽ constant
 
+
+**OS84 nominal value:** `4902800118000.000000_m³/s²`.
+
 Moon gravitational parameter
 
 Measured. Moon's gravitational parameter, measured by lunar laser ranging
@@ -8346,13 +8675,18 @@ and spacecraft radio tracking. [Reference 4](#reference-4)
 
 ### M☽ constant
 
+
+**OS84 nominal value:** `7.346E22_kg`.
+
 Moon mass
 
 The Moon's mass, derived from the gravitational parameter `GM☽` and the measured
-gravitational constant `G` as `GM☽/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM☽/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req☽ constant
+
+
+**OS84 nominal value:** `1738.1_km`.
 
 Moon equatorial radius
 
@@ -8360,11 +8694,17 @@ Measured. Moon's equatorial radius, measured by laser altimetry (LRO mission). [
 
 ### Rp☽ constant
 
+
+**OS84 nominal value:** `1736.0_km`.
+
 Moon polar radius
 
 Measured. Moon's polar radius. [Reference 22](#reference-22)
 
 ### f☽ constant
+
+
+**OS84 nominal value:** `0.0012`.
 
 Moon oblateness
 
@@ -8375,6 +8715,9 @@ much a celestial body deviates from a perfect sphere, forming an "oblate spheroi
 
 ### ρv☽ constant
 
+
+**OS84 nominal value:** `3344_kg/m³`.
+
 Moon mean density
 
 Calculated from measurement. Moon's mean density, reflecting its predominantly
@@ -8382,12 +8725,18 @@ silicate composition with a small iron core. [Reference 4](#reference-4) [Refere
 
 ### g☽ constant
 
+
+**OS84 nominal value:** `1.62_m/s²`.
+
 Moon surface gravity
 
 Calculated from measurement. Moon's surface gravity, approximately one sixth
 of Earth's. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve☽ constant
+
+
+**OS84 nominal value:** `2380_m/s`.
 
 Moon escape velocity
 
@@ -8397,6 +8746,9 @@ never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot☽ constant
 
+
+**OS84 nominal value:** `2360592_s`.
+
 Moon sidereal rotation period
 
 Measured. Moon's sidereal rotation period is the true time it takes to spin
@@ -8404,6 +8756,9 @@ Measured. Moon's sidereal rotation period is the true time it takes to spin
 equals its orbital period. [Reference 22](#reference-22)
 
 ### ωrot☽ constant
+
+
+**OS84 nominal value:** `0.00000266170_r/s`.
 
 Moon rotation angular velocity
 
@@ -8413,51 +8768,18 @@ orbital mean motion. The unit is radians per second (`r/s`). [Reference 22](#ref
 
 ### ϵ☽ constant
 
+
+**OS84 nominal value:** `6.68_°`.
+
 Moon axial tilt
 
 Measured. Moon's axial tilt is the angle of the planet's rotational axis
 relative to its orbital plane. [Reference 22](#reference-22)
 
-### a☽ constant
-
-Moon semi-major axis
-
-Measured. Moon's orbital semi-major axis (mean Earth-Moon distance). It is half
-the length of the longest diameter of the elliptical orbit, which is also the
-average distance from one of the radii to the orbit. [Reference 25](#reference-25)
-
-### e☽ constant
-
-Moon orbital eccentricity
-
-Measured. Moon's orbital eccentricity. The Moon's elliptical orbit causes
-noticeable variation in its apparent size (supermoon and micromoon effects).
-When different from 0, it is a measure of how much the moon's elliptical path
-deviates from a perfect circle. [Reference 25](#reference-25)
-
-### i☽ constant
-
-Moon orbital inclination
-
-Moon's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 25](#reference-25)
-
-### Ω☽ constant
-
-Moon longitude of ascending node
-
-Moon's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where the Moon crosses
-northward through Earth's orbital plane.. [Reference 25](#reference-25)
-
-### ω☽ constant
-
-Moon argument of perigee
-
-Measured. Moon's argument of perigee. It is the most recent point in its
-orbit when it was closest to the Earth. [Reference 25](#reference-25)
-
 ### Porb☽ constant
+
+
+**OS84 nominal value:** `2360594.88_s`.
 
 Moon orbital period
 
@@ -8468,29 +8790,12 @@ spread of real perigee-to-perigee intervals over 2000–2050, made large by the
 solar perturbation; this variability is why the Moon differs from the planets.
 The value is the standard anomalistic month used by `ⓁPeriSel`. [Reference 27](#reference-27)
 
-### T₀☽ constant
-
-Moon time of perigee passage
-
-Computed, not stored: `T₀☽` evaluates `JDN→(ⓁPeriSel(→Num(JDN(DateTime))))`,
-calling the library routine `ⓁPeriSel` on the current date to obtain the nearest
-lunar perigee, then converting the Julian Day Number to a date. `ⓁPeriSel`
-implements Meeus' Chapter 50 perigee formula in full — all 60 Table 50.A periodic
-terms, including the time-dependent coefficients — and matches the PyMeeus
-reference implementation to better than 0.001 minute over 1950–2100. The accuracy
-of the perigee *instant* against the true Earth–Moon distance minimum is limited by
-the Chapter 50 method itself: about 5 minutes typical (1σ), up to ~30 minutes in
-rare cases; this is the basis for the ±5 minutes (`300_s`) uncertainty. `ⓁPeriSel`
-accepts either a date or a Julian Day Number as input. The perigee recurs about
-every 27.55 days (`Porb☽`). Validated against observed perigees: JDN 2457706.5 →
-2457706.974818 (2016-Nov-14, k=224) and 2464291.5 → 2464292.421948 (2034-Nov-25,
-k=463). Note: Meeus' worked example at p.357 (JDN 2447442.35) is an apogee, not a
-perigee, and must not be used to check this value. [Reference 27](#reference-27)
-
-
 ## Mars constants
 
 ### GM♂ constant
+
+
+**OS84 nominal value:** `42828373620000.00000_m³/s²`.
 
 Mars gravitational parameter
 
@@ -8499,13 +8804,18 @@ its moons Phobos and Deimos, measured by spacecraft radio tracking. [Reference 4
 
 ### M♂ constant
 
+
+**OS84 nominal value:** `6.41691E23_kg`.
+
 Mars mass
 
 Mars's mass, derived from the gravitational parameter `GM♂` and the measured
-gravitational constant `G` as `GM♂/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♂/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♂ constant
+
+
+**OS84 nominal value:** `3396.19_km`.
 
 Mars equatorial radius
 
@@ -8513,11 +8823,17 @@ Measured. Mars's equatorial radius. [Reference 22](#reference-22)
 
 ### Rp♂ constant
 
+
+**OS84 nominal value:** `3376.2_km`.
+
 Mars polar radius
 
 Measured. Mars's polar radius. Mars is noticeably oblate due to its rotation. [Reference 22](#reference-22)
 
 ### f♂ constant
+
+
+**OS84 nominal value:** `0.00589`.
 
 Mars oblateness
 
@@ -8526,6 +8842,9 @@ celestial body deviates from a perfect sphere, forming an "oblate spheroid". [Re
 
 ### ρv♂ constant
 
+
+**OS84 nominal value:** `3.9340_g/cm³`.
+
 Mars mean density
 
 Calculated from measurement. Mars's mean density, intermediate between rocky
@@ -8533,12 +8852,18 @@ and metallic compositions. [Reference 4](#reference-4) [Reference 22](#reference
 
 ### g♂ constant
 
+
+**OS84 nominal value:** `3.71_m/s²`.
+
 Mars surface gravity
 
 Calculated from measurement. Mars's surface gravity, approximately 38% of
 Earth's. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♂ constant
+
+
+**OS84 nominal value:** `5.03_km/s`.
 
 Mars escape velocity
 
@@ -8548,6 +8873,9 @@ return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♂ constant
 
+
+**OS84 nominal value:** `88642.66406400_s`.
+
 Mars sidereal rotation period
 
 Measured. Mars's sidereal rotation period is the true time it takes to spin
@@ -8556,6 +8884,9 @@ Measured. Mars's sidereal rotation period is the true time it takes to spin
 
 ### ωrot♂ constant
 
+
+**OS84 nominal value:** `0.0000708821804_r/s`.
+
 Mars rotation angular velocity
 
 Mars's sidereal rotation angular velocity, computed as `2π/Prot♂` from the
@@ -8563,50 +8894,18 @@ sidereal rotation period. The unit is radians per second (`r/s`). [Reference 22]
 
 ### ϵ♂ constant
 
+
+**OS84 nominal value:** `25.19_°`.
+
 Mars axial tilt
 Measured. Mars's axial tilt, similar to Earth's, gives Mars comparable
 seasonal variations. It is the angle of the planet's rotational axis
 relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♂ constant
-
-Mars semi-major axis
-
-Measured. Mars's orbital semi-major axis is half the length of the longest
-diameter of the elliptical orbit, which is also the average distance from
-one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♂ constant
-
-Mars orbital eccentricity
-
-Measured. Mars's orbital eccentricity, significantly larger than Earth's.
-When different from 0, it is a measure of how much a planet's elliptical
-path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i♂ constant
-
-Mars orbital inclination
-
-Mars's orbital inclination is a measured angle with respect to the ecliptic
-plane. [Reference 23](#reference-23)
-
-### Ω♂ constant
-
-Mars longitude of ascending node
-Mars's longitude of the ascending node is a measured angle quantifying the
-horizontal orientation of the orbit. It represents where Mars crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♂ constant
-
-Mars argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♂ constant
+
+
+**OS84 nominal value:** `59355036.221760000_s`.
 
 Mars orbital period
 
@@ -8617,20 +8916,12 @@ against JPL Horizons. The stored value is a mean orbital period, used as an
 approximation of the anomalistic period that governs the recurrence of the
 perihelion passages exposed by `T₀♂`. [Reference 27](#reference-27) [Reference 23](#reference-23)
 
-### T₀♂ constant
-
-Mars time of perihelion passage
-
-Computed, not stored: `T₀♂` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♂`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Mars's orbital period is approximately 1.88 years. [Reference 27](#reference-27)
-
-
 ## Jupiter constants
 
 ### GM♃ constant
+
+
+**OS84 nominal value:** `126686531900000000.0_m³/s²`.
 
 Jupiter gravitational parameter
 
@@ -8639,13 +8930,18 @@ An exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#pa
 
 ### M♃ constant
 
+
+**OS84 nominal value:** `1.898125E27_kg`.
+
 Jupiter mass
 
 Jupiter's mass, derived from the gravitational parameter `GM♃` and the measured
-gravitational constant `G` as `GM♃/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♃/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
 
 ### Req♃ constant
+
+
+**OS84 nominal value:** `71492_km`.
 
 Jupiter equatorial radius
 
@@ -8654,12 +8950,18 @@ nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-da
 
 ### Rp♃ constant
 
+
+**OS84 nominal value:** `66854_km`.
+
 Jupiter polar radius
 
 Exact nominal value (IAU 2015). Jupiter's polar radius. An exact nominal
 value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### f♃ constant
+
+
+**OS84 nominal value:** `0.06487`.
 
 Jupiter oblateness
 
@@ -8670,6 +8972,9 @@ how much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♃ constant
 
+
+**OS84 nominal value:** `1.3262_g/cm³`.
+
 Jupiter mean density
 
 Calculated from nominal value. Jupiter's mean density, lower than water
@@ -8677,12 +8982,18 @@ due to its gaseous composition. [Particle Data Group 2023](#particle-data-group-
 
 ### g♃ constant
 
+
+**OS84 nominal value:** `24.79_m/s²`.
+
 Jupiter surface gravity
 
 Calculated from nominal value. Jupiter's surface gravity at the 1-bar
 pressure level. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve♃ constant
+
+
+**OS84 nominal value:** `60.20_km/s`.
 
 Jupiter escape velocity
 
@@ -8692,6 +9003,9 @@ pull and never return. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Prot♃ constant
 
+
+**OS84 nominal value:** `35729.85600_s`.
+
 Jupiter sidereal rotation period
 
 Measured. Jupiter's sidereal rotation period is the true time it takes to
@@ -8700,6 +9014,9 @@ magnetosphere). [Reference 22](#reference-22)
 
 ### ωrot♃ constant
 
+
+**OS84 nominal value:** `0.00017585_r/s`.
+
 Jupiter rotation angular velocity
 
 Jupiter's sidereal rotation angular velocity, computed as `2π/Prot♃` from the
@@ -8707,75 +9024,21 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♃ constant
 
+
+**OS84 nominal value:** `3.13_°`.
+
 Jupiter axial tilt
 
 Measured. Jupiter's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. It is very small compared to Earth's.
 [Reference 22](#reference-22)
 
-### a♃ constant
-
-Jupiter semi-major axis
-
-Measured. Jupiter's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♃ constant
-
-Jupiter orbital eccentricity
-
-Measured. Jupiter's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i♃ constant
-
-Jupiter orbital inclination
-
-Jupiter's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♃ constant
-
-Jupiter longitude of ascending node
-
-Jupiter's longitude of the ascending node is a measured angle
-quantifying the horizontal orientation of the orbit. It represents
-where Jupiter crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♃ constant
-
-Jupiter argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb♃ constant
-
-Jupiter orbital period
-
-Jupiter's orbital period — the time to complete one revolution around the Sun
-(about 11.86 years). It is distinct from the rotation period `Prot♃` (the ~10 h
-spin period). The value is the anomalistic period (perihelion to perihelion),
-computed from Meeus' Chapter 38, which governs the recurrence of the perihelion
-passages exposed by `T₀♃`. [Reference 27](#reference-27)
-
-### T₀♃ constant
-
-Jupiter time of perihelion passage
-
-Computed, not stored: `T₀♃` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♃`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Jupiter's orbital period is approximately 11.86 years. [Reference 27](#reference-27)
-
-
 ## Saturn constants
 
 ### GM♄ constant
+
+
+**OS84 nominal value:** `37931206230000000.00_m³/s²`.
 
 Saturn gravitational parameter
 
@@ -8784,13 +9047,18 @@ tracking of the Cassini spacecraft. [Reference 4](#reference-4)
 
 ### M♄ constant
 
+
+**OS84 nominal value:** `5.68317E26_kg`.
+
 Saturn mass
 
 Saturn's mass, derived from the gravitational parameter `GM♄` and the measured
-gravitational constant `G` as `GM♄/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♄/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♄ constant
+
+
+**OS84 nominal value:** `60268_km`.
 
 Saturn equatorial radius
 
@@ -8798,11 +9066,17 @@ Measured. Saturn's equatorial radius at the 1-bar pressure level. [Reference 22]
 
 ### Rp♄ constant
 
+
+**OS84 nominal value:** `54364_km`.
+
 Saturn polar radius
 
 Measured. Saturn's polar radius at the 1-bar pressure level. [Reference 22](#reference-22)
 
 ### f♄ constant
+
+
+**OS84 nominal value:** `0.09796`.
 
 Saturn oblateness
 
@@ -8811,6 +9085,9 @@ When greater than 0, it describes how much a celestial body deviates
 from a perfect sphere, forming an "oblate spheroid". [Reference 22](#reference-22)
 
 ### ρv♄ constant
+
+
+**OS84 nominal value:** `0.6871_g/cm³`.
 
 Saturn mean density
 
@@ -8821,12 +9098,18 @@ less than that of water. [Reference 4](#reference-4) [Reference 22](#reference-2
 
 ### g♄ constant
 
+
+**OS84 nominal value:** `10.44_m/s²`.
+
 Saturn surface gravity
 
 Calculated from measurement. Saturn's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♄ constant
+
+
+**OS84 nominal value:** `36.09_km/s`.
 
 Saturn escape velocity
 
@@ -8836,6 +9119,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♄ constant
 
+
+**OS84 nominal value:** `38362.46400_s`.
+
 Saturn sidereal rotation period
 
 Measured. Saturn's sidereal rotation period is the true time it takes
@@ -8844,6 +9130,9 @@ measurements). [Reference 22](#reference-22)
 
 ### ωrot♄ constant
 
+
+**OS84 nominal value:** `0.00016378_r/s`.
+
 Saturn rotation angular velocity
 
 Saturn's sidereal rotation angular velocity, computed as `2π/Prot♄` from the
@@ -8851,75 +9140,21 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♄ constant
 
+
+**OS84 nominal value:** `26.73_°`.
+
 Saturn axial tilt
 
 Measured. Saturn's axial tilt, which causes its rings to appear at
 varying angles from Earth, It is the angle of the planet's rotational
 axis relative to its orbital plane.. [Reference 22](#reference-22)
 
-### a♄ constant
-
-Saturn semi-major axis
-
-Measured. Saturn's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♄ constant
-
-Saturn orbital eccentricity
-
-Measured. Saturn's orbital eccentricity. When different from 0, it is
-a measure of how much a planet's elliptical path deviates from a perfect
-circle. [Reference 23](#reference-23)
-
-### i♄ constant
-
-Saturn orbital inclination
-
-Saturn's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♄ constant
-
-Saturn longitude of ascending node
-
-Saturn's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Saturn
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♄ constant
-
-Saturn argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb♄ constant
-
-Saturn orbital period
-
-Saturn's orbital period — the time to complete one revolution around the Sun
-(about 29.46 years). It is distinct from the rotation period `Prot♄` (the ~10.7 h
-spin period). The value is the anomalistic period (perihelion to perihelion),
-computed from Meeus' Chapter 38, which governs the recurrence of the perihelion
-passages exposed by `T₀♄`. [Reference 27](#reference-27)
-
-### T₀♄ constant
-
-Saturn time of perihelion passage
-
-Computed, not stored: `T₀♄` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♄`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Saturn's orbital period is approximately 29.46 years. [Reference 27](#reference-27)
-
-
 ## Uranus constants
 
 ### GM⛢ constant
+
+
+**OS84 nominal value:** `5793951300000000.0_m³/s²`.
 
 Uranus gravitational parameter
 
@@ -8928,13 +9163,18 @@ Measured. Uranus system gravitational parameter, measured by Voyager
 
 ### M⛢ constant
 
+
+**OS84 nominal value:** `8.68099E25_kg`.
+
 Uranus mass
 
 Uranus's mass, derived from the gravitational parameter `GM⛢` and the measured
-gravitational constant `G` as `GM⛢/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM⛢/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req⛢ constant
+
+
+**OS84 nominal value:** `25559_km`.
 
 Uranus equatorial radius
 
@@ -8943,11 +9183,17 @@ occultations. [Reference 22](#reference-22)
 
 ### Rp⛢ constant
 
+
+**OS84 nominal value:** `24973_km`.
+
 Uranus polar radius
 
 Measured. Uranus's polar radius. [Reference 22](#reference-22)
 
 ### f⛢ constant
+
+
+**OS84 nominal value:** `0.02293`.
 
 Uranus oblateness
 
@@ -8957,6 +9203,9 @@ spheroid". [Reference 22](#reference-22)
 
 ### ρv⛢ constant
 
+
+**OS84 nominal value:** `1.270_g/cm³`.
+
 Uranus mean density
 
 Calculated from measurement. Uranus's mean density, characteristic of
@@ -8964,12 +9213,18 @@ an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g⛢ constant
 
+
+**OS84 nominal value:** `8.87_m/s²`.
+
 Uranus surface gravity
 
 Calculated from measurement. Uranus's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve⛢ constant
+
+
+**OS84 nominal value:** `21.38_km/s`.
 
 Uranus escape velocity
 
@@ -8979,6 +9234,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot⛢ constant
 
+
+**OS84 nominal value:** `62063.71200_s`.
+
 Uranus sidereal rotation period
 
 Measured. Uranus's sidereal rotation period is the true time it takes
@@ -8986,6 +9244,9 @@ to spin 360° on its axis. Uranus rotates retrograde relative to its
 orbital motion. [Reference 22](#reference-22)
 
 ### ωrot⛢ constant
+
+
+**OS84 nominal value:** `-0.00010124_r/s`.
 
 Uranus rotation angular velocity
 
@@ -8996,77 +9257,21 @@ unit is radians per second (`r/s`). [Reference 22](#reference-22)
 
 ### ϵ⛢ constant
 
+
+**OS84 nominal value:** `97.77_°`.
+
 Uranus axial tilt
 
 Measured. Uranus's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. Its extreme obliquity (≈98°) means
 it rotates almost on its side. [Reference 22](#reference-22)
 
-### a⛢ constant
-
-Uranus semi-major axis
-
-Measured. Uranus's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e⛢ constant
-
-Uranus orbital eccentricity
-
-Measured. Uranus's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i⛢ constant
-
-Uranus orbital inclination
-
-Uranus's orbital inclination is a measured angle with respect to the
-ecliptic plane. [Reference 23](#reference-23)
-
-### Ω⛢ constant
-
-Uranus longitude of ascending node
-
-Uranus's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Uranus
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω⛢ constant
-
-Uranus argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
-### Porb⛢ constant
-
-Uranus orbital period
-
-Uranus's orbital period — the time to complete one revolution around the Sun
-(about 84 years). It is distinct from the rotation period `Prot⛢` (the ~17 h spin
-period). The value is the anomalistic period (perihelion to perihelion), computed
-from Meeus' Chapter 38, which governs the recurrence of the perihelion passages
-exposed by `T₀⛢`. [Reference 27](#reference-27)
-
-### T₀⛢ constant
-
-Uranus time of perihelion passage
-
-Computed, not stored: `T₀⛢` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb⛢`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Uranus's orbital period is approximately 84 years; the last perihelion
-was in 1966 and the next is around 2050, so the returned value can be decades in
-the past. [Reference 27](#reference-27)
-
-
 ## Neptune constants
 
 ### GM♆ constant
+
+
+**OS84 nominal value:** `6835099970000000.00_m³/s²`.
 
 Neptune gravitational parameter
 
@@ -9075,13 +9280,18 @@ Measured. Neptune system gravitational parameter, measured by Voyager
 
 ### M♆ constant
 
+
+**OS84 nominal value:** `1.024092E26_kg`.
+
 Neptune mass
 
 Neptune's mass, derived from the gravitational parameter `GM♆` and the measured
-gravitational constant `G` as `GM♆/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♆/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♆ constant
+
+
+**OS84 nominal value:** `24764_km`.
 
 Neptune equatorial radius
 
@@ -9090,11 +9300,17 @@ occultations. [Reference 22](#reference-22)
 
 ### Rp♆ constant
 
+
+**OS84 nominal value:** `24341_km`.
+
 Neptune polar radius
 
 Measured. Neptune's polar radius. [Reference 22](#reference-22)
 
 ### f♆ constant
+
+
+**OS84 nominal value:** `0.01708`.
 
 Neptune oblateness
 
@@ -9104,6 +9320,9 @@ much a celestial body deviates from a perfect sphere, forming an
 
 ### ρv♆ constant
 
+
+**OS84 nominal value:** `1.638_g/cm³`.
+
 Neptune mean density
 
 Calculated from measurement. Neptune's mean density, characteristic of
@@ -9111,12 +9330,18 @@ an ice giant. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### g♆ constant
 
+
+**OS84 nominal value:** `11.15_m/s²`.
+
 Neptune surface gravity
 
 Calculated from measurement. Neptune's surface gravity at the 1-bar
 pressure level. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Ve♆ constant
+
+
+**OS84 nominal value:** `23.56_km/s`.
 
 Neptune escape velocity
 
@@ -9126,6 +9351,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 22](#reference-22)
 
 ### Prot♆ constant
 
+
+**OS84 nominal value:** `57996.00000_s`.
+
 Neptune sidereal rotation period
 
 Measured. Neptune's sidereal rotation period is the true time it takes
@@ -9134,6 +9362,9 @@ to spin 360° on its axis (System III, from Voyager 2 radio measurements).
 
 ### ωrot♆ constant
 
+
+**OS84 nominal value:** `0.00010834_r/s`.
+
 Neptune rotation angular velocity
 
 Neptune's sidereal rotation angular velocity, computed as `2π/Prot♆` from the
@@ -9141,51 +9372,18 @@ sidereal rotation period (System III). The unit is radians per second (`r/s`). [
 
 ### ϵ♆ constant
 
+
+**OS84 nominal value:** `28.32_°`.
+
 Neptune axial tilt
 
 Measured. Neptune's axial tilt, comparable to Earth's, is the angle of
 the planet's rotational axis relative to its orbital plane. [Reference 22](#reference-22)
 
-### a♆ constant
-
-Neptune semi-major axis
-
-Measured. Neptune's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♆ constant
-
-Neptune orbital eccentricity
-
-Measured. Neptune's orbital eccentricity. When different from 0, it
-is a measure of how much a planet's elliptical path deviates from a
-perfect circle. [Reference 23](#reference-23)
-
-### i♆ constant
-
-Neptune orbital inclination
-
-Neptune's orbital inclination is a measured angle with respect to
-the ecliptic plane. [Reference 23](#reference-23)
-
-### Ω♆ constant
-
-Neptune longitude of ascending node
-
-Neptune's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Neptune
-crosses northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♆ constant
-
-Neptune argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit
-crosses the reference plane northward) and the perihelion (the closest
-point to the Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♆ constant
+
+
+**OS84 nominal value:** `5200418560.0320000_s`.
 
 Neptune orbital period
 
@@ -9195,23 +9393,12 @@ the Sun (about 165 years). It is distinct from the rotation period `Prot♆` (th
 used as an approximation of the anomalistic period that governs the recurrence
 of the perihelion passages exposed by `T₀♆`. [Reference 28](#reference-28)
 
-### T₀♆ constant
-
-Neptune time of perihelion passage
-
-Computed, not stored: `T₀♆` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♆`) and returns
-the most recent perihelion passage at or before the current date, carried out in
-Julian Day Number and converted to a date with `JDN→`. Neptune is a deliberate
-exception to the "most recent past perihelion" convention: its true last
-perihelion (~1876) is uninformative and hard to source, so Tp is set to the next
-perihelion (2042-09-04). Because that date is in the future, the floor-IFTE
-returns it unchanged, giving the useful upcoming date. [Reference 4](#reference-4)
-
-
 ## Pluto constants
 
 ### GM♇ constant
+
+
+**OS84 nominal value:** `975500000000.000000_m³/s²`.
 
 Pluto gravitational parameter
 
@@ -9220,13 +9407,18 @@ radio tracking. [Reference 4](#reference-4)
 
 ### M♇ constant
 
+
+**OS84 nominal value:** `1.30246E22_kg`.
+
 Pluto mass
 
 Pluto's mass, derived from the gravitational parameter `GM♇` and the measured
-gravitational constant `G` as `GM♇/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♇/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♇ constant
+
+
+**OS84 nominal value:** `1188.3_km`.
 
 Pluto equatorial radius
 
@@ -9235,11 +9427,17 @@ and imaging. [Reference 26](#reference-26)
 
 ### Rp♇ constant
 
+
+**OS84 nominal value:** `1188_km`.
+
 Pluto polar radius
 
 Measured. Pluto's polar radius. Pluto is essentially spherical. [Reference 26](#reference-26)
 
 ### f♇ constant
+
+
+**OS84 nominal value:** `0.0000`.
 
 Pluto oblateness
 
@@ -9248,6 +9446,9 @@ effectively zero. [Reference 26](#reference-26)
 
 ### ρv♇ constant
 
+
+**OS84 nominal value:** `1.853_g/cm³`.
+
 Pluto mean density
 
 Calculated from measurement. Pluto's mean density, consistent with
@@ -9255,11 +9456,17 @@ a mixture of rock and ice. [Reference 4](#reference-4) [Reference 26](#reference
 
 ### g♇ constant
 
+
+**OS84 nominal value:** `0.62_m/s²`.
+
 Pluto surface gravity
 
 Calculated from measurement. Pluto's surface gravity. [Reference 4](#reference-4) [Reference 26](#reference-26)
 
 ### Ve♇ constant
+
+
+**OS84 nominal value:** `1.21_km/s`.
 
 Pluto escape velocity
 
@@ -9269,6 +9476,9 @@ pull and never return. [Reference 4](#reference-4) [Reference 26](#reference-26)
 
 ### Prot♇ constant
 
+
+**OS84 nominal value:** `551854.0800_s`.
+
 Pluto sidereal rotation period
 
 Measured. Pluto's sidereal rotation period is the true time it takes to
@@ -9276,6 +9486,9 @@ spin 360° on its axis. Pluto rotates retrograde and is tidally locked to
 its moon Charon. [Reference 26](#reference-26)
 
 ### ωrot♇ constant
+
+
+**OS84 nominal value:** `-0.000011386_r/s`.
 
 Pluto rotation angular velocity
 
@@ -9286,51 +9499,18 @@ the uncertainty uses the positive magnitude. The unit is radians per second
 
 ### ϵ♇ constant
 
+
+**OS84 nominal value:** `119.51_°`.
+
 Pluto axial tilt
 
 Measured. Pluto's axial tilt is the angle of the planet's rotational
 axis relative to its orbital plane. [Reference 26](#reference-26)
 
-### a♇ constant
-
-Pluto semi-major axis
-
-Measured. Pluto's orbital semi-major axis is half the length of the
-longest diameter of the elliptical orbit, which is also the average
-distance from one of the radii to the orbit. [Reference 23](#reference-23)
-
-### e♇ constant
-
-Pluto orbital eccentricity
-
-Measured. Pluto's orbital eccentricity, large enough to bring it inside
-Neptune's orbit near perihelion. When different from 0, it is a measure
-of how much a planet's elliptical path deviates from a perfect circle. [Reference 23](#reference-23)
-
-### i♇ constant
-
-Pluto orbital inclination
-
-Pluto's orbital inclination is a measured angle with respect to the ecliptic
-plane, ir is the highest of any solar system body traditionally listed. [Reference 23](#reference-23)
-
-### Ω♇ constant
-
-Pluto longitude of ascending node
-
-Pluto's longitude of the ascending node is a measured angle quantifying
-the horizontal orientation of the orbit. It represents where Pluto crosses
-northward through Earth's orbital plane. [Reference 23](#reference-23)
-
-### ω♇ constant
-
-Pluto argument of perihelion
-
-It is the measured angle between the ascending node (where the orbit crosses
-the reference plane northward) and the perihelion (the closest point to the
-Sun), measured in the direction of motion. [Reference 23](#reference-23)
-
 ### Porb♇ constant
+
+
+**OS84 nominal value:** `7823780704.4400000_s`.
 
 Pluto orbital period
 
@@ -9340,21 +9520,12 @@ Sun (about 248 years). It is distinct from the rotation period `Prot♇` (the
 Sheet, used as an approximation of the anomalistic period that governs the
 recurrence of the perihelion passages exposed by `T₀♇`. [Reference 28](#reference-28)
 
-### T₀♇ constant
-
-Pluto time of perihelion passage
-
-Computed, not stored: `T₀♇` evaluates an expression (IFTE) that advances from a
-reference perihelion passage (Tp) by whole orbital periods (`Porb♇`) and returns
-the most recent perihelion passage at or before the current date. The
-computation is carried out in Julian Day Number and converted to a date with
-`JDN→`. Pluto's orbital period is approximately 248 years; the last perihelion
-was in 1989 (Sep 05) and the next is around 2237, so the returned value can be
-decades in the past. [Reference 4](#reference-4)
-
 ## Sun constants
 
 ### M☉ constant
+
+
+**OS84 nominal value:** `1.988400E30_kg`.
 
 Solar mass
 
@@ -9363,6 +9534,9 @@ It is derived from the exact nominal solar gravitational parameter
 
 ### GM☉ constant
 
+
+**OS84 nominal value:** `1.3271244E20_m³/s²`.
+
 Solar gravitational parameter
 
 It is an exact nominal value defined by the International Astronomical
@@ -9370,34 +9544,26 @@ Union (IAU 2015 Resolution B3). [Particle Data Group 2023](#particle-data-group-
 
 ### L☉ constant
 
+
+**OS84 nominal value:** `3.828E26_W`.
+
 Solar luminosity
 
 It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Req☉ constant
 
+
+**OS84 nominal value:** `695700_km`.
+
 Solar equatorial radius
 
 It is an exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group-2023)
 
-### Rp☉ constant
-
-Solar polar radius
-
-It is measured by helioseismology and limb-darkening observations.
-[Reference 18](#reference-18) [Reference 19](#reference-19)
-
-### f☉ constant
-
-Solar oblateness
-
-The Solar oblateness (or flattening) is calculated from the nominal
-equatorial radius and the polar radius measurement as
-`f☉=1−Rp☉/Req☉`. Its uncertainty is inherited from Jupiter `♃Rp☉`.
-When greater than 0, it describes how much a celestial body deviates
-from a perfect sphere, forming an "oblate spheroid". [Reference 18](#reference-18) [Reference 19](#reference-19)
-
 ### ρv☉ constant
+
+
+**OS84 nominal value:** `1408_kg/m³`.
 
 Solar mean density
 
@@ -9406,12 +9572,18 @@ gravitational constant `G`, and the solar radii measurement. [Particle Data Grou
 
 ### g☉ constant
 
+
+**OS84 nominal value:** `274.0_m/s²`.
+
 Solar surface gravity
 
 The Solar surface gravity at the equator is calculated from `GM☉`
 and the measurement of the equatorial radius `Req☉`. [Particle Data Group 2023](#particle-data-group-2023)
 
 ### Ve☉ constant
+
+
+**OS84 nominal value:** `617.6_km/s`.
 
 Solar escape velocity
 
@@ -9421,6 +9593,9 @@ to break free from Sun's gravitational pull and never return. [Particle Data Gro
 
 ### Prot☉ constant
 
+
+**OS84 nominal value:** `2192832_s`.
+
 Solar sidereal rotation period
 
 The Solar sidereal rotation period at the equator (System I) is measured
@@ -9429,6 +9604,9 @@ time it takes to spin 360° on its axis. [Reference 20](#reference-20) [Referenc
 
 
 ### ωrot☉ constant
+
+
+**OS84 nominal value:** `0.0000028653_r/s`.
 
 Solar rotation angular velocity
 
@@ -9440,6 +9618,9 @@ as `2π/Prot☉` from the sidereal rotation period. The unit is radians per seco
 
 ### Λ constant
 
+
+**OS84 nominal value:** `1.089E-52_1/m²`.
+
 Cosmological constant
 
 It represents the measured energy density of empty space (dark energy)
@@ -9447,6 +9628,9 @@ in Einstein's field equations. Its value is inferred from observations
 of the large-scale structure and expansion of the universe. [Planck 2020](#planck-2020) [Particle Data Group 2024](#particle-data-group-2024)
 
 ### H₀ constant
+
+
+**OS84 nominal value:** `67.36_km/(s·Mpc)`.
 
 Hubble constant
 
@@ -9456,6 +9640,9 @@ microwave background and Type Ia supernovae. [Planck 2020](#planck-2020)
 
 ### ωb constant
 
+
+**OS84 nominal value:** `0.02237`.
+
 Baryon density parameter
 
 It is the measured physical density of baryonic matter (ordinary matter)
@@ -9464,12 +9651,18 @@ spectrum. [Planck 2020](#planck-2020)
 
 ### ωc constant
 
+
+**OS84 nominal value:** `0.1200`.
+
 Dark matter density parameter
 
 It is the measured physical density of cold dark matter in the universe,
 measured from the cosmic microwave background power spectrum. [Planck 2020](#planck-2020)
 
 ### 100θ* constant
+
+
+**OS84 nominal value:** `1.04110`.
 
 CMB acoustic scale
 
@@ -9479,6 +9672,9 @@ the position of the first acoustic peak in the CMB power spectrum. [Planck 2020]
 
 ### τr constant
 
+
+**OS84 nominal value:** `0.0544`.
+
 Reionization optical depth
 
 It is the measured integrated optical depth to Thomson scattering from
@@ -9486,6 +9682,9 @@ the epoch of reionization, measured from the CMB polarization spectrum.
 [Planck 2020](#planck-2020)
 
 ### ns constant
+
+
+**OS84 nominal value:** `0.9649`.
 
 Scalar spectral index
 
@@ -9495,6 +9694,9 @@ Zel'dovich spectrum. [Planck 2020](#planck-2020)
 
 ### (ln(10¹⁰As)) constant
 
+
+**OS84 nominal value:** `3.044`.
+
 Power spectrum amplitude
 
 Measured amplitude of the primordial power spectrum. The logarithm
@@ -9503,28 +9705,19 @@ of `0.05 Mpc⁻¹`. [Planck 2020](#planck-2020)
 
 ### MG constant
 
+
+**OS84 nominal value:** `1.5E12_M☉`.
+
 Milky Way total mass
 
 Measured total mass of the Milky Way galaxy, including baryonic
 and dark matter components, estimated from stellar kinematics and
 satellite galaxy dynamics. [Reference 8](#reference-8) [Reference 9](#reference-9) [Reference 10](#reference-10)
 
-### fDMG constant
-
-Milky Way dark matter fraction
-
-Measured fraction of dark matter in the Milky Way galaxy. Estimated
-from rotation curves, satellite dynamics, and gravitational lensing.
-[Reference 9](#reference-9) [Reference 32](#reference-32)
-
-### RG constant
-
-Milky Way disk radius
-
-Measure of the equatorial radius of the Milky Way galaxy's disk,
-estimated from star count surveys and kinematic models. [Reference 8](#reference-8) [Reference 9](#reference-9)
-
 ### D●SgrA* constant
+
+
+**OS84 nominal value:** `8277_pc`.
 
 Distance to Sgr A*
 
@@ -9534,6 +9727,9 @@ GRAVITY instrument. [Reference 6](#reference-6) [Reference 7](#reference-7)
 
 ### R●SgrA* constant
 
+
+**OS84 nominal value:** `1.269e+7_km`.
+
 Sgr A* Schwarzschild radius
 
 Measured Schwarzschild radius of the black hole Sagittarius A*, derived
@@ -9541,6 +9737,9 @@ from its mass measurement by the Event Horizon Telescope collaboration.
 [Reference 7](#reference-7)
 
 ### M●SgrA* constant
+
+
+**OS84 nominal value:** `4.297E6_M☉`.
 
 Sgr A* black hole mass
 
@@ -9550,27 +9749,19 @@ Galactic centre, measured from the orbits of stars in its immediate vicinity.
 
 ### MNGC224 constant
 
+
+**OS84 nominal value:** `1.4E12_M☉`.
+
 Andromeda galaxy total mass
 
 Measure of the total mass of the Andromeda galaxy (M31, NGC 224), including
 dark matter, estimated from satellite galaxy kinematics and gravitational
 timing arguments. [Reference 35](#reference-35) [Reference 36](#reference-36)
 
-### fDMNGC224 constant
-
-Andromeda dark matter fraction
-
-Measured fraction of dark matter in the Andromeda galaxy (M31), estimated
-from dynamical modelling of its halo. [Reference 31](#reference-31) [Reference 35](#reference-35)
-
-### RNGC224 constant
-
-Andromeda galaxy disk radius
-
-Measurement of the mean equatorial radius of the Andromeda galaxy (M31),
-estimated from stellar population surveys. [Reference 34](#reference-34)
-
 ### DNGC224 constant
+
+
+**OS84 nominal value:** `761_kpc`.
 
 Distance to Andromeda galaxy
 
@@ -9580,6 +9771,9 @@ giant branch. [Reference 29](#reference-29)
 
 ### GM★Vega constant
 
+
+**OS84 nominal value:** `3.05E+20_m³/s²`.
+
 Vega gravitational parameter
 
 Measurement of the gravitational parameter of the star Vega (mass times
@@ -9587,6 +9781,9 @@ gravitational constant `G`). Measured by interferometry and spectral
 analysis. [Reference 13](#reference-13) [Reference 14](#reference-14)
 
 ### L★Vega constant
+
+
+**OS84 nominal value:** `1.42E+28_W`.
 
 Vega luminosity
 
@@ -9610,6 +9807,9 @@ Gas
 
 ### ρvAir constant
 
+
+**OS84 nominal value:** `1.2929821_kg/m³`.
+
 Dry air density
 
 Measured. Volumetric density of dry air at standard temperature (0°C)
@@ -9619,6 +9819,9 @@ and pressure (101.325 kPa).
 
 ### nAir constant
 
+
+**OS84 nominal value:** `1.000292423`.
+
 Refractive index of dry air
 
 Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
@@ -9627,6 +9830,9 @@ Measured. Refractive index of dry air at 589 nm (sodium D line), 0°C,
 
 ### cpAir constant
 
+
+**OS84 nominal value:** `1006.3739_J/(kg*K)`.
+
 Specific heat cp of dry air
 
 Measured. Specific heat of dry air at constant pressure at 300 K.
@@ -9634,6 +9840,9 @@ Measured. Specific heat of dry air at constant pressure at 300 K.
 [Materials 2](#materials-2)
 
 ### cvAir constant
+
+
+**OS84 nominal value:** `717.97156_J/(kg*K)`.
 
 Specific heat cv of dry air
 
@@ -9644,6 +9853,9 @@ Specific heat of dry air at constant volume, calculated as
 
 ### γAir constant
 
+
+**OS84 nominal value:** `1.4016905`.
+
 Adiabatic index of dry air
 
 Calculated from measurement. Adiabatic index (heat capacity ratio) of
@@ -9653,12 +9865,18 @@ dry air, `γ=cp/cv`, at 300 K.
 
 ### RAir constant
 
+
+**OS84 nominal value:** `287.06096_J/(kg*K)`.
+
 Specific gas constant of dry air
 
 Exact calculation: `R/M_Air`. Specific gas constant of dry air,
 `RAir=R/M_Air`, where `M_Air=28.9647 g/mol`. [Materials 1](#materials-1)
 
 ### εAir constant
+
+
+**OS84 nominal value:** `8.8592e-12_F/m`.
 
 Electric permittivity of dry air
 
@@ -9669,43 +9887,14 @@ form in response to electric charges.
 [Materials 1](#materials-1)
 [Materials 2](#materials-2)
 
-### μAir constant
-
-Magnetic permeability of dry air
-
-Measured. Magnetic permeability of dry air at STP. The relative
-permeability `μr≈1.0000004`, essentially identical to `μ₀`. It
-quantifies the strength of the magnetic field induced by an electric
-current.
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
-### ρAir constant
-
-Resistivity of dry air
-
-Measured. Electrical resistivity of dry air at STP. Dry air is an
-excellent insulator; resistivity ranges from 10¹³ to 10¹⁶ Ω·m
-depending on ionisation level. It quantifies how strongly a material
-opposes the flow of electric current.
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
-### EdAir constant
-
-Dielectric rigidity of dry air
-
-Measured. Dielectric breakdown field strength of dry air at STP.
-Above this threshold, dry air undergoes avalanche ionisation
-(lightning, spark discharge).
-[Materials 1](#materials-1)
-[Materials 2](#materials-2)
-
 ## N2 constants
 
 Gas
 
 ### ρvN2 constant
+
+
+**OS84 nominal value:** `1.2503861_kg/m³`.
 
 Dinitrogen N2 density
 
@@ -9717,6 +9906,9 @@ Measured. Volumetric density of dinitrogen (N2) at `0°C`,
 
 ### cpN2 constant
 
+
+**OS84 nominal value:** `1041.419_J/(kg*K)`.
+
 Dinitrogen N2 specific heat cp
 
 Measured. Specific heat of N2 at constant pressure.
@@ -9725,6 +9917,9 @@ Measured. Specific heat of N2 at constant pressure.
 
 
 ### cvN2 constant
+
+
+**OS84 nominal value:** `742.88482_J/(kg*K)`.
 
 Dinitrogen N2 specific heat cv
 
@@ -9735,6 +9930,9 @@ Measured. Specific heat of N2 at constant volume.
 
 ### γN2 constant
 
+
+**OS84 nominal value:** `1.401858`.
+
 Dinitrogen N2 adiabatic index
 
 Measured. Adiabatic index of N2, γ=cp/cv.
@@ -9744,12 +9942,18 @@ Measured. Adiabatic index of N2, γ=cp/cv.
 
 ### RN2 constant
 
+
+**OS84 nominal value:** `296.803_J/(kg*K)`.
+
 Dinitrogen N2 specific gas constant
 
 Exact calculation: `R/M_N2`. Specific gas constant of N2, `RN2=R/M_N2`,
 where `M_N2=28.014 g/mol`. [Materials 2](#materials-2)
 
 ### εN2 constant
+
+
+**OS84 nominal value:** `8.8593008E-12_F/m`.
 
 Electric permittivity of N2
 
@@ -9758,35 +9962,14 @@ Measured. Electric permittivity of N2 at STP. Relative permittivity
 equipment. It is a measure of how dense an electric field is "permitted"
 to form in response to electric charges. [Materials 2](#materials-2)
 
-### μN2 constant
-
-Magnetic permeability of N2
-
-Measured. Magnetic permeability of N2 at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρN2 constant
-
-Resistivity of N2
-
-Measured. Electrical resistivity of dry N2 at STP. Excellent insulator
-used in purged electrical enclosures. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdN2 constant
-
-Dielectric rigidity of N2
-
-Measured. Dielectric breakdown field of N2 at STP. Slightly higher
-than dry air; preferred for high-voltage insulation. It is the electric
-field threshold above which an avalanche ionisation occurs. [Materials 2](#materials-2)
-
 ## O2 constants
 
 Gas
 
 ### ρvO2 constant
+
+
+**OS84 nominal value:** `1.4290328_kg/m³`.
 
 Dioxygen O2 density
 
@@ -9798,6 +9981,9 @@ Measured. Volumetric density of dioxygen (O2) at `0°C`,
 
 ### cpO2 constant
 
+
+**OS84 nominal value:** `916.71102_J/(kg*K)`.
+
 Dioxygen O2 specific heat cp
 
 Measured. Specific heat of O2 at constant pressure.
@@ -9806,6 +9992,9 @@ Measured. Specific heat of O2 at constant pressure.
 
 
 ### cvO2 constant
+
+
+**OS84 nominal value:** `655.22125_J/(kg*K)`.
 
 Dioxygen O2 specific heat cv
 
@@ -9816,6 +10005,9 @@ Measured. Specific heat of O2 at constant volume.
 
 ### γO2 constant
 
+
+**OS84 nominal value:** `1.3990862`.
+
 Dioxygen O2 adiabatic index
 
 Measured. Adiabatic index of O2, `γ=cp/cv`, at `300 K`.
@@ -9825,12 +10017,18 @@ Measured. Adiabatic index of O2, `γ=cp/cv`, at `300 K`.
 
 ### RO2 constant
 
+
+**OS84 nominal value:** `259.837_J/(kg*K)`.
+
 Dioxygen O2 specific gas constant
 
 Exact calculation: `R/M_O2`. Specific gas constant of O2, `RO2=R/M_O2`,
 where `M_O2=31.999 g/mol`. [Materials 2](#materials-2)
 
 ### εO2 constant
+
+
+**OS84 nominal value:** `8.8588582E-12_F/m`.
 
 Electric permittivity of O2
 
@@ -9840,32 +10038,23 @@ field is "permitted" to form in response to electric charges. [Materials 2](#mat
 
 ### μO2 constant
 
+
+**OS84 nominal value:** `1.2566393e-6_H/m`.
+
 Magnetic permeability of O2
 
 Measured. Magnetic permeability of O2 at STP. Paramagnetic with
 `μr≈1.0000019` due to its unpaired electrons. It quantifies the strength
 of the magnetic field induced by an electric current. [Materials 2](#materials-2)
 
-### ρO2 constant
-
-Resistivity of O2
-
-Measured. Electrical resistivity of dry O2 at STP. Good insulator
-under standard conditions. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdO2 constant
-
-Dielectric rigidity of O2
-
-Measured. Dielectric breakdown electric field of O2 at STP.
-Slightly lower than N2. [Materials 2](#materials-2)
-
 ## Argon constants
 
 Gas
 
 ### ρvAr constant
+
+
+**OS84 nominal value:** `1.7839561_kg/m³`.
 
 Argon density
 
@@ -9874,12 +10063,18 @@ Measured. Volumetric density of argon (Ar) at `0°C`,
 
 ### cpAr constant
 
+
+**OS84 nominal value:** `520.33_J/(kg*K)`.
+
 Argon specific heat cp
 
 Exact calculation: `(5/2)·R/M_Ar` (monatomic ideal gas). Specific
 heat of argon at constant pressure. [Materials 2](#materials-2)
 
 ### cvAr constant
+
+
+**OS84 nominal value:** `312.20_J/(kg*K)`.
 
 Argon specific heat cv
 
@@ -9888,11 +10083,17 @@ a monatomic ideal gas. [Materials 2](#materials-2)
 
 ### γAr constant
 
+
+**OS84 nominal value:** `1.66666666666666666666667`.
+
 Argon adiabatic index
 
 Adiabatic index of argon. Exactly `5/3` for any monatomic ideal gas. [Materials 2](#materials-2)
 
 ### RAr constant
+
+
+**OS84 nominal value:** `208.13_J/(kg*K)`.
 
 Argon specific gas constant
 
@@ -9901,6 +10102,9 @@ Exact calculation. Specific gas constant of argon, `RAr=R/M_Ar`, where
 
 ### εAr constant
 
+
+**OS84 nominal value:** `8.8591632E-12_F/m`.
+
 Electric permittivity of Ar
 
 Measured. Electric permittivity of Ar at STP. Relative permittivity
@@ -9908,34 +10112,14 @@ Measured. Electric permittivity of Ar at STP. Relative permittivity
 dense an electric field is "permitted" to form in response to electric charges.
 [Materials 2](#materials-2)
 
-### μAr constant
-
-Magnetic permeability of Ar
-
-Measured. Magnetic permeability of Ar at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρAr constant
-
-Resistivity of Ar
-
-Measured. Electrical resistivity of argon at STP. Excellent insulator; used
-in plasma physics and dielectric studies. It quantifies how strongly a
-material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdAr constant
-
-Dielectric rigidity of Ar
-
-Measured. Dielectric breakdown electric field of argon at STP. Lower than
-air due to absence of polar molecules. [Materials 2](#materials-2)
-
 ## CO2 constants
 
 Gas
 
 ### ρvCO2 constant
+
+
+**OS84 nominal value:** `1.9768127_kg/m³`.
 
 Carbon dioxide CO2 density
 
@@ -9947,6 +10131,9 @@ Measured. Volumetric density of carbon dioxide (CO2) at `0°C`,
 
 ### cpCO2 constant
 
+
+**OS84 nominal value:** `852.62329_J/(kg*K)`.
+
 Carbon dioxide CO2 specific heat cp
 
 Measured. Specific heat of CO2 at constant pressure at `300 K`.
@@ -9957,6 +10144,9 @@ Strongly temperature-dependent.
 
 ### cvCO2 constant
 
+
+**OS84 nominal value:** `659.34744_J/(kg*K)`.
+
 Carbon dioxide CO2 specific heat cv
 
 Measured. Specific heat of CO2 at constant volume at `300 K`.
@@ -9965,6 +10155,9 @@ Measured. Specific heat of CO2 at constant volume at `300 K`.
 
 
 ### γCO2 constant
+
+
+**OS84 nominal value:** `1.293132`.
 
 Carbon dioxide CO2 adiabatic index
 
@@ -9976,12 +10169,18 @@ due to its additional vibrational modes.
 
 ### RCO2 constant
 
+
+**OS84 nominal value:** `188.924_J/(kg*K)`.
+
 Carbon dioxide CO2 specific gas constant
 
 Exact calculation. Specific gas constant of CO2, `RCO2=R/M_CO2`,
 where `M_CO2=44.010 g/mol`. [Materials 2](#materials-2)
 
 ### εCO2 constant
+
+
+**OS84 nominal value:** `8.8616845E-12_F/m`.
 
 Electric permittivity of CO2
 
@@ -9991,30 +10190,6 @@ of how dense an electric field is "permitted" to form in response to electric
 charges.
 [Materials 2](#materials-2)
 [Materials 3](#materials-3)
-
-### μCO2 constant
-
-Magnetic permeability of CO2
-
-Measured. Magnetic permeability of CO2 at STP. Diamagnetic with `μr≈1.0000000`,
-essentially equal to `μ₀`. It quantifies the strength of the magnetic field
-induced by an electric current. [Materials 2](#materials-2)
-
-### ρCO2 constant
-
-Resistivity of CO2
-
-Measured. Electrical resistivity of CO2 at STP. Lower than N2 and Ar; sometimes
-used as arc-quenching medium in circuit breakers. It quantifies how strongly
-a material opposes the flow of electric current. [Materials 2](#materials-2)
-
-### EdCO2 constant
-
-Dielectric rigidity of CO2
-
-Measured. Dielectric breakdown electric field of CO2 at STP. Comparable to dry
-air. [Materials 2](#materials-2)
-
 
 ## B. LIQUIDS (at `T = 293.15 K = 0°C`, `StdP = 101.325 kPa`)
   Parameters: `ρv`, `n`, `cp`, `ρ`
@@ -10027,6 +10202,9 @@ Liquid
 
 ### ρvH2O constant
 
+
+**OS84 nominal value:** `998.20715_kg/m³`.
+
 Liquid water density
 
 Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
@@ -10035,12 +10213,18 @@ Measured (IAPWS-IF97). Volumetric density of liquid water at `20°C`,
 
 ### nH2O constant
 
+
+**OS84 nominal value:** `1.33336`.
+
 Refractive index of liquid water
 
 Measured. Refractive index of liquid water at `589 nm` (sodium D line), `20°C`.
 [Materials 4](#materials-4)
 
 ### cpH2O constant
+
+
+**OS84 nominal value:** `4184.0509_J/(kg*K)`.
 
 Specific heat cp of liquid water
 
@@ -10049,6 +10233,9 @@ at `20°C`. Near its minimum value in the `0–100°C` range. [Materials 4](#mat
 [Materials 2](#materials-2)
 
 ### ρH2O constant
+
+
+**OS84 nominal value:** `181800_Ω·m`.
 
 Resistivity of liquid water
 
@@ -10069,6 +10256,9 @@ Dielectric
 
 ### ρvSi constant
 
+
+**OS84 nominal value:** `2330_kg/m³`.
+
 Crystalline silicon density
 
 Measured. Volumetric density of crystalline silicon, the foundation
@@ -10077,6 +10267,9 @@ material. [Materials 10](#materials-10) [Materials 11](#materials-11)
 
 ### nSi constant
 
+
+**OS84 nominal value:** `3.53`.
+
 Refractive index of crystalline silicon
 
 Measured (Silicon is transparent only for `λ > 1.1 µm`). Refractive
@@ -10084,11 +10277,17 @@ index of crystalline silicon at `1150 nm`, `20°C`. [Materials 11](#materials-11
 
 ### cpSi constant
 
+
+**OS84 nominal value:** `703_J/(kg*K)`.
+
 Specific heat of silicon
 
 Measured. Specific heat of crystalline silicon at `300 K`. [Materials 10](#materials-10)
 
 ### εsi constant
+
+
+**OS84 nominal value:** `11.9`.
 
 Dielectric constant of silicon
 
@@ -10096,20 +10295,14 @@ Exact convention. Dielectric constant of silicon. The relative permittivity
 measures how well an applied electric field penetrates the material
 compared to vacuum. Has an exact value by convention. [HP50g Manual]
 
-### ρSi constant
-
-Resistivity of crystalline silicon
-
-Measured. Electrical resistivity of intrinsic crystalline silicon at `300 K`.
-Semiconductor; resistivity varies over many orders of magnitude with doping.
-It quantifies how strongly a material opposes the flow of electric current.
-[Materials 10](#materials-10) [Materials 11](#materials-11)
-
 ## SiO2 constants
 
 Dielectric
 
 ### ρvSiO2 constant
+
+
+**OS84 nominal value:** `2200_kg/m³`.
 
 Fused silica density
 
@@ -10117,6 +10310,9 @@ Measured. Volumetric density of amorphous fused silica (vitreous SiO2),
 the primary material for standard optical fibers. [Materials 7](#materials-7)
 
 ### nSiO2 constant
+
+
+**OS84 nominal value:** `1.45840`.
 
 Refractive index of fused silica
 
@@ -10126,11 +10322,17 @@ from Malitson (1965) is the standard reference for fiber optic design. [Material
 
 ### cpSiO2 constant
 
+
+**OS84 nominal value:** `770_J/(kg*K)`.
+
 Specific heat of fused silica
 
 Measured. Specific heat of fused silica at `20°C`. [Materials 7](#materials-7)
 
 ### εox constant
+
+
+**OS84 nominal value:** `3.9`.
 
 Dielectric constant of SiO2
 
@@ -10138,104 +10340,6 @@ Exact convention. Dielectric constant of SiO2 (silicon dioxide). The relative
 permittivity of thermally grown or deposited silicon dioxide, used in MOS
 device modelling. Has an exact value by convention. It measures how well
 an applied electric field penetrates the material compared to vacuum. [HP50g Manual]
-
-### ρSiO2 constant
-
-Resistivity of fused silica
-
-Measured. Electrical resistivity of fused silica at `20°C`. Among the best
-solid insulators; used in high-voltage isolation and MEMS. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 7](#materials-7)
-
-### EdSiO2 constant
-
-Dielectric rigidity of fused silica
-
-Measured. Dielectric breakdown electric field of fused silica. Very high;
-SiO2 is the standard gate dielectric in MOSFET technology. [Materials 7](#materials-7)
-
-## GeO2 constants
-
-Dielectric
-
-### ρvGeO2 constant
-
-Germanate glass density
-
-Measured. Volumetric density of germanate glass (GeO2), used as a dopant
-in the core of standard single-mode optical fibers to raise the refractive
-index. [Materials 8](#materials-8) [Materials 9](#materials-9)
-
-### nGeO2 constant
-
-Refractive index of germanate glass
-
-Measured. Refractive index of pure GeO2 glass at `589 nm`, `20°C`. The
-actual core index of a doped fiber is interpolated between nSiO2
-and nGeO2. [Materials 8](#materials-8)
-
-### cpGeO2 constant
-
-Specific heat of germanate glass
-
-Measured. Specific heat of germanate glass. [Materials 9](#materials-9)
-
-### ρGeO2 constant
-
-Resistivity of germanate glass
-
-Measured. Electrical resistivity of pure GeO2 glass at `20°C`. Lower
-than fused silica but still an excellent insulator. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 9](#materials-9)
-
-### EdGeO2 constant
-
-Dielectric rigidity of germanate glass
-
-Measured. Dielectric breakdown electric field of GeO2 glass. Similar
-order of magnitude to SiO2; varies with purity. [Materials 9](#materials-9)
-
-## Si3N4 constants
-
-Dielectric
-
-### ρvSi3N4 constant
-
-Silicon nitride density
-
-Measured. Volumetric density of silicon nitride (Si3N4) deposited by
-LPCVD, the standard platform for integrated photonic waveguides.
-[Materials 18](#materials-18) [Materials 19](#materials-19)
-
-### nSi3N4 constant
-
-Refractive index of LPCVD Si3N4
-
-Measured; depends on deposition conditions. Refractive index of LPCVD Si3N4
-at `633 nm` (He-Ne laser), `20°C`. The value depends on deposition conditions
-and stoichiometry. [Materials 18](#materials-18)
-
-### cpSi3N4 constant
-
-Specific heat of Si3N4
-
-Measured. Specific heat of silicon nitride. [Materials 19](#materials-19)
-
-### ρSi3N4 constant
-
-Resistivity of Si3N4
-
-Measured. Electrical resistivity of LPCVD Si3N4 at `20°C`. Excellent insulator
-used for passivation and etch-stop layers in integrated circuits. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 19](#materials-19)
-
-### EdSi3N4 constant
-
-Dielectric rigidity of Si3N4
-
-Measured. Dielectric breakdown electric field of Si3N4 thin films. Higher than
-SiO2; used as storage dielectric in SONOS flash memory. [Materials 19](#materials-19)
-
 
 ## C2. Reference optical glasses
 
@@ -10245,12 +10349,18 @@ Dielectric
 
 ### ρvBK7 constant
 
+
+**OS84 nominal value:** `2510_kg/m³`.
+
 Schott BK7 glass density
 
 Measured. Volumetric density of Schott BK7 borosilicate glass, the
 most widely used optical glass for visible-range optics. [Materials 15](#materials-15)
 
 ### nBK7 constant
+
+
+**OS84 nominal value:** `1.51680`.
 
 Refractive index of Schott BK7 glass
 
@@ -10260,25 +10370,12 @@ optical design. [Materials 15](#materials-15)
 
 ### cpBK7 constant
 
+
+**OS84 nominal value:** `858_J/(kg*K)`.
+
 Specific heat of BK7 glass
 
 Measured. Specific heat of BK7 glass. [Materials 15](#materials-15)
-
-### ρBK7 constant
-
-Resistivity of BK7 glass
-
-Measured. Electrical resistivity of BK7 borosilicate glass at `20°C`. Used
-in high-voltage optical isolators. It quantifies how strongly a material
-opposes the flow of electric current. [Materials 15](#materials-15)
-
-### EdBK7 constant
-
-Dielectric rigidity of BK7 glass
-
-Measured. Dielectric breakdown electric field of BK7 glass. Lower than
-crystalline dielectrics due to its amorphous microstructure. [Materials 15](#materials-15)
-
 
 ## C3. Optical crystals (UV & IR)
 
@@ -10288,46 +10385,31 @@ Dielectric
 
 ### ρvAl2O3 constant
 
+
+**OS84 nominal value:** `3970_kg/m³`.
+
 Sapphire density
 
 Measured. Volumetric density of single-crystal sapphire (alpha-Al2O3),
 used for UV-to-IR windows, substrates, and high-power laser rods. [Materials 16](#materials-16)
 
-### nAl2O3 constant
-
-Ordinary refractive index of sapphire
-
-Measured (ordinary axis; birefringent material). Ordinary refractive index
-of sapphire at `589 nm`, `20°C`. Sapphire is birefringent; the extraordinary
-index is slightly higher. [Materials 16](#materials-16)
-
 ### cpAl2O3 constant
+
+
+**OS84 nominal value:** `763_J/(kg*K)`.
 
 Specific heat of sapphire
 
 Measured. Specific heat of sapphire at `300 K`. [Materials 16](#materials-16) [Materials 2](#materials-2)
-
-### ρAl2O3 constant
-
-Resistivity of sapphire
-
-Measured. Electrical resistivity of single-crystal sapphire at `20°C`. One
-of the best insulating substrates; used in power electronics and RF
-substrates. It quantifies how strongly a material opposes the flow of electric
-current. [Materials 16](#materials-16)
-
-### EdAl2O3 constant
-
-Dielectric rigidity of sapphire
-
-Measured. Dielectric breakdown electric field of sapphire. High strength;
-enables use in high-field capacitors and microwave devices. [Materials 16](#materials-16)
 
 ## CaF2 constants
 
 Dielectric
 
 ### ρvCaF2 constant
+
+
+**OS84 nominal value:** `3180_kg/m³`.
 
 Calcium fluoride density
 
@@ -10337,6 +10419,9 @@ windows. [Materials 17](#materials-17) [Materials 15](#materials-15)
 
 ### nCaF2 constant
 
+
+**OS84 nominal value:** `1.43381`.
+
 Refractive index of CaF2
 
 Measured. Refractive index of CaF2 at `589 nm`, `20°C`. CaF2 is transparent
@@ -10345,30 +10430,21 @@ from `130 nm` to `10 µm`, making it useful across a very wide spectral range.
 
 ### cpCaF2 constant
 
+
+**OS84 nominal value:** `854_J/(kg*K)`.
+
 Specific heat of CaF2
 
 Measured. Specific heat of calcium fluoride. [Materials 15](#materials-15)
-
-### ρCaF2 constant
-
-Resistivity of CaF2
-
-Measured. Electrical resistivity of single-crystal CaF2 at `20°C` . Excellent
-insulator; ionic crystal structure provides high purity. It quantifies
-how strongly a material opposes the flow of electric current. [Materials 17](#materials-17)
-
-### EdCaF2 constant
-
-Dielectric rigidity of CaF2
-
-Measured. Dielectric breakdown electric field of CaF2 crystal. Very high;
-consistent with use in high-power UV laser optics. [Materials 17](#materials-17)
 
 ## C Diamond constants
 
 Dielectric
 
 ### ρvC constant
+
+
+**OS84 nominal value:** `3510_kg/m³`.
 
 Diamond density
 
@@ -10378,6 +10454,9 @@ temperature. [Materials 13](#materials-13) [Materials 14](#materials-14)
 
 ### nC constant
 
+
+**OS84 nominal value:** `2.4175`.
+
 Refractive index of diamond
 
 Measured (type IIa diamond). Refractive index of diamond at `589 nm`,
@@ -10385,26 +10464,12 @@ Measured (type IIa diamond). Refractive index of diamond at `589 nm`,
 
 ### cpC constant
 
+
+**OS84 nominal value:** `502_J/(kg*K)`.
+
 Specific heat of diamond
 
 Measured. Specific heat of diamond at `300 K`. [Materials 13](#materials-13)
-
-### ρC constant
-
-Resistivity of diamond
-
-Measured (type IIa natural diamond). Electrical resistivity of type IIa diamond
-at `20°C`. Resistivity varies strongly with crystal purity. It quantifies how
-strongly a material opposes the flow of electric current. [Materials 13](#materials-13) [Materials 14](#materials-14)
-
-### EdC constant
-
-Dielectric rigidity of diamond
-
-Measured (type IIa diamond). Dielectric breakdown electric field of diamond.
-Highest of any known solid; enables use in next-generation high-power
-electronics. [Materials 13](#materials-13) [Materials 14](#materials-14)
-
 
 ## C4. Reference metals (thermal and mechanical engineering)
     Parameters: `ρv`, `cp`
@@ -10417,12 +10482,18 @@ Metal
 
 ### ρvAl constant
 
+
+**OS84 nominal value:** `2699_kg/m³`.
+
 Aluminium density
 
 Measured. Volumetric density of pure aluminium, a standard reference
 material in mechanical and thermal engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpAl constant
+
+
+**OS84 nominal value:** `893_J/(kg*K)`.
 
 Specific heat of aluminium
 
@@ -10434,12 +10505,18 @@ Metal
 
 ### ρvCu constant
 
+
+**OS84 nominal value:** `8960_kg/m³`.
+
 Copper density
 
 Measured. Volumetric density of copper, the reference material for
 thermal and electrical conductivity in engineering. [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpCu constant
+
+
+**OS84 nominal value:** `384_J/(kg*K)`.
 
 Specific heat of copper
 
@@ -10451,12 +10528,18 @@ Metal
 
 ### ρvFe constant
 
+
+**OS84 nominal value:** `7874_kg/m³`.
+
 Iron density (alpha phase)
 
 Measured (alpha phase, BCC). Volumetric density of iron in its alpha
 phase (body-centred cubic), stable below `912°C`. [Materials 12](#materials-12) [Materials 2](#materials-2)
 
 ### cpFe constant
+
+
+**OS84 nominal value:** `447.0_J/(kg*K)`.
 
 Specific heat of iron (alpha phase, BCC)
 
@@ -10468,17 +10551,29 @@ Measured (alpha phase). Specific heat of iron (alpha phase) at `20°C`.
 
 ### No constant
 
+
+**OS84 nominal value:** `False`.
+
 The value of "No" is false
 
 ### Yes constant
+
+
+**OS84 nominal value:** `True`.
 
 The value of "Yes" is true
 
 ### UnixEpoch constant
 
+
+**OS84 nominal value:** `19700101_date`.
+
 Date from which all dates are counted in Unix computer systems.
 
 ### SinclairZX81RAM constant
+
+
+**OS84 nominal value:** `1_KiB`.
 
 Amount of memory in the Sinclair ZX81 personal computer.
 This is also the amount of memory used in the video memory for the mouse cursor
@@ -10486,14 +10581,11 @@ at its smallest size on modern computers.
 
 ### PageSize constant
 
+
+**OS84 nominal value:** `4_KiB`.
+
 Base page size in the virtual memory system of most modern computers. Note that
 for performance reason, many modern computers now support multiple page sizes.
-
-### HelloWorld constant
-
-A constant often used in computer programs to denote joy, happiness and the
-emergence into the world of some new computer language.
-
 
 ## Primary physics data reference
 
@@ -10715,6 +10807,12 @@ Luke, K., Okawachi, Y., Lamont, M.R.E., Gaeta, A.L., & Lipson, M. (2015). "Broad
 ### Materials 19
 
 NIST Materials Measurement Laboratory (2024). Materials Properties Database. [Source](https://trc.nist.gov) — Accessed: March 2026
+# Rect
+
+Rectangle equation set: perimeter, area, and second moments of area for a rectangle.
+See [Rectangle](#Rectangle) for the complete equation reference and example.
+This is not the DrawRectangle graphics command.
+
 # Equations library
 
 The DB48X calculator features a library of equations covering mathematics,
@@ -10725,6 +10823,23 @@ using the `config/equations.csv` configuration file.
 Any simulation of the library can also be run with uncertain inputs: the
 σROOT command, in the Functions submenu of the Uncertainty section of the
 Function Library, gives every unknown with its standard uncertainty.
+
+## Phys
+
+Physics equations supplied by the shipped config/equations.csv file.
+These single equations differ from the compiled equation sets in Force&E and Gas.
+
+### RelativityMassEnergy
+
+Mass-energy equivalence E = m c². E is energy in joules and m is mass in kg.
+Retrieve the equation with `"RelativityMassEnergy" LibEq`.
+
+### IdealGas
+
+Ideal gas equation P V = n R T. Pressure is in Pa, volume in m³, amount in mol,
+and temperature in kelvin. Retrieve with `"IdealGas" LibEq`.
+
+## Beam&Col
 
 ## Columns and Beams
 
@@ -10761,6 +10876,8 @@ For simply supported beams and cantilever beams ([Simple Deflection](#Simple�
 * Internal bending moment is positive counterclockwise on the left-hand part.
 * Shear force is positive downward on the left-hand part.
 
+### ElastBukl
+
 ### Elastic Buckling
 
 These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
@@ -10771,8 +10888,10 @@ These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
 ```rpl
 L=7.3152_m  r=4.1148_cm  E=199947961.502_kPa  A=53.0967_cm^2  K=0.7  I=8990598.7930_mm^4
 @ Expecting [ Pcr=676.60192 6324 kN σcr=127 428.24437 8 kPa ]
-'ROOT(ⒺElastic Buckling;[Pcr;σcr];[1_kN;1_kPa])'
+'ROOT(ⒺElastBukl;[Pcr;σcr];[1_kN;1_kPa])'
 ```
+
+### EccCol
 
 ### Eccentric Columns
 
@@ -10784,8 +10903,10 @@ These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
 ```rpl
 L=6.6542_m  A=187.9351_cm^2  r=8.4836_cm  E=206842718.795_kPa  K=1  P=1908.2571_kN  c=15.24_cm  ε=1.1806_cm
 @ Expecting [ σmax=140 853.09700 6 kPa I=135 259 652.161 mm↑4 ]
-'ROOT(ⒺEccentric Columns;[σmax;I];[1_kPa;1_mm^4])'
+'ROOT(ⒺEccCol;[σmax;I];[1_kPa;1_mm^4])'
 ```
+
+### SimDefl
 
 ### Simple Deflection
 
@@ -10795,8 +10916,10 @@ L=6.6542_m  A=187.9351_cm^2  r=8.4836_cm  E=206842718.795_kPa  K=1  P=1908.2571_
 ```rpl
 L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ y=-0.60048 54094 96 in ]
-'ROOT(ⒺSimple Deflection;[y];[1_in])'
+'ROOT(ⒺSimDefl;[y];[1_in])'
 ```
+
+### SimSlope
 
 ### Simple Slope
 
@@ -10807,8 +10930,10 @@ L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_f
 L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf
  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ θ=-8.76317 82526 7⁳⁻² ° ]
-'ROOT(ⒺSimple Slope;[θ];[0_°])'
+'ROOT(ⒺSimSlope;[θ];[0_°])'
 ```
+
+### SimMom
 
 ### Simple Moment
 
@@ -10818,8 +10943,10 @@ L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_f
 ```rpl
 L=20_ft  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ Mx=9 782.1945 ft·lbf ]
-'ROOT(ⒺSimple Moment;[Mx];[1_ft*lbf])'
+'ROOT(ⒺSimMom;[Mx];[1_ft*lbf])'
 ```
+
+### SimShear
 
 ### Simple Shear
 
@@ -10829,8 +10956,10 @@ L=20_ft  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=
 ```rpl
 L=20_ft  a=10_ft  P=674.427_lbf  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ V=624.387 lbf ]
-'ROOT(ⒺSimple Shear;[V];[1_lbf])'
+'ROOT(ⒺSimShear;[V];[1_lbf])'
 ```
+
+### CantDefl
 
 ### Cantilever Deflection
 
@@ -10840,8 +10969,10 @@ L=20_ft  a=10_ft  P=674.427_lbf  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 ```rpl
 L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ y=-0.33163 03448 28 in ]
-'ROOT(ⒺCantilever Deflection;[y];[0_in])'
+'ROOT(ⒺCantDefl;[y];[0_in])'
 ```
+
+### CantSlope
 
 ### Cantilever Slope
 
@@ -10851,8 +10982,10 @@ L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=1
 ```rpl
 L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ θ=-0.26522 01876 49 ° ]
-'ROOT(ⒺCantilever Slope;[θ];[0_°])'
+'ROOT(ⒺCantSlope;[θ];[0_°])'
 ```
+
+### CantMom
 
 ### Cantilever Moment
 
@@ -10862,8 +10995,10 @@ L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=1
 ```rpl
 L=10_ft  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ Mx=-200 ft·lbf ]
-'ROOT(ⒺCantilever Moment;[Mx];[1_ft*lbf])'
+'ROOT(ⒺCantMom;[Mx];[1_ft*lbf])'
 ```
+
+### CantShear
 
 ### Cantilever Shear
 
@@ -10873,9 +11008,11 @@ L=10_ft  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 ```rpl
 L=10_ft  P=500_lbf  a=3_ft  x=8_ft  w=100_lbf/ft
 @ Expecting [ V=200 lbf ]
-'ROOT(ⒺCantilever Shear;[V];[1_lbf])'
+'ROOT(ⒺCantShear;[V];[1_lbf])'
 ```
 
+
+## Electric
 
 ## Electricity
 
@@ -10960,6 +11097,8 @@ The 78 variables in the Electricity section are:
 * `meeff`: Electron effective mass
 * `mheff`: Hole effective mass
 
+### Coulomb
+
 ### Coulomb’s Law & E Field
 
 These equations describe the electrostatic force between two point charged particles and the electric field observed at the position of a test charge which replaces one of the two charges `q1` or `q2` in the expression of the electric force. A finite object carrying a net charge `q1` can be considered as a point charge if the distance to the position of the point charge `q2` is much greater than the object dimension, see example 2, for the approximate calculations of the electric force and electric field far away from a charged plate.
@@ -10968,7 +11107,7 @@ These equations describe the electrostatic force between two point charged parti
 ```rpl
 q1=1.6E-19_C  q2=1.6E-19_C  r=4.00E-13_cm  εr=1  qtest=1.6E-19_C
 @ Expecting [ F=14.38008 28579 N Er=8.98755 17861 7⁳¹⁹ N/C ]
-'ROOT(ⒺCoulomb’s Law & E Field;[F;Er];[1_N;1_N/C])'
+'ROOT(ⒺCoulomb;[F;Er];[1_N;1_N/C])'
 ```
 
 * **Example 2**. A square metal plate `L = 8_cm` on a side carries a charge of `q1 = 6_μC`. Approximate values of the electric force & electric field for a point charge `q2 = 1_μC` located at `r = 3_m` can be calculated with Coulomb’s law if the separation distance is much greater than the plate dimension `r >> L`. The whole plate is indeed considered as being a point charge providing that `r > 10 · L`. Therefore, to calculate `[F_N;Er_N/C]`:
@@ -10976,9 +11115,11 @@ q1=1.6E-19_C  q2=1.6E-19_C  r=4.00E-13_cm  εr=1  qtest=1.6E-19_C
 L=8_cm r=3_m q1=6E-6_C  q2=1E-6_C  r=3_m  εr=1  qtest=1E-6_C
 @ Expecting [ F=5.99170 11907 8⁳⁻³ N Er=5 991.70119 078 N/C ]
 if 'r > 10*L' then
- 'ROOT(ⒺCoulomb’s Law & E Field;[F;Er];[1_N;1_N/C])'
+ 'ROOT(ⒺCoulomb;[F;Er];[1_N;1_N/C])'
 end
 ```
+
+### E-InfLine
 
 ### E Field Infinite Line
 
@@ -10988,7 +11129,7 @@ The expression for the radial electric field at the distance `r` is approximatel
 ```rpl
 Q=5E-6_C  L=3_m  r=0.05_m  εr=1
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=599 170.11907 8 N/C ]
-'ROOT(ⒺE Field Infinite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-InfLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 @ Keep
 ```
 The code below saves the reference value for comparison with the example 2 in [E Field Finite Line](#E Field Finite Line):
@@ -10996,6 +11137,8 @@ The code below saves the reference value for comparison with the example 2 in [E
 @ Save the reference value for comparison below
 Er0=Er
 ```
+
+### E-FinLine
 
 ### E Field Finite Line
 
@@ -11008,7 +11151,7 @@ The expression of the radial electric field at the distance `r` depends on the s
 r='(3_m)/(2*tan 30_°)' θ₂='360_°-30_°'
 Q=5E-6_C  L=3_m  r=2.5981_m  εr=1  θ₁=30_°
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=5 765.46436 894 N/C ]
-'ROOT(ⒺE Field Finite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-FinLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 @ Keep
 ```
 
@@ -11017,7 +11160,7 @@ Q=5E-6_C  L=3_m  r=2.5981_m  εr=1  θ₁=30_°
 Q=5E-6_C  L=3_m  r=5_cm  εr=1  θ₁='atan(L/2/r)' θ₂='360_°-θ₁'
 if 'r < L/10' then
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=598 837.52392 7 N/C ]
-'ROOT(ⒺE Field Finite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-FinLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 end
 @ Keep
 ```
@@ -11028,6 +11171,8 @@ Er0 Er %Ch
 @ % of relative difference
 ```
 
+### E-InfPlt
+
 ### E Field Infinite Plate
 
 The expression of the perpendicular electric field is constant over an infinite plate and can approximate the field at a distance `d` from a finite plate if it is very small compare to the dimensions (length or width `L`) of the plate. On the contrary if `d >> L`, `Ep` can be approximated if we consider the whole plate as being a point charge with `q = σ·A` (where `σ` is the surface charge density), see example 2 of [Coulomb’s Law & E Field](#Coulomb’s Law & E Field).
@@ -11037,9 +11182,11 @@ The expression of the perpendicular electric field is constant over an infinite 
 L=8_cm A='L^2' d=5_mm Q=6E-6_C  A=64_cm^2  εr=1
 @ Expecting [ σ=0.00000 00937 5 C/cm↑2 Ep=52 941 049.9972 N/C ]
 if 'd < L/10' then
- 'ROOT(ⒺE Field Infinite Plate;[σ;Ep];[1_C/cm^2;1_N/C])'
+ "E-InfPlt" LibEq [σ Ep] [1_C/cm^2 1_N/C] ROOT
 end
 ```
+
+### Ohm&Pwr
 
 ### Ohm’s Law & Power
 
@@ -11047,8 +11194,10 @@ end
 ```rpl
 V=24_V  I=16_A
 @ Expecting [ R=1.5 Ω P=384 W ]
-'ROOT(ⒺOhm’s Law & Power;[R;P];[1_Ω;1_W])'
+'ROOT(ⒺOhm&Pwr;[R;P];[1_Ω;1_W])'
 ```
+
+### VoltDiv
 
 ### Volt Divider
 
@@ -11056,8 +11205,10 @@ V=24_V  I=16_A
 ```rpl
 R1=40_Ω  R2=10_Ω  V=100_V
 @ Expecting [ V1=80. V ]
-'ROOT(ⒺVolt Divider;[V1];[1_V])'
+'ROOT(ⒺVoltDiv;[V1];[1_V])'
 ```
+
+### CurrDiv
 
 ### Current Divider
 
@@ -11065,8 +11216,10 @@ R1=40_Ω  R2=10_Ω  V=100_V
 ```rpl
 R1=10_Ω  R2=6_Ω  I=15_A
 @ Expecting [ I1=5.625 A ]
-'ROOT(ⒺCurrent Divider;[I1];[1_A])'
+'ROOT(ⒺCurrDiv;[I1];[1_A])'
 ```
+
+### WireRes
 
 ### Wire Resistance
 
@@ -11074,8 +11227,10 @@ R1=10_Ω  R2=6_Ω  I=15_A
 ```rpl
 ρ=0.0035_Ω*cm  L=50_cm  A=1_cm^2
 @ Expecting [ R=0.175 Ω ]
-'ROOT(ⒺWire Resistance;[R];[1_Ω])'
+'ROOT(ⒺWireRes;[R];[1_Ω])'
 ```
+
+### Res&Cond
 
 ### Resistivity & Conductivity
 
@@ -11085,8 +11240,10 @@ The electrical resistivity `ρ` of most materials changes with temperature. If t
 ```rpl
 ρ0=1.68E-8_Ω*m  αT=4.04E-3_K^-1  T0=293,15_K  T=373,15_K
 @ Expecting [ ρ=2.22297 6⁳⁻⁸ Ω·m σ=44 984 741.1758 S/m ]
-'ROOT(ⒺResistivity & Conductivity;[ρ;σ];[1_(Ω*m);1_(S/m)])'
+'ROOT(ⒺRes&Cond;[ρ;σ];[1_(Ω*m);1_(S/m)])'
 ```
+
+### Ser/Par R
 
 ### Series & Parallel R
 
@@ -11096,8 +11253,10 @@ The electrical resistivity `ρ` of most materials changes with temperature. If t
 ```rpl
 R1=2_Ω  R2=3_Ω
 @ Expecting [ Rs=5 Ω Rp=1.2 Ω ]
-'ROOT(ⒺSeries & Parallel R;[Rs;Rp];[1_Ω;1_Ω])'
+"Ser/Par R" LibEq [Rs Rp] [1_Ω 1_Ω] ROOT
 ```
+
+### Ser/Par C
 
 ### Series & Parallel C
 
@@ -11107,8 +11266,10 @@ R1=2_Ω  R2=3_Ω
 ```rpl
 C1=2_μF  C2=3_μF
 @ Expecting [ Cs=1.2 μF Cp=5 μF ]
-'ROOT(ⒺSeries & Parallel C;[Cs;Cp];[1_μF;1_μF])'
+"Ser/Par C" LibEq [Cs Cp] [1_μF 1_μF] ROOT
 ```
+
+### Ser/Par L
 
 ### Series & Parallel L
 
@@ -11118,8 +11279,10 @@ C1=2_μF  C2=3_μF
 ```rpl
 L1=17_mH  L2=16.5_mH
 @ Expecting [ Ls=33.5 mH Lp=8.37313 43283 6 mH ]
-'ROOT(ⒺSeries & Parallel L;[Ls;Lp];[1_mH;1_mH])'
+"Ser/Par L" LibEq [Ls Lp] [1_mH 1_mH] ROOT
 ```
+
+### CapEnrg
 
 ### Capacitive Energy
 
@@ -11127,8 +11290,10 @@ L1=17_mH  L2=16.5_mH
 ```rpl
 E=0.025_J  C=20_μF
 @ Expecting [ V=50. V q=1 000. μC ]
-'ROOT(ⒺCapacitive Energy;[V;q];[1_V;1_μC])'
+'ROOT(ⒺCapEnrg;[V;q];[1_V;1_μC])'
 ```
+
+### E-Density
 
 ### Volumic Density Electric Energy
 
@@ -11136,8 +11301,10 @@ E=0.025_J  C=20_μF
 ```rpl
 E=5_V/m  εr=1
 @ Expecting [ uE=1.10677 34773 5⁳⁻¹⁰ J/m↑3 ]
-'ROOT(ⒺVolumic Density Electric Energy;[uE];[1_(J/m^3)])'
+"E-Density" LibEq [uE] [1_(J/m^3)] ROOT
 ```
+
+### IndEnrg
 
 ### Inductive Energy
 
@@ -11145,8 +11312,10 @@ E=5_V/m  εr=1
 ```rpl
 E=4_J L=15_mH
 @ Expecting [ I=23.09401 07676 A ]
-'ROOT(ⒺInductive Energy;[I];[1_A])'
+'ROOT(ⒺIndEnrg;[I];[1_A])'
 ```
+
+### RLCdelay
 
 ### RLC Current Delay
 
@@ -11156,8 +11325,10 @@ E=4_J L=15_mH
 ```rpl
 f=107_Hz  C=80_μF  L=20_mH  R=5_Ω
 @ Expecting [ ω=672.30082 7868 r/s φs=-45.82915 71488 ° φp=-5.87715 65317 1 ° XC=18.59286 71836 Ω XL=13.44601 65574 Ω ]
-'ROOT(ⒺRLC Current Delay;[ω;φs;φp;XC;XL];[1_r/s;1_°;1_°;1_Ω;1_Ω])'
+'ROOT(ⒺRLCdelay;[ω;φs;φp;XC;XL];[1_r/s;1_°;1_°;1_Ω;1_Ω])'
 ```
+
+### DCcapI
 
 ### DC Capacitor Current
 
@@ -11167,8 +11338,10 @@ These equations approximate the dc current required to charge the voltage on a c
 ```rpl
 C=15_μF  Vi=2.3_V  Vf=3.2_V  I=10_A  ti=0_μs
 @ Expecting [ ΔV=0.9 V Δt=1.35 μs tf=1.35 μs ]
-'ROOT(ⒺDC Capacitor Current;[ΔV;Δt;tf];[1_V;1_μs;1_μs])'
+'ROOT(ⒺDCcapI;[ΔV;Δt;tf];[1_V;1_μs;1_μs])'
 ```
+
+### CapChrg
 
 ### Capacitor Charge
 
@@ -11176,8 +11349,10 @@ C=15_μF  Vi=2.3_V  Vf=3.2_V  I=10_A  ti=0_μs
 ```rpl
 C=20_μF  V=100_V
 @ Expecting [ q=0.002 C ]
-'ROOT(ⒺCapacitor Charge;[q];[1_C])'
+'ROOT(ⒺCapChrg;[q];[1_C])'
 ```
+
+### DCindV
 
 ### DC Inductor Voltage
 
@@ -11187,8 +11362,10 @@ These equations approximate the dc voltage induced in an inductor by a change in
 ```rpl
 L=100_mH  V=52_V  Δt=32_μs  ILi=23_A  ti=0_μs
 @ Expecting [ ΔIL=-1.664⁳⁻² A ILf=22.98336 A tf=32 μs ]
-'ROOT(ⒺDC Inductor Voltage;[ΔIL;ILf;tf];[1_A;1_A;1_μs])'
+'ROOT(ⒺDCindV;[ΔIL;ILf;tf];[1_A;1_A;1_μs])'
 ```
+
+### RCtrans
 
 ### RC Transient
 
@@ -11198,8 +11375,10 @@ L=100_mH  V=52_V  Δt=32_μs  ILi=23_A  ti=0_μs
 ```rpl
 Vi=0_V  C=50_μF  Vf=10_V  R=100_Ω  t=2_ms
 @ Expecting [ V=3.29679 95396 4 V ]
-'ROOT(ⒺRC Transient;[V];[1_V])'
+'ROOT(ⒺRCtrans;[V];[1_V])'
 ```
+
+### RLtrans
 
 ### RL Transient
 
@@ -11209,8 +11388,10 @@ Vi=0_V  C=50_μF  Vf=10_V  R=100_Ω  t=2_ms
 ```rpl
 Vi=0_V  Vf=5_V  R=50_Ω  L=50_mH  t=75_μs
 @ Expecting [ I=7.22565 13671 4⁳⁻³ A ]
-'ROOT(ⒺRL Transient;[I];[1_A])'
+'ROOT(ⒺRLtrans;[I];[1_A])'
 ```
+
+### ResFreq
 
 ### Resonant Frequency
 
@@ -11218,8 +11399,10 @@ Vi=0_V  Vf=5_V  R=50_Ω  L=50_mH  t=75_μs
 ```rpl
 L=500_mH  C=8_μF  R=10_Ω
 @ Expecting [ ω₀=500. r/s Qs=25. Qp=0.04 f0=79.57747 15459 Hz ]
-'ROOT(ⒺResonant Frequency;[ω₀;Qs;Qp;f0];[1_r/s;1;1;1_Hz])'
+'ROOT(ⒺResFreq;[ω₀;Qs;Qp;f0];[1_r/s;1;1;1_Hz])'
 ```
+
+### PlateCap
 
 ### Plate Capacitor
 
@@ -11229,8 +11412,10 @@ L=500_mH  C=8_μF  R=10_Ω
 ```rpl
 C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 @ Expecting [ d=80.04185 7882 pm σ=750 000. μC/m↑2 Ein=3.74803 89378 6⁳¹⁰ N/C ΔV=3. V ]
-'ROOT(ⒺPlate Capacitor;[d;σ;Ein;ΔV];[1_pm;1_(μC/m^2);1_(N/C);1_V])'
+'ROOT(ⒺPlateCap;[d;σ;Ein;ΔV];[1_pm;1_(μC/m^2);1_(N/C);1_V])'
 ```
+
+### CylCap
 
 ### Cylindrical Capacitor
 
@@ -11240,8 +11425,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 εr=1  Q=75_μC  ro=1_cm  ri=.999_cm  L=10_cm
 @ Expecting [ C=5 560.46819 203 pF ΔV=13 488.07284 02 V ]
-'ROOT(ⒺCylindrical Capacitor;[C;ΔV];[1_pF;1_V])'
+'ROOT(ⒺCylCap;[C;ΔV];[1_pF;1_V])'
 ```
+
+### SolInd
 
 ### Solenoid Inductance
 
@@ -11251,8 +11438,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 μr=2.5  n=40_1/cm  A=0.2_cm^2  h=3_cm
 @ Expecting [ L=0.03015 92894 7 mH ]
-'ROOT(ⒺSolenoid Inductance;[L];[1_mH])'
+'ROOT(ⒺSolInd;[L];[1_mH])'
 ```
+
+### TorInd
 
 ### Toroid Inductance
 
@@ -11262,8 +11451,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 μr=1  N=5000  h=2_cm  ri=2_cm  ro=4_cm
 @ Expecting [ L=69.31471 80468 mH ]
-'ROOT(ⒺToroid Inductance;[L];[1_mH])'
+'ROOT(ⒺTorInd;[L];[1_mH])'
 ```
+
+### SinVolt
 
 ### Sinusoidal Voltage
 
@@ -11271,8 +11462,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 Vmax=110_V  t=30_μs  f=60_Hz  φ=15_°
 @ Expecting [ ω=376.99111 8431 r/s V=29.66992 85671 V ]
-'ROOT(ⒺSinusoidal Voltage;[ω;V];[1_r/s;1_V])'
+'ROOT(ⒺSinVolt;[ω;V];[1_r/s;1_V])'
 ```
+
+### SinCurr
 
 ### Sinusoidal Current
 
@@ -11280,8 +11473,10 @@ Vmax=110_V  t=30_μs  f=60_Hz  φ=15_°
 ```rpl
 t=3.2_s  Imax=10_A  ω=636_r/s  φ=30_°
 @ Expecting [ f=101.22254 3806 Hz I=-0.28436 91656 8 A ]
-'ROOT(ⒺSinusoidal Current;[f;I];[1_Hz;1_A])'
+'ROOT(ⒺSinCurr;[f;I];[1_Hz;1_A])'
 ```
+
+### DriftSpd
 
 ### Drift Speed & Current Density
 
@@ -11289,8 +11484,10 @@ t=3.2_s  Imax=10_A  ω=636_r/s  φ=30_°
 ```rpl
 I=1_A  n=8.5e28_(m^-3)  r=0.1_cm  A='Ⓒπ*(r_cm)^2'  ρ='Ⓒqe*n' σ='CONVERT(→NUM(Ⓒqe*(n_(m^-3))*40_(cm^2/(V*s)));1_S/m)'
 @ Expect [ vd=2.33733 41683 6⁳⁻⁵ m/s J=31.83098 86184 A/cm↑2 E=5.84333 54209⁳⁻³ V/m ]
-'ROOT(ⒺDrift Speed & Current Density;[vd;J;E];[1_m/s;1_(A/cm^2);1_(V/m)])'
+'ROOT(ⒺDriftSpd;[vd;J;E];[1_m/s;1_(A/cm^2);1_(V/m)])'
 ```
+
+### Mobility
 
 ### Electron & Hole Mobilities
 
@@ -11300,7 +11497,7 @@ In accordance with microscopic Ohm's law, the current density is proportional to
 ```rpl
 τc=4.09365 36801 40e-15_s meeff=1.09312 60456 68e-31 kg mheff=4.55469 18569 5e-31 kg nh=6.0e18_(m^-3) ne=1.04e19_(m^-3) E=6.0e-9_V/m
 @ Expecting [ μe=60. cm↑2/(V·s) μh=14.4 cm↑2/(V·s) Je=5.99854 93177⁳⁻¹¹ A/m↑2 Jh=8.30568 36706 6⁳⁻¹² A/m↑2 J=6.82911 76847 6⁳⁻¹¹ A/m↑2 σ=0.01138 18628 08 S/m ]
-'ROOT(ⒺElectron & Hole Mobilities;[μe;μh;Je;Jh;J;σ];[1_(cm^2/(V*s));1_(cm^2/(V*s));1_(A/m^2);1_(A/m^2);1_(A/m^2);1_(S/m)])'
+'ROOT(ⒺMobility;[μe;μh;Je;Jh;J;σ];[1_(cm^2/(V*s));1_(cm^2/(V*s));1_(A/m^2);1_(A/m^2);1_(A/m^2);1_(S/m)])'
 ```
 
 ## Fluids
@@ -11338,6 +11535,8 @@ The 30 variables in the Fluids section are:
 * `y1`: Initial height
 * `y2`: Final height
 
+### PresDepth
+
 ### Pressure At Depth
 
 This equation describes hydrostatic pressure for an incompressible fluid. Depth `h` is positive downwards from the reference.
@@ -11348,8 +11547,10 @@ This equation describes hydrostatic pressure for an incompressible fluid. Depth 
 ```rpl
 h=100_m  ρ=1025.1817_kg/m^3  P0=1_atm
 @ Expecting [ P=1 106.68481 183 kPa ]
-'ROOT(ⒺPressure at Depth;[P];[1_kPa])'
+'ROOT(ⒺPresDepth;[P];[1_kPa])'
 ```
+
+### Bernoulli
 
 ### Bernoulli Equation
 
@@ -11361,8 +11562,10 @@ These equations represent the streamlined flow of an incompressible fluid.
 ```rpl
 P2=25_psi  P1=75_psi  y2=35_ft  y1=0_ft  D1=18_in  ρ=64_lb/ft^3  v1=100_ft/s
 @ Expect [ A1=254.46900 4941 in↑2 ΔP=-50. psi Δy=35. ft Q=10 602.87520 59 ft↑3/min M=678 584.01317 5 lb/min v2=122.42131 1569 ft/s A2=207.86332 19 in↑2 D2=16.26836 81217 in ]
-'ROOT(ⒺBernoulli Equation;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
+'ROOT(ⒺBernoulli;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
 ```
+
+### FlowLoss
 
 ### Flow with Losses
 
@@ -11374,8 +11577,10 @@ These equations extend Bernoulli’s equation to include power input (or output)
 ```rpl
 P2=30_psi  P1=65_psi  y2=100_ft  y1=0_ft  ρ=64_lb/ft^3  D1=24_in  hL=2.0_(ft/s)^2  W=25_hp  v1=100_ft/s
 @ Expecting [ A1=452.38934 2117 in↑2 ΔP=-35 psi Δy=100 ft Q=18 849.55592 15 ft↑3/min M=1 206 371.57898 lb/min v2=93.12684 14502 ft/s A2=485.77760 7264 in↑2 D2=24.86988 66004 in ]
-'ROOT(ⒺFlow with Losses;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
+'ROOT(ⒺFlowLoss;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
 ```
+
+### PipeFlow
 
 ### Flow In Full Pipes
 
@@ -11387,9 +11592,11 @@ These equations adapt Bernoulli’s equation for flow in a round, full pipe, inc
 ```rpl
 ρ=62.4_lb/ft^3  D=12_in  vavg=8_ft/s  P2=15_psi  P1=20_psi  y2=40_ft  y1=0_ft  μ=0.00002_lbf*s/ft^2  ΣK=2.25  ϵ=0.02_in  L=250_ft
 @ Expect [ ΔP=-5. psi Δy=40. ft A=113.09733 5529 in↑2 n=1.03121 95050 1⁳⁻⁵ ft↑2/s Q=376.99111 8431 ft↑3/min M=23 524.24579 01 lb/min Reynolds=775 780.51628 2 f=4.32637 07915 4⁳⁻³ W=24.95162 12864 hp ]
-'ROOT(ⒺFlow In Full Pipes;[ΔP;Δy;A;n;Q;M;Reynolds;f;W];[1_psi;1_ft;1_in^2;1_ft^2/s;1_ft^3/min;1_lb/min;1;1;1_hp])'
+'ROOT(ⒺPipeFlow;[ΔP;Δy;A;n;Q;M;Reynolds;f;W];[1_psi;1_ft;1_in^2;1_ft^2/s;1_ft^3/min;1_lb/min;1;1;1_hp])'
 ```
 'Reynolds='(D_m)*(vavg_(m/s))*(ρ_(kg/m^3))/(μ_(kg/(m*s)))'  Reynolds=775 780.51628 23186 30725 06
+## Force&E
+
 ## Forces and Energy
 
 The 37 variables in the Force and Energy section are:
@@ -11433,6 +11640,8 @@ force ([Law of Gravitation](#Law of Gravitation)), or Drag force ([Drag force](#
 * `UGi`: Initial gravitational potential energy (dim.: force·length, in SI: joule, J)
 * `UGf`: Final gravitational potential energy (dim.: force·length, in SI: joule, J)
 
+### LinMech
+
 ### Linear Mechanics
 
 * To calculate `[F_lbf;Ki_ft*lbf;vf_ft/s;Kf_ft*lbf;W_ft*lbf;x_ft;Pavg_hp]` (Force at `x`; Initial kinetic energy; Final speed; Final kinetic energy; Work; Average Power) from 4 known variables:
@@ -11440,8 +11649,10 @@ force ([Law of Gravitation](#Law of Gravitation)), or Drag force ([Drag force](#
 t=10_s  m=50_lb  a=12.5_ft/s^2  vi=0_ft/s
 @ Expecting [ F=19.42559 38572 lbf Ki=0. ft·lbf vf=125. ft/s Kf=12 140.99616 08 ft·lbf W=12 140.99616 08 ft·lbf x=625. ft Pavg=2.20745 38474 1 hp ]
 @ Note Ki is approximately 0
-'ROOT(ⒺLinear Mechanics;[F;Ki;vf;Kf;W;x;Pavg];[1_lbf;1_ft*lbf;1_ft/s;1_ft*lbf;1_ft*lbf;1_ft;1_hp])'
+'ROOT(ⒺLinMech;[F;Ki;vf;Kf;W;x;Pavg];[1_lbf;1_ft*lbf;1_ft/s;1_ft*lbf;1_ft*lbf;1_ft;1_hp])'
 ```
+
+### AngMech
 
 ### Angular Mechanics
 
@@ -11449,8 +11660,10 @@ t=10_s  m=50_lb  a=12.5_ft/s^2  vi=0_ft/s
 ```rpl
 I=1750_lb*in^2  θ=360_°  r=3.5_in  α=10.5_r/min^2  ωi=0_r/s
 @ Expecting [ τ=1.10168 29849 6⁳⁻³ ft·lbf Ki=0. ft·lbf W=6.92207 83442 6⁳⁻³ ft·lbf Kf=6.92207 83442 6⁳⁻³ ft·lbf at=8.50694 44444 4⁳⁻⁴ ft/s↑2 Ni=0. rpm ωf=11.48681 38076 r/min t=1.09398 22673 9 min Nf=0.29096 43928 17 rpm Pavg=1.91739 80792 8⁳⁻⁷ hp ]
-'ROOT(ⒺAngular Mechanics;[τ;Ki;W;Kf;at;Ni;ωf;t;Nf;Pavg];[1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft/s^2;1_rpm;1_r/min;1_min;1_rpm;1_hp])'
+'ROOT(ⒺAngMech;[τ;Ki;W;Kf;at;Ni;ωf;t;Nf;Pavg];[1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft/s^2;1_rpm;1_r/min;1_min;1_rpm;1_hp])'
 ```
+
+### CentForce
 
 ### Centripetal Force
 
@@ -11458,8 +11671,10 @@ I=1750_lb*in^2  θ=360_°  r=3.5_in  α=10.5_r/min^2  ωi=0_r/s
 ```rpl
 m=1_kg  r=5_cm  N=2000_Hz
 @ Expecting [ ω=12 566.37061 44 r/s F=7 895 683.52087 N v=628.31853 0718 m/s ar=7 895 683.52087 m/s↑2 ]
-'ROOT(ⒺCentripetal Force;[ω;F;v;ar];[1_r/s;1_N;1_m/s;1_m/s^2])'
+'ROOT(ⒺCentForce;[ω;F;v;ar];[1_r/s;1_N;1_m/s;1_m/s^2])'
 ```
+
+### Hooke
 
 ### Hooke’s Law
 
@@ -11471,8 +11686,10 @@ The force is that exerted by the spring.
 ```rpl
 k=1725_lbf/in  x=1.25_in
 @ Expecting [ F=-2 156.25 lbf W=-112.30468 75 ft·lbf ]
-'ROOT(ⒺHooke’s Law;[F;W];[1_lbf;1_ft*lbf])'
+'ROOT(ⒺHooke;[F;W];[1_lbf;1_ft*lbf])'
 ```
+
+### 1D Elast
 
 ### 1D Elastic Collisions
 
@@ -11482,8 +11699,10 @@ k=1725_lbf/in  x=1.25_in
 ```rpl
 m1=10_kg  m2=25_kg  v1i=100_m/s
 @ Expecting [ v1f=-42.85714 28571 m/s v2f=57.14285 71429 m/s ]
-'ROOT(Ⓔ1D Elastic Collisions;[v1f;v2f];[1_m/s;1_m/s])'
+"1D Elast" LibEq [v1f v2f] [1_m/s 1_m/s] ROOT
 ```
+
+### Drag
 
 ### Drag Force
 
@@ -11491,8 +11710,10 @@ m1=10_kg  m2=25_kg  v1i=100_m/s
 ```rpl
 Cd=0.05  ρ=1000_kg/m^3  A=7.5E6_cm^2  v=35_m/s
 @ Expecting [ F=22 968 750. N ]
-'ROOT(ⒺDrag Force;[F];[1_N])'
+'ROOT(ⒺDrag;[F];[1_N])'
 ```
+
+### Gravity
 
 ### Gravitation Law
 
@@ -11500,10 +11721,10 @@ Cd=0.05  ρ=1000_kg/m^3  A=7.5E6_cm^2  v=35_m/s
 ```rpl
 m1=2E15_kg  m2=2E18_kg  r=1000000_km  ri=1000000_km  rf=5000000_km
 @ Expecting [ F=266 972. N UGf=-5.33944⁳¹³ J UGi=-2.66972⁳¹⁴ J W=2.13577 6⁳¹⁴ J ]
-'ROOT(ⒺGravitation Law;[F;UGf;UGi;W];[1_N;1_J;1_J;1_J])'
+'ROOT(ⒺGravity;[F;UGf;UGi;W];[1_N;1_J;1_J;1_J])'
 ```
 
-### RelativityMassEnergy
+### E=mc²
 
 ### Relativity Mass Energy
 
@@ -11511,8 +11732,10 @@ m1=2E15_kg  m2=2E18_kg  r=1000000_km  ri=1000000_km  rf=5000000_km
 ```rpl
 m=9.1E-31_kg
 @ Expecting [ E=8.17867 21265 1⁳⁻¹⁴ J ]
-'ROOT(ⒺRelativity Mass Energy;[E];[1_J])'
+"E=mc²" LibEq [E] [1_J] ROOT
 ```
+
+## Gas
 
 ## Gases
 
@@ -11557,7 +11780,7 @@ The 38 variables in the Gases section are:
 * `Zi`: Initial gas compressibility correction factor
 * `Zf`: Final gas compressibility correction factor
 
-### IdealGas
+### Ideal Gas
 
 ### Ideal Gas
 
@@ -11565,8 +11788,10 @@ The 38 variables in the Gases section are:
 ```rpl
 T=16.85_°C  P=1_atm  V=25_l  MW=36_g/mol
 @ Expecting [ n=1.05056 86529 9 mol m=3.78204 71507 7⁳⁻² kg ]
-'ROOT(ⒺIdeal Gas;[n;m];[1_mol;1_kg])'
+"Ideal Gas" LibEq [n m] [1_mol 1_kg] ROOT
 ```
+
+### IdealChg
 
 ### Ideal Gas Law Change
 
@@ -11574,8 +11799,10 @@ T=16.85_°C  P=1_atm  V=25_l  MW=36_g/mol
 ```rpl
 Pin=1.5_kPa  Pf=1.5_kPa  Vi=2_l  Ti=100_°C  Tf=373.15_K
 @ Expecting [ Vf=2. l ]
-'ROOT(ⒺIdeal Gas Law Change;[Vf];[1_l])'
+'ROOT(ⒺIdealChg;[Vf];[1_l])'
 ```
+
+### IsoTherm
 
 ### Isothermal Expansion
 
@@ -11585,8 +11812,10 @@ These equations apply to an ideal gas.
 ```rpl
 Vi=2_l  Vf=125_l  T=300_°C  n=0.25_mol  MW=64_g/mol
 @ Expecting [ m=0.016 kg W=4 926.46608 432 J ]
-'ROOT(ⒺIsothermal Expansion;[m;W];[1_kg;1_J])'
+'ROOT(ⒺIsoTherm;[m;W];[1_kg;1_J])'
 ```
+
+### Polytrop
 
 ### Polytropic Processes
 
@@ -11596,8 +11825,10 @@ These equations describe a reversible pressure-volume change of an ideal gas suc
 ```rpl
 Pin=15_psi  Pf=35_psi  Vi=1_ft^3  Vf=0.50_ft^3  Ti=75_°F
 @ Expecting [ n=1.22239 24213 4 Tf=346.54537 037 K ]
-'ROOT(ⒺPolytropic Processes;[n;Tf];[1;1_K])'
+'ROOT(ⒺPolytrop;[n;Tf];[1;1_K])'
 ```
+
+### Isentrop
 
 ### Isentropic Flow
 
@@ -11609,8 +11840,10 @@ The calculation differs at velocities below and above Mach 1. The Mach number is
 ```rpl
 k=2  M=0.9  T0=26.85_°C  T=373.15_K  ρ0=100_kg/m^3  P0=100_kPa  A=1_cm^2
 @ Expecting [ P=154.71213 6111 kPa ρ=124.38333 3333 kg/m↑3 At=0.99280 71853 34 cm↑2 ]
-'ROOT(ⒺIsentropic Flow;[P;ρ;At];[1_kPa;1_kg/m^3;1_cm^2])'
+'ROOT(ⒺIsentrop;[P;ρ;At];[1_kPa;1_kg/m^3;1_cm^2])'
 ```
+
+### RealGas
 
 ### Real Gas Law
 
@@ -11620,8 +11853,10 @@ These equations adapt the ideal gas law to emulate real-gas behavior.
 ```rpl
 Pc=48_atm  Tc=298_K  P=5_kPa  V=10_l  MW=64_g/mol  T=348.15_K
 @ Expecting [ Z=0.99977 57972 69 n=1.72769 39032 1⁳⁻² mol m=1.10572 40980 5⁳⁻³ kg ]
-'ROOT(ⒺReal Gas Law;[Z;n;m];[1;1_mol;1_kg])'
+'ROOT(ⒺRealGas;[Z;n;m];[1;1_mol;1_kg])'
 ```
+
+### RealChg
 
 ### Real Gas State Change
 
@@ -11631,8 +11866,10 @@ This equation adapts the ideal gas state-change equation to emulate real-gas beh
 ```rpl
 Pc=48_atm  Pin=100_kPa  Pf=50_kPa  Ti=348.15_K  Tc=298_K  Vi=10_l  Tf=523.15_K
 @ Expecting [ Zi=0.99550 62096 36 Zf=0.99938 68303 14 Vf=30.17028 92973 l ]
-'ROOT(ⒺReal Gas State Change;[Zi;Zf;Vf];[1;1;1_l])'
+'ROOT(ⒺRealChg;[Zi;Zf;Vf];[1;1;1_l])'
 ```
+
+### KinTheory
 
 ### Kinetic Theory
 
@@ -11642,9 +11879,11 @@ These equations describe properties of an ideal gas.
 ```rpl
 P=100_kPa  V=2_l  T=300_K  MW=18_g/mol  d=2.5_nm
 @ Expecting [ vrms=644.76595 0487 m/s n=8.01815 70028 5⁳⁻² mol m=1.44326 82605 1⁳⁻³ kg λ=1.49162 49859 nm ]
-'ROOT(ⒺKinetic Theory;[vrms;n;m;λ];[1_m/s;1_mol;1_kg;1_nm])'
+'ROOT(ⒺKinTheory;[vrms;n;m;λ];[1_m/s;1_mol;1_kg;1_nm])'
 ```
 
+
+## HeatTr
 
 ## Heat transfer
 
@@ -11682,14 +11921,18 @@ The 31 variables in the Heat Transfer section are:
 * `Tf`: Final temperature
 * `U`: Overall heat transfer coefficient (dim.: power/(area·temperature) in SI: W/(m^2·K))
 
+### HeatCap
+
 ### Heat Capacity
 
 * To calculate `[Tf_°C;c_kJ/(kg*K)]` (Final temperature; Specific heat) from 4 known variables:
 ```rpl
 ΔT=15_°C  Ti=0_°C  m=10_kg  Q=25_kJ
 @ Expecting [ Tf=15 °C c=0.16666 66666 67 kJ/(kg·K) ]
-'ROOT(ⒺHeat Capacity;[Tf;c];[1_°C;1_kJ/(kg*K)])'
+'ROOT(ⒺHeatCap;[Tf;c];[1_°C;1_kJ/(kg*K)])'
 ```
+
+### ThermExp
 
 ### Thermal Expansion
 
@@ -11699,8 +11942,10 @@ The 31 variables in the Heat Transfer section are:
 ```rpl
 ΔT=15_°C  L=10_m  Tf=25_°C  δ=1_cm
 @ Expecting [ α=6.66666 66666 7⁳⁻⁵ K⁻¹ Ti=10 °C ]
-'ROOT(ⒺThermal Expansion;[α;Ti];[1_K^-1;1_°C])'
+'ROOT(ⒺThermExp;[α;Ti];[1_K^-1;1_°C])'
 ```
+
+### Conduct
 
 ### Conduction
 
@@ -11710,8 +11955,10 @@ The 31 variables in the Heat Transfer section are:
 ```rpl
 Tc=25_°C  Th=75_°C  A=12.5_m^2  L=1.5_cm  k=0.12_W/(m*K)
 @ Expecting [ qr=5 000. W ΔT=50 °C ]
-'ROOT(ⒺConduction;[qr;ΔT];[1_W;1_°C])'
+'ROOT(ⒺConduct;[qr;ΔT];[1_W;1_°C])'
 ```
+
+### Convect
 
 ### Convection
 
@@ -11721,8 +11968,10 @@ Tc=25_°C  Th=75_°C  A=12.5_m^2  L=1.5_cm  k=0.12_W/(m*K)
 ```rpl
 Tc=26.85_°C  A=200_m^2  h=0.005_W/(m^2*K)  qr=10_W
 @ Expecting [ Th=36.85 °C ΔT=10. °C ]
-'ROOT(ⒺConvection;[Th;ΔT];[1_°C;1_°C])'
+'ROOT(ⒺConvect;[Th;ΔT];[1_°C;1_°C])'
 ```
+
+### CondConv
 
 ### Conduction & Convection
 
@@ -11734,8 +11983,10 @@ If you have fewer than three layers, give the extra layers a zero thickness and 
 ```rpl
 ΔT=35_°C  Th=55_°C  A=10_m^2  h1=0.05_W/(m^2*K)  h3=0.05_W/(m^2*K)  L1=3_cm  L2=5_cm  L3=3_cm  k1=0.1_W/(m*K)  k2=.5_W/(m*K)  k3=0.1_W/(m*K)
 @ Expecting [ qr=8.59950 85995 1 W Tc=20 °C U=0.02457 00245 7 W/(m↑2·K) ]
-'ROOT(ⒺConduction & Convection;[qr;Tc;U];[1_W;1_°C;1_W/(m^2*K)])'
+'ROOT(ⒺCondConv;[qr;Tc;U];[1_W;1_°C;1_W/(m^2*K)])'
 ```
+
+### BlackBody
 
 ### Black Body Radiation
 
@@ -11747,9 +11998,11 @@ F0λ(λ_m, T_K) is the black body emissive power Function which returns the frac
 ```rpl
 T=1273,15_K  Tmax=1273,15_K  λ1=1000_nm  λ2=600_nm  A=1_cm^2
 @ Expecting [ λmax=2 276.06484 325 nm eb=148 980.70811 W/m↑2 f=3.60911 40468 1⁳⁻³ eb12=537.68836 6343 W/m↑2 q=14.89807 0811 W ]
-'ROOT(ⒺBlack Body Radiation;[λmax;eb;f;eb12;q];[1_nm;1_W/m^2;1;1_W/m^2;1_W])'
+'ROOT(ⒺBlackBody;[λmax;eb;f;eb12;q];[1_nm;1_W/m^2;1;1_W/m^2;1_W])'
 ```
 
+
+## Magnet
 
 ## Magnetism
 
@@ -11784,6 +12037,8 @@ The 28 variables in the Magnetism section are:
 * `T`: Period (dim.: time)
 * `VH`: Hall tension (dim.: energy/charge, in SI: volt, V)
 
+#### InfWire
+
 #### Straight Wire Infinite
 
 The magnetic field expression differs depending upon whether the point at `r` is inside or outside the wire of radius `rw` and the calculations are done accordingly. The expression for the magnetic field at the distance `r` is approximately valid if the distance is such that `r << L` and therefore also applies for a wire of finite length `L` providing that `r < L/10` (see the following example 2 compared to example 2 of "Straight Wire Finite"). Note that if an electric current passes through a straight wire, one must use the following right-hand rule te determine the direction of the `B` field: when the thumb is pointed in the direction of conventional current (from positive to negative), the curled fingers will then point in the direction of the magnetic field (see fig.).
@@ -11795,14 +12050,14 @@ The magnetic field expression differs depending upon whether the point at `r` is
 ```rpl
 μr=1  rw=0.25_cm  r=0.2_cm  I=25_A
 @ Expecting [ B=1.59999 99997 9⁳⁻³ T ]
-'ROOT(ⒺStraight Wire Infinite;[B];[1_T])'
+'ROOT(ⒺInfWire;[B];[1_T])'
 ```
 
 * **Example 2.** Outside the wire, to calculate `[B_T]` (Magnetic field) from 4 known variables:
 ```rpl
 μr=1  rw=0.25_cm  r=5_cm  I=25_A
 @ Expecting [ B=9.99999 99986 8⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Infinite;[B];[1_T])'
+'ROOT(ⒺInfWire;[B];[1_T])'
 @ Save B for later
 ```
 
@@ -11811,6 +12066,8 @@ The code below saves the reference value for comparison with the example 2 in [B
 @ Save the reference value for comparison below
 B0=B
 ```
+
+#### FinWire
 
 #### Straight Wire Finite
 
@@ -11822,7 +12079,7 @@ The expression for the magnetic field at the distance `r` depends on the subtend
 ```rpl
 μr=1_1  rw=0.25_cm  r=5_cm  I=25_A  θ₁=30_°  θ₂=150_°
 @ Expecting [ B=8.66025 40367⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Finite;[B];[1_T])'
+'ROOT(ⒺFinWire;[B];[1_T])'
 @ Save for test below
 ```
 
@@ -11831,7 +12088,7 @@ The expression for the magnetic field at the distance `r` depends on the subtend
 L=3_m  μr=1  rw=0.25_cm  r=5_cm  I=25_A  θ₁='atan(r/L/2)'  θ₂='180_°-θ₁'
 if 'r < L/10' then
 @ Expecting [ B=9.99965 27945 4⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Finite;[B];[1_T])'
+'ROOT(ⒺFinWire;[B];[1_T])'
 end
 @ Save for test below
 ```
@@ -11841,6 +12098,8 @@ B0 B %Ch
 @ Expecting -3.47204 13877 8⁳⁻³
 @ % of relative difference
 ```
+
+#### WireForce
 
 #### Force Between Wires
 
@@ -11852,8 +12111,10 @@ The force between wires is positive for an attractive force (for currents having
 ```rpl
 Ia=10_A  Ib=20_A  μr=1  L=50_cm  d=1_cm
 @ Expecting [ Fba=1.99999 99997 4⁳⁻³ N ]
-'ROOT(ⒺForce Between Wires;[Fba];[1_N])'
+'ROOT(ⒺWireForce;[Fba];[1_N])'
 ```
+
+#### B-InfSol
 
 #### B Field In Infinite Solenoid
 
@@ -11865,7 +12126,7 @@ The expression for the magnetic field in the center is approximately valid if th
 ```rpl
 μr=10  nl=5000_m^-1  I=1.25_A
 @ Expecting [ B=0.07853 98163 29 T ]
-'ROOT(ⒺB Field In Infinite Solenoid;[B];[1_T])'
+"B-InfSol" LibEq [B] [1_T] ROOT
 @ Save B for later use
 ```
 The code below saves the reference value for comparison with the example 2 in [B Field Finite Solenoid](#B Field Finite Solenoid):
@@ -11874,6 +12135,8 @@ The code below saves the reference value for comparison with the example 2 in [B
 B0=B
 @ Save B0 for later use
 ```
+
+#### B-FinSol
 
 #### B Field In Finite Solenoid
 
@@ -11885,7 +12148,7 @@ The expression for the magnetic field in the center depends on the subtended int
 ```rpl
 μr=10  nl=5_mm^-1  I=1.25_A  α1=150_°  α2=30_°
 @ Expecting [ B=0.06801 74761 5 T ]
-'ROOT(ⒺB Field In Finite Solenoid;[B];[1_T])'
+"B-FinSol" LibEq [B] [1_T] ROOT
 @ Save variables for later use
 ```
 
@@ -11894,7 +12157,7 @@ The expression for the magnetic field in the center depends on the subtended int
 L=3_m  μr=10  r=10_cm  nl=5000_m^-1  I=1.25_A  α2='atan(r/L/2)'  α1='180_°-α2'
 if 'r < L/10' then
 @ Expecting [ B=0.07852 89102 94 T ]
-'ROOT(ⒺB Field In Finite Solenoid;[B];[1_T])'
+"B-FinSol" LibEq [B] [1_T] ROOT
 end
 @ Save variables for later use
 ```
@@ -11904,6 +12167,8 @@ B0 B %Ch
 @ Expecting -0.01388 59960 4
 @ % of relative difference
 ```
+
+#### B-Toroid
 
 #### B Field In Toroid
 
@@ -11915,8 +12180,10 @@ The magnetic field `B` is calculated in the center of the torroid. The right-han
 ```rpl
 μr=10  N=50  ri=5_cm  ro=7_cm  I=10_A
 @ Expecting [ B=1.66666 66664 5⁳⁻² T ]
-'ROOT(ⒺB Field In Toroid;[B];[1_T])'
+"B-Toroid" LibEq [B] [1_T] ROOT
 ```
+
+#### Hall
 
 #### Hall Effect
 
@@ -11928,8 +12195,10 @@ When a conductor carrying a current (to the right) is suddenly plunged into a pe
 ```rpl
 n=5e28_(1/m^3)  B=0.641_T  q=1.60217 6634e-19_C  L=2_mm  I=10_A
 @ Expecting [ VH=4.00080 73167 3⁳⁻⁷ V ]
-'ROOT(ⒺHall Effect;[VH];[1_V])'
+'ROOT(ⒺHall;[VH];[1_V])'
 ```
+
+#### Cyclotron
 
 #### Cyclotron Motion
 
@@ -11941,8 +12210,10 @@ Under the perpendicular magnetic field, the moving charge has a circular traject
 ```rpl
 m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s
 @ Expecting [ Rc=0.60028 18834 15 m fc=12 196 149.1501 Hz T=8.19930 93696 5⁳⁻⁸ s ]
-'ROOT(ⒺCyclotron Motion;[Rc;fc;T];[1_m;1_Hz;1_s])'
+'ROOT(ⒺCyclotron;[Rc;fc;T];[1_m;1_Hz;1_s])'
 ```
+
+#### Helical
 
 #### Helicoidal Motion
 
@@ -11954,8 +12225,10 @@ Under the magnetic field lines (at angle `θ` with the speed vector), the moving
 ```rpl
 m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s  θ=30_°
 @ Expecting [ Rc=0.30014 09417 08 m T=8.19930 93696 5⁳⁻⁸ s Dpitch=3.26637 26955 m ]
-'ROOT(ⒺHelicoidal Motion;[Rc;T;Dpitch];[1_m;1_s;1_m])'
+'ROOT(ⒺHelical;[Rc;T;Dpitch];[1_m;1_s;1_m])'
 ```
+
+#### B-Energy
 
 #### Volumic Density Magnetic Energy
 
@@ -11963,7 +12236,7 @@ m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s  θ=3
 ```rpl
 μr=3.0  B=0.8_T
 @ Expecting [ uB=84 882.63632 69 J/m↑3 ]
-'ROOT(ⒺVolumic Density Magnetic Energy;[uB];[1_(J/m^3)])'
+"B-Energy" LibEq [uB] [1_(J/m^3)] ROOT
 ```
 
 
@@ -12010,14 +12283,18 @@ The 38 variables in the Motion section are:
 * `y`: Vertical position at `t`
 * `y0`: Initial vertical position
 
+#### LinMotion
+
 #### Linear Motion
 
 * To calculate `[a_m/s^2;v_m/s]` (Acceleration; Velocity at time `t`) from 4 known variables:
 ```rpl
 x0=0_m  x=100_m  t=10_s  v0=1_m/s
 @ Expecting [ a=1.8 m/s↑2 v=19. m/s ]
-'ROOT(ⒺLinear Motion;[a;v];[1_m/s^2;1_m/s])'
+'ROOT(ⒺLinMotion;[a;v];[1_m/s^2;1_m/s])'
 ```
+
+#### FreeFall
 
 #### Object In Free Fall
 
@@ -12027,8 +12304,10 @@ By definition, an object in free fall only experiences local gravitational accel
 ```rpl
 y0=1000_ft  y=0_ft  v0=0_ft/s  gloc=9.80665_m/s↑2  φ=45_°  h=1000_m  Mp=5.9722e24_kg
 @ Expecting [ t=7.88428 18533 5 s v=-253.66926 7182 ft/s r=6 375 433.14029 m gearth=9.80321 00310 8 m/s↑2 ]
-'ROOT(ⒺObject In Free Fall;[t;v;r;gearth];[1_s;1_ft/s;1_m;1_m/s^2])'
+'ROOT(ⒺFreeFall;[t;v;r;gearth];[1_s;1_ft/s;1_m;1_m/s^2])'
 ```
+
+#### Projectile
 
 #### Projectile Motion
 
@@ -12040,8 +12319,10 @@ During the time of flight `tf`, the motion of a projectile follows a symetric pa
 ```rpl
 x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 @ Expecting [ R=1 243.23800 686 ft vcx=141.42135 6237 ft/s vcy=-180.31912 9327 ft/s x=1 414.21356 237 ft y=-194.48886 5448 ft hmax=310.80950 1716 ft tf=8.79102 02528 1 s ]
-'ROOT(ⒺProjectile Motion;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])'
+'ROOT(ⒺProjectile;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])'
 ```
+
+#### AngMotion
 
 #### Angular Motion
 
@@ -12049,8 +12330,10 @@ x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 ```rpl
 θ0=0_°  ω₀=0_r/min  α=1.5_r/min^2  t=30_s
 @ Expecting [ ω=0.75 r/min θ=10.74295 86587 ° ]
-'ROOT(ⒺAngular Motion;[ω;θ];[1_r/min;1_°])'
+'ROOT(ⒺAngMotion;[ω;θ];[1_r/min;1_°])'
 ```
+
+#### CircMotion
 
 #### Uniform Circular Motion
 
@@ -12058,8 +12341,10 @@ x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 ```rpl
 rc=25_in  v=2500_ft/s
 @ Expecting [ ω=72 000. r/min ar=3 000 000. ft/s↑2 N=11 459.15590 26 rpm ]
-'ROOT(ⒺUniform Circular Motion;[ω;ar;N];[1_r/min;1_ft/s^2;1_rpm])'
+'ROOT(ⒺCircMotion;[ω;ar;N];[1_r/min;1_ft/s^2;1_rpm])'
 ```
+
+#### TermVel
 
 #### Terminal Velocity
 
@@ -12069,15 +12354,17 @@ Terminal velocity is the maximum speed attainable by an object as it falls throu
 ```rpl
 Cd=0.15  ρ=0.025_lb/ft^3  Ah=100000_in^2  m=1250_lb  t=5_s  fr=0.95
 @ Expecting [ vt=175.74722 3631 ft/s v=127.18655 2185 ft/s tfr=10.00590 25332 s xfr=1 117.39339 247 ft ]
-'ROOT(ⒺTerminal Velocity;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
+'ROOT(ⒺTermVel;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
 ```
 
 * **Example 2**. For a human skydiving head first, to calculate `[vt_m/s;v_m/s;tfr_s;xfr_m]` (Terminal velocity; Velocity at time `t`; Time required to reach the fraction `fr` of `vt`; Displacement during `tfr`) from 6 known variables:
 ```rpl
 Cd=0.7  ρ=1.29_kg/m^3  Ah=0.18_m^2  m=75_kg  t=5_s  fr=0.95
 @ Expecting [ vt=312.11229 4878 ft/s v=147.99138 9715 ft/s tfr=17.76964 17471 s xfr=3 524.12177 429 ft ]
-'ROOT(ⒺTerminal Velocity;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
+'ROOT(ⒺTermVel;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
 ```
+
+#### Buoy&Vel
 
 #### Buoyancy & Terminal Velocity
 
@@ -12087,15 +12374,17 @@ Terminal velocity is the maximum speed attainable by an object as it falls throu
 ```rpl
 Cd=0.5  ρ=1077,5_(kg/m^3)  ρf=1000_(kg/m^3)  d=4.282_cm  Ah=14.40068 68745_cm↑2  Vol=41.10916 07978_cm↑3  t=3e-2_s  fr=0.95
 @ Expecting [ vt=0.29459 06011 51 m/s v=0.22419 40616 41 m/s tfr=0.05502 64783 43 s xfr=1.03003 49562 7⁳⁻² m ]
-'ROOT(ⒺBuoyancy & Terminal Velocity;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
+'ROOT(ⒺBuoy&Vel;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
 ```
 
 * **Example 2**. For a CO2 bubble in a glass of champagne, to calculate `[vt_m/s;v_m/s;tfr_s;xfr_m]` (Terminal velocity; Velocity at time `t`; Time required to reach the fraction `fr` of `vt`; Displacement during `tfr`) from 8 known variables:
 ```rpl
 Cd=0.01  ρ=1.98_(kg/m^3)  ρf=998_(kg/m^3)  d=0.1_cm  Ah=7.85398 16339 7e-3_cm↑2  Vol=5.23598 77559 8e-4_cm↑3  t=0.1_s  fr=0.95
 @ Expecting [ vt=-1.14234 81034 5 m/s v=-0.79446 37698 68 m/s tfr=0.21337 88142 9 s xfr=-0.15488 56277 51 m ]
-'ROOT(ⒺBuoyancy & Terminal Velocity;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
+'ROOT(ⒺBuoy&Vel;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
 ```
+
+#### EscOrbVel
 
 #### Escape & Orbital Velocity
 
@@ -12107,9 +12396,11 @@ The escape velocity is the speed required to completely free oneself from the gr
 ```rpl
 Mp=1.5E23_lb  R=5000_mi
 @ Expecting [ ve=3 485.55509 628 ft/s vo=2 464.65964 478 ft/s ]
-'ROOT(ⒺEscape & Orbital Velocity;[ve;vo];[1_ft/s;1_ft/s])'
+'ROOT(ⒺEscOrbVel;[ve;vo];[1_ft/s;1_ft/s])'
 ```
 
+
+## Optic
 
 ## Optics
 
@@ -12158,6 +12449,8 @@ The 40 variables in the Optics section are:
 
 For reflection and refraction problems, the focal length and radius of curvature are positive in the direction of the outgoing light (reflected or refracted). The object distance is positive in front of the surface. The image distance is positive in the direction of the outgoing light (reflected or refracted). The magnification is positive for an upright image.
 
+#### Snell
+
 #### Refraction Law
 
 ![Refraction Law](img/LawOfRefraction.bmp)
@@ -12166,8 +12459,10 @@ For reflection and refraction problems, the focal length and radius of curvature
 ```rpl
 n1=1  n2=1.333  θ₁=45_°
 @ Expecting [ θ₂=32.03672 30399 ° v1=299 792 458 m/s v2=224 900 568.642 m/s ]
-'ROOT(ⒺRefraction Law;[θ₂;v1;v2];[1_°;1_m/s;1_m/s])'
+'ROOT(ⒺSnell;[θ₂;v1;v2];[1_°;1_m/s;1_m/s])'
 ```
+
+#### CritAngle
 
 #### Critical Angle
 
@@ -12177,8 +12472,10 @@ n1=1  n2=1.333  θ₁=45_°
 ```rpl
 n1=1  n2=1.5
 @ Expecting [ θc=41.81031 48958 ° v1=299 792 458 m/s v2=199 861 638.667 m/s ]
-'ROOT(ⒺCritical Angle;[θc;v1;v2];[1_°;1_m/s;1_m/s])'
+'ROOT(ⒺCritAngle;[θc;v1;v2];[1_°;1_m/s;1_m/s])'
 ```
+
+#### FiberOpt
 
 #### Fiber Optic
 
@@ -12188,8 +12485,10 @@ n1=1  n2=1.5
 ```rpl
 nf0=1.2  nf1=1.5  nf2=1.45
 @ Expecting [ vf0=249 827 048.333 m/s vf1=199 861 638.667 m/s vf2=206 753 419.31 m/s NA=0.32004 77394 95 θ0=18.66581 19909 ° ]
-'ROOT(ⒺFiber Optic;[vf0;vf1;vf2;NA;θ0];[1_m/s;1_m/s;1_m/s;1;1_°])'
+'ROOT(ⒺFiberOpt;[vf0;vf1;vf2;NA;θ0];[1_m/s;1_m/s;1_m/s;1;1_°])'
 ```
+
+#### Brewster
 
 #### Brewster’s Law
 
@@ -12201,8 +12500,10 @@ The Brewster angle is the angle of incidence at which the reflected wave is comp
 ```rpl
 n1=1  n2=1.5
 @ Expecting [ v1=299 792 458 m/s v2=199 861 638.667 m/s θB=56.30993 2474 ° θ₂=33.69006 7526 ° ]
-'ROOT(ⒺBrewster’s Law;[v1;v2;θB;θ₂];[1_m/s;1_m/s;1_°;1_°])'
+'ROOT(ⒺBrewster;[v1;v2;θB;θ₂];[1_m/s;1_m/s;1_°;1_°])'
 ```
+
+#### SphRefl
 
 #### Spherical Reflection
 
@@ -12212,8 +12513,10 @@ n1=1  n2=1.5
 ```rpl
 u=10_cm  v=300_cm  r=19.35_cm
 @ Expecting [ m=-30 f=9.67741 93548 4 cm ]
-'ROOT(ⒺSpherical Reflection;[m;f];[1;1_cm])'
+'ROOT(ⒺSphRefl;[m;f];[1;1_cm])'
 ```
+
+#### SphRefr
 
 #### Spherical Refraction
 
@@ -12223,8 +12526,10 @@ u=10_cm  v=300_cm  r=19.35_cm
 ```rpl
 u=8_cm  v=12_cm  r=2_cm  n1=1
 @ Expecting [ n2=1.5 v1=299 792 458 m/s v2=199 861 638.667 m/s ]
-'ROOT(ⒺSpherical Refraction;[n2;v1;v2];[1;1_m/s;1_m/s])'
+'ROOT(ⒺSphRefr;[n2;v1;v2];[1;1_m/s;1_m/s])'
 ```
+
+#### ThinLens
 
 #### Thin Lens
 
@@ -12234,8 +12539,10 @@ u=8_cm  v=12_cm  r=2_cm  n1=1
 ```rpl
 r1=5_cm  r2=20_cm  n=1.5  u=50_cm
 @ Expecting [ f=13.33333 33333 cm v=18.18181 81818 cm m=-0.36363 63636 36 vn=199 861 638.667 m/s ]
-'ROOT(ⒺThin Lens;[f;v;m;vn];[1_cm;1_cm;1;1_m/s])'
+'ROOT(ⒺThinLens;[f;v;m;vn];[1_cm;1_cm;1;1_m/s])'
 ```
+
+#### Rayleigh
 
 #### Rayleigh’s Criterion
 
@@ -12245,8 +12552,10 @@ r1=5_cm  r2=20_cm  n=1.5  u=50_cm
 ```rpl
 λ=550_nm  d=9_mm  L=18.7_km
 @ Expecting [ θr=4.27056 28265⁳⁻³ ° y=1.39381 16503 9 m ]
-'ROOT(ⒺRayleigh’s Criterion;[θr;y];[1_°;1_m])'
+'ROOT(ⒺRayleigh;[θr;y];[1_°;1_m])'
 ```
+
+#### Malus
 
 #### Malus Law
 
@@ -12258,8 +12567,10 @@ If lineraly polarized light is incident on a perfect linear polarizer the transm
 ```rpl
 θ=30_°  I₀=10_(W/m^2)  fx₀=3e17_Hz  fx=2.7e17_Hz  I₀x=0.1_(W/m^2)
 @ Expecting [ I=7.5 W/m↑2 Ix=0.06751 63889 32 W/m↑2 E₀=86.80210 98145 V/m ]
-'ROOT(ⒺMalus Law;[I;Ix;E₀];[1_(W/m^2);1_(W/m^2);1_V/m])'
+'ROOT(ⒺMalus;[I;Ix;E₀];[1_(W/m^2);1_(W/m^2);1_V/m])'
 ```
+
+#### Young
 
 #### 2 Slits Young Interference
 
@@ -12267,8 +12578,10 @@ If lineraly polarized light is incident on a perfect linear polarizer the transm
 ```rpl
 L=2_m  d=800._μm  λ=600_nm  θ='ASIN(0.6*(λ_nm)/(d_μm))'  Imax=10_(W/m^2)
 @ Expecting [ Δφ=3.76991 11843 1 r I=6.54508 49718 7 W/m↑2 y=9.00000 09112 5⁳⁻⁴ m Δyint=0.0015 m ]
-'ROOT(Ⓔ2 Slits Young Interference;[Δφ;I;y;Δyint];[1_r;1_(W/m^2);1_m;1_m])'
+'ROOT(ⒺYoung;[Δφ;I;y;Δyint];[1_r;1_(W/m^2);1_m;1_m])'
 ```
+
+#### 1SlitDif
 
 #### One Slit Diffraction
 
@@ -12276,9 +12589,11 @@ L=2_m  d=800._μm  λ=600_nm  θ='ASIN(0.6*(λ_nm)/(d_μm))'  Imax=10_(W/m^2)
 ```rpl
 L=3_m  a=1000._μm  λ=600_nm  θ='ASIN(0.3*(λ_nm)/(a_μm))'  Imax=10_(W/m^2)
 @ Expecting [ Δα=1.88495 55921 5 r I=7.36839 72932 2 W/m↑2 y=5.40000 00874 8⁳⁻⁴ m Δydiff=0.0036 m ]
-'ROOT(ⒺOne Slit Diffraction;[Δα;I;y;Δydiff];[1_r;1_(W/m^2);1_m;1_m])'
+'ROOT(Ⓔ1SlitDif;[Δα;I;y;Δydiff];[1_r;1_(W/m^2);1_m;1_m])'
 ```
 
+
+## Oscill
 
 ## Oscillations
 
@@ -12310,6 +12625,8 @@ The 25 variables in the Oscillations section are:
 * `xh`: Displacement amplitude of harmonic motion
 * `xp`: Resulting displacement amplitude of driven & damped oscillations
 
+#### MassSprg
+
 #### Mass‐Spring System
 
 #### Mass-Spring System
@@ -12320,8 +12637,10 @@ The 25 variables in the Oscillations section are:
 ```rpl
 k=20_N/m  m=5_kg
 @ Expecting [ ω=2. r/s T=3.14159 26535 9 s f=0.31830 98861 84 Hz ]
-'ROOT(ⒺMass‐Spring System;[ω;T;f];[1_(r/s);1_s;1_Hz])'
+'ROOT(ⒺMassSprg;[ω;T;f];[1_(r/s);1_s;1_Hz])'
 ```
+
+#### SimPend
 
 #### Simple Pendulum
 
@@ -12331,14 +12650,16 @@ k=20_N/m  m=5_kg
 ```rpl
 L=15_cm  θmax=80_°
 @ Expecting [ ω=8.08564 57173 6 r/s  Treal=0.88361 42622 96 s   T=0.77707 89775 87 s  f=1.28687 04840 1 Hz ]
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])'
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])'
 ```
 ```rpl
 @ Without Treal, MSOLVER works fine for the remaining 3 unknowns:
 L=15_cm  θmax=80_°
 @ Expecting [ ω=8.08564 57173 6 r/s T=0.77707 89775 87 s f=1.28687 04840 1 Hz ]
-'ROOT(ⒺSimple Pendulum;[ω;T;f];[1_(r/s);1_s;1_Hz])'
+'ROOT(ⒺSimPend;[ω;T;f];[1_(r/s);1_s;1_Hz])'
 ```
+
+#### ConPend
 
 #### Conical Pendulum
 
@@ -12348,8 +12669,10 @@ L=15_cm  θmax=80_°
 ```rpl
 L=25_cm  h=20_cm
 @ Expecting [ θ=36.86989 76458 ° ω=7.00237 45972 3 r/s T=0.89729 35137 83 s f=1.11446 25305 3 Hz ]
-'ROOT(ⒺConical Pendulum;[θ;ω;T;f];[1_°;1_r/s;1_s;1_Hz])'
+'ROOT(ⒺConPend;[θ;ω;T;f];[1_°;1_r/s;1_s;1_Hz])'
 ```
+
+#### TorsPend
 
 #### Torsional Pendulum
 
@@ -12359,8 +12682,10 @@ L=25_cm  h=20_cm
 ```rpl
 G=1000_kPa  J=17_mm^4  L=26_cm  I=50_kg*m^2
 @ Expecting [ ω=1.14354 37497 9⁳⁻³ r/s T=5 494.48616 051 s f=1.82000 64042 2⁳⁻⁴ Hz ]
-'ROOT(ⒺTorsional Pendulum;[ω;T;f];[1_r/s;1_s;1_Hz])'
+'ROOT(ⒺTorsPend;[ω;T;f];[1_r/s;1_s;1_Hz])'
 ```
+
+#### SHM
 
 #### Simple Harmonic
 
@@ -12368,8 +12693,10 @@ G=1000_kPa  J=17_mm^4  L=26_cm  I=50_kg*m^2
 ```rpl
 xm=10_cm  ω₀=15_r/s  φ=25_°  t=25_μs  k=10_N/m
 @ Expecting [ x=9.06149 24146 7 cm v=-63.44371 46156 cm/s a=-20.38835 7933 m/s↑2 m=4.44444 44444 4⁳⁻² kg E=0.05 J ]
-'ROOT(ⒺSimple Harmonic;[x;v;a;m;E];[1_cm;1_cm/s;1_m/s^2;1_kg;1_J])'
+'ROOT(ⒺSHM;[x;v;a;m;E];[1_cm;1_cm/s;1_m/s^2;1_kg;1_J])'
 ```
+
+#### UndrDamp
 
 #### Underdamped Oscillations
 
@@ -12379,7 +12706,7 @@ We are considering here a damped mass-spring oscillator having the natural angul
 ```rpl
 xm=10_cm  ω₀=15_r/s  φ=25_°  t=25_μs  k=10_N/m  b=0.2_(kg/s)
 @ Expecting [ m=4.44444 44444 4⁳⁻² kg γ=4.5 r/s ωu=14.83028 995 r/s x=9.06100 06640 3 cm v=-83.10906 53488 cm/s a=-16.64734 35534 m/s↑2 E=5.64000 14834 9⁳⁻² J Q=3.33333 33333 3 ]
-'ROOT(ⒺUnderdamped Oscillations;[m;γ;ωu;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_cm;1_cm/s;1_m/s^2;1_J;1])'
+'ROOT(ⒺUndrDamp;[m;γ;ωu;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_cm;1_cm/s;1_m/s^2;1_J;1])'
 @ Save E for later use
 ```
 
@@ -12389,6 +12716,8 @@ The code below saves the reference value for comparison with the example in [Dri
 E₀=E
 @ Save E₀ for later
 ```
+
+#### DrvDamp
 
 #### Driven Damped Oscillations
 
@@ -12400,7 +12729,7 @@ We are considering here a damped mass-spring oscillator where the external drivi
 ```rpl
 ω=14.99_r/s  ω₀=15_r/s  θ=25_°  t=500_s  k=10_N/m  b=0.2_(kg/s)  xh=10_cm  Fd=0.9_N
 @ Expecting [ m=4.44444 44444 4⁳⁻² kg γ=4.5 r/s ωu=14.83028 995 r/s φ=-89.74526 88301 ° xp=0.30019 71665 48 m x=-22.26611 11734 cm v=301.81823 6224 cm/s a=50.03197 40728 m/s↑2 E=0.45032 15149 87 J Q=3.33333 33333 3 ]
-'ROOT(ⒺDriven Damped Oscillations;[m;γ;ωu;φ;xp;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_°;1_m;1_cm;1_cm/s;1_m/s^2;1_J;1])'
+'ROOT(ⒺDrvDamp;[m;γ;ωu;φ;xp;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_°;1_m;1_cm;1_cm/s;1_m/s^2;1_J;1])'
 @ Save E for comparison
 ```
 
@@ -12411,6 +12740,8 @@ E₀ E %Ch
 @ % of relative augmentation which illustrates the huge energy gain due to the driving force acting very near the resonance frequency.
 ```
 
+
+## 2D Geo
 
 ## Plane Geometry
 
@@ -12468,8 +12799,10 @@ b=17.85_μm  h=78.9725_μin  d=.00000012_ft
 ```rpl
 b=4_chain  h=7_rd  d=39.26_in
 @ Expecting [ P=23 134.32 cm A=28 327 994.9568 cm↑2 I=2.92569 11916 2⁳⁻⁷ km↑4 J=1.82109 34968 2⁳⁻⁶ km↑4 Id=2.95386 09978 8⁳⁻⁷ km↑4 ]
-'ROOT(ⒺRectangle;[P;A;I;J;Id];[1_cm;1_cm^2;1_km^4;1_km^4;1_km^4])'
+'ROOT(ⒺRect;[P;A;I;J;Id];[1_cm;1_cm^2;1_km^4;1_km^4;1_km^4])'
 ```
+
+#### RegPoly
 
 #### Regular Polygon
 
@@ -12479,8 +12812,10 @@ b=4_chain  h=7_rd  d=39.26_in
 ```rpl
 n=8  L=0.5_yd
 @ Expecting [ P=365.76 cm A=10 092.95006 19 cm↑2 rs=55.18892 20358 cm rv=59.73605 87541 cm θ=135. ° β=45 ° ]
-'ROOT(ⒺRegular Polygon;[P;A;rs;rv;θ;β];[1_cm;1_cm^2;1_cm;1_cm;1_°;1_°])'
+'ROOT(ⒺRegPoly;[P;A;rs;rv;θ;β];[1_cm;1_cm^2;1_cm;1_cm;1_°;1_°])'
 ```
+
+#### CircRing
 
 #### Circular Ring
 
@@ -12491,7 +12826,7 @@ n=8  L=0.5_yd
 ro=4_μm  ri=25_Å  d=0.1_mil
 @ Expecting [ A=5.02654 62822 5⁳⁻⁷ cm↑2 I=2.01061 92983⁳⁻¹⁰ mm↑4 J=4.02123 85965 9⁳⁻¹⁰ mm↑4 Id=5.25354 58977 5⁳⁻¹⁰ mm↑4 ]
 @ Note these answers are OK, the manual HP50g_AUR (p.5-46) is definitively in error (as calculated  directly)
-'ROOT(ⒺCircular Ring;[A;I;J;Id];[1_cm^2;1_mm^4;1_mm^4;1_mm^4])'
+'ROOT(ⒺCircRing;[A;I;J;Id];[1_cm^2;1_mm^4;1_mm^4;1_mm^4])'
 ```
 
 #### Triangle
@@ -12505,6 +12840,8 @@ h=4.33012781892_in  v=2.5_in  P=15_in  d=2_in
 'ROOT(ⒺTriangle;[b;A;Ix;Iy;J;Id];[1_in;1_in^2;1_in^4;1_in^4;1_in^4;1_in^4])'
 ```
 
+
+## 3D Geo
 
 ## Solid geometry
 The 12 variables in the Solid Geometry section are:
@@ -12544,6 +12881,8 @@ r=8.5_in  h=65_in  m=12000_lb  d=2.5_in
 'ROOT(ⒺCylinder;[V;A;Ixx;Izz;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2;1_lb*in^2])'
 ```
 
+#### Parallelep
+
 #### Parallelepiped
 
 ![Parallelepiped](img/Parallelepiped.bmp)
@@ -12552,7 +12891,7 @@ r=8.5_in  h=65_in  m=12000_lb  d=2.5_in
 ```rpl
 b=36_in  h=12_in  t=72_in  m=83_lb  d=7_in
 @ Expecting [ V=31 104 in↑3 A=7 776 in↑2 I=36 852. lb·in↑2 Id=40 919. lb·in↑2 ]
-'ROOT(ⒺParallelepiped;[V;A;I;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2])'
+'ROOT(ⒺParallelep;[V;A;I;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2])'
 ```
 
 #### Sphere
@@ -12566,6 +12905,8 @@ d=14_cm  m=3.75_kg  Id=486.5_lb*in^2
 'ROOT(ⒺSphere;[I;r;V;A];[1_kg*m^2;1_cm;1_cm^3;1_cm^2])'
 ```
 
+
+## SolidSt
 
 ## Solid State Device
 
@@ -12627,6 +12968,8 @@ The 54 variables in the Solid State Devices section are:
 * `xdmax`: Depletion-layer width
 * `xj`: Junction depth
 
+#### PN Jct
+
 #### PN Step Junctions
 
 These equations for a silicon PN-junction diode use a “two-sided step-junction” model–the doping density changes abruptly at the junction. The equation assume the current density is determined by minority carries injected across the depletion region and the PN junction is rectangular in its layout, The temperature should be between 77 and 500 K.
@@ -12637,8 +12980,10 @@ These equations for a silicon PN-junction diode use a “two-sided step-junction
 ```rpl
 ND=1E22_cm^-3  NA=1E15_cm^-3  T=300_K  Js=1e-6_μA/cm^2  Va=-20_V  E1=3.3E5_V/cm  W=10_μ  ΔW=1_μ  L=10_μ  ΔL=1_μ  xj=2_μ
 @ Expecting [ ni=9.64987 39813 5⁳⁹ (cm↑3)⁻¹ Vbi=1.01379 20414 3 V xd=5.25726 51776 7 μ Cj=2 004.17577 358 pF/cm↑2 Emax=79 941.91402 29 V/cm BV=358.08260 5881 V J=-1.⁳⁻¹² A/cm↑2 Aj=2.57097 33552 9⁳⁻⁶ cm↑2 I=-2.57097 33552 9⁳⁻¹⁵ mA ]
-'ROOT(ⒺPN Step Junctions;[ni;Vbi;xd;Cj;Emax;BV;J;Aj;I];[1_cm^-3;1_V;1_μ;1_pF/cm^2;1_V/cm;1_V;1_A/cm^2;1_cm^2;1_mA])'
+"PN Jct" LibEq [ni Vbi xd Cj Emax BV J Aj I] [1_cm^-3 1_V 1_μ 1_pF/cm^2 1_V/cm 1_V 1_A/cm^2 1_cm^2 1_mA] ROOT
 ```
+
+#### NMOS
 
 #### NMOS Transistor
 
@@ -12650,8 +12995,10 @@ These equations for a silicon NMOS transistor use a two-port network model. They
 ```rpl
 tox=700_Å  NA=1e15_1/cm^3  μn=600_(cm^2)/(V*s)  T=26.85_°C  Vt0=0.75_V  VGS=5_V  VBS=0_V  VDS=5_V  W=25_μ  ΔW=1_μ  L=4_μ  ΔL=0.75_μ  λ=0.05_1/V
 @ Expecting [ ni=9.64987 39813 5⁳⁹ (cm↑3)⁻¹ We=23 μ Le=2.5 μ Cox=49 330.47499 05 pF/cm↑2 γ=0.37247 98153 1 V↑(¹/₂) φp=-0.29855 35180 52 V Vt=0.75 V VDsat=4.25 V IDS=2.97832 74275 5 mA gds=1.48916 37137 7⁳⁻⁴ S gm=1.42391 28597 5 mA/V ]
-'ROOT(ⒺNMOS Transistor;[ni;We;Le;Cox;γ;φp;Vt;VDsat;IDS;gds;gm];[1_cm^-3;1_μ;1_μ;1_pF/cm^2;1_V^(1/2);1_V;1_V;1_V;1_mA;1_S;1_mA/V])'
+'ROOT(ⒺNMOS;[ni;We;Le;Cox;γ;φp;Vt;VDsat;IDS;gds;gm];[1_cm^-3;1_μ;1_μ;1_pF/cm^2;1_V^(1/2);1_V;1_V;1_V;1_mA;1_S;1_mA/V])'
 ```
+
+#### BJT
 
 #### Bipolar Transistors
 
@@ -12663,7 +13010,7 @@ These equations for an NPN silicon bipolar transistor are based on large-signal 
 ```rpl
 IES=1e-5_nA  ICS=2e-5_nA  T=26.85_°C  αF=0.98  αR=0.49  IC=1_mA  VBC=-10_V
 @ Expecting [ VBE=0.63739 37622 77 V IS=0.00000 98 nA ICO=0.00001 0396 nA ICEO=0.00051 98 nA IE=-0.51020 40816 27 mA IB=-0.48979 59183 73 mA VCEsat=-5.95264 29332 3 V ]
-'ROOT(ⒺBipolar Transistors;[VBE;IS;ICO;ICEO;IE;IB;VCEsat];[1_V;1_nA;1_nA;1_nA;1_mA;1_mA;1_V])'
+'ROOT(ⒺBJT;[VBE;IS;ICO;ICEO;IE;IB;VCEsat];[1_V;1_nA;1_nA;1_nA;1_mA;1_mA;1_V])'
 ```
 
 #### JFETs
@@ -12683,6 +13030,8 @@ ND=1e16_1/cm^3  W=6_μ  a=1_μ  L=2_μ  μn=1248_cm^2/(V*s)  VGS=-4_V  VDS=4_V  
 'ROOT(ⒺJFETs;[ni;Vbi;xdmax;G0;ID;VDsat;Vt;gm];[1_(cm^-3);1_V;1_μ;1_S;1_mA;1_V;1_V;1_mA/V])'
 ```
 
+
+## Stress
 
 ## Stress Analysis
 The 28 variables in the Stress Analysis section are:
@@ -12716,6 +13065,8 @@ The 28 variables in the Stress Analysis section are:
 * `r`: Radius
 * `T`: Torque (dim.: force·length, in SI: N·m)
 
+#### NormStr
+
 #### Normal Stress
 
 ![Normal Stress](img/NormalStress.bmp)
@@ -12724,8 +13075,10 @@ The 28 variables in the Stress Analysis section are:
 ```rpl
 P=40000_lbf  L=1_ft  A=3.14159265359_in^2  E=10e6_psi
 @ Expecting [ σ=12 732.39544 73 psi δ=0.01527 88745 37 in ε=1.27323 95447 3⁳⁻³ ]
-'ROOT(ⒺNormal Stress;[σ;δ;ε];[1_psi;1_in;1])'
+'ROOT(ⒺNormStr;[σ;δ;ε];[1_psi;1_in;1])'
 ```
+
+#### ShearStr
 
 #### Shear Stress
 
@@ -12735,8 +13088,10 @@ P=40000_lbf  L=1_ft  A=3.14159265359_in^2  E=10e6_psi
 ```rpl
 L=6_ft  r=2_in  J=10.4003897419_in^4  G=12000000_psi  τ=12000_psi
 @ Expecting [ T=5 200.19487 095 ft·lbf γ=0.05729 57795 13 ° φ=2.06264 80624 7 ° ]
-'ROOT(ⒺShear Stress;[T;γ;φ];[1_ft*lbf;1_°;1_°])'
+'ROOT(ⒺShearStr;[T;γ;φ];[1_ft*lbf;1_°;1_°])'
 ```
+
+#### ElemStr
 
 #### Stress On An Element
 
@@ -12748,8 +13103,10 @@ Stresses and strains are positive in the directions shown in the picture.
 ```rpl
 σx=15000_kPa  σy=4755_kPa  τxy=7500_kPa  θ=30_°
 @ Expecting [ σx1=18 933.94052 84 kPa σy1=821.05947 1617 kPa τx1y1=-686.21513 0886 kPa ]
-'ROOT(ⒺStress On An Element;[σx1;σy1;τx1y1];[1_kPa;1_kPa;1_kPa])'
+'ROOT(ⒺElemStr;[σx1;σy1;τx1y1];[1_kPa;1_kPa;1_kPa])'
 ```
+
+#### Mohr
 
 #### Mohr’s Circle
 
@@ -12759,7 +13116,7 @@ Stresses and strains are positive in the directions shown in the picture.
 ```rpl
 σx=-5600_psi  σy=-18400_psi  τxy=4800_psi
 @ Expecting [ σ1=-1 755.00122 011 psi σ2=-22 244.99877 99 psi θp1=18.43494 88229 ° θp2=108.43494 8823 ° τmax=10 244.99877 99 psi θs=-26.56505 11771 ° σavg=-12 000 psi ]
-'ROOT(ⒺMohr’s Circle;[σ1;σ2;θp1;θp2;τmax;θs;σavg];[1_psi;1_psi;1_°;1_°;1_psi;1_°;1_psi])'
+'ROOT(ⒺMohr;[σ1;σ2;θp1;θp2;τmax;θs;σavg];[1_psi;1_psi;1_°;1_°;1_psi;1_°;1_psi])'
 ```
 
 
@@ -12807,14 +13164,18 @@ The 39 variables in the Waves section are:
 * `x`: Position
 * `y`: Transverse displacement at `x` and `t`
 
+#### TransWave
+
 #### Transverse Waves
 
 * To calculate `[f_Hz;λ_cm;v_cm/s;y_cm;vy_cm/s;ay_cm/s^2]` (Frequency; Wavelength; Transverse displacement at `x` and `t`; Wave speed; Velocity & Acceleration at `x` and `t` of vibrating particles) from 5 known variables:
 ```rpl
 ym=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 @ Expecting [ f=1 114.08460 164 Hz λ=0.19567 69015 cm v=218.00062 2859 cm/s y=2.66549 26430 5 cm vy=-40 498.52342 4 cm/s ay=-312 130 000. cm/s↑2 ]
-'ROOT(ⒺTransverse Waves;[f;λ;v;y;vy;ay];[1_Hz;11_cm;1_cm/s;1_cm;1_cm/s;1_cm/s^2])'
+'ROOT(ⒺTransWave;[f;λ;v;y;vy;ay];[1_Hz;11_cm;1_cm/s;1_cm;1_cm/s;1_cm/s^2])'
 ```
+
+#### LongWave
 
 #### Longitudinal Waves
 
@@ -12822,8 +13183,10 @@ ym=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 ```rpl
 sm=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 @ Expecting [ s=5.78550 33462 8 cm λ=0.19567 69015 cm f=1 114.08460 164 Hz v=2.18000 62285 9 m/s vs=18 658.44850 13 cm/s as=-283 489 663.968 cm/s↑2 ]
-'ROOT(ⒺLongitudinal Waves;[s;λ;f;v;vs;as];[1_cm;1_cm;1_Hz;1_m/s;1_cm/s;1_cm/s^2])'
+'ROOT(ⒺLongWave;[s;λ;f;v;vs;as];[1_cm;1_cm;1_Hz;1_m/s;1_cm/s;1_cm/s^2])'
 ```
+
+#### SoundWave
 
 #### Sound Waves
 
@@ -12831,14 +13194,16 @@ sm=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 ```rpl
 sm=10_cm  ω=6000_r/s  B=12500_kPa  ρ=65_kg/m^3   x=2_cm   t=0_s  r=10_m   k=13.6821_r/m  φ=2_r
 @ Expecting [ v=438.52900 9654 m/s f=954.92965 8551 Hz I=5.13078 94129 5⁳⁹ W/m↑2 s=7.63005 85995 9 cm vs=-38 783.49400 98 cm/s as=-274 682 109.585 cm/s↑2 Δpm=17 102 631.3765 Pa Δp=11 054 996.6924 Pa Ps=6.44754 01307 3⁳¹² W β=217.10184 1899 dB ]
-'ROOT(ⒺSound Waves;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
+'ROOT(ⒺSoundWave;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
 ```
 * **Example 2**. For a sound wave propagating in air at a pressure of 1 atm and temperature of 20°C, to calculate `[v_m/s;f_Hz;I_W/m^2;s_cm;vs_cm/s;as_cm/s^2;Δpm_Pa;Δp_Pa;Ps_W;β_dB]` (Wave speed; Frequency; Sound intensity; Sound intensity; Longitudinal displacement, Velocity & Acceleration at `x` and `t` of vibrating particles; Amplitude of sound pressure variafion around atmospheric pressure; Sound pressure variafion; Power of the source; Sound level in dB) from 9 known variables:
 ```rpl
 sm=1e-5_m  ω=2 513.27412 287_r/s  B=141_kPa  ρ=1.29_kg/m^3   x=2_cm   t=0_s  r=5_m   k=7.59297 31808 8_r/m  φ=2_r
 @ Expecting [ v=330.60902 2232 m/s f=400. Hz I=0.13469 58251 68 W/m↑2 s=8.35879 55288 8⁳⁻⁴ cm vs=-1.37956 85902 cm/s as=-5 279.87232 893 cm/s↑2 Δpm=10.71875 31947 Pa Δp=5.88366 19129 6 Pa Ps=42.31594 14818 W β=111.29354 1352 dB ]
-'ROOT(ⒺSound Waves;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
+'ROOT(ⒺSoundWave;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
 ```
+#### Doppler
+
 #### Doppler Effect
 
 In the classical Doppler effect it is assumed that the speed of the observer and the source are lower than the speed of sound in the air. The speed of the receiver relative to the air `vr` is added to the speed of sound in the air if the receiver is moving towards the source, subtracted if the receiver is moving away from the source whatever the movement of the source. The speed of the source relative to the air `vs` is subtracted from the speed of sound in the air if the source is moving towards the receiver, added if the source is moving away from the receiver whatever the movement of the receiver.
@@ -12847,15 +13212,17 @@ In the classical Doppler effect it is assumed that the speed of the observer and
 ```rpl
 Tair=20_°C  f0=1200_Hz  vr=-90_km/h  vs=180_km/h
 @ Expecting [ vsair=343.23616 5602 m/s f=1 302.30661 671 Hz ]
-'ROOT(ⒺDoppler Effect;[vsair;f];[1_(m/s);1_Hz])'
+'ROOT(ⒺDoppler;[vsair;f];[1_(m/s);1_Hz])'
 ```
 
 * **Example 2**. A police car with a siren frequency of 1200 Hz is driving at 180 km/h in the same direction as a truck moving at 90 km/h. To calculate the frequency heard by the trucker when the police are in front of him: `[vsair_(m/s);f_Hz]` (Propagation speed of sound waves; Frequency) from 4 known variables:
 ```rpl
 Tair=20_°C  f0=1200_Hz  vr=90_km/h  vs=-180_km/h
 @ Expecting [ vsair=343.23616 5602 m/s f=1 123.70996 713 Hz ]
-'ROOT(ⒺDoppler Effect;[vsair;f];[1_(m/s);1_Hz])'
+'ROOT(ⒺDoppler;[vsair;f];[1_(m/s);1_Hz])'
 ```
+
+#### Mach
 
 #### Mach Number
 
@@ -12865,8 +13232,10 @@ For an object moving at a supersonic speed, the shockwave describes a cone havin
 ```rpl
 Tair=-20_°C  u=2200_km/h
 @ Expecting [ vsair=318.96061 3718 m/s M=1.91594 53701 4 θcone=31.46217 41236 ° ]
-'ROOT(ⒺMach Number;[vsair;M;θcone];[1_(m/s);1;1_°])'
+'ROOT(ⒺMach;[vsair;M;θcone];[1_(m/s);1;1_°])'
 ```
+
+#### StandWave
 
 #### String Standing Waves
 
@@ -12876,8 +13245,10 @@ A string being fixed or free at its ends admits only discrete harmonics as stand
 ```rpl
 λ=1.2_m  f=112_Hz  μ=1.8_(g/m)  L=0.6_m  ninteger=2  nodd=3  x=10_cm  t=5_s  ym=2_cm
 @ Expecting [ v=134.4 m/s k=5.23598 77559 8 r/m ω=703.71675 4404 r/s Ts=32.51404 8 N y=0.01 m ffixedfixed=224. Hz ffixedfree=168. Hz ]
-'ROOT(ⒺString Standing Waves;[v;k;ω;Ts;y;ffixedfixed;ffixedfree];[1_m/s;1_(r/m);1_(r/s);1_N;1_m;1_Hz;1_Hz])'
+'ROOT(ⒺStandWave;[v;k;ω;Ts;y;ffixedfixed;ffixedfree];[1_m/s;1_(r/m);1_(r/s);1_N;1_m;1_Hz;1_Hz])'
 ```
+
+#### SoundHarm
 
 #### Sound Wave Harmonics
 
@@ -12887,8 +13258,10 @@ A tube being open or closed at its ends admits only discrete harmonics as standi
 ```rpl
 λ=3_m f=110_Hz L=0.6_m ninteger=2 nodd=3 x=10_cm t=5_s sm=2e-6_m
 @ Expecting [ vsair=330 m/s k=2.09439 51023 9 r/m ω=691.15038 379 r/s Tair=-2.17345 88932 4 °C s=4.15823 38163 6⁳⁻⁷ m fopenopen=550. Hz fopenclose=412.5 Hz ]
-'ROOT(ⒺSound Wave Harmonics;[vsair;k;ω;Tair;s;fopenopen;fopenclose];[1_m/s;1_(r/m);1_(r/s);1_°C;1_m;1_Hz;1_Hz])'
+'ROOT(ⒺSoundHarm;[vsair;k;ω;Tair;s;fopenopen;fopenclose];[1_m/s;1_(r/m);1_(r/s);1_°C;1_m;1_Hz;1_Hz])'
 ```
+
+#### BeatAcous
 
 #### Beat Acoustics
 
@@ -12898,8 +13271,10 @@ In acoustics, a beat is an interference pattern between two sounds of slightly d
 ```rpl
 f1=400_Hz f2=402_Hz t=5_s sm=2e-6_m
 @ Expecting [ favg=401 Hz fbeat=2 Hz s=0.00000 2 m ]
-'ROOT(ⒺBeat Acoustics;[favg;fbeat;s];[1_Hz;1_Hz;1_m])'
+'ROOT(ⒺBeatAcous;[favg;fbeat;s];[1_Hz;1_Hz;1_m])'
 ```
+
+#### EM Wave
 
 #### Electromagnetic Waves
 
@@ -12907,9 +13282,11 @@ f1=400_Hz f2=402_Hz t=5_s sm=2e-6_m
 ```rpl
 λ=500_nm  Em=5_N/C  x=1e-8_m  t=5e-13_s  φ=25_°
 @ Expecting [ f=5.99584 916⁳¹⁴ Hz k=12 566 370.6144 r/m ω=3.76730 31346 2⁳¹⁵ r/s E=4.78368 41812 N/C B=1.59566 52856 2⁳⁻⁸ T ]
-'ROOT(ⒺElectromagnetic Waves;[f;k;ω;E;B];[1_Hz;1_(r/m);1_(r/s);1_(N/C);1_T])'
+"EM Wave" LibEq [f k ω E B] [1_Hz 1_(r/m) 1_(r/s) 1_(N/C) 1_T] ROOT
 ```
 
+
+## Relativ
 
 ## Relativity
 The 110 variables in the Relativity section are:
@@ -13027,6 +13404,8 @@ The 110 variables in the Relativity section are:
 
 The relativistic transformations are parametrized by the real constant `v` representing a velocity confined to the x-direction. The respective inverse transformation is then parameterized by the negative of this velocity.
 
+#### Lorentz
+
 #### Lorentz Transformation
 
 The primed reference frame `[xp yp zp]` is travelling with velocity `v` in the positive x direction. Therefore, the y and z coordinates of the rest frame remain unchanged.
@@ -13035,8 +13414,10 @@ The primed reference frame `[xp yp zp]` is travelling with velocity `v` in the p
 ```rpl
 x=1_m  y=2_m  z=3_m  t=4_s  v=239 833 966.4_m/s
 @ Expecting [ β=0.8 γ=1.66666 66666 7 xp=-1.59889 31076 7⁳⁹ m tp=6.66666 66622 2 s yp=2 m zp=3 m ]
-'ROOT(ⒺLorentz Transformation;[β;γ;xp;tp;yp;zp];[1;1;1_m;1_s;1_m;1_m])'
+'ROOT(ⒺLorentz;[β;γ;xp;tp;yp;zp];[1;1;1_m;1_s;1_m;1_m])'
 ```
+
+#### TimeDil
 
 #### Time Dilation
 
@@ -13046,8 +13427,10 @@ The dilation comes from the fact that the Lorentz factor `γ` is greater or equa
 ```rpl
 Δt=4_s  v=239 833 966.4_m/s
 @ Expecting [ β=0.8 γ=1.66666 66666 7 Δtp=6.66666 66666 7 s ]
-'ROOT(ⒺTime Dilation;[β;γ;Δtp];[1;1;1_s])'
+'ROOT(ⒺTimeDil;[β;γ;Δtp];[1;1;1_s])'
 ```
+
+#### SpaceCon
 
 #### Space Contraction
 
@@ -13057,8 +13440,10 @@ The contraction comes from the fact that the Lorentz factor `γ` is greater or e
 ```rpl
 Δx=2_m  v=284 802 835.1_m/s
 @ Expecting [ β=0.95 γ=3.20256 30761 Δxp=0.62449 97998 4 m ]
-'ROOT(ⒺSpace Contraction;[β;γ;Δxp];[1;1;1_m])'
+'ROOT(ⒺSpaceCon;[β;γ;Δxp];[1;1;1_m])'
 ```
+
+#### VelSuper
 
 #### Velocity Superposition
 
@@ -13068,21 +13453,23 @@ These expressions replace the usual Galilean addition of velocities. It can be c
 ```rpl
 v=296 794 533.42_m/s  ux=284 802 835.1_(m/s)  uy=200 000 000_(m/s)  uz=250 000 000_(m/s)
 @ Expecting [ β=0.99 γ=7.08881 20500 8 upx=-201 541 148.235 m/s upy=474 175 999.317 m/s upz=592 719 999.146 m/s ]
-'ROOT(ⒺVelocity Superposition;[β;γ;upx;upy;upz];[1;1;1_(m/s);1_(m/s);1_(m/s)])'
+'ROOT(ⒺVelSuper;[β;γ;upx;upy;upz];[1;1;1_(m/s);1_(m/s);1_(m/s)])'
 ```
 * **Example 2** First attempt to cross the `c` speed limit, to calculate `[upx_(m/s)]` (Relativistic speed ratio; Lorentz factor; Transformed x, y & z component of the velocity observed in the moving frame) from 2 known variables:
 ```rpl
 v=299 792 458_m/s  ux=284 802 835.1_m/s
 @ Expecting [ upx=-299 792 458. m/s ]
-'ROOT(ⒺVelocity Superposition;[upx];[1_(m/s)])'
+'ROOT(ⒺVelSuper;[upx];[1_(m/s)])'
 ```
 * **Example 3** Second attempt to cross the `c` speed limit, to calculate `[upx_(m/s)]` (Relativistic speed ratio; Lorentz factor; Transformed x, y & z component of the velocity observed in the moving frame) from 2 known variables:
 ```rpl
 ux=299 792 458_m/s  v=284 802 835.1_m/s
 @ Expecting [ upx=299 792 458. m/s ]
-'ROOT(ⒺVelocity Superposition;[upx];[1_(m/s)])'
+'ROOT(ⒺVelSuper;[upx];[1_(m/s)])'
 ```
 
+
+#### AccSuper
 
 #### Acceleration Superposition
 
@@ -13092,8 +13479,10 @@ Even if the velocity `v` is confined to the x-direction, all components of the o
 ```rpl
 v=298 293 495.71_m/s  ax=100_(m/s^2)  ay=200_(m/s^2)  az=300_(m/s^2)  ux=284 802 835.1_(m/s)  uy=200 000 000_(m/s)  uz=250 000 000_(m/s)
 @ Expecting [ β=0.995 γ=10.01252 34864 apx=607.03954 8234 m/s↑2 apy=4 700.07036 316 m/s↑2 apz=6 041.47314 191 m/s↑2 ]
-'ROOT(ⒺAcceleration Superposition;[β;γ;apx;apy;apz];[1;1;1_(m/s^2);1_(m/s^2);1_(m/s^2)])'
+'ROOT(ⒺAccSuper;[β;γ;apx;apy;apz];[1;1;1_(m/s^2);1_(m/s^2);1_(m/s^2)])'
 ```
+
+#### EBTrans
 
 #### E & B Fields Transformation
 
@@ -13103,8 +13492,10 @@ Even if the velocity `v` is confined to the x-direction, only the `y` & `z` tran
 ```rpl
 v=298 293 495.71_m/s  Ex=100_(N/C)  Ey=200_(N/C)  Ez=300_(N/C)  Bx=50e-8_T  By=80e-8_T Bz=8.17135 28774 3⁳⁻⁷ T
 @ Expecting [ β=0.995 γ=10.01252 34864 Epx=100 N/C Epy=-438.00926 8698 N/C Epz=5 393.09355 125 N/C Bpx=0.00000 05 T Bpy=1.79793 76526 3⁳⁻⁵ T Bpz=1.53534 77686 9⁳⁻⁶ T E=374.16573 8677 N/C B=1.24808 25607 6⁳⁻⁶ T Ep=5 411.77514 056 N/C Bp=1.80517 38781 8⁳⁻⁵ T EDB=299 792 458. m/s EpDBp=299 792 458. m/s ]
-'ROOT(ⒺE & B Fields Transformation;[β;γ;Epx;Epy;Epz;Bpx;Bpy;Bpz;E;B;Ep;Bp;EDB;EpDBp];[1;1;1_(N/C);1_(N/C);1_(N/C);1_T;1_T;1_T;1_(N/C);1_T;1_(N/C);1_T;1;1])'
+'ROOT(ⒺEBTrans;[β;γ;Epx;Epy;Epz;Bpx;Bpy;Bpz;E;B;Ep;Bp;EDB;EpDBp];[1;1;1_(N/C);1_(N/C);1_(N/C);1_T;1_T;1_T;1_(N/C);1_T;1_(N/C);1_T;1;1])'
 ```
+
+#### LongDopp
 
 #### Longitudinal Doppler Effect
 
@@ -13112,8 +13503,10 @@ v=298 293 495.71_m/s  Ex=100_(N/C)  Ey=200_(N/C)  Ez=300_(N/C)  Bx=50e-8_T  
 ```rpl
 v=298 293 495.71_m/s  fs=2e3_Hz
 @ Expecting [ β=0.995 frl=100.12523 4864 Hz ]
-'ROOT(ⒺLongitudinal Doppler Effect;[β;frl];[1;1_Hz])'
+'ROOT(ⒺLongDopp;[β;frl];[1;1_Hz])'
 ```
+
+#### TransDopp
 
 #### Transverse Doppler Effect
 
@@ -13121,8 +13514,10 @@ v=298 293 495.71_m/s  fs=2e3_Hz
 ```rpl
 v=298 293 495.71_m/s  fs=2e3_Hz
 @ Expecting [ β=0.995 γ=10.01252 34864 frt=20 025.04697 29 Hz ]
-'ROOT(ⒺTransverse Doppler Effect;[β;γ;frt];[1;1;1_Hz])'
+'ROOT(ⒺTransDopp;[β;γ;frt];[1;1;1_Hz])'
 ```
+
+#### LightProp
 
 #### Light Propagation
 
@@ -13130,8 +13525,10 @@ v=298 293 495.71_m/s  fs=2e3_Hz
 ```rpl
 v=298 293 495.71_m/s  f=2e3_Hz  α=20_°  θ=10_°
 @ Expecting [ β=0.995 γ=10.01252 34864 fpr=38 748.34889 98 Hz θp=120.44203 7302 ° Pθ=2.14021 57038 4 ]
-'ROOT(ⒺLight Propagation;[β;γ;fpr;θp;Pθ];[1;1;1_Hz;1_°;1])'
+'ROOT(ⒺLightProp;[β;γ;fpr;θp;Pθ];[1;1;1_Hz;1_°;1])'
 ```
+
+#### E&Mom
 
 #### Energy & Momentum
 
@@ -13141,8 +13538,10 @@ The total relativistic energy `E` and the norm of the momentum `p` form the inva
 ```rpl
 v=299 192 873.084 m/s  px=10_(kg*(m/s))  py=20_(kg*(m/s))  pz=30_(kg*(m/s))  E=1.42176 77735 4e19_J
 @ Expecting [ β=0.998 γ=15.81929 99292 ppx=-7.48730 91346 7⁳¹¹ kg·m/s ppy=20 kg·m/s ppz=30 kg·m/s Ep=2.24913 70834 6⁳²⁰ J E₀=8.98755 17873 9⁳¹⁷ J m0=10. kg p=4.73302 17960 1⁳¹⁰ kg·m/s K=1.33189 22556 7⁳¹⁹ J ]
-'ROOT(ⒺEnergy & Momentum;[β;γ;ppx;ppy;ppz;Ep;E₀;m0;p;K];[1;1;1_(kg*(m/s));1_(kg*(m/s));1_(kg*(m/s));1_J;1_J;1_kg;1_(kg*(m/s));1_J])'
+'ROOT(ⒺE&Mom;[β;γ;ppx;ppy;ppz;Ep;E₀;m0;p;K];[1;1;1_(kg*(m/s));1_(kg*(m/s));1_(kg*(m/s));1_J;1_J;1_kg;1_(kg*(m/s));1_J])'
 ```
+
+#### UltraRel
 
 #### Ultrarelativistic Cases
 
@@ -13150,7 +13549,7 @@ v=299 192 873.084 m/s  px=10_(kg*(m/s))  py=20_(kg*(m/s))  pz=30_(kg*(m/s)
 ```rpl
 K=6.8_TeV  m0='Ⓒmp'  Δx=27_km  Δtp='Δx/(299 792 455.147_m/s)'  Δtp=0.00009 00623 07_s
 @ Expecting [ E₀=1.50327 76180 2⁳⁻¹⁰ J γ=7 248.36782 709 β=0.99999 99904 83 v=299 792 455.147 m/s Δt=1.24251 84420 6⁳⁻⁸ s Δxp=3.72497 65249 3 m ]
-'ROOT(ⒺUltrarelativistic Cases;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
+'ROOT(ⒺUltraRel;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
 ```
 * **Example 2** The "Oh-My-God" particle (probably a proton) had a kinetic energy of 3.2e20 eV. To calculate `[E₀_J;γ;β;v_m/s;Δt_s;Δxp_m]` (Rest energy; Lorentz factor; Relativistic speed ratio; Speed; Proper time; Contracted space interval) from 4 known variables, in order to calculate the speed, the contracted space interval and proper time of the proton, the precision needs to be set to 32 digits and 28 significant digits:
 ```rpl
@@ -13159,9 +13558,11 @@ Modes 'MyModes' STO
 K=3.2e20_eV  m0='Ⓒmp'  Δx=100_km  Δtp='Δx/(299 792 457.99999 99999 99998 7113_m/s)'  Δtp=0.00033 35640 95198 15204 95755 781 s
 781_s
 @ Expecting [ E₀=1.50327 76180 2⁳⁻¹⁰ J γ=3.41052 60362 9⁳¹¹ β=1. v=299 792 458 m/s Δt=9.78042 95187 6⁳⁻¹⁶ s Δxp=2.93209 90057 2⁳⁻⁷ m ]
-'ROOT(ⒺUltrarelativistic Cases;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
+'ROOT(ⒺUltraRel;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
 ResetModes MyModes @ Restore initial state
 ```
+
+#### GravTD
 
 #### Gravitational Time Dilation
 
@@ -13169,8 +13570,10 @@ ResetModes MyModes @ Restore initial state
 ```rpl
 M=2.32e30_kg  r=6.96e3_m  Δt=1e6_s
 @ Expecting [ ve=210 939 169.746 m/s βe=0.70361 73329 83 γG=1.40730 28724 7 ΔtpG=1 407 302.87247 s ]
-'ROOT(ⒺGravitational Time Dilation;[ve;βe;γG;ΔtpG];[1_m/s;1;1;1_s])'
+'ROOT(ⒺGravTD;[ve;βe;γG;ΔtpG];[1_m/s;1;1;1_s])'
 ```
+
+#### GravRed
 
 #### Gravitational Redshift
 
@@ -13178,8 +13581,10 @@ M=2.32e30_kg  r=6.96e3_m  Δt=1e6_s
 ```rpl
 λe=550_nm  λ2=550_nm  M=2.32e30_kg  Remp=70_km  R2=50e6_km  R1=10e6_km  M=4.10227 55e30_kg
 @ Expecting [ rs=6 092.83106 622 m λ∞=575.62138 4944 nm z=0.04658 43362 62 λ1=549.99986 5958 nm zNL=4.35202 21901 5⁳⁻² ]
-'ROOT(ⒺGravitational Redshift;[rs;λ∞;z;λ1;zNL];[1_m;1_nm;1;1_nm;1])'
+'ROOT(ⒺGravRed;[rs;λ∞;z;λ1;zNL];[1_m;1_nm;1;1_nm;1])'
 ```
+
+#### CircNav
 
 #### Circumnavigating Airplanes
 
@@ -13189,14 +13594,16 @@ It is assumed that the planes are circumnavigating at the same altitude `h`, sam
 ```rpl
 vp=500_mph  Tday=86400_s  R=6371_km  hp=1e4_m  M=5.972168e24_kg  φ=7_°
 @ Expecting [ Δt=177 754.98724 2 s vg=459.85873 5513 m/s βp=7.45582 46558 7⁳⁻⁷ βg=1.53392 36303⁳⁻⁶ MGu=4.43502 76722 1⁳⁻³ m Δτg=177 754.98711 8 s ΔτpE=177 754.98711 8 s ΔτpW=177 754.98711 8 s ΔτE=-58.77919 8501 ns ΔτW=347.80567 188 ns ΔτWE=406.58487 0381 ns ]
-'ROOT(ⒺCircumnavigating Airplanes;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
+'ROOT(ⒺCircNav;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
 ```
 * **Example 2** To calculate for the circumnavigation of the Concorde at maximal speed (Mach 2.04) flying at an altitude of 60000 feet `[Δt_s;vg_m/s;βp;βg;MGu_m;Δτg_ns;ΔτpE_ns;ΔτpW_ns;ΔτE_ns;ΔτW_ns;ΔτWE_ns]` (Flight time duration of the circumnavigation trip at latitude `φ`; Ground speed of rotating earth at latitude `φ`; Plane speed ratio; Ground speed ratio; Reduced gravitational mass given in geometrized units; Elapsed time variation due to the ground tangential velocity; Elapsed time variation due to the plane altitude and velocity in the Eastward & Westward direction; Flight time in the Eastward & Westward direction; Time difference between westward and eastward flights) from 6 known variables:
 ```rpl
 vp=605.27777 77777 77777 77777_m/s  Tday=86400_s  R=6371e3_m  hp=18288_m  M=5.972168e24_kg  φ=12_°
 @ Expecting [ Δt=64 689.99803 66 s vg=453.18771 1296 m/s βp=2.01898 93428 8⁳⁻⁶ βg=1.51167 14887 4⁳⁻⁶ MGu=4.43502 76722 1⁳⁻³ m Δτg=64 689.99799 14 s ΔτpE=64 689.99799 12 s ΔτpW=64 689.99799 16 s ΔτE=-200.38946 8271 ns ΔτW=194.48457 0936 ns ΔτWE=394.87403 9207 ns ]
-'ROOT(ⒺCircumnavigating Airplanes;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
+'ROOT(ⒺCircNav;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
 ```
+
+#### ClockAlt
 
 #### Clocks at different heights
 
@@ -13206,7 +13613,7 @@ It is assumed that the two clocks are at rest with respect to the ground at a la
 ```rpl
 Tday=86400_s  R=6371e3_m  h1=0_m  h2=2000_m  M=5.972168e24_kg  φ=15_°
 @ Expecting [ ω=7.27220 52166 4⁳⁻⁵ r/s v1=447.52521 416 m/s v2=447.66570 2376 m/s MGu=4.43502 76722 1⁳⁻³ m γv1=1. γv2=1. γG1=1.00000 00007 γG2=1.00000 00007 γ21=1. ]
-'ROOT(ⒺClocks at different heights;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
+'ROOT(ⒺClockAlt;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
 @ Save result for later use
 ```
 * **Consequence** To check the validity of a well-known APPROXIMATION which is valid when `Δh/R < 0.1%` => special relativity corrections are negligible which means `ABS(γv1/γv2-1) < 0.1%` => `γ21=γG1/γG2` Then the APPROXIMATE RESULT is `γG1/γG2 ≈ 1 + gloc*Δh/Ⓒc^2` with `gloc=ⒸG*M/R^2`. Let's verify precisely these relations in 3 steps with the final CONSEQUENCE:
@@ -13240,7 +13647,7 @@ Tday=86400_s  R=6371e3_m  h1=0_m  h2=2000_m  M=5.972168e24_kg  φ=15_°
 ```rpl
 Tday=86400_s  R=6371e3_m  h1=5200_m  h2=8860_m  M=5.972168e24_kg  φ=15_°
 @ Expecting [ ω=7.27220 52166 4⁳⁻⁵ r/s v1=447.89048 3523 m/s v2=448.14757 6959 m/s MGu=4.43502 76722 1⁳⁻³ m γv1=1. γv2=1. γG1=1.00000 00007 γG2=1.00000 00007 γ21=1. ]
-'ROOT(ⒺClocks at different heights;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
+'ROOT(ⒺClockAlt;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
 @ Save result for later use
 ```
 * **Consequence** To check the validity of a well-known APPROXIMATION which is valid when `Δh/R < 0.1%` => special relativity corrections are negligible which means `ABS(γv1/γv2-1) < 0.1%` => `γ21=γG1/γG2` Then the APPROXIMATE RESULT is `γG1/γG2 ≈ 1 + gloc*Δh/Ⓒc^2` with `gloc=ⒸG*M/R^2`. Let's verify precisely these relations in 3 steps with the final CONSEQUENCE:
@@ -13269,14 +13676,18 @@ Tday=86400_s  R=6371e3_m  h1=5200_m  h2=8860_m  M=5.972168e24_kg  φ=15_°
 @ Expecting 1.09086 86778 4⁳⁻¹⁶ m⁻¹
 ```
 
+#### Schwarz
+
 #### B H Schwarzschild Geometry
 
 * For Sagittarius A*, the supermassive black hole at the Galactic Center of the Milky Way to calculate `[rs_m;ve_(m/s);Vs_(m^3);Vxsun;rxearth;Mxsun;Mxearth]` (Schwarzschild radius; Escape velocity; Schwarzschild volume; Factor multiplicative of Sun volume, of Earth radius, of Sun mass & of Earth mass) from 3 known variables (maintain 24 digits of precision):
 ```rpl
 M=8.54e36_kg  r=12e9_m  V=8.54105 09309e30_m^3
 @ Expecting [ rs=1.26838 81739 7⁳¹⁰ m ve=299 792 458. m/s Vs=8.54761 91182 1⁳³⁰ m↑3 Vxsun=6 048.90292 557 rxearth=1 883.53476 691 Mxsun=4 294 694.49334 Mxearth=1.42996 64711 4⁳¹² ]
-'ROOT(ⒺB H Schwarzschild Geometry;[rs;ve;Vs;Vxsun;rxearth;Mxsun;Mxearth];[1_m;1_(m/s);1_(m^3);1;1;1;1])'
+'ROOT(ⒺSchwarz;[rs;ve;Vs;Vxsun;rxearth;Mxsun;Mxearth];[1_m;1_(m/s);1_(m^3);1;1;1;1])'
 ```
+
+#### BHTherm
 
 #### B H Thermodynamics
 
@@ -13284,14 +13695,16 @@ M=8.54e36_kg  r=12e9_m  V=8.54105 09309e30_m^3
 ```rpl
 M=1.708e45_kg  t=4.18902 53989e119_s
 @ Expecting [ rs=2.53677 63479 3⁳¹⁸ m As=8.08675 38442 8⁳³⁷ m↑2 TH=7.18325 91955 2⁳⁻²³ K PBH=1.22087 75567 7⁳⁻⁵⁸ W SBH=1.06850 79039 3⁳⁸⁴ J/K tev=4.19117 60841 4⁳¹¹⁹ s Mxsun=8.58938 89866 7⁳¹⁴ MxSagA=200 000 000. Mxearth=2.85993 29422 7⁳²⁰ txyr=1.32742 20469 6⁳¹¹² ]
-'ROOT(ⒺB H Thermodynamics;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
+'ROOT(ⒺBHTherm;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
 ```
 * **Example 2** For a very small black hole having the mass of 1000_kg, to calculate `[rs_m;As_(m^2);TH_K;PBH_W;SBH_(J/K);tev_s;Mxsun;MxSagA;Mxearth;txyr]` (Schwarzschild radius; Schwarzschild area; Black hole temperature; Black hole evaporation power; Black hole entropy; Evaporation time; Factor multiplicative of Sun mass, of Sagittarius A* mass & of Earth mass; Multiplicative factor of a year) from 2 known variables (maintain 24 digits of precision):
 ```rpl
 M=1000_kg  t=8.40716 15834 7⁳⁻⁸ s
 @ Expecting [ rs=1.48523 20538 2⁳⁻²⁴ m As=2.77203 36055 6⁳⁻⁴⁷ m↑2 TH=1.22690 06705 9⁳²⁰ K PBH=3.56162 21447 8⁳²⁶ W SBH=0.36627 05548 53 J/K tev=8.41147 78997⁳⁻⁸ s Mxsun=5.02891 62685 4⁳⁻²⁸ MxSagA=1.17096 01873 5⁳⁻³⁴ Mxearth=1.67443 38069 5⁳⁻²² txyr=2.66406 87452 4⁳⁻¹⁵ ]
-'ROOT(ⒺB H Thermodynamics;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
+'ROOT(ⒺBHTherm;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
 ```
+
+## ModPhys
 
 ## Modern Physics
 
@@ -13341,6 +13754,8 @@ The 43 variables in the Modern Physics section are :
 * `v`: Speed of emitted electron
 * `vmax`: Maximum speed of ejected photoelectron
 
+#### PlanckW
+
 #### Planck & Wien Comparison
 
 In this section, two comparisons are done between the Planck and Wien spectral distributiona. Based on a incomplete thermodynamic argument, the latter is an approximation of the true Planck law describing the spectral distribution for the light emitted by a black-body. The choice of temperature `T` determines the frequency ranges for integration between `f1` & `f2`, or between `f3` & `f4`. One shall determine in which frequency interval both distribution differs notably or agree. The asymptotic agreement for large frequency is clearly illustrated in the picture. The user is free to choose one or the other comparison fractions (replacing it in `Frfafb`) to compute the corresponding enissive power `ebfafb` and the heat transfer rate `q` from the black-body. Or, For the Planck distribution, one can choose any other values for `fa` & `fb` and compute the corresponding `FrPlab`, `ebfafb` and `q`.
@@ -13351,8 +13766,10 @@ In this section, two comparisons are done between the Planck and Wien spectral d
 ```rpl
 T=1273.15_K  A=100_cm^2  fa=7.48475 43283 5⁳¹³ Hz  fb=3.18337 69964 2⁳¹⁴ Hz  Frfafb=0.64388 90934 2
 @ Expecting [ fpeak=74.84754 32835 THz f1=106.11256 6547 THz f2=238.75327 4732 THz FrPl12=0.38336 04816 94 FrWn12=0.38088 77248 71 %rFr12=0.64502 13155 81 f3=0.26528 14163 69 THz f4=66.32035 40922 THz FrPl34=0.28402 76245 74 FrWn34=0.22398 47200 01 %rFr34=21.13981 15457 FrPlab=0.64388 90934 2 eb=148 980.70811 W/m↑2 ebfafb=95 927.05308 19 W/m↑2 q=959.27053 0819 W ]
-'ROOT(ⒺPlanck & Wien Comparison;[fpeak;f1;f2;FrPl12;FrWn12;%rFr12;f3;f4;FrPl34;FrWn34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
+'ROOT(ⒺPlanckW;[fpeak;f1;f2;FrPl12;FrWn12;%rFr12;f3;f4;FrPl34;FrWn34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
 ```
+
+#### PlanckRJ
 
 #### Planck & Rayleigh‐Jeans Comparison
 
@@ -13366,8 +13783,10 @@ In this section, two comparisons are done between the Planck and Rayleigh-Jeans 
 ```rpl
 T=1273.15_K  A=100_cm^2  fa=2.65281 41636 9⁳¹⁰ Hz  fb=7.48475 43283 5⁳¹³ Hz  Frfafb=0.35399 34269 15
 @ Expecting [ fpeak=74.84754 32835 THz f1=45.09784 07827 THz f2=98.15412 40564 THz FrPl12=0.41306 62386 78 FrRJ12=2.34783 01416 5 %rFr12=468.39071 3596 f3=2.65281 41636 9⁳⁻² THz f4=1.32640 70818 4 THz FrPl34=6.29668 51249 6⁳⁻⁶ FrRJ34=6.41618 75792 7⁳⁻⁶ %rFr34=1.89786 29538 3 FrPlab=0.35399 34269 15 eb=148 980.70811 W/m↑2 ebfafb=52 738.19140 8 W/m↑2 q=527.38191 408 W ]
-'ROOT(ⒺPlanck & Rayleigh‐Jeans Comparison;[fpeak;f1;f2;FrPl12;FrRJ12;%rFr12;f3;f4;FrPl34;FrRJ34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
+'ROOT(ⒺPlanckRJ;[fpeak;f1;f2;FrPl12;FrRJ12;%rFr12;f3;f4;FrPl34;FrRJ34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
 ```
+
+#### PhotoElec
 
 #### Photoelectric Effect
 
@@ -13377,8 +13796,10 @@ Einstein explained the photoelectric effect with the energy quantification of th
 ```rpl
 φ=4.01_eV  λ=207_nm
 @ Expecting [ f=1 448.27274 396 THz Eph=5.98957 22016 1 eV f0=969.61410 7285 THz λ0=309.18739 2951 nm Kmax=1.97957 22016 1 eV Vo=1.97957 30615 6 V vmax=834 471.41457 5 m/s ]
-'ROOT(ⒺPhotoelectric Effect;[f;Eph;f0;λ0;Kmax;Vo;vmax];[1_THz;1_eV;1_THz;1_nm;1_eV;1_V;1_m/s])'
+'ROOT(ⒺPhotoElec;[f;Eph;f0;λ0;Kmax;Vo;vmax];[1_THz;1_eV;1_THz;1_nm;1_eV;1_V;1_m/s])'
 ```
+
+#### Compton
 
 #### Compton Scattering
 
@@ -13390,8 +13811,10 @@ In the Compton Scattering, both energy and momentum are conserved during the col
 ```rpl
 θ=40_°  λ=0.024_nm
 @ Expecting [ λp=2.45676 48762 3⁳⁻² nm K=1 193.63352 749 eV γ=1.00233 58835 6 β=6.82308 49980 3⁳⁻² v=20 455 094.227 m/s Eph=51 660.06023 89 eV Epph=50 466.42671 14 eV p=1.86768 55511 5⁳⁻²³ kg·m/s φ=68.16075 25239 ° ]
-'ROOT(ⒺCompton Scattering;[λp;K;γ;β;v;Eph;Epph;p;φ];[1_nm;1_eV;1;1;1_m/s;1_eV;1_eV;1_(kg*m/s);1_°])'
+'ROOT(ⒺCompton;[λp;K;γ;β;v;Eph;Epph;p;φ];[1_nm;1_eV;1;1;1_m/s;1_eV;1_eV;1_(kg*m/s);1_°])'
 ```
+
+#### DeBroglie
 
 #### De Broglie Wave
 
@@ -13401,8 +13824,10 @@ At all scales where measurements have been possible, matter exhibits wave-like b
 ```rpl
 θ=40_°  p=1e-23_kg*m/s m=Ⓒme n=2
 @ Expecting [ λ=0.06626 07015 nm K=342.58664 2473 eV v=10 977 691.0426 m/s d=0.10308 33521 08 nm ]
-'ROOT(ⒺDe Broglie Wave;[λ;K;v;d];[1_nm;1_eV;1_m/s;1_nm])'
+'ROOT(ⒺDeBroglie;[λ;K;v;d];[1_nm;1_eV;1_m/s;1_nm])'
 ```
+
+#### Bohr
 
 #### Bohr Atomic Model
 
@@ -13412,14 +13837,16 @@ Since the hydrogen atom is a bound system between the proton of the nucleus and 
 ```rpl
 np=2  n=1  Z=1
 @ Expecting [ Enp=-3.40142 18031 3 eV En=-13.60568 72125 eV r=5.29177 21054 4⁳⁻¹¹ m f=2 467.38147 018 THz Eph=10.20426 54094 eV λ=121.50227 3411 nm ]
-'ROOT(ⒺBohr Atomic Model;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
+'ROOT(ⒺBohr;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
 ```
 * **Example 2** In the case of an absorption, to calculate `[Enp_eV;En_eV;r_m;f_THz;Eph_eV;λ_nm]` (Energy of the final atomic level `np`; Energy of the initial atomic level `n`; Radius of the initial atomic level n; Frequency, Energy & Wavelength of the absorbed photon) from 3 known variables (Note: instead to `n→∞` one can choose `n=9.99999E999999`):
 ```rpl
 np=2  n=9.99999E999999  Z=1
 @ Expecting [ Enp=-3.40142 18031 3 eV En=-1.36057 14423 9⁳⁻¹⁹⁹⁹⁹⁹⁹ eV r=5.29176 15219⁳¹⁹⁹⁹⁹⁸⁹ m f=-822.46049 0061 THz Eph=-3.40142 18031 3 eV λ=-364.50682 0234 nm ]
-'ROOT(ⒺBohr Atomic Model;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
+'ROOT(ⒺBohr;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
 ```
+
+## NucPhys
 
 ## Nuclear Physics
 The 52 variables in the Nuclear Physics section are:
@@ -13479,20 +13906,24 @@ The 52 variables in the Nuclear Physics section are:
 
 For all nuclear reactions, including nuclear decays, we have charge conservation `Zp = Z` and mass number conservation `Mp = M` (the same number of nucleons). This therefore requires assigning numbers `A` and `Z` to incident particles `a` and `b` whether they are for example gamma photons or neutrinos (`A = 0`, `Z = 0`), positrons (`A = 0`, `Z = +1`) or others. The reaction energy `Q` is always calculated with the mass-energy equivalence by the mass default `Δm` between the reactants and the products. For instance, spontaneous decays and fissions are always exothermic `Q > 0` while some nuclear reactions can also be endothermic `Q < 0` (like nucleosynthesis of heavy elements). The mass difference should be computed with at least 9 significant digits because reactants and products masses can be of the same order of magnitude.
 
+#### RadioAct
+
 #### Radioactivity
 
 * **Example 1** For a sample of 1 g of radium, to calculate `[Thl_s;abtot;N0;A0_Bq;N;A_Bq]` (Half-life of radionuclide, Total abundance, Initial number of nuclide, Initial total activity; Final number of nuclide at time `t`; Final total activity at time `t`) from 6 known variables:
 ```rpl
 m=1_g  MW=226_(g/mol)  λ=1.37364 03205 5⁳⁻¹¹_s^-1  abparent=1  abdaughter=1  t=400_yr
 @ Expecting [ Thl=5.04606 02400 1⁳¹⁰ s abtot=1 N0=2.66466 40531⁳²¹ A0=3.66028 99840 5⁳¹⁰ Bq N=2.24047 19403 2⁳²¹ A=3.07760 25942 9⁳¹⁰ Bq ]
-'ROOT(ⒺRadioactivity;[Thl;abtot;N0;A0;N;A];[1_s;1;1;1_Bq;1;1_Bq])'
+'ROOT(ⒺRadioAct;[Thl;abtot;N0;A0;N;A];[1_s;1;1;1_Bq;1;1_Bq])'
 ```
 * **Example 2** For the C14 datation (present in the atmosphere) of a 10 g sample of carbon having an activity of 30 decays/min, to calculate `[λ_s^-1;abtot;N0;A0_Bq;t_yr]` (Decay constant; Total abundance, Initial number of nuclide, Initial total activity; Final number of nuclide at time `t`; Age of the sample) from 6 known variables:
 ```rpl
 m=10_g  MW=12.01_(g/mol)  Thl=5730_yr  abparent=0.989  abdaughter=1.3e-12  A=30_min^-1
 @ Expecting [ λ=3.83332 95627⁳⁻¹² s⁻¹ abtot=1.2857⁳⁻¹² N0=6.44684 96046 1⁳¹¹ A0=2.47128 99175 6 Bq t=13 209.16426 31 yr ]
-'ROOT(ⒺRadioactivity;[λ;abtot;N0;A0;t];[1_s^-1;1;1;1_Bq;1_yr])'
+'ROOT(ⒺRadioAct;[λ;abtot;N0;A0;t];[1_s^-1;1;1;1_Bq;1_yr])'
 ```
+
+#### Rad&BE
 
 #### Radius & Binding Energy
 
@@ -13500,14 +13931,16 @@ m=10_g  MW=12.01_(g/mol)  Thl=5730_yr  abparent=0.989  abdaughter=1.3e-12  A=30_
 ```rpl
 N=6  Z=6  mX=12_u
 @ Expecting [ A=12 R=2.74731 41821 3⁳⁻¹⁵ m V=8.68587 53686 5⁳⁻⁴⁴ m↑3 EB=92.16169 75587 MeV EBse=89.61225 87145 MeV ]
-'ROOT(ⒺRadius & Binding Energy;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
+'ROOT(ⒺRad&BE;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
 ```
 * **Example 2** For the U238, to calculate `[A;R_m;V_m^3;EB_MeV;EBse_MeV]` (Mass number of the nuclide; Radius & Volume of the nucleus; Binding energy; Semiempirical binding energy) from 3 known variables:
 ```rpl
 N=92  Z=146  mX=238.0507847_u
 @ Expecting [ A=238 R=7.43658 53216 9⁳⁻¹⁵ m V=1.72269 86147 8⁳⁻⁴² m↑3 EB=1 759.44468 491 MeV EBse=346.41011 9506 MeV ]
-'ROOT(ⒺRadius & Binding Energy;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
+'ROOT(ⒺRad&BE;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
 ```
+
+#### αDecay
 
 #### α Decay
 
@@ -13515,14 +13948,16 @@ N=92  Z=146  mX=238.0507847_u
 ```rpl
 A=238  Z=92  AXα=238  ZXα=92  mX=238.0507847_u  mY=234.0436014_u
 @ Expecting [ N=146 Δm=0.00458 00458 7 u Qα=4.26628 38693 5 MeV Kα=4.19573 64506 9 MeV γ=1.00112 53451 3 β=4.74014 42424 1⁳⁻² AYα=234 ZYα=90 ]
-'ROOT(Ⓔα Decay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(ⒺαDecay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
 * **Example 2** For the α decay of Pu239 into U235, to calculate `[N;Δm_u;Qα_MeV;Kα_MeV;γ;β;AYα;ZYα]` (Number of neutron of Pu239; Mass default; Net energy balance; Kinetic energy of the α particle, Lorentz factor; Relativistic speed ratio; Mass number & Proton number of the daughter nuclide) from 6 known variables:
 ```rpl
 A=239  Z=94  AXα=239  ZXα=94  mX=239.052157_u  mY=235.043924_u
 @ Expecting[ [ N=145 Δm=0.0064 u Qα=5.9614 MeV Kα=5.86324 MeV γ=1.00157 β=0.05684 AYα=235 ZYα=92 ]
-'ROOT(Ⓔα Decay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(ⒺαDecay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
+
+#### β−Decay
 
 #### β⊖ Decay
 
@@ -13532,14 +13967,16 @@ The β⊖ Decay reaction has 3 products: the daughter nuclide, an electron & a
 ```rpl
 A=234  Z=90  AXβ⊖=234  ZXβ⊖=90  mX=234.0436014_u  mY=234.0433085_u
 @ Expecting [ N=144 Δm=0.00029 29 u Qβ⊖=0.27283 45044 57 MeV Kmax=0.27283 45044 57 MeV γmax=1.53392 40376 3 βmax=0.75828 53739 86 AYβ⊖=234 ZYβ⊖=91 ]
-'ROOT(Ⓔβ⊖ Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(Ⓔβ−Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
 * **Example 2** For the β⊖ decay of C14 into N14, to calculate `[N;Δm_u;Qβ⊖_MeV;Kmax_MeV;γmax;βmax;AYβ⊖;ZYβ⊖]` (Number of neutron of C14; Mass default; Reaction energy; Maximum kinetic energy of the electron, Maximum Lorentz factor; Maximum relativistic speed ratio; Mass number & Proton number of the daughter nuclide) from 6 known variables:
 ```rpl
 A=14  Z=6  AXβ⊖=14  ZXβ⊖=6  mX=14.0032419884_u  mY=14.00307400443_u
 @ Expecting [ N=8 Δm=0.00016 79839 7 u Qβ⊖=0.15647 60096 MeV Kmax=0.15647 60096 MeV γmax=1.30621 60447 9 βmax=0.64335 24392 36 AYβ⊖=14 ZYβ⊖=7 ]
-'ROOT(Ⓔβ⊖ Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(Ⓔβ−Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
+
+#### β+Decay
 
 #### β⊕ Decay
 
@@ -13549,8 +13986,10 @@ The β⊕ Decay reaction has 3 products: the daughter nuclide, a positron & a 
 ```rpl
 A=40  Z=19  AXβ⊕=40  ZXβ⊕=19  mX=39.963998166_u  mY=39.9623831237_u
 @ Expecting [ N=21 Δm=5.17882 48191 5⁳⁻⁴ u Qβ⊕=0.48240 42687 62 MeV Kmax=0.48240 42687 62 MeV γmax=1.94404 20135 3 βmax=0.85755 50653 48 AYβ⊕=40 ZYβ⊕=18 ]
-'ROOT(Ⓔβ⊕ Decay;[N;Δm;Qβ⊕;Kmax;γmax;βmax;AYβ⊕;ZYβ⊕];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+"β+Decay" LibEq [N Δm Qβ⊕ Kmax γmax βmax AYβ⊕ ZYβ⊕] [1 1_u 1_MeV 1_MeV 1 1 1 1] ROOT
 ```
+
+#### NucReact
 
 #### General Nuclear Reaction
 
@@ -13558,20 +13997,22 @@ A=40  Z=19  AXβ⊕=40  ZXβ⊕=19  mX=39.963998166_u  mY=39.9623831237_u
 ```rpl
 A=14  Z=7  AX=14  ZX=7  Aa=4  Ab=1  Za=2  Zb=1  mX=14.00307400443_u  mY=16.99913175650_u  ma=4.00260325413_u  mb=1.00782503223_u
 @ Expecting [ N=7 Δm=-0.00127 95301 7 u Q=-1.19187 42911 2 MeV ΔKtot=-1.19187 42911 2 MeV AY=17 ZY=8 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 2**  For the nuclear reaction: α + Al27 → P30 + n (represented as a + X → Y + b), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY;ZY]` (Number of neutron of Al27; Mass default; Reaction energy; Variation of total kinetic energy, Mass number & Proton number of the daughter nuclide) from 12 known variables (note: to balance `Z`, α is replaced by the neutral atom He4):
 ```rpl
 A=27  Z=13  AX=27  ZX=13  Aa=4  Ab=1  Za=2  Zb=0  mX=14.00307400443_u  mY=16.99913175650_u  ma='ⒸmHe'  mb='Ⓒmn'
 @ Expecting [ N=14 Δm=-2.11941 39960 6⁳⁻³ u Q=-1.97422 07830 5 MeV ΔKtot=-1.97422 07830 5 MeV AY=30 ZY=15 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 3**  For the fusion nuclear reaction: D2 + Li6 → He4 + He4 (represented as a + X → Y + b), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY;ZY]` (Number of neutron of Li6; Mass default; Reaction energy; Variation of total kinetic energy, Mass number & Proton number of one of the daughter nuclide) from 12 known variables :
 ```rpl
 A=6  Z=3  AX=6  ZX=3  Aa=2  Ab=4  Za=1  Zb=2  mX=6.0151228874_u  mY=4.00260325413_u  ma=2.01410177812_u  mb='ⒸmHe'
 @ Expecting [ N=3 Δm=0.02401 81572 6 u Q=22.37276 21509 MeV ΔKtot=22.37276 21509 MeV AY=4 ZY=2 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
+
+#### Fission
 
 #### Fission Reaction
 
@@ -13579,13 +14020,13 @@ A=6  Z=3  AX=6  ZX=3  Aa=2  Ab=4  Za=1  Zb=2  mX=6.0151228874_u  mY=4.0026032541
 ```rpl
 A=235  Z=92  AX=235  ZX=92  AY2=94  ZY2=38  mX=235.043924_u  mY1=139.9216458_u  mY2=93.915361_u  nn=2
 @ Expecting [ N=143 Δm=0.19825 22839 44 u Q=184.67075 332 MeV ΔKtot=184.67075 332 MeV AY1=140 ZY1=54 ]
-'ROOT(ⒺFission Reaction;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺFission;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 2** For the fission reaction: n + Pu239 → Xe134 + Zr103 + 3n (represented as n + X → Y1 + Y2 + `nn`*n where `nn` is the number of produced neutrons), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY1;ZY1]` (Number of neutron of Pu239; Mass default; Reaction energy; Variation of total kinetic energy; Mass number & Proton number of one of the two products of fission, Xe134) from 10 known variables:
 ```rpl
 A=239  Z=94  AX=239  ZX=94  AY2=103  ZY2=40  mX=239.052157_u  mY1=133.90539466_u  mY2=102.926597_u  nn=3
 @ Expecting [ N=145 Δm=0.20283 55078 88 u Q=188.93999 7545 MeV ΔKtot=188.93999 7545 MeV AY1=134 ZY1=54 ]
-'ROOT(ⒺFission Reaction;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺFission;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 
 
@@ -13625,3863 +14066,6 @@ n='5*12' I%Yr=13 PV=-63000 FV=10000 PYr=12
 @ Expecting Pmt=1 314.24620 468
 'ROOT(ⒺTVMEnd;Pmt;0)'
 ```
-
-## Rocketry
-
-The 110 variables in the Rocketry section are:
-
-* `α`: Divergent cone half-angle
-* `Δt`: Elapsed time or Burn duration time
-* `ΔV`: Velocity change (dim.: speed)
-* `ΔV1`: First stage velocity change (dim.: speed)
-* `ΔV2`: Second stage velocity change (dim.: speed)
-* `ΔVtot`: Total velocity change (dim.: speed)
-* `ε`: Expansion ratio
-* `λ`: Exit-gas momentum correction factor
-* `ρp`: Solid rocket propellant density (dim.: mass/volume, in SI: g/ml)
-* `ρAl`: Solid rocket propellant Aluminium density (dim.: mass/volume, in SI: g/ml)
-* `ρAP`: Solid rocket propellant Ammonium Perchlorate density (dim.: mass/volume, in SI: g/ml)
-* `ρHTPB`: Solid rocket propellant HTPB density (dim.: mass/volume, in SI: g/ml)
-* `θ`: Convergent cone half-angle
-* `a`: Solid rocket propellant burn rate coefficient
-* `Ab`: Area of the cylindrical burning surface (in solid rocket motor)
-* `Ae`: Nozzle exit area
-* `AeAt`: Ratio of nozzle exit area over sonic throat area
-* `At`: Nozzle sonic throat area
-* `C`: Effective exhaust gas velocity (dim.: speed)
-* `C1`: Stage 1 effective exhaust gas velocity (dim.: speed)
-* `C2`: Stage 2 effective exhaust gas velocity (dim.: speed)
-* `D`: Solid Rocket combustion diameter
-* `Dc`: Combustion chamber diameter
-* `Cstar`: Characteristic exhaust velocity (dim.: speed)
-* `CtnRatio`: Contraction ratio of the major cross-sectional area of the combuster divided by the throat area
-* `Dt`: Throat diameter
-* `Fnet`: Net engine thrust (dim.: force, in SI: N)
-* `H`: Starting height of rocket engine
-* `Isp`: Specific impulse (dim.: time, in SI: s)
-* `Isp1`: First stage specific impulse (dim.: time, in SI: s)
-* `Isp2`: Second stage specific impulse (dim.: time, in SI: s)
-* `k`: Specific heat ratio
-* `L`: Solid Rocket combustion length
-* `Lc`: Combustion chamber length
-* `Li`: Fractional axial length based on a 15-degree conical nozzle
-* `Lstar`: Combustion chamber characteristic length for a given propellant
-* `M`: average molecular weight of the exhaust gases
-* `Md`: Spacecraft's dry mass
-* `Md1`: Spacecraft's stage 1 dry mass
-* `Md2`: Spacecraft's stage 2 dry mass
-* `Mf`: Spacecraft's total mass
-* `Mf1`: Total vehicle mass when stage 1 is burned out but not yet discarded
-* `Mf2`: Total vehicle mass when stage 2 is burned out but not yet discarded
-* `Mo`: Spacecraft's initial mass
-* `Mo1`: Total vehicle mass when stage 1 is ignited
-* `Mo2`: Total vehicle mass when stage 2 is ignited
-* `Mp`: Spacecraft's propellant mass
-* `Mp1`: Spacecraft's stage 1 propellant mass
-* `Mp2`: Spacecraft's stage 2 propellant mass
-* `Mpl`: Spacecraft's payload mass
-* `MplMo`: Ratio of payload to initial masses
-* `Nm`: Mach number as the ratio of the gas velocity to the local speed of sound
-* `Pa`: Ambient external pressure (dim.: force/area, in SI: kPa)
-* `Pc`: Combustion chamber pressure (dim.: force/area, in SI: MPa)
-* `Pe`: Pressure at the nozzle exit (dim.: force/area, in SI: MPa)
-* `Pt`: Gas pressure at the nozzle throat (dim.: force/area, in SI: MPa)
-* `Q`: Propellant consumption mass flow rate (dim.: mass/time, in SI: kg/s)
-* `Qs`: Solid rocket combustion product generation rate (dim.: mass/time, in SI: kg/s)
-* `R`: Conical nozzle circular arc radius (dim.: length, in SI: m)
-* `r`: Solid rocket propellant burn rate (dim.: mass/time, in SI: kg/s)
-* `ts`: Propellant stay-time
-* `Tc`: Combustion chamber temperature
-* `Tt`: Gas temperature at the nozzle throat
-* `V`: Average specific volume
-* `Vc`: Combustion chamber volume
-* `Ve`: Exhaust gas velocity (dim.: speed)
-* `Vi`: Initial rocket velocity (dim.: speed)
-* `Vf`: Final rocket velocity (dim.: speed)
-* `wAl`: Solid rocket propellant Aluminium fraction by mass
-* `wAP`: Solid rocket propellant Ammonium Perchlorate fraction by mass
-* `wHTPB`: Solid rocket propellant HTPB fraction by mass
-
-* `Cfx`: Thrust coefficient (dim.: dimensionless)
-* `It`: Total impulse (dim.: force*time, in SI: N*s)
-* `Vbo`: Burnout velocity (dim.: speed)
-* `n`: Number of rocket stages ([Optimal Staging](#Optimal Staging)), or Solid propellant burn-rate pressure exponent ([Solid Rocket Burn Rate](#Solid Rocket Burn Rate))
-* `MR`: Per-stage mass ratio (dim.: dimensionless)
-* `Rt`: Nozzle throat radius (dim.: length)
-* `Rex`: Nozzle exit radius (dim.: length)
-* `Rarc`: Nozzle throat downstream circular-arc radius (dim.: length)
-* `Lnz`: Bell nozzle length from throat to exit plane (dim.: length)
-* `Fsl`: Sea-level thrust (dim.: force, in SI: N)
-* `Fvac`: Vacuum thrust (dim.: force, in SI: N)
-* `ΔF`: Thrust gain from sea level to vacuum (dim.: force, in SI: N)
-* `horb`: Orbital altitude above the surface (dim.: length)
-* `rorb`: Orbital radius from the body center (dim.: length)
-* `Vcirc`: Circular-orbit velocity (dim.: speed)
-* `Vesc`: Escape velocity (dim.: speed)
-* `gsurf`: Surface gravity (dim.: length/time^2, in SI: m/s^2)
-* `LNose`: Length of nose (dim.: length)
-* `dN`: Diameter at base of nose (dim.: length)
-* `dF`: Diameter at front of transition (dim.: length)
-* `dR`: Diameter at rear of transition (dim.: length)
-* `LT`: Length of transition (dim.: length)
-* `XP`: Distance from tip of nose to front of transition (dim.: length)
-* `CR`: Fin root chord (dim.: length)
-* `CT`: Fin tip chord (dim.: length)
-* `SFs`: Fin semispan (dim.: length)
-* `LF`: Length of fin mid-chord line (dim.: length)
-* `RB`: Radius of body at aft end (dim.: length)
-* `XR`: Distance between fin root leading edge and fin tip leading edge parallel to body (dim.: length)
-* `XB`: Distance from nose tip to fin root chord leading edge (dim.: length)
-* `NF`: Number of fins
-* `XN`: Center of pressure of the nose, from the nose tip (dim.: length)
-* `CNN`: Force coefficient of the nose
-* `CNT`: Force coefficient of the transition
-* `XT`: Center of pressure of the transition, from the nose tip (dim.: length)
-* `CNF`: Force coefficient of the fins
-* `XF`: Center of pressure of the fins, from the nose tip (dim.: length)
-* `CNR`: Force coefficient of the rocket
-* `XCP`: Center of pressure of the rocket, from the nose tip (dim.: length)
-
-* References: [1]: http://www.braeunig.us/space/problem.htm
-& [2] http://www.braeunig.us/space/sup1.htm
-The 24 simulations are inspired from the solutions of P#1 to #12 of [1] and ex. 1 to 3 of [2].
-
-#### Thrust
-
-These equations derive from the conservation of momentum during the propulsion phase of a rocket whose engine ejects gas at velocity `Ve`, consuming fuel at rate `Q` to produce thrust `Fnet`. After burn duration `Δt` this results in a change in velocity, `ΔV`, for the rocket.
-
-![Thrust](img/RocketPropulsion.bmp)
-
-* To calculate: `[Fnet_kN]` (Rocket thrust) from 7 known variables:
-```rpl
-Q=30_kg/s  Ve=3100_m/s  Ae=0.7_m↑2  Pe=5_kPa  Pa=0_kPa  Δt=60_s  Mo=30000_kg
-@ Expecting [ Fnet=96.5 kN ]
-'ROOT(ⒺThrust;[Fnet];[1_kN])'
-```
-
-#### Rocket ΔV
-
-* To calculate: `[ΔV_m/s]` (Velocity change) from 7 known variables:
-```rpl
-Q=30_kg/s  Ve=3100_m/s  Ae=0.7_m↑2  Pe=5_kPa  Pa=0_kPa  Δt=60_s  Mo=30000_kg
-@ Expecting [ ΔV=191.81375 1526 m/s ]
-'ROOT(ⒺRocket ΔV;[ΔV];[1_m/s])'
-
-```
-#### Tsiolkovsky & Propellant Mass
-
-* To calculate: `[Mo_kg;Mp_kg]` (Spacecraft's Initial & Propellant mass) from 3 known variables:
-```rpl
-Mf=75000_kg  C=3100_m/s  ΔV=700_m/s
-@ Expecting [ Mo=93 999.97959 06 kg Mp=18 999.97959 06 kg ]
-'ROOT(ⒺTsiolkovsky & Propellant Mass;[Mo;Mp];[1_kg;1_kg])'
-```
-
-#### Burn Duration
-
-![Burn Duration](img/CombustionChamberNozzle.bmp)
-
-* To calculate: `[ΔV_m/s;Δt_s]` (Velocity change; Burn duration) from 5 known variables:
-```rpl
-Mo=5000_kg  C=3000_m/s  Vf=12000_m/s  Vi=7790_m/s  Q=10_kg/s
-@ Expecting [ ΔV=4 210 m/s Δt=377.11182 8738 s ]
-'ROOT(ⒺBurn Duration;[ΔV;Δt];[1_m/s;1_s])'
-```
-
-#### Rocket Engine Exhaust Velocity
-
-* To calculate: `[Ve_m/s]` (Exhaust velocity) from 5 known variables:
-```rpl
-Pc=50_atm  Pe=1_atm  Tc=3470_K  M=21.40_(g/mol)   k=1.221
-@ Expecting [ Ve=2 749.35021 959 m/s ]
-'ROOT(ⒺRocket Engine Exhaust Velocity;[Ve];[1_m/s])'
-```
-
-#### Rocket Engine Specific Impulse
-
-* To calculate: `[Isp_s]` (Specific impulse) from 2 known variables:
-```rpl
-Fnet=1000000_N  Q=400_kg/s
-@ Expecting [ Isp=254.92905 3244 s ]
-'ROOT(ⒺRocket Engine Specific Impulse;[Isp];[1_s])'
-```
-
-#### Exhaust Nozzle Throat Parameters
-
-* To calculate: `[Pt_MPa  Tt_K  At_m↑2]` (Gas Pressure & Temperature at the nozzle throat; Nozzle sonic throat area) from 5 known variables:
-```rpl
-Pc=5.066_MPa  Tc=3470_K  M=21.40_(g/mol)  k=1.221  Q=500_kg/s
-@ Expecting [ Pt=2.83909 72868 7 MPa Tt=3 124.71859 523 K At=0.17560 93193 07 m↑2 ]
-'ROOT(ⒺExhaust Nozzle Throat Parameters;[Pt;Tt;At];[1_MPa;1_K;1_m²])'
-```
-
-#### Exhaust Nozzle Characteristic Velocity
-
-* To calculate: `[Pt_MPa;Tt_K;At_m↑2;Cstar_m/s]` (Gas Pressure & Temperature at the nozzle throat; Nozzle sonic throat area;Characteristic velocity) from 5 known variables:
-```rpl
-Pc=5.066_MPa  Tc=3470_K  M=21.40_(g/mol)  k=1.221  Q=500_kg/s
-@ Expecting [ Pt=2.83909 72868 7 MPa Tt=3 124.71859 523 K At=0.17560 93193 07 m↑2 Cstar=1 779.27362 321 m/s ]
-'ROOT(ⒺExhaust Nozzle Characteristic Velocity;[Pt;Tt;At;Cstar];[1_MPa;1_K;1_m²;1_m/s])'
-```
-
-#### Nozzle Mach number & Optimal Exit Area
-
-* The following simulations explore the optimization of rocket engines allowing them to function in different planetary atmospheric conditions, either on Earth (`♁`), Mars (`♂`) or Venus (`♀`).
-
-![Nozzle Mach number & Optimal Exit Area](img/RocketEgineGeometry2.bmp)
-
-* To calculate: `[Nm_1;Ae_m²;AeAt_1;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221 Pa=0.0795_MPa
-@ Expecting [ Nm=3.18533 80971 1 Ae=1.42446 95429 9 m↑2 AeAt=8.11201 33427 5 Pe=0.0795 MPa ]
-'ROOT(ⒺNozzle Mach number & Optimal Exit Area;[Nm;Ae;AeAt;Pe];[1_1;1_m²;1_1;1_MPa])'
-```
-
-#### Optimised Third Stage Rocket Nozzle
-
-* For a third stage rocket nozzle optimised for `H=5000_m` in Earth atmosphere (`♁`).
-To calculate: `[Nm_1;Ae_m²;AeAt_1;Pa_MPa;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Ambient pressure; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221  H=5000_m
-@ Expecting [ Nm=3.39632 79963 7 Ae=1.89765 87728 9 m↑2 AeAt=10.80671 28297 Pa=0.05404 82540 61 MPa Pe=0.05404 82540 61 MPa ]
-'ROOT(ⒺOptimised Third Stage Rocket Nozzle;[Nm;Ae;AeAt;Pa;Pe];[1_1;1_m²;1_1;1_MPa;1_MPa])'
-```
-
-#### Optimised First Stage Rocket Nozzle
-
-* For a first stage rocket nozzle optimised for `H=3_m` on Earth (`♁`).
-To calculate: `[Nm_1;Ae_m²;AeAt_1;Pa_MPa;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Ambient pressure; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa  At=0.1756_m↑2  k=1.221  H=3_m
-@ Expecting [ Nm=3.05335 36461 Ae=1.19222 07953 2 m↑2 AeAt=6.78941 22740 3 Pa=0.10128 89657 59 MPa Pe=0.10128 89657 59 MPa ]
-'ROOT(ⒺOptimised First Stage Rocket Nozzle;[Nm;Ae;AeAt;Pa;Pe];[1_1;1_m²;1_1;1_MPa;1_MPa])'
-```
-
-#### Optimised Second Stage Rocket Nozzle
-
-* For a second stage rocket nozzle optimised for `H` unknown in Earth atmosphere (`♁`).
-To calculate: `[Nm_1;Ae_m²;AeAt_1;H_m;Pe_MPa]`  (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Starting height of rocket engine; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221 Pa=0.0795_MPa
-@ Expecting [ Nm=3.18533 80971 1 Ae=1.42446 95429 9 m↑2 AeAt=8.11201 33427 5 H=2 000.14258 71 m Pe=0.0795 MPa ]
-'ROOT(ⒺOptimised Second Stage Rocket Nozzle;[Nm;Ae;AeAt;H;Pe];[1_1;1_m²;1_1;1_m;1_MPa])'
-```
-
-#### Unrealistic Nozzle Optimised for Mars
-
-* This simulation shows that it is unrealistic to have a first stage rocket nozzle optimised in Mars atmosphere (`♂`) during day time.
-To calculate: `[Nm_1;Ae_m²;AeAt_1;Pa_MPa;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Ambient pressure; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221 H=2_m
-@ Expecting [ Nm=6.10680 95604 3 Ae=62.28237 61777 m↑2 AeAt=354.68323 5636 Pa=6.10396 15628 2⁳⁻⁴ MPa Pe=6.10396 15628 2⁳⁻⁴ MPa ]
-'ROOT(ⒺUnrealistic Nozzle Optimised for Mars;[Nm;Ae;AeAt;Pa;Pe];[1_1;1_m²;1_1;1_MPa;1_MPa])'
-```
-
-#### Mars Day Time Optimized Nozzle
-
-* At what height in Mars atmosphere (`♂`) at day time a given rocket nozzle will be optimised ?
-To calculate: `[Nm_1;Ae_m²;AeAt_1;H_m;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Starting height of rocket engine; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221 Pa=0.00061_MPa
-@ Expecting [ Nm=6.10725 54433 1 Ae=62.31461 31367 m↑2 AeAt=354.86681 7407 H=9.63271 37837 7 m Pe=0.00061 MPa ]
-'ROOT(ⒺMars Day Time Optimized Nozzle;[Nm;Ae;AeAt;H;Pe];[1_1;1_m²;1_1;1_m;1_MPa])'
-```
-
-#### Mars Night Time Optimized Nozzle
-
-* At what height in Mars atmosphere (`♂`) at night time a given rocket nozzle will be optimised ?
-To calculate: `[Nm_1;Ae_m²;AeAt_1;H_m;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Starting height of rocket engine; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=5.066_MPa At=0.1756_m↑2  k=1.221 Pa=0.00061_MPa
-@ Expecting [ Nm=6.10725 54433 1 Ae=62.31461 31367 m↑2 AeAt=354.86681 7407 H=8.34690 83813 4 m Pe=0.00061 MPa ]
-'ROOT(ⒺMars Night Time Optimized Nozzle;[Nm;Ae;AeAt;H;Pe];[1_1;1_m²;1_1;1_m;1_MPa])'
-
-```
-#### Venus First stage Optimized Nozzle
-
-* At what height in Venus atmosphere (`♀`) a given rocket nozzle will be optimised ?
-To calculate: `[Nm_1;Ae_m²;AeAt_1;H_m;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Starting height of rocket engine; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=25_MPa At=0.1756_m↑2  k=1.221 Pa=9.33_MPa
-@ Expecting [ Nm=1.32945 59203 Ae=0.19118 07663 16 m↑2 AeAt=1.08872 87375 6 H=3.39862 99663 6 m Pe=9.33 MPa ]
-'ROOT(ⒺVenus First stage Optimized Nozzle;[Nm;Ae;AeAt;H;Pe];[1_1;1_m²;1_1;1_m;1_MPa])'
-```
-
-#### Venus Second Stage Optimized Nozzle
-
-* At what height in Venus atmosphere (`♀`) a given rocket nozzle will be optimised ?
-To calculate: `[Nm_1;Ae_m²;AeAt_1;H_m;Pe_MPa]` (Nozzle Mach number; Nozzle exit area; Ratio of nozzle exit area over sonic throat area; Starting height of rocket engine; Pressure at the nozzle exit) from 4 known variables:
-```rpl
-Pc=10.066_MPa At=0.1756_m↑2  k=1.221 Pa=0.08_MPa  @Pa='P♀Atm(52.1_km)' Eval
-@ Expecting [ Nm=3.55835 99705 9 Ae=2.36748 85818 9 m↑2 AeAt=13.48228 12181 H=52.09922 71871 km Pe=0.08 MPa ]
-'ROOT(ⒺVenus Second Stage Optimized Nozzle;[Nm;Ae;AeAt;H;Pe];[1_1;1_m²;1_1;1_km;1_MPa])'
-```
-
-#### Properly Adapted Conic Nozzle
-
-* The following three simulations explore the optimization of rocket engines in terms of their conic nozzle geometry.
-
-![Properly Adapted Conic Nozzle](img/VariousConicNozzles.bmp)
-
-* When the exhaust nozzle pressure `Pe` equals the ambient pressure `Pa`.
-To calculate: `[Pt_MPa;Tt_K;At_m↑2;Nm;Ae_m↑2;Ve_m/s;Fnet_kN]` (Gas Pressure & Temperature at the nozzle throat; Nozzle sonic throat area; Mach number as the ratio of the gas velocity to the local speed of sound; Nozzle exhaust velocity;  Net engine thrust) from 7 known variables:
-```rpl
-Q=100_kg/s  k=1.2  M=24_(g/mol)  Tc=3600_K  Pc=5_MPa  Pa=0.05_MPa  Pe=0.05_MPa
-@ Expecting [ Pt=2.82236 96502 7 MPa Tt=3 272.72727 273 K At=0.03443 98985 18 m↑2 Nm=3.39769 72938 Ae=0.40883 75186 38 m↑2 Ve=2 831.85728 461 m/s Fnet=283.18572 8461 kN ]
-'ROOT(ⒺProperly Adapted Conic Nozzle;[Pt;Tt;At;Nm;Ae;Ve;Fnet];[1_MPa;1_K;1_m↑2;1_1;1_m↑2;1_m/s;1_kN])'
-```
-
-#### Under Extended Conic Nozzle
-
-* The previous and the next 2 simulations prove that the highest value of thrust Fnet is found with adapted Conic Nozzle (Pa/Pe=1) as shown in the figure.
-
-![Under-Extended Conic Nozzle](img/OptimalThrust.bmp)
-
-* When the exhaust nozzle pressure `Pe` is greater than the ambient pressure `Pa`.
-To calculate: `[Pt_MPa;Tt_K;At_m↑2;Nm;Ae_m↑2;Ve_m/s;Fnet_kN]` (Gas Pressure & Temperature at the nozzle throat; Nozzle sonic throat area; Mach number as the ratio of the gas velocity to the local speed of sound; Nozzle exhaust velocity;  Net engine thrust) from 7 known variables:
-```rpl
-Q=100_kg/s  k=1.2  M=24_(g/mol)  Tc=3600_K  Pc=5_MPa  Pa=0.05_MPa  Pe=0.10_MPa
-@ Expecting [ Pt=2.82236 96502 7 MPa Tt=3 272.72727 273 K At=0.03443 98985 18 m↑2 Nm=3.03213 30836 Ae=0.24268 50403 71 m↑2 Ve=2 677.44630 755 m/s Fnet=279.87888 2774 kN ]
-'ROOT(ⒺUnder Extended Conic Nozzle;[Pt;Tt;At;Nm;Ae;Ve;Fnet];[1_MPa;1_K;1_m↑2;1_1;1_m↑2;1_m/s;1_kN])'
-```
-
-#### Over Extended Conic Nozzle
-
-* When the exhaust nozzle pressure `Pe` is less than the ambient pressure `Pa`.
-To calculate: `[Pt_MPa;Tt_K;At_m↑2;Nm;Ae_m↑2;Ve_m/s;Fnet_kN]` (Gas Pressure & Temperature at the nozzle throat; Nozzle sonic throat area; Mach number as the ratio of the gas velocity to the local speed of sound; Nozzle exhaust velocity;  Net engine thrust) from 7 known variables:
-```rpl
-Q=100_kg/s  k=1.2  M=24_(g/mol)  Tc=3600_K  Pc=5_MPa  Pa=0.05_MPa  Pe=0.025_MPa
-@ Expecting [ Pt=2.82236 96502 7 MPa Tt=3 272.72727 273 K At=0.03443 98985 18 m↑2 Nm=3.76599 41252 2 Ae=0.69630 57034 83 m↑2 Ve=2 962.65092 497 m/s Fnet=278.85744 991 kN ]
-'ROOT(ⒺOver Extended Conic Nozzle;[Pt;Tt;At;Nm;Ae;Ve;Fnet];[1_MPa;1_K;1_m↑2;1_1;1_m↑2;1_m/s;1_kN])'
-```
-
-#### Characteristic Nozzle Geometry
-
-![Characteristic Nozzle Geometry](img/RocketEgineGeometry.bmp)
-
-![Characteristic Nozzle Geometry](img/ChamberLengthVSThroatDiameter.bmp)
-
-- To calculate: `[Dt_m;Vc_cm³;Lc_cm;Dc_cm;Ac_cm²;CtnRatio]` (Throat diameter; Combustion chamber volume; Combustion chamber length; Combustion chamber diameter; Contraction ratio of the major cross-sectional area of the combuster divided by the throat area) from 3 known variables:
-```rpl
-At=1756_cm↑2  θ=20_°  Lstar=110_cm @For LOX/RP-1 propellant combination
-@ Expecting [ Dt=47.28433 82163 cm Vc=193 160 cm↑3 Lc=65.60406 06668 cm Dc=56.69736 55569 cm Ac=2 524.73407 254 cm↑2 CtnRatio=1.43777 56677 3 ]
-'ROOT(ⒺCharacteristic Nozzle Geometry;[Dt;Vc;Lc;Dc;Ac;CtnRatio];[1_cm;1_cm³;1_cm;1_cm;1_cm²;1_1])'
-```
-
-#### Solid Rocket Burn Rate
-
-![Solid Rocket Burn Rate](img/SolidRocket1.bmp)
-
-- For a solid rocket motor, we search the combustion product generation rate `Qs` and the propellant burn rate `r` when the chamber pressure is `Pc=5.0 MPa`.
-To calculate: `[Ab_m²;r_mm/s;Qs_kg/s]` (Solid rocket: Area of the cylindrical burning surface & Propellant burn rate; Combustion product generation rate) from 6 known variables.
-```rpl
-a=0.1  n=0.3  Pc=5_MPa  ρp=1.7_g/ml  L=10_m  D=1_m
-@ Expecting [ Ab=31.41592 65359 m↑2 r=10.22565 18256 mm/s Qs=546.12215 5111 kg/s ]
-'ROOT(ⒺSolid Rocket Burn Rate;[Ab;r;Qs];[1_m²;1_mm/s;1_kg/s])'
-```
-
-#### Solid Rocket Propellant Ideal Density
-
-* To calculate: `[ρp_g/ml]` (Solid rocket propellant ideal density) from 6 known variables.
-```rpl
-ρAl=2.70_g/ml  ρAP=1.95_g/ml  ρHTPB=0.93_g/ml  wAl=0.18  wAP=0.68  wHTPB=0.14
-@ Expecting [ ρp=1.76702 71850 3 g/ml ]
-'ROOT(ⒺSolid Rocket Propellant Ideal Density;[ρp];[1_g/ml])'
-```
-
-#### Multi Stages Rocket ΔV
-
-* To calculate: `[C1_m/s; C2_m/s; Mo1_kg; Mf1_kg; Mo2_kg; Mf2_kg; Mo_kg; MplMo; ΔV1_m/s; ΔV2_m/s; ΔVtot_m/s]` (Stage 1 & 2 effective exhaust gas velocity; Stage 1 initial & final mass; Stage 2 initial & final mass; Total initial mass; Payload over initial mass ratio; Stage 1 & 2 velocity change; Total velocity change) from 7 known variables.
-```rpl
-Isp1=260_s  Isp2=320_s  Mp1=120000_kg  Md1=9000_kg  Mp2=30000_kg  Md2=3000_kg  Mpl=3000_kg
-@ Expecting [ C1=2 549.729 m/s C2=3 138.128 m/s Mo1=165 000 kg Mf1=45 000 kg Mo2=36 000 kg Mf2=6 000 kg Mo=201 000 kg MplMo=1.49253 73134 3⁳⁻² ΔV1=3 312.81950 384 m/s ΔV2=5 622.77055 965 m/s ΔVtot=8 935.59006 349 m/s ]
-'ROOT(ⒺMulti Stages Rocket ΔV;[C1;C2;Mo1;Mf1;Mo2;Mf2;Mo;MplMo;ΔV1;ΔV2;ΔVtot];[1_m/s;1_m/s;1_kg;1_kg;1_kg;1_kg;1_kg;1_1;1_m/s;1_m/s;1_m/s])'
-```
-
-#### Conical Nozzle Divergence Loss
-
-A conical nozzle's exhaust momentum is reduced by its divergence half-angle `α` through the
-correction factor `λ=(1+cos α)/2`; the net thrust falls by that factor. Shown for the adapted case
-(`Pe=Pa`), where the pressure term vanishes.
-
-![Conical Nozzle Divergence Loss](img/VariousConicNozzles.bmp)
-
-* To calculate: `[λ;Fnet_kN]` (Divergence-loss factor; Net engine thrust) from 6 known variables:
-```rpl
-α=15_°  Q=100_kg/s  Ve=2831.85728_m/s  Pe=0.05_MPa  Pa=0.05_MPa  Ae=0.40883751863782_m↑2
-@ Expecting [ λ=0.98296 29131 45 Fnet=278.36106 8156 kN ]
-'ROOT(ⒺConical Nozzle Divergence Loss;[λ;Fnet];[1_1;1_kN])'
-```
-
-#### Bell Nozzle Contour
-
-Geometry of a thrust-optimised parabolic (bell) nozzle after Rao: throat and exit areas from the
-expansion ratio `ε` and throat radius `Rt`, the downstream throat arc `Rarc=0.382·Rt`, and the bell
-length `Lnz` as the fraction `Li` of the reference 15° conical length. The wall angles `θn` (initial)
-and `θe` (exit) are read from the Rao chart and label the figure.
-
-![Bell Nozzle Contour](img/BellNozzle.bmp)
-
-* To calculate: `[At_cm↑2;Ae_cm↑2;Rex_cm;Rarc_cm;Lnz_cm]` (Throat & exit areas; Exit radius; Throat arc radius; Bell length) from 3 known variables:
-```rpl
-ε=11.87  Rt=10.470225_cm  Li=0.8
-@ Expecting [ At=344.39901 5893 cm↑2 Ae=4 088.01631 865 cm↑2 Rex=36.07292 6262 cm Rarc=3.99962 595 cm Lnz=76.44046 55367 cm ]
-'ROOT(ⒺBell Nozzle Contour;[At;Ae;Rex;Rarc;Lnz];[1_cm↑2;1_cm↑2;1_cm;1_cm;1_cm])'
-```
-
-#### Combustion Chamber Stay Time
-
-Propellant residence time `ts` in the chamber, from the ideal-gas specific volume `V` (chamber `Tc`,
-`Pc`, mean molar mass `M`), the chamber volume `Vc=Lstar·At`, and the mass flow `Q`.
-
-![Combustion Chamber Stay-Time](img/CombustionChamberNozzle.bmp)
-
-* To calculate: `[V_m↑3/kg;Vc_m↑3;ts_ms]` (Specific volume; Chamber volume; Stay-time) from 6 known variables:
-```rpl
-Lstar=1.1_m  At=0.0344398985_m↑2  Q=100_kg/s  Tc=3600_K  Pc=5_MPa  M=24_(g/mol)
-@ Expecting [ V=0.24943 38785 45 m↑3/kg Vc=0.03788 38883 5 m↑3 ts=1.51879 48233 4 ms ]
-'ROOT(ⒺCombustion Chamber Stay Time;[V;Vc;ts];[1_m↑3/kg;1_m↑3;1_ms])'
-```
-
-#### Thrust Coefficient
-
-The dimensionless thrust coefficient `Cfx` isolates the nozzle's contribution to thrust; it links the
-throat (characteristic velocity `Cstar`) and the nozzle to specific impulse via `Isp=Cfx·Cstar/Ⓒg`,
-and gives `Fnet=Cfx·Pc·At`. Shown for the adapted case — reproducing the thrust of « Properly Adapted
-Conic Nozzle ».
-
-![Thrust Coefficient](img/RocketEgineGeometry2.bmp)
-
-* To calculate: `[Cfx;Cstar_m/s;Isp_s;Fnet_kN]` (Thrust coefficient; Characteristic velocity; Specific impulse; Thrust) from 7 known variables:
-```rpl
-k=1.2  Pc=5_MPa  Pe=0.05_MPa  Pa=0.05_MPa  At=0.03443989851769_m↑2  Ae=0.40883751863782_m↑2  Q=100_kg/s
-@ Expecting [ Cfx=1.64452 12712 6 Cstar=1 721.99492 588 m/s Isp=288.76907 8596 s Fnet=283.18572 8461 kN ]
-'ROOT(ⒺThrust Coefficient;[Cfx;Cstar;Isp;Fnet];[1_1;1_m/s;1_s;1_kN])'
-```
-
-#### Total Impulse
-
-Total impulse delivered by a burn: `It=Isp·Ⓒg·Mp` (specific impulse × standard gravity × propellant
-mass), equivalently `Fnet·Δt`; the mean thrust over the burn is `Fnet=It/Δt`.
-
-* To calculate: `[It_N·s;Fnet_kN]` (Total impulse; Mean thrust) from 3 known variables:
-```rpl
-Isp=300_s  Mp=10000_kg  Δt=120_s
-@ Expecting [ It=29 419 950. N·s Fnet=245.16625 kN ]
-'ROOT(ⒺTotal Impulse;[It;Fnet];[1_N·s;1_kN])'
-```
-
-#### Vertical Ascent with Gravity Loss
-
-Burnout velocity of a vertically-launched stage: the ideal Tsiolkovsky increment `C·ln(Mo/Mf)` minus
-the constant-gravity loss `Ⓒg·Δt`, with effective exhaust velocity `C=Isp·Ⓒg` and burn time
-`Δt=Mp/Q`.
-
-![Vertical Ascent with Gravity Loss](img/RocketPropulsion.bmp)
-
-* To calculate: `[C_m/s;Mf_kg;Δt_s;Vbo_m/s]` (Exhaust velocity; Final mass; Burn time; Burnout velocity) from 4 known variables:
-```rpl
-Isp=300_s  Mo=50000_kg  Mp=40000_kg  Q=500_kg/s
-@ Expecting [ C=2 941.995 m/s Mf=10 000 kg Δt=80 s Vbo=3 950.42629 119 m/s ]
-'ROOT(ⒺVertical Ascent with Gravity Loss;[C;Mf;Δt;Vbo];[1_m/s;1_kg;1_s;1_m/s])'
-```
-
-#### Optimal Staging
-
-For a multi-stage vehicle with equal specific impulse across stages, the minimum-mass strategy is an
-**equal split of ΔV** among the `n` stages; each then carries the same mass ratio `MR=exp(ΔV1/C)`,
-with `ΔV1=ΔVtot/n` and `C=Isp·Ⓒg`.
-
-* To calculate: `[C_m/s;ΔV1_m/s;MR]` (Exhaust velocity; Per-stage ΔV; Stage mass ratio) from 3 known variables:
-```rpl
-ΔVtot=9400_m/s  n=2  Isp=320_s
-@ Expecting [ C=3 138.128 m/s ΔV1=4 700 m/s MR=4.47142 96415 3 ]
-'ROOT(ⒺOptimal Staging;[C;ΔV1;MR];[1_m/s;1_m/s;1_1])'
-```
-
-#### Sea level vs Vacuum Thrust
-
-The same fixed engine loses thrust at sea level through the ambient back-pressure term `Pa·Ae`; the
-gain from sea level to vacuum is exactly `ΔF=Pa·Ae`. `Pa` may be supplied by the atmosphere function
-`P♁StdAtm(0_m)`.
-
-![Sea-level vs Vacuum Thrust](img/OptimalThrust.bmp)
-
-* To calculate: `[Fsl_kN;Fvac_kN;ΔF_kN]` (Sea-level thrust; Vacuum thrust; Thrust gain) from 5 known variables:
-```rpl
-Q=100_kg/s  Ve=2831.85728_m/s  Ae=0.40883751863782_m↑2  Pe=0.05_MPa  Pa=0.101325_MPa
-@ Expecting [ Fsl=262.20214 2356 kN Fvac=303.62760 3932 kN ΔF=41.42546 1576 kN ]
-'ROOT(ⒺSea level vs Vacuum Thrust;[Fsl;Fvac;ΔF];[1_kN;1_kN;1_kN])'
-```
-
-#### Multi Planet Launch ΔV
-
-The circular-orbit velocity `Vcirc` at a low orbit **is** the ideal launch ΔV to reach that orbit;
-`Vesc` is the escape speed there and `gsurf` the surface gravity. The central-body constant selects
-the planet — swap `ⒸGM♁/ⒸReq♁` for `♂` or `♀` to compare Earth, Mars and Venus. Bridges Rocketry with
-the planetary constants and, for drag/thermal loss, the atmosphere functions `ρ♁/♂/♀StdAtm`.
-
-![Multi-Planet Launch ΔV](img/LaunchToSpace.bmp)
-
-* To calculate: `[rorb_km;Vcirc_m/s;Vesc_m/s;gsurf_m/s↑2]` (Orbital radius; Circular-orbit velocity; Escape velocity; Surface gravity) from 1 known variable:
-```rpl
-horb=200_km
-@ Expecting [ rorb=6 578.1 km Vcirc=7 784.28323 254 m/s Vesc=11 008.63892 08 m/s gsurf=9.79839 81336 7 m/s↑2 ]
-'ROOT(ⒺMulti Planet Launch ΔV;[rorb;Vcirc;Vesc;gsurf];[1_km;1_m/s;1_m/s;1_m/s↑2])'
-```
-Swap the body constant to compare: **Mars** (♂) → `[ 3 596.2 km; 3 450.99146 m/s; 4 880.43892 m/s; 3.71317 22 m/s↑2 ]` · **Venus** (♀) → `[ 6 251.8 km; 7 208.49565 m/s; 10 194.35231 m/s; 8.87003 28 m/s↑2 ]`.
-#### Barrowman Method
-
-Subsonic centre of pressure of a finned rocket, by the algebraic method James S. Barrowman published
-in 1967 at NASA's Sounding Rocket Branch. Each part contributes a normal-force coefficient and its own
-centre of pressure, measured from the nose tip; the rocket's `XCP` is their coefficient-weighted mean.
-The nose always contributes `CNN=2`, and a transition that narrows rearward gives a **negative** `CNT`.
-Shown for an ogive nose — for a conical nose replace `0.466` by `0.666` in `XN`. The vehicle is stable
-when its centre of gravity lies ahead of `XCP`, conventionally by one to two body calibers `dN`.
-
-`LF` is not independent: it is the fin mid-chord length `√(SFs↑2+(XR+CT/2-CR/2)↑2)`, here `√(245↑2+65↑2)`.
-
-![Barrowman Method](img/BarrowmanMethod.bmp)
-
-* To calculate: `[XN_mm;CNN;CNT;XT_mm;CNF;XF_mm;CNR;XCP_mm]` (Nose CP; Nose, transition and fin force coefficients; Transition and fin CP; Rocket force coefficient; Rocket centre of pressure) from 14 known variables:
-```rpl
-LNose=405_mm  dN=205_mm  dF=205_mm  dR=165_mm  LT=125_mm  XP=905_mm  CR=245_mm  CT=125_mm  SFs=245_mm  LF=253.475837112732_mm  RB=85_mm  XR=125_mm  XB=1765_mm  NF=3
-@ Expecting [ XN=188.73 mm CNN=2 CNT=-0.70434 26531 83 XT=965.24774 7748 mm CNF=7.99426 99069 4 XF=1 868.61486 486 mm CNR=9.28992 72537 6 XCP=1 575.44898 065 mm ]
-'ROOT(ⒺBarrowman Method;[XN;CNN;CNT;XT;CNF;XF;CNR;XCP];[1_mm;1_1;1_1;1_mm;1_1;1_mm;1_1;1_mm])'
-```
-
-## Astronautics
-
-### Geocentric
-
-Earth-centred orbits, in two submenus: [Stationary](#geocentric-/-stationary),
-for orbits of fixed geometry, and [Trajectory](#geocentric-/-trajectory), for
-transfers between circular orbits.
-
-### Heliocentric
-
-Sun-centred orbits, in two submenus: [Stationary](#heliocentric-/-stationary),
-for stationary conditions and libration points, and
-[Trajectory](#heliocentric-/-trajectory), for interplanetary transfers and
-mission analysis.
-
-### Stationary
-
-Two submenus of Astronautics are named Stationary:
-[Geocentric / Stationary](#geocentric-/-stationary), for Earth-centred orbits
-of fixed geometry, and [Heliocentric / Stationary](#heliocentric-/-stationary),
-for Sun-referenced stationary conditions and libration points.
-
-### Trajectory
-
-Two submenus of Astronautics are named Trajectory:
-[Geocentric / Trajectory](#geocentric-/-trajectory), for transfers between
-circular Earth orbits, and [Heliocentric / Trajectory](#heliocentric-/-trajectory),
-for interplanetary transfers and mission analysis.
-
-### Geocentric / Stationary
-
-Earth-centered (`♁`) orbits of fixed geometry, from the two-body results (circular
-velocity, Kepler's third law, angular momentum, vis-viva). Radii geocentric, referenced
-to `ⒸReq♁`.
-
-The variables of the Geocentric / Stationary section are:
-
-* `Δa`: Semi-major-axis decay per revolution (atmospheric drag)
-* `ΔP`: Orbital-period decrease per revolution (atmospheric drag)
-* `Δt`: Elapsed time
-* `Δv`: Velocity gain per revolution (atmospheric drag) (dim.: speed)
-* `ρa`: Atmospheric density at the orbit altitude (dim.: mass/volume, in SI: kg/m^3)
-* `ν`: True anomaly
-* `ν0`: Initial true anomaly
-* `ω`: Argument of perigee
-* `Ω`: Right ascension of the ascending node (celestial)
-* `a`: Semi-major axis
-* `Ad`: Drag (frontal) area
-* `argLat`: Argument of latitude (`ω`+`ν`)
-* `Az`: Burnout azimuth
-* `C`: Launch quadratic parameter (`2·ⒸGM♁/(r1·v1²)`)
-* `Cd`: Drag coefficient
-* `dlon`: Longitude increment from the node to burnout
-* `dΩJ2`: Nodal-regression rate from J₂ (dim.: angle/time, in SI: °/d)
-* `dΩM`: Nodal-regression rate from the Moon (dim.: angle/time, in SI: °/d)
-* `dΩS`: Nodal-regression rate from the Sun (dim.: angle/time, in SI: °/d)
-* `dωJ2`: Apsidal-precession rate from J₂ (dim.: angle/time, in SI: °/d)
-* `dωM`: Apsidal-precession rate from the Moon (dim.: angle/time, in SI: °/d)
-* `dωS`: Apsidal-precession rate from the Sun (dim.: angle/time, in SI: °/d)
-* `Ea`: Eccentric anomaly
-* `Ea0`: Initial eccentric anomaly
-* `ecc`: Eccentricity (not `e`, reserved for Euler's number)
-* `fpa`: Flight-path angle
-* `H`: Altitude above the equatorial radius
-* `H1`: Burnout altitude
-* `Ha`: Altitude at apogee
-* `Hp`: Altitude at perigee
-* `Hs`: Atmospheric scale height
-* `inc`: Inclination
-* `lat`: Burnout latitude
-* `Life`: Orbital lifetime
-* `lon2`: Burnout longitude
-* `lonAN`: Longitude of the ascending node
-* `M`: Mean anomaly
-* `M0`: Initial mean anomaly
-* `msat`: Satellite mass
-* `n`: Revolutions per day
-* `P`: Orbital period
-* `r`: Geocentric orbital radius (circular orbit)
-* `r1`: Geocentric radius at burnout
-* `Ra`: Geocentric radius at apogee
-* `Rp`: Geocentric radius at perigee
-* `Rsoi`: Sphere-of-influence radius
-* `v`: Circular orbital velocity (dim.: speed)
-* `v1`: Burnout speed (dim.: speed)
-* `Va`: Velocity at apogee (dim.: speed)
-* `Vc`: Reference circular velocity at perigee radius (dim.: speed)
-* `Vc1`: Circular velocity at the burnout radius (dim.: speed)
-* `Vesc`: Escape velocity (dim.: speed)
-* `Vp`: Velocity at perigee (dim.: speed)
-* `zen`: Zenith angle at burnout
-
-* Reference: [1] http://www.braeunig.us/space/problem.htm — problems 4.1–4.7, 4.25, 4.30.
-
-#### Circular Orbit
-
-Circular velocity `v=√(ⒸGM♁/r)` and period `P=2π√(r³/ⒸGM♁)`, with `r=ⒸReq♁+H`.
-
-![Conic Sections](img/ConicSections.bmp)
-
-* To calculate: `[v_m/s;P_s]` (Circular velocity; Orbital period) from 1 known variable:
-```rpl
-H=200_km
-@ Expecting [ v=7 784.28323 254 m/s P=5 309.59884 609 s ]
-'ROOT(ⒺCircular Orbit;[v;P];[1_m/s;1_s])'
-```
-
-#### Geosynchronous Orbit
-
-Period = sidereal day `ⒸProt♁`; Kepler's third law inverted gives radius, altitude and
-speed (geostationary if inclination = 0).
-
-* To calculate: `[r_km;H_km;v_m/s]` (Orbital radius; Altitude; Circular velocity) from 1 known variable:
-```rpl
-P=ⒸProt♁
-@ Expecting [ r=42 164.16815 02 km H=35 786.06815 02 km v=3 074.65999 204 m/s ]
-'ROOT(ⒺGeosynchronous Orbit;[r;H;v];[1_km;1_km;1_m/s])'
-```
-
-#### Elliptic Orbit Velocities
-
-Perigee/apogee speeds from angular momentum + energy: `Vp=√(2·ⒸGM♁·Ra/(Rp·(Ra+Rp)))`,
-`Va` symmetric.
-
-![Elliptic Kinematics](img/EllipticKinematics.bmp)
-
-* To calculate: `[Rp_km;Ra_km;Vp_m/s;Va_m/s]` (Perigee & apogee radii; Perigee & apogee velocities) from 2 known variables:
-```rpl
-Hp=250_km  Ha=500_km
-@ Expecting [ Rp=6 628.1 km Ra=6 878.1 km Vp=7 826.30901 201 m/s Va=7 541.84422 479 m/s ]
-'ROOT(ⒺElliptic Orbit Velocities;[Rp;Ra;Vp;Va];[1_km;1_km;1_m/s;1_m/s])'
-```
-
-#### Elliptic Orbit from Perigee State
-
-From perigee state, via `Vc=√(ⒸGM♁/Rp)`: `a=ⒸGM♁/(2·Vc²−Vp²)`, `Ra=2a−Rp`,
-`ecc=(Ra−Rp)/(Ra+Rp)`. (Vc first → toutes soustractions de même unité.)
-
-* To calculate: `[Rp_km;Vc_m/s;a_km;Ra_km;Ha_km;ecc]` (Perigee radius; Reference circular velocity; Semi-major axis; Apogee radius & altitude; Eccentricity) from 2 known variables:
-```rpl
-Hp=200_km  Vp=7850_m/s
-@ Expecting [ Rp=6 578.1 km Vc=7 784.28323 254 m/s a=6 691.56040 037 km Ra=6 805.02080 075 km Ha=426.92080 0749 km ecc=1.69557 46281 2⁳⁻² ]
-'ROOT(ⒺElliptic Orbit from Perigee State;[Rp;Vc;a;Ra;Ha;ecc];[1_km;1_m/s;1_km;1_km;1_km;1_1])'
-```
-
-#### Elliptic Orbit Apsides
-
-Apsidal radii `Rp=a·(1−ecc)`, `Ra=a·(1+ecc)`; altitudes minus `ⒸReq♁`.
-
-* To calculate: `[Rp_km;Ra_km;Hp_km;Ha_km]` (Perigee & apogee radii; Perigee & apogee altitudes) from 2 known variables:
-```rpl
-a=6700_km  ecc=0.01
-@ Expecting [ Rp=6 633. km Ra=6 767. km Hp=254.9 km Ha=388.9 km ]
-'ROOT(ⒺElliptic Orbit Apsides;[Rp;Ra;Hp;Ha];[1_km;1_km;1_km;1_km])'
-```
-
-#### Escape Velocity
-
-`Vesc=√(2·ⒸGM♁/r)` — a factor √2 above circular velocity.
-
-* To calculate: `[Vesc_m/s]` (Escape velocity) from 1 known variable:
-```rpl
-H=200_km
-@ Expecting [ Vesc=11 008.63892 08 m/s ]
-'ROOT(ⒺEscape Velocity;[Vesc];[1_m/s])'
-```
-
-#### Earth’s Sphere Of Influence
-
-`Rsoi=Dsp·(Mp/Ms)^(2/5)`, using the GM ratio `ⒸGM♁/ⒸGM☉` (G cancels → no G-uncertainty).
-Same formula for a moon (moon↔planet, planet↔Sun).
-
-* To calculate: `[Rsoi_km]` (Sphere-of-influence radius) from constants only:
-```rpl
-@ Expecting [ Rsoi=924 646.75636 9 km ]
-'ROOT(ⒺEarth’s Sphere Of Influence;[Rsoi];[1_km])'
-```
-
----
-
-#### Launch to Orbit
-
-From the burnout state — altitude `H1`, speed `v1`, zenith angle `zen` — the launch
-quadratic (roots of `Rp/r1`) gives perigee and apogee, then `ecc`, true anomaly `ν`
-and semi-major axis `a`. `C=2·ⒸGM♁/(r1·v1²)`; smaller root = `Rp`, larger = `Ra`.
-
-![Launch to space](img/LaunchToSpace.bmp)
-
-* To calculate: `[r1_km;Vc1_m/s;C;Rp_km;Ra_km;Hp_km;Ha_km;a_km;ecc;ν_°]` from `H1`, `v1`, `zen`:
-```rpl
-H1=250_km  v1=7900_m/s  zen=89_°
-@ Expecting [ r1=6 628.1 km Vc1=7 754.86673 564 m/s C=1.92718 98121 3 Rp=6 601.71066 64 km Ra=7 174.97952 871 km Hp=223.61066 6398 km Ha=796.87952 8709 km a=6 888.34509 755 km ecc=0.04161 15085 84 ν=25.79753 14366 ° ]
-'ROOT(ⒺLaunch to Orbit;[r1;Vc1;C;Rp;Ra;Hp;Ha;a;ecc;ν];[1_km;1_m/s;1_1;1_km;1_km;1_km;1_km;1_km;1_1;1_°])'
-```
-
----
-
-#### Orbit Orientation
-
-From burnout azimuth `Az`, latitude `lat`, longitude `lon2` and true anomaly `ν`:
-`cos(inc)=cos(lat)·sin(Az)`; `argLat=atan(tan(lat)/cos(Az))=ω+ν`; `ω=argLat−ν`;
-`dlon=atan(sin(lat)·tan(Az))`; ascending-node longitude `lonAN=lon2−dlon`.
-Celestial `Ω` = local sidereal time at `lonAN` (see Time functions).
-
-![Orbital elements](img/OrbitalElements.bmp)
-
-* To calculate: `[inc_°;argLat_°;ω_°;dlon_°;lonAN_°;Ω_°]` from `Az`, `lat`, `lon2`, `ν`:
-```rpl
-Az=86_°  lat=32_°  lon2=-60_°  ν=25.7975314366_°  JDbo=2451838.125
-@ Expecting [ inc=32.22266 62584 ° argLat=83.63023 3328 ° ω=57.83270 18914 ° dlon=82.48282 4052 ° lonAN=-142.48282 4052 ° Ω=111.89567 8587 ° ]
-'ROOT(ⒺOrbit Orientation;[inc;argLat;ω;dlon;lonAN;Ω];[1_°;1_°;1_°;1_°;1_°;1_°])'
-```
-
----
-
-#### Time in Elliptic 1
-
-Time from `ν0` to `ν`: eccentric anomaly `cos(Ea)=(ecc+cos ν)/(1+ecc·cos ν)`; mean anomaly
-`M=Ea−ecc·sin(Ea)` (deg via `180/π`); period `P=2π√(a³/ⒸGM♁)`; `Δt=(M−M0)/360·P`.
-(`acos()` branch valid for `ν` in 0…180°.)
-
-* To calculate: `[Ea0_°;Ea_°;M0_°;M_°;P_s;Δt_s]` from `a`, `ecc`, `ν0`, `ν`:
-```rpl
-a=7500_km  ecc=0.1  ν0=30_°  ν=90_°
-@ Expecting [ Ea0=27.24802 84436 ° Ea=84.26082 95227 ° M0=24.62477 94313 ° M=78.55997 14413 ° P=6 464.02307 884 s Δt=968.43979 4205 s ]
-'ROOT(ⒺTime in Elliptic 1;[Ea0;Ea;M0;M;P;Δt];[1_°;1_°;1_°;1_°;1_s;1_s])'
-```
-
-#### Time in Elliptic 2
-
-True anomaly after `Δt`: `M=M0+Δt/P·360`; Kepler `Ea=M+ecc·sin(Ea)` (deg, solved by `Root(...)`);
-then `ν` from `Ea` via `→Polar(ℝ→ℂ(...))` (correct quadrant).
-
-* To calculate: `[Ea0_°;M0_°;P_s;M_°;Ea_°;ν_°]` from `a`, `ecc`, `ν0`, `Δt`:
-```rpl
-a=7500_km  ecc=0.1  ν0=90_°  Δt=1200_s
-@ Expecting [ Ea0=84.26082 95227 ° M0=78.55997 14413 ° P=6 464.02307 884 s M=145.39141 5997 ° Ea=148.39413 3722 ° ν=151.28053 6894 ° ]
-'ROOT(ⒺTime in Elliptic 2;[Ea0;M0;P;M;Ea;ν];[1_°;1_°;1_s;1_°;1_°;1_°])'
-```
-
-#### Elliptic Position
-
-At true anomaly `ν`: radius `r=a(1−ecc²)/(1+ecc·cos ν)`; flight-path angle
-`fpa=atan(ecc·sin ν/(1+ecc·cos ν))`; speed `v=√(ⒸGM♁(2/r−1/a))` (vis-viva).
-
-* To calculate: `[r_km;fpa_°;v_m/s]` from `a`, `ecc`, `ν`:
-```rpl
-a=7500_km  ecc=0.1  ν=225_°
-@ Expecting [ r=7 989.97666 837 km fpa=-4.35131 59135 9 ° v=6 828.49836 178 m/s ]
-'ROOT(ⒺElliptic Position;[r;fpa;v];[1_km;1_°;1_m/s])'
-```
-
----
-
-#### Luni Solar Perturbations
-
-Secular rates (°/day) of ascending node and perigee from Moon/Sun, near-circular orbit,
-`n` revolutions/day: `dΩ=−k·cos(inc)/n`, `dω=k'·(4−5·sin²inc)/n`.
-
-* To calculate: `[dΩM_°/d;dΩS_°/d;dωM_°/d;dωS_°/d]` from `inc`, `n`:
-```rpl
-inc=51.6_°  n=15.5
-@ Expecting [ dΩM=-1.35450 29015 1⁳⁻⁴ °/d dΩS=-6.17140 37524 4⁳⁻⁵ °/d dωM=1.01304 35959 9⁳⁻⁴ °/d dωS=4.61564 24195 9⁳⁻⁵ °/d ]
-'ROOT(ⒺLuni Solar Perturbations;[dΩM;dΩS;dωM;dωS];[1_°/d;1_°/d;1_°/d;1_°/d])'
-```
-
-#### J2 Perturbations
-
-Secular rates (°/day) from Earth oblateness (`J₂`), `a` in km:
-`dΩ=−2.06474E14·a^(−7/2)·cos(inc)·(1−ecc²)^(−2)`, `dω` with `(4−5·sin²inc)`.
-
-* To calculate: `[dΩJ2_°/d;dωJ2_°/d]` from `a`, `inc`, `ecc`:
-```rpl
-a=7500_km  inc=28.5_°  ecc=0.1
-@ Expecting [ dΩJ2=-5.06732 85721 1 °/d dωJ2=8.25009 83471 3 °/d ]
-'ROOT(ⒺJ2 Perturbations;[dΩJ2;dωJ2];[1_°/d;1_°/d])'
-```
-
-#### Atmospheric Drag
-
-Per-revolution decay for a circular orbit (`v=√(ⒸGM♁/a)`): `Δa=−2π·Cd·Ad·ρa·a²/msat`;
-`ΔP`, `Δv` likewise; rough lifetime `Life=−Hs/Δa` (revolutions). `ρa`, `Hs` from an
-atmosphere model at altitude `H`.
-
-* To calculate: `[a_km;v_m/s;Δa_m;ΔP_s;Δv_m/s;Life]` from `H`, `Cd`, `Ad`, `ρa`, `msat`, `Hs`:
-```rpl
-H=400_km  Cd=2.67  Ad=8_m↑2  ρa=2.62E-12_kg/m³  msat=1000_kg  Hs=58.2_km
-@ Expecting [ a=6 778.1 km v=7 668.57870 369 m/s Δa=-16.15467 97044 m ΔP=-1.98543 00923 9⁳⁻² s Δv=9.13850 73063 3⁳⁻³ m/s Life=3 602.67124 232 ]
-'ROOT(ⒺAtmospheric Drag;[a;v;Δa;ΔP;Δv;Life];[1_km;1_m/s;1_m;1_s;1_m/s;1_1])'
-```
-
----
-
-### Geocentric / Trajectory
-
-In-plane transfers between two circular geocentric orbits (radii from altitudes over
-`ⒸReq♁`). Velocities from vis-viva; total cost is the sum of the two burns.
-
-The variables of the Geocentric / Trajectory section are:
-
-* `Δinc`: Plane-change angle
-* `Δt`: Time of flight along the hyperbolic arc
-* `Δθ`: Lead angle to a co-orbital target
-* `ΔV`: Velocity change (dim.: speed)
-* `ΔV1`: First burn velocity change (dim.: speed)
-* `ΔV2`: Second burn velocity change (dim.: speed)
-* `ΔVA`: Departure burn at A (dim.: speed)
-* `ΔVB`: Arrival burn at B (dim.: speed)
-* `ΔVT`: Total transfer velocity change (dim.: speed)
-* `ΔVtli`: Translunar-injection burn (dim.: speed)
-* `ΔVtot`: Total velocity change (dim.: speed)
-* `θ`: Angle between the two orbital planes
-* `ν`: True anomaly at arrival
-* `ν0`: Initial true anomaly
-* `Ωf`: Final right ascension of the ascending node
-* `Ωi`: Initial right ascension of the ascending node
-* `a`: Semi-major axis (negative for a hyperbola)
-* `a1`: X-component of the initial plane's unit normal
-* `a2`: Y-component of the initial plane's unit normal
-* `a3`: Z-component of the initial plane's unit normal
-* `ad`: Semi-major axis of the deorbit transfer ellipse
-* `aph`: Semi-major axis of the phasing orbit
-* `atx`: Transfer-orbit semi-major axis
-* `AtoM`: Area-to-mass ratio (dim.: area/mass, in SI: m^2/kg)
-* `b1`: X-component of the final plane's unit normal
-* `b2`: Y-component of the final plane's unit normal
-* `b3`: Z-component of the final plane's unit normal
-* `CR`: Radiation-pressure coefficient
-* `cx`: X-component of the line-of-nodes vector
-* `cy`: Y-component of the line-of-nodes vector
-* `cz`: Z-component of the line-of-nodes vector
-* `dHmin`: Minimum graveyard rise above GEO
-* `dmoon`: Earth-Moon distance
-* `Ea`: Eccentric anomaly
-* `ecc`: Eccentricity (not `e`, reserved for Euler's number)
-* `Fh`: Hyperbolic eccentric anomaly at `ν`
-* `Fh0`: Hyperbolic eccentric anomaly at `ν0`
-* `fpa`: Flight-path angle
-* `H`: Orbit altitude above the equatorial radius
-* `H1`: Initial orbit altitude
-* `HA`: Altitude of the departure (inner) orbit
-* `HB`: Altitude of the destination (outer) orbit
-* `Hp`: Parking-orbit altitude
-* `hp`: Perigee altitude after the deorbit burn
-* `incf`: Final inclination
-* `inci`: Initial inclination
-* `latN1`: Latitude of the first node
-* `latN2`: Latitude of the second node
-* `lonN1`: Longitude of the first node
-* `lonN2`: Longitude of the second node
-* `M`: Mean anomaly
-* `Nrev`: Number of phasing revolutions
-* `P`: Orbital period
-* `Pph`: Phasing-orbit period
-* `Ptgt`: Target-orbit period
-* `r`: Orbital radius
-* `r1`: Initial orbital radius
-* `rA`: Radius of the departure (inner) orbit
-* `rB`: Radius of the destination (outer) orbit
-* `rgeo`: Geostationary-orbit radius
-* `rgrave`: Graveyard-orbit radius
-* `rp`: Perigee radius
-* `TOF`: Time of flight
-* `tof`: Time of flight (translunar transfer)
-* `v1`: Circular speed on the initial orbit (dim.: speed)
-* `va`: Speed at the phasing-orbit apogee (dim.: speed)
-* `varr`: Geocentric arrival speed at the Moon (dim.: speed)
-* `Vbo`: Burnout speed (dim.: speed)
-* `vcg`: Circular speed at GEO (dim.: speed)
-* `vdo`: Speed after the deorbit burn (dim.: speed)
-* `Vesc`: Escape velocity (dim.: speed)
-* `VfB`: Circular speed on the destination orbit (dim.: speed)
-* `vgr`: Circular speed at the graveyard radius (dim.: speed)
-* `Vi`: Circular orbital speed (dim.: speed)
-* `ViA`: Circular speed on the departure orbit (dim.: speed)
-* `vinf`: Hyperbolic excess speed (dim.: speed)
-* `vp`: Speed at the transfer perigee (dim.: speed)
-* `vtli`: Speed after translunar injection (dim.: speed)
-* `VtxA`: Transfer-orbit speed at A (dim.: speed)
-* `VtxB`: Transfer-orbit speed at B (dim.: speed)
-
-#### Hohmann Transfer
-
-Minimum-energy coplanar transfer: `atx=(rA+rB)/2`; burns `ΔVA=VtxA−ViA`, `ΔVB=VfB−VtxB`;
-`ΔVT=ΔVA+ΔVB`.
-
-![Hohmann transfer](img/HohmannTransfer.bmp)
-
-* To calculate: `[rA_km;rB_km;atx_km;ViA_m/s;VfB_m/s;VtxA_m/s;VtxB_m/s;ΔVA_m/s;ΔVB_m/s;ΔVT_m/s]` from `HA`, `HB`:
-```rpl
-HA=200_km  HB=35786.06815021_km
-@ Expecting [ rA=6 578.1 km rB=42 164.16815 02 km atx=24 371.13407 51 km ViA=7 784.28323 254 m/s VfB=3 074.65999 204 m/s VtxA=10 238.88177 3 m/s VtxB=1 597.38448 891 m/s ΔVA=2 454.59854 043 m/s ΔVB=1 477.27550 313 m/s ΔVT=3 931.87404 357 m/s ]
-'ROOT(ⒺHohmann Transfer;[rA;rB;atx;ViA;VfB;VtxA;VtxB;ΔVA;ΔVB;ΔVT];[1_km;1_km;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s])'
-```
-
-#### One Tangent Burn
-
-Faster transfer with a chosen `atx` (> Hohmann's). Ellipse `ecc=1−rA/atx`; true anomaly
-`ν` and flight-path angle `fpa` at B; `ΔVB` by the law of cosines; time of flight from
-Kepler (`Ea`, `M`, `P`).
-
-![Orbit altitude change](img/OrbitAltitudeChange.bmp)
-
-* To calculate: `[rA_km;rB_km;ecc;ν_°;fpa_°;ViA_m/s;VfB_m/s;VtxA_m/s;VtxB_m/s;ΔVA_m/s;ΔVB_m/s;ΔVT_m/s;Ea_°;M_°;P_s;TOF_s]` from `HA`, `HB`, `atx`:
-```rpl
-HA=200_km  HB=35786.06815021_km  atx=30000_km
-@ Expecting [ rA=6 578.1 km rB=42 164.16815 02 km ecc=0.78073 ν=157.67032 2313 ° fpa=46.87570 62536 ° ViA=7 784.28323 254 m/s VfB=3 074.65999 204 m/s VtxA=10 387.65858 55 m/s VtxB=2 370.73577 889 m/s ΔVA=2 603.37535 296 m/s ΔVB=2 260.16869 321 m/s ΔVT=4 863.54404 616 m/s Ea=121.28867 343 ° M=83.06197 14539 ° P=51 712.18463 07 s TOF=11 931.43334 34 s ]
-'ROOT(ⒺOne Tangent Burn;[rA;rB;ecc;ν;fpa;ViA;VfB;VtxA;VtxB;ΔVA;ΔVB;ΔVT;Ea;M;P;TOF];[1_km;1_km;1_1;1_°;1_°;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_°;1_°;1_s;1_s])'
-```
-
----
-
-#### Simple Plane Change
-
-Rotate the plane of a circular orbit by `Δinc` at fixed size: `ΔV=2·Vi·sin(Δinc/2)`,
-with `Vi=√(ⒸGM♁/r)`. Very costly — do it where `Vi` is smallest.
-
-![Orbit plane change](img/OrbitPlaneChange.bmp)
-
-* To calculate: `[r_km;Vi_m/s;ΔV_m/s]` from `H`, `Δinc`:
-```rpl
-H=600_km  Δinc=8_°
-@ Expecting [ r=6 978.1 km Vi=7 557.88484 727 m/s ΔV=1 054.42279 182 m/s ]
-'ROOT(ⒺSimple Plane Change;[r;Vi;ΔV];[1_km;1_m/s;1_m/s])'
-```
-
-#### Combined Plane Change & Hohmann
-
-Hohmann to geo with the whole plane change `Δinc` folded into the apogee burn (law of
-cosines): `ΔVB=√(VtxB²+VfB²−2·VtxB·VfB·cos Δinc)`. Cheaper than doing them separately.
-
-* To calculate: `[rA_km;rB_km;atx_km;ViA_m/s;VfB_m/s;VtxA_m/s;VtxB_m/s;ΔVA_m/s;ΔVB_m/s;ΔVT_m/s]` from `HA`, `HB`, `Δinc`:
-```rpl
-HA=200_km  HB=35786.06815021_km  Δinc=28_°
-@ Expecting [ rA=6 578.1 km rB=42 164.16815 02 km atx=24 371.13407 51 km ViA=7 784.28323 254 m/s VfB=3 074.65999 204 m/s VtxA=10 238.88177 3 m/s VtxB=1 597.38448 891 m/s ΔVA=2 454.59854 043 m/s ΔVB=1 825.41190 327 m/s ΔVT=4 280.01044 371 m/s ]
-'ROOT(ⒺCombined Plane Change & Hohmann;[rA;rB;atx;ViA;VfB;VtxA;VtxB;ΔVA;ΔVB;ΔVT];[1_km;1_km;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s])'
-```
-
-#### Plane Change Between Orbits
-
-Angle `θ` between two orbits (given `inci,Ωi` and `incf,Ωf`) by the dot product of their
-normals; the two intersection nodes by the cross product `(cx,cy,cz)`.
-
-* To calculate: `[a1;a2;a3;b1;b2;b3;θ_°;cx;cy;cz;latN1_°;lonN1_°;latN2_°;lonN2_°]` from `inci`, `Ωi`, `incf`, `Ωf`:
-```rpl
-inci=30_°  Ωi=75_°  incf=32_°  Ωf=80_°
-@ Expecting [ a1=0.12940 95225 51 a2=0.48296 29131 45 a3=0.86602 54037 84 b1=0.09201 95145 45 b2=0.52186 85998 87 b3=0.84804 80961 56 θ=3.25917 87194 3 ° cx=-4.23756 85933 5⁳⁻² cy=-0.03005 42619 84 cz=2.30927 53535 3⁳⁻² latN1=23.96543 77646 ° lonN1=125.34554 8282 ° latN2=-23.96543 77646 ° lonN2=305.34554 8282 ° ]
-'ROOT(ⒺPlane Change Between Orbits;[a1;a2;a3;b1;b2;b3;θ;cx;cy;cz;latN1;lonN1;latN2;lonN2];[1_1;1_1;1_1;1_1;1_1;1_1;1_°;1_1;1_1;1_1;1_°;1_°;1_°;1_°])'
-```
-
----
-
-#### Hyperbolic Time of Flight
-
-For a hyperbolic arc (`a<0`, `ecc>1`), time between two true anomalies via the hyperbolic
-eccentric anomaly `Fh`: `cosh(Fh)=(ecc+cos ν)/(1+ecc·cos ν)`;
-`Δt=√((−a)³/ⒸGM♁)·((ecc·sinh Fh−Fh)−(ecc·sinh Fh0−Fh0))`. `Fh` is a pure number.
-
-![Conic sections](img/ConicSections.bmp)
-
-* To calculate: `[Fh0;Fh;Δt_s]` from `a`, `ecc`, `ν0`, `ν`:
-```rpl
-a=-36000_km  ecc=1.1823  ν0=15_°  ν=120_°
-@ Expecting [ Fh0=0.07613 86091 05 Fh=1.10023 10489 Δt=5 035.06871 43 s ]
-'ROOT(ⒺHyperbolic Time of Flight;[Fh0;Fh;Δt];[1_1;1_1;1_s])'
-```
-
-#### Hyperbolic Excess Velocity
-
-Speed remaining at infinity on a hyperbolic escape: `vinf²=Vbo²−Vesc²`, with local escape
-speed `Vesc=√(2·ⒸGM♁/r)` and `r=ⒸReq♁+H`.
-
-![Hyperbolic excess velocity v∞](img/HyperbolicVelocityV∞.bmp)
-
-* To calculate: `[r_km;Vesc_m/s;vinf_m/s]` from `H`, `Vbo`:
-```rpl
-H=200_km  Vbo=11500_m/s
-@ Expecting [ r=6 578.1 km Vesc=11 008.63892 08 m/s vinf=3 325.63815 096 m/s ]
-'ROOT(ⒺHyperbolic Excess Velocity;[r;Vesc;vinf];[1_km;1_m/s;1_m/s])'
-```
-
----
-
-#### Coplanar Phasing
-
-Rendezvous with a co-orbital target ahead by `Δθ`: enter a smaller phasing orbit (period
-`Pph=Ptgt·(1−Δθ/(360·Nrev))`, made up over `Nrev` revs), `aph` from `Pph`, and
-`ΔV=2·(v1−va)` (two vis-viva burns at the common point). Also GEO slot relocation.
-
-* To calculate: `[r_km;v1_m/s;Ptgt_s;Pph_s;aph_km;va_m/s;ΔV_m/s]` from `H`, `Δθ`, `Nrev`:
-```rpl
-H=400_km  Δθ=20_°  Nrev=3
-@ Expecting [ r=6 778.1 km v1=7 668.57870 369 m/s Ptgt=5 553.57908 893 s Pph=5 450.73503 173 s aph=6 694.15933 177 km va=7 620.34738 297 m/s ΔV=96.46264 14344 m/s ]
-'ROOT(ⒺCoplanar Phasing;[r;v1;Ptgt;Pph;aph;va;ΔV];[1_km;1_m/s;1_s;1_s;1_km;1_m/s;1_m/s])'
-```
-
-#### Controlled Deorbit
-
-End-of-life / debris disposal: one retrograde burn at altitude `H1` drops perigee to `hp`
-for reentry. `ad=(r1+rp)/2`, `ΔV=v1−vdo` (vis-viva at the burn point).
-
-* To calculate: `[r1_km;rp_km;ad_km;v1_m/s;vdo_m/s;ΔV_m/s]` from `H1`, `hp`:
-```rpl
-H1=400_km  hp=50_km
-@ Expecting [ r1=6 778.1 km rp=6 428.1 km ad=6 603.1 km v1=7 668.57870 369 m/s vdo=7 566.27730 33 m/s ΔV=102.30140 0385 m/s ]
-'ROOT(ⒺControlled Deorbit;[r1;rp;ad;v1;vdo;ΔV];[1_km;1_km;1_km;1_m/s;1_m/s;1_m/s])'
-```
-
-#### GEO Graveyard Disposal
-
-Reorbit a GEO satellite to the disposal ("graveyard") region. IADC minimum rise
-`dHmin=235+1000·CR·(A/m)` km; then a two-burn Hohmann from `rgeo` to `rgrave`. Only a few
-m/s — hence disposal above GEO rather than deorbit.
-
-* To calculate: `[rgeo_km;dHmin_km;rgrave_km;atx_km;vcg_m/s;vp_m/s;vgr_m/s;va_m/s;ΔV1_m/s;ΔV2_m/s;ΔVtot_m/s]` from `CR`, `AtoM`:
-```rpl
-CR=1.3  AtoM=0.015
-@ Expecting [ rgeo=42 164.16815 02 km dHmin=254.5 km rgrave=42 418.66815 02 km atx=42 291.41815 02 km vcg=3 074.65999 204 m/s vp=3 079.28216 642 m/s vgr=3 065.42257 097 m/s va=3 060.80734 518 m/s ΔV1=4.62217 43810 9 m/s ΔV2=4.61522 57856 1 m/s ΔVtot=9.23740 01667 m/s ]
-'ROOT(ⒺGEO Graveyard Disposal;[rgeo;dHmin;rgrave;atx;vcg;vp;vgr;va;ΔV1;ΔV2;ΔVtot];[1_km;1_km;1_km;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s])'
-```
-
-#### Translunar Injection
-
-Inject from a parking orbit `Hp` onto a geocentric transfer whose apogee reaches the Moon's
-distance `dmoon` (simplified patched conic). `ΔVtli=vtli−v1`; `tof=π·√(atx³/ⒸGM♁)` (≈5 d);
-`varr` is the geocentric speed on arrival.
-
-* To calculate: `[r1_km;atx_km;v1_m/s;vtli_m/s;ΔVtli_m/s;varr_m/s;tof_s]` from `Hp`, `dmoon`:
-```rpl
-Hp=185_km  dmoon='Ⓒa☽'
-@ Expecting [ r1=6 563.1 km atx=195 481.05 km v1=7 793.17366 605 m/s vtli=10 928.31355 71 m/s ΔVtli=3 135.13989 107 m/s varr=186.58637 173 m/s tof=430 068.86450 5 s ]
-'ROOT(ⒺTranslunar Injection;[r1;atx;v1;vtli;ΔVtli;varr;tof];[1_km;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
----
-
-### Heliocentric / Stationary
-
-Sun-referenced (`☉`) stationary conditions and libration points: the Sun-synchronous nodal-regression condition, the collinear Lagrange points, and the JWST halo orbit at the Sun–Earth L2 point.
-
-The variables of the Heliocentric / Stationary section are:
-
-* `a`: Semi-major axis
-* `dSunL2`: Sun-L2 distance
-* `dΩsun`: Nodal-regression rate matching the Sun (dim.: angle/time, in SI: °/d)
-* `ecc`: Eccentricity (not `e`, reserved for Euler's number)
-* `H`: Orbit altitude above the equatorial radius
-* `inc`: Inclination
-* `P`: Orbital period
-* `PL2`: Orbital period about the Sun at L2
-* `rapp`: First-approximation L1/L2 distance from Earth
-* `rL1`: Sun-Earth L1 distance from Earth
-* `rL2`: Sun-Earth L2 distance from Earth
-* `VL2`: Heliocentric speed at L2 (dim.: speed)
-
-#### Sun Synchronous Orbit
-
-Inclination that makes the node precess at the Sun's rate (360°/yr) via J2, so the local
-solar time is fixed: `inc=acos(dΩsun/(coeffJ2·a^(−7/2)·(1−ecc²)^(−2)))`, needs `inc>90°`.
-
-* To calculate: `[a_km;dΩsun_°/d;inc_°;P_s]` from `H`, `ecc`:
-```rpl
-H=700_km  ecc=0
-@ Expecting [ a=7 078.1 km dΩsun=0.98564 73320 99 °/d inc=98.18778 45391 ° P=5 926.33291 292 s ]
-'ROOT(ⒺSun Synchronous Orbit;[a;dΩsun;inc;P];[1_km;1_°/d;1_°;1_s])'
-```
-
-#### Collinear Lagrange Points
-
-Sun-Earth L1/L2 from the rotating-frame equilibrium (Sun gravity + Earth gravity =
-centrifugal). `rapp=Ⓒa♁·(ⒸGM♁/3ⒸGM☉)^⅓`; `rL1`/`rL2` solved implicitly. JWST sits at L2.
-
-* To calculate: `[rapp_km;rL2_km;rL1_km]` (constants only):
-```rpl
-@ Expecting [ rapp=1 496 558.48134 km rL2=1 501 531.72084 km rL1=1 491 550.96228 km ]
-'ROOT(ⒺCollinear Lagrange Points;[rapp;rL2;rL1];[1_km;1500000_km;1500000_km])'
-```
-
-#### JWST at Sun Earth L2
-
-L2 geometry: `dSunL2=Ⓒa♁+rL2`, period about the Sun `PL2=2π√(Ⓒa♁³/(ⒸGM☉+ⒸGM♁))` (≈1 yr, so
-it tracks Earth), heliocentric speed `VL2`. The real halo orbit is a 3-body periodic orbit.
-
-* To calculate: `[dSunL2_km;PL2_s;VL2_m/s]` from `rL2`:
-```rpl
-rL2=1501531.72084_km
-@ Expecting [ dSunL2=151 099 402.421 km PL2=31 558 148.6281 s VL2=30 083.68952 19 m/s ]
-'ROOT(ⒺJWST at Sun Earth L2;[dSunL2;PL2;VL2];[1_km;1_s;1_m/s])'
-```
-
----
-
-### Heliocentric / Trajectory
-
-Sun-centered (`☉`) interplanetary transfers and mission analysis: heliocentric Hohmann and one-tangent transfers, departure and arrival hyperbolae, gravity-assist swing-bys, launch windows, and patched-conic mission capstones.
-
-The variables of the Heliocentric / Trajectory section are:
-
-* `Δν`: Transfer's change in true anomaly
-* `ΔVinj`: Injection burn onto the departure hyperbola (dim.: speed)
-* `φ`: Departure phase angle (target lead angle)
-* `ν`: True anomaly at arrival
-* `ωt`: Target planet's mean angular rate (dim.: angle/time, in SI: °/s)
-* `ρa`: Atmospheric density at the descent altitude (dim.: mass/volume, in SI: kg/m^3)
-* `a`: Semi-major axis of the arrival hyperbola (negative)
-* `abe1`: First bi-elliptic transfer semi-major axis
-* `abe2`: Second bi-elliptic transfer semi-major axis
-* `acap`: Capture-orbit semi-major axis
-* `Ad`: Drag (frontal) area
-* `aEM`: Earth-Mercury transfer semi-major axis
-* `aES`: Earth-Saturn transfer semi-major axis
-* `aEV`: Earth-Venus transfer semi-major axis
-* `amax`: Peak entry deceleration (dim.: acceleration, in SI: m/s^2)
-* `amaxg`: Peak entry deceleration in g
-* `aobj`: Incoming object's orbit semi-major axis
-* `atx`: Transfer-orbit semi-major axis
-* `atxJ`: Jupiter-system transfer semi-major axis
-* `atxS`: Saturn-system transfer semi-major axis
-* `bimp`: Impact parameter (aiming distance)
-* `C3`: Characteristic energy (dim.: speed^2, in SI: km^2/s^2)
-* `Cd`: Drag coefficient
-* `dgain`: Bi-elliptic Δv saving over Hohmann (dim.: speed)
-* `dmiss`: Targeted miss distance
-* `dOmega`: Node offset to the target plane
-* `dSunL2`: Sun-L2 distance
-* `dturn`: Hyperbolic turn angle
-* `dv1`: First burn (dim.: speed)
-* `dv2`: Second burn (dim.: speed)
-* `dv3`: Third burn (dim.: speed)
-* `dvBE`: Total bi-elliptic Δv (dim.: speed)
-* `dVdep`: Departure-injection burn (dim.: speed)
-* `dVesc`: Escape burn from the parking orbit (dim.: speed)
-* `dvH`: Total Hohmann Δv (dim.: speed)
-* `dVint`: Interception Δv relative to Earth (dim.: speed)
-* `dVtot`: Total velocity change (dim.: speed)
-* `Ea`: Eccentric anomaly
-* `ecc`: Eccentricity (not `e`, reserved for Euler's number)
-* `eccV`: Eccentricity of the Venus flyby hyperbola
-* `eobj`: Incoming object's orbit eccentricity
-* `fpa`: Flight-path angle
-* `fpaP`: Planet's heliocentric flight-path angle
-* `fpaSf`: Spacecraft's outgoing flight-path angle
-* `fpaSi`: Spacecraft's incoming flight-path angle
-* `gam`: Approach asymptote angle
-* `gmars`: Mars surface gravity (dim.: acceleration, in SI: m/s^2)
-* `H`: Parking-orbit altitude (departure hyperbola)
-* `Hp`: Parking-orbit altitude
-* `Hs`: Atmospheric scale height
-* `JD0`: Reference Julian date
-* `LST`: Local sidereal time
-* `lonE`: East longitude of the launch site
-* `MOI`: Mars orbit-insertion burn (dim.: speed)
-* `MOIsat`: Saturn orbit-insertion burn (dim.: speed)
-* `msat`: Spacecraft mass
-* `OmegaT`: Target right ascension of the ascending node
-* `P1`: Period of the inner planet
-* `P2`: Period of the outer planet
-* `PL2`: Orbital period about the Sun at L2
-* `r0`: Parking-orbit radius
-* `rA`: Departure planet's orbital radius
-* `rapo`: Capture-orbit apoapsis radius
-* `rB`: Destination planet's orbital radius
-* `rEar`: Earth's orbital radius
-* `rL2`: Sun-Earth L2 distance from Earth
-* `rm`: Capture-orbit radius at the target planet
-* `rMars`: Mars's orbital radius
-* `rmars`: Mars's physical radius
-* `rMe`: Mercury's orbital radius
-* `rmoon`: Target moon's orbital radius
-* `rp`: Periapsis / parking-orbit radius
-* `rpV`: Venus flyby periapsis radius
-* `rSa`: Saturn's orbital radius
-* `rstar`: Bi-elliptic far turning-point radius
-* `rV`: Venus's orbital radius
-* `rX`: Radius at which the object crosses Earth's orbit
-* `TEI`: Trans-Earth injection burn (dim.: speed)
-* `thf`: Outgoing relative-velocity direction angle
-* `thi`: Incoming relative-velocity direction angle
-* `TMI`: Trans-Mars injection burn (dim.: speed)
-* `TOF`: Time of flight
-* `tofd`: Transfer time of flight (departure phasing)
-* `Tsyn`: Synodic period
-* `turnV`: Venus flyby turn angle
-* `twait`: Wait time until the launch window
-* `Varr`: Heliocentric arrival speed (dim.: speed)
-* `Vcap`: Capture-orbit periapsis speed (dim.: speed)
-* `Vcirc`: Circular speed at the parking orbit (dim.: speed)
-* `VcsA`: Departure planet's circular speed (dim.: speed)
-* `VcsB`: Destination planet's circular speed (dim.: speed)
-* `vEarth`: Earth's heliocentric speed (dim.: speed)
-* `Ventry`: Atmospheric entry speed (dim.: speed)
-* `vfly`: Flyby (encounter) speed (dim.: speed)
-* `Vhyp`: Hyperbolic arrival speed at periapsis (dim.: speed)
-* `vinf`: Hyperbolic excess speed (dim.: speed)
-* `vinfA`: Arrival excess speed (dim.: speed)
-* `vinfD`: Departure excess speed (dim.: speed)
-* `vinfEar`: Excess speed at Earth arrival (dim.: speed)
-* `vinfMars`: Excess speed at Mars departure (dim.: speed)
-* `vinfMe`: Excess speed at Mercury (dim.: speed)
-* `vinfSa`: Excess speed at Saturn (dim.: speed)
-* `vinfV`: Excess speed at Venus (dim.: speed)
-* `VL2`: Heliocentric speed at L2 (dim.: speed)
-* `Vmoon`: Moon's circular orbital speed (dim.: speed)
-* `Vo`: Periapsis speed on the departure hyperbola (dim.: speed)
-* `vobj`: Incoming object's heliocentric speed (dim.: speed)
-* `Vpark`: Parking-orbit circular speed (dim.: speed)
-* `Vplanet`: Planet's heliocentric speed (dim.: speed)
-* `Vpln`: Planet's heliocentric speed at flyby (dim.: speed)
-* `VPx`: Planet velocity, X-component (dim.: speed)
-* `VPy`: Planet velocity, Y-component (dim.: speed)
-* `vr`: Radial velocity component (dim.: speed)
-* `Vrfx`: Outgoing relative velocity, X-component (dim.: speed)
-* `Vrfy`: Outgoing relative velocity, Y-component (dim.: speed)
-* `Vrix`: Incoming relative velocity, X-component (dim.: speed)
-* `Vriy`: Incoming relative velocity, Y-component (dim.: speed)
-* `VSf`: Spacecraft outgoing heliocentric speed (dim.: speed)
-* `VSfx`: Spacecraft outgoing velocity, X-component (dim.: speed)
-* `VSfy`: Spacecraft outgoing velocity, Y-component (dim.: speed)
-* `VSi`: Spacecraft incoming heliocentric speed (dim.: speed)
-* `VSix`: Spacecraft incoming velocity, X-component (dim.: speed)
-* `VSiy`: Spacecraft incoming velocity, Y-component (dim.: speed)
-* `Vsun`: Local solar-escape speed (dim.: speed)
-* `vt`: Tangential velocity component (dim.: speed)
-* `vterm`: Terminal descent speed (dim.: speed)
-* `VtxA`: Transfer speed at departure (dim.: speed)
-* `VtxB`: Transfer speed at arrival (dim.: speed)
-
-#### Heliocentric Hohmann Transfer
-
-Minimum-energy heliocentric transfer between planetary orbits `rA` and `rB`: transfer
-`atx=(rA+rB)/2`, planet circular speeds `Vcs=√(ⒸGM☉/r)`, transfer speeds by vis-viva, and
-`vinf=|Vtx−Vcs|` at each end (feeds the departure/arrival hyperbolae). `TOF=π·√(atx³/ⒸGM☉)`.
-
-![Heliocentric Hohmann Earth→Mars](img/HohmannTransferEarthToMars.bmp)
-
-* To calculate: `[atx_au;VcsA_m/s;VcsB_m/s;VtxA_m/s;VtxB_m/s;vinfD_m/s;vinfA_m/s;TOF_s]` from `rA`, `rB`:
-```rpl
-rA='Ⓒa♁'  rB='Ⓒa♂'
-@ Expecting [ atx=1.26183 97204 9 au VcsA=29 784.69182 97 m/s VcsB=24 129.38801 33 m/s VtxA=32 729.38296 23 m/s VtxB=21 480.49129 1 m/s vinfD=2 944.69113 264 m/s vinfA=2 648.89672 221 m/s TOF=22 366 007.4343 s ]
-'ROOT(ⒺHeliocentric Hohmann Transfer;[atx;VcsA;VcsB;VtxA;VtxB;vinfD;vinfA;TOF];[1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
-#### One Tangent Interplanetary Transfer
-
-Faster-than-Hohmann transfer with a chosen `atx`: `ecc=1−rA/atx`, true anomaly at arrival
-`ν=acos((atx(1−ecc²)/rB−1)/ecc)`, eccentric anomaly `Ea`, and `TOF` from Kepler's equation.
-
-![One-tangent interplanetary transfer](img/OneTangentBurnEarthToMars.bmp)
-
-* To calculate: `[ecc;ν_°;Ea_°;TOF_s]` from `rA`, `rB`, `atx`:
-```rpl
-rA='Ⓒa♁'  rB='Ⓒa♂'  atx=1.3_au
-@ Expecting [ ecc=0.23076 92307 69 ν=146.41173 0654 ° Ea=138.21050 0084 ° TOF=16 813 447.6987 s ]
-'ROOT(ⒺOne Tangent Interplanetary Transfer;[ecc;ν;Ea;TOF];[1_1;1_°;1_°;1_s])'
-```
-
-#### Departure Phase Angle
-
-Angle by which the target planet must lead at departure: `φ=Δν−ωt·tofd`, with `Δν` the
-transfer's change in true anomaly and `ωt` the target's mean angular rate.
-
-* To calculate: `[φ_°]` from `Δν`, `ωt`, `tofd`:
-```rpl
-Δν=146.488_°  ωt=0.5240_°/d  tofd=194.77_d
-@ Expecting [ φ=44.42852 ° ]
-'ROOT(ⒺDeparture Phase Angle;[φ];[1_°])'
-```
-
----
-
-#### Departure Hyperbola & Injection
-
-From a parking orbit `H` and the required excess speed `vinf`: periapsis speed
-`Vo=√(vinf²+2·ⒸGM♁/r0)`, injection `ΔVinj=Vo−√(ⒸGM♁/r0)`, and characteristic energy
-`C3=vinf²`.
-
-![Departure hyperbola](img/HyperbolicParameters.bmp)
-
-* To calculate: `[r0_km;Vo_m/s;Vcirc_m/s;ΔVinj_m/s;C3_km²/s²]` from `vinf`, `H`:
-```rpl
-vinf=3683_m/s  H=200_km
-@ Expecting [ r0=6 578.1 km Vo=11 608.38575 72 m/s Vcirc=7 784.28323 254 m/s ΔVinj=3 824.10252 47 m/s C3=13.56448 9 km↑2/s↑2 ]
-'ROOT(ⒺDeparture Hyperbola & Injection;[r0;Vo;Vcirc;ΔVinj;C3];[1_km;1_m/s;1_m/s;1_m/s;1_km²/s²])'
-```
-
-#### Arrival Hyperbola
-
-Approach hyperbola at the target planet from `vinf` and a targeted miss distance `dmiss`:
-impact parameter `bimp=dmiss·sin(gam)`, `a=−ⒸGM♂/vinf²` (<0), `ecc=√(1+bimp²/a²)` (>1),
-closest approach `rp=a(1−ecc)`, turn angle `dturn=2·asin(1/ecc)`.
-
-![Arrival hyperbola](img/HyperbolicTrajectory.bmp)
-
-* To calculate: `[bimp_km;a_km;ecc;rp_km;dturn_°]` from `vinf`, `dmiss`, `gam`:
-```rpl
-vinf=2438.2_m/s  dmiss=18500_km  gam=150.451_°
-@ Expecting [ bimp=9 123.60278 285 km a=-7 204.31927 146 km ecc=1.61362 55894 7 rp=4 420.75465 968 km dturn=76.59173 79349 ° ]
-'ROOT(ⒺArrival Hyperbola;[bimp;a;ecc;rp;dturn];[1_km;1_km;1_1;1_km;1_°])'
-```
-
----
-
-#### Gravity Assist Swing By
-
-Planetary flyby: the spacecraft's velocity relative to the planet keeps its magnitude
-`vinf` but rotates by the hyperbolic turn angle `dturn=−2·asin(1/ecc)`. Decompose incoming
-velocities into X,Y about the planet's velocity, rotate, recompose. `thi`/`fpaSf` need
-`arg(→Polar(ℝ→ℂ(x;y)))` for the correct quadrant.
-
-* To calculate: `[…19 unknowns…]` from `Vpln`, `fpaP`, `VSi`, `fpaSi`, `dmiss`:
-```rpl
-Vpln=12740_m/s  fpaP=2.40_°  VSi=9470_m/s  fpaSi=39.2_°  dmiss=-2500000_km
-@ Expecting [ VPx=12 728.82485 55 m/s VPy=533.49582 851 m/s VSix=7 338.72430 803 m/s VSiy=5 985.31749 624 m/s Vrix=-5 390.10054 743 m/s Vriy=5 451.82166 773 m/s vinf=7 666.52094 552 m/s thi=134.67382 8918 ° bimp=-1 777 801.72599 km a=-2 155 429.39553 km ecc=1.29626 29999 3 dturn=-100.96826 292 ° thf=33.70556 59978 ° Vrfx=6 377.78044 473 m/s Vrfy=4 254.34601 401 m/s VSfx=19 106.60530 02 m/s VSfy=4 787.84184 252 m/s VSf=19 697.35504 09 m/s fpaSf=14.06782 26183 ° ]
-'ROOT(ⒺGravity Assist Swing By;[VPx;VPy;VSix;VSiy;Vrix;Vriy;vinf;thi;bimp;a;ecc;dturn;thf;Vrfx;Vrfy;VSfx;VSfy;VSf;fpaSf];[1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_°;1_km;1_km;1_1;1_°;1_°;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_°])'
-```
-
----
-
-#### Patched Conic Mission Capstone
-
-Full interplanetary Δv budget: heliocentric Hohmann → `vinfD`/`vinfA` → departure hyperbola
-(`TMI` from a parking orbit) + arrival capture (`MOI` into `rm`). `dVtot=TMI+MOI`.
-
-* To calculate: `[atx_au;VcsA_m/s;VtxA_m/s;vinfD_m/s;VcsB_m/s;VtxB_m/s;vinfA_m/s;r0_km;Vo_m/s;TMI_m/s;Varr_m/s;MOI_m/s;dVtot_m/s;TOF_s]` from `rA`, `rB`, `Hp`, `rm`:
-```rpl
-rA='Ⓒa♁'  rB='Ⓒa♂'  Hp=200_km  'ⒸReq♂+500_km' →NUM 'rm' STO
-@ Expecting [ atx=1.26183 97204 9 au VcsA=29 784.69182 97 m/s VtxA=32 729.38296 23 m/s vinfD=2 944.69113 264 m/s VcsB=24 129.38801 33 m/s VtxB=21 480.49129 1 m/s vinfA=2 648.89672 221 m/s r0=6 578.1 km Vo=11 395.67184 31 m/s TMI=3 611.38861 055 m/s Varr=5 385.28963 704 m/s MOI=2 069.81903 47 m/s dVtot=5 681.20764 526 m/s TOF=22 366 007.4343 s ]
-'ROOT(ⒺPatched Conic Mission Capstone;[atx;VcsA;VtxA;vinfD;VcsB;VtxB;vinfA;r0;Vo;TMI;Varr;MOI;dVtot;TOF];[1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
-#### Synodic Period & Launch Window
-
-Time between launch windows to a planet: `Tsyn=1/|1/P1−1/P2|`, with periods from mean
-distances. Earth-Mars ≈ 780 d.
-
-* To calculate: `[P1_d;P2_d;Tsyn_d]` from `rA`, `rB`:
-```rpl
-rA='Ⓒa♁'  rB='Ⓒa♂'
-@ Expecting [ P1=365.25689 8384 d P2=686.97168 7142 d Tsyn=779.94906 1999 d ]
-'ROOT(ⒺSynodic Period & Launch Window;[P1;P2;Tsyn];[1_d;1_d;1_d])'
-```
-
-#### Bi Elliptic vs Hohmann
-
-Compare a Hohmann (`dvH`) to a bi-elliptic transfer via a far turning point `rstar` (`dvBE`).
-Bi-elliptic wins (`dgain>0`) for radius ratios above ≈11.94, at the cost of much longer time.
-
-![Bi-elliptic](img/BiEllipticTransfer.bmp)
-
-* To calculate: `[atx_au;dvH_m/s;abe1_au;abe2_au;dv1_m/s;dv2_m/s;dv3_m/s;dvBE_m/s;dgain_m/s]` from `rA`, `rB`, `rstar`:
-```rpl
-rA='Ⓒa♁'  rB='Ⓒa♆'  rstar=50_au
-@ Expecting [ atx=15.52381 00949 au dvH=15 707.85453 85 m/s abe1=25.5 au abe2=40.02381 00949 au dv1=11 922.21894 83 m/s dv2=2 815.53461 655 m/s dv3=639.54282 2258 m/s dvBE=15 377.29638 71 m/s dgain=330.55815 1368 m/s ]
-'ROOT(ⒺBi Elliptic vs Hohmann;[atx;dvH;abe1;abe2;dv1;dv2;dv3;dvBE;dgain];[1_au;1_m/s;1_au;1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s])'
-```
-
-#### Solar System Escape
-
-Δv to leave the solar system from a planet's orbit: `vinf=Vsun−Vplanet` (with
-`Vsun=√(2ⒸGM☉/rA)`), then `dVesc` from a parking orbit and `C3=vinf²`. The Oberth effect
-makes `dVesc≪vinf`.
-
-* To calculate: `[Vsun_m/s;Vplanet_m/s;vinf_m/s;r0_km;Vo_m/s;dVesc_m/s;C3_km²/s²]` from `rA`, `Hp`:
-```rpl
-rA='Ⓒa♁'  Hp=200_km
-@ Expecting [ Vsun=42 121.91513 66 m/s Vplanet=29 784.69182 97 m/s vinf=12 337.22330 7 m/s r0=6 578.1 km Vo=16 534.72738 86 m/s dVesc=8 750.44415 603 m/s C3=152.20707 8926 km↑2/s↑2 ]
-'ROOT(ⒺSolar System Escape;[Vsun;Vplanet;vinf;r0;Vo;dVesc;C3];[1_m/s;1_m/s;1_m/s;1_km;1_m/s;1_m/s;1_km²/s²])'
-```
-
----
-
-#### Interception Of Incoming Object
-
-Object on orbit `(aobj,eobj)` crossing Earth's orbit `rX`: speed by vis-viva, tangential
-part `vt=√(ⒸGM☉·aobj·(1−eobj²))/rX`, `fpa=atan(vr/vt)`, and `dVint` (law of cosines) = the
-relative speed to Earth an interceptor must supply.
-
-* To calculate: `[vobj_m/s;vEarth_m/s;vt_m/s;vr_m/s;fpa_°;dVint_m/s]` from `aobj`, `eobj`, `rX`:
-```rpl
-aobj=2_au  eobj=0.6  rX='Ⓒa♁'
-@ Expecting [ vobj=36 478.64856 44 m/s vEarth=29 784.69182 97 m/s vt=33 697.53210 93 m/s vr=13 970.25879 59 m/s fpa=22.51782 53582 ° dVint=14 507.87544 33 m/s ]
-'ROOT(ⒺInterception Of Incoming Object;[vobj;vEarth;vt;vr;fpa;dVint];[1_m/s;1_m/s;1_m/s;1_m/s;1_°;1_m/s])'
-```
-
-#### Asteroid Belt Injection Orbit
-
-Hohmann transfer Earth→asteroid belt (`rB`≈2.77 au): departure/arrival v∞, injection `dVdep`
-from a parking orbit, `TOF`.
-
-* To calculate: `[atx_au;vinfD_m/s;vinfA_m/s;r0_km;Vo_m/s;dVdep_m/s;TOF_s]` from `rA`, `rB`, `Hp`:
-```rpl
-rA='Ⓒa♁'  rB=2.766_au  Hp=200_km
-@ Expecting [ atx=1.883 au vinfD=6 314.21403 121 m/s vinfA=4 857.88002 653 m/s r0=6 578.1 km Vo=12 690.91918 34 m/s dVdep=4 906.63595 091 m/s TOF=40 771 590.5155 s ]
-'ROOT(ⒺAsteroid Belt Injection Orbit;[atx;vinfD;vinfA;r0;Vo;dVdep;TOF];[1_au;1_m/s;1_m/s;1_km;1_m/s;1_m/s;1_s])'
-```
-
-#### To Mercury Through Venus
-
-Why route via Venus: a direct Earth→Mercury transfer arrives at `vinfMe`≈9.6 km/s (costly to
-capture), whereas Earth→Venus arrives at only `vinfV`≈2.7 km/s, and a close Venus flyby (`rpV`)
-can turn the relative velocity up to `turnV` to shed energy toward Mercury.
-
-* To calculate: `[aEM_au;vinfMe_m/s;aEV_au;vinfV_m/s;eccV;turnV_°]` from `rEar`, `rV`, `rMe`, `rpV`:
-```rpl
-rEar='Ⓒa♁'  rV='Ⓒa♀'  rMe='Ⓒa☿'  'ⒸReq♀+300_km' →NUM 'rpV' STO
-@ Expecting [ aEM=0.69354 90449 46 au vinfMe=9 611.49352 042 m/s aEV=0.86166 29016 63 au vinfV=2 706.64286 924 m/s eccV=1.14324 00188 6 turnV=122.02062 6488 ° ]
-'ROOT(ⒺTo Mercury Through Venus;[aEM;vinfMe;aEV;vinfV;eccV;turnV];[1_au;1_m/s;1_au;1_m/s;1_1;1_°])'
-```
-
----
-
-#### Saturn Injection Orbit
-
-Earth→Saturn arrival (`vinfSa`), then capture at periapsis `rp` into an ellipse whose
-apoapsis reaches a moon (`rapo`): `MOIsat=Vhyp−Vcap`. Very elliptic capture ⇒ modest braking.
-
-* To calculate: `[aES_au;vinfSa_m/s;Vhyp_m/s;acap_km;Vcap_m/s;MOIsat_m/s]` from `rEar`, `rSa`, `rp`, `rapo`:
-```rpl
-rEar='Ⓒa♁'  rSa='Ⓒa♄'  'ⒸReq♄+2000_km' →NUM 'rp' STO  rapo=1221870_km
-@ Expecting [ aES=5.29127 80886 9 au vinfSa=5 438.86510 887 m/s Vhyp=35 329.92349 79 m/s acap=642 069 km Vcap=34 051.88845 62 m/s MOIsat=1 278.03504 169 m/s ]
-'ROOT(ⒺSaturn Injection Orbit;[aES;vinfSa;Vhyp;acap;Vcap;MOIsat];[1_au;1_m/s;1_m/s;1_km;1_m/s;1_m/s])'
-```
-
-#### Path to Jupiter Satellites
-
-In-system Hohmann from a low Jupiter orbit `rp` to a Galilean moon `rmoon`: `dVtot=dv1+dv2`.
-Huge Δv (Jupiter is massive). Io/Ganymede/Callisto: swap `rmoon`.
-
-* To calculate: `[atxJ_km;Vpark_m/s;dv1_m/s;Vmoon_m/s;dv2_m/s;dVtot_m/s;TOF_s]` from `rp`, `rmoon`:
-```rpl
-'ⒸReq♃+400_km' →NUM 'rp' STO  rmoon=670900_km
-@ Expecting [ atxJ=371 396 km Vpark=41 978.30942 45 m/s dv1=14 441.96956 84 m/s Vmoon=13 741.56926 59 m/s dv2=7 695.71042 355 m/s dVtot=22 137.67999 2 m/s TOF=63 174.30581 96 s ]
-'ROOT(ⒺPath to Jupiter Satellites;[atxJ;Vpark;dv1;Vmoon;dv2;dVtot;TOF];[1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
-#### Path to Saturn Satellites
-
-In-system Hohmann to a Saturnian moon `rmoon` (Titan by default). Enceladus/Rhea: swap `rmoon`.
-
-* To calculate: `[atxS_km;Vpark_m/s;dv1_m/s;Vmoon_m/s;dv2_m/s;dVtot_m/s;TOF_s]` from `rp`, `rmoon`:
-```rpl
-'ⒸReq♄+2000_km' →NUM 'rp' STO  rmoon=1221870_km
-@ Expecting [ atxS=642 069 km Vpark=24 684.22817 m/s dv1=9 367.66028 623 m/s Vmoon=5 572.36440 777 m/s dv2=3 837.03823 527 m/s dVtot=13 204.69852 15 m/s TOF=262 403.97839 8 s ]
-'ROOT(ⒺPath to Saturn Satellites;[atxS;Vpark;dv1;Vmoon;dv2;dVtot;TOF];[1_km;1_m/s;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
----
-
-#### From Mars to Earth
-
-Return transfer Mars→Earth (heliocentric Hohmann) + trans-Earth injection `TEI` from a Mars
-parking orbit `rp`. Symmetric to the outbound leg.
-
-* To calculate: `[atx_au;vinfMars_m/s;vinfEar_m/s;Vo_m/s;TEI_m/s;TOF_s]` from `rMars`, `rEar`, `rp`:
-```rpl
-rMars='Ⓒa♂'  rEar='Ⓒa♁'  'ⒸReq♂+500_km' →NUM 'rp' STO
-@ Expecting [ atx=1.26183 97204 9 au vinfMars=2 648.89672 221 m/s vinfEar=2 944.69113 264 m/s Vo=5 385.28963 704 m/s TEI=2 069.81903 47 m/s TOF=22 366 007.4343 s ]
-'ROOT(ⒺFrom Mars to Earth;[atx;vinfMars;vinfEar;Vo;TEI;TOF];[1_au;1_m/s;1_m/s;1_m/s;1_m/s;1_s])'
-```
-
-#### Mars Landing
-
-Martian EDL: gravity `gmars=ⒸGM♂/rmars²`, peak entry deceleration (Allen-Eggers)
-`amax=Ventry²·sin(fpa)/(2e·Hs)` (independent of ballistic coefficient), terminal descent
-`vterm=√(2·msat·gmars/(ρa·Cd·Ad))` (`ρa` from `ρ♂DayAtm`). This entry-descent-
-landing sequence is the one a **Mars 2020 (Perseverance)**-class spacecraft flies on
-arrival — hypersonic entry, peak-g, then terminal descent — as at Jezero crater.
-
-* To calculate: `[gmars_m/s^2;amax_m/s^2;amaxg;vterm_m/s]` from `Ventry`, `fpa`, `Hs`, `ρa`, `Cd`, `Ad`, `msat`, `rmars`:
-```rpl
-Ventry=6000_m/s  fpa=12_°  Hs=11.1_km  ρa=0.015_kg/m³  Cd=1.5  Ad=10_m↑2  msat=1000_kg  rmars='(ⒸReq♂^2*ⒸRp♂)^(1/3)'
-@ Expecting [ gmars=3.72782 18628 2 m/s↑2 amax=124.03205 9402 m/s↑2 amaxg=12.64775 01901 vterm=182.03349 7841 m/s ]
-'ROOT(ⒺMars Landing;[gmars;amax;amaxg;vterm];[1_m/s^2;1_m/s^2;1_1;1_m/s])'
-```
-
-#### Launch Window from a Site
-
-Wait until Earth's rotation brings the site into the target orbital plane: local sidereal
-time `LST=θs(JD0;lonE)`, wait `twait=(OmegaT−LST)/360.98565°·d`. Inverse of **Orbit Orientation**:
-with `OmegaT` = that sim's RAAN Ω (and its site), `twait`=0.125 d recovers its burnout instant
-(JD 2451838.125). The same wait-time logic sets the daily launch instant from a pad — e.g. timing a departure from Cape
-Canaveral into the **Mars 2020 (Perseverance)** window.
-
-* To calculate: `[LST_°;dOmega_°;twait_d]` from `JD0`, `lonE`, `OmegaT`:
-```rpl
-JD0=2451838.0  lonE=-142.483_°  OmegaT=111.89550263874_°
-@ Expecting [ LST=66.77229 67179 ° dOmega=45.12320 59208 ° twait=0.12499 99990 88 d ]
-'ROOT(ⒺLaunch Window from a Site;[LST;dOmega;twait];[1_°;1_°;1_d])'
-```
-
-#### Comet Interceptor
-
-Waiting at Sun-Earth L2 (`dSunL2`,`VL2`), then intercepting a newly-found object crossing at
-`rX`: encounter (flyby) speed `vfly=|v_obj−v_L2|`. Couples the L2 geometry and the incoming object.
-
-* To calculate: `[dSunL2_km;PL2_s;VL2_m/s;vobj_m/s;vt_m/s;vr_m/s;fpa_°;vfly_m/s]` from `rL2`, `aobj`, `eobj`, `rX`:
-```rpl
-rL2=1501531.72084_km  aobj=2_au  eobj=0.6  rX='Ⓒa♁'
-@ Expecting [ dSunL2=151 099 402.421 km PL2=31 558 148.6281 s VL2=30 083.68952 19 m/s vobj=36 478.64856 44 m/s vt=33 697.53210 93 m/s vr=13 970.25879 59 m/s fpa=22.51782 53582 ° vfly=14 430.10703 61 m/s ]
-'ROOT(ⒺComet Interceptor;[dSunL2;PL2;VL2;vobj;vt;vr;fpa;vfly];[1_km;1_s;1_m/s;1_m/s;1_m/s;1_m/s;1_°;1_m/s])'
-```
-
----
-
-## Math
-
-Mathematical simulations that do not belong to a physical domain.
-
-### Probability
-
-The 30 variables in the Probability section are:
-
-* `λ`: Rate of the exponential law, scale of the Weibull, mean of the Poisson
-* `μ`: Mean of the distribution — a parameter for `Norml` and `Logis`, computed elsewhere
-* `μl`: Mean of the underlying normal (`LgNrm`)
-* `σl`: Standard deviation of the underlying normal (`LgNrm`)
-* `a`: Shape of the gamma law, first shape of the beta
-* `ap`: Shape α of the Pareto law
-* `b`: Second shape of the beta law
-* `CDF`: Distribution function, the probability of not exceeding `X`
-* `CDFc`: Complement of `CDF`, the upper tail
-* `df`: Degrees of freedom of the chi-square and Student laws
-* `dfd`: Degrees of freedom of Fisher's denominator
-* `dfn`: Degrees of freedom of Fisher's numerator
-* `Ks`: Number of successes in the population (`Hyper`)
-* `nd`: Number of items drawn without replacement (`Hyper`)
-* `Np`: Size of the population (`Hyper`)
-* `nt`: Number of trials (`Binom`)
-* `p`: Probability of success in one trial
-* `PDF`: Density, or probability mass where the law is discrete
-* `rs`: Number of successes sought (`NegBinom`)
-* `s`: Scale of the Rayleigh and logistic laws
-* `sc`: Scale of the Cauchy, GEV, gamma, truncated normal and Lévy laws
-* `sh`: Shape of the Weibull law
-* `sx`: Standard deviation of the distribution — a parameter for `Norml`, computed elsewhere
-* `X`: The point at which the law is evaluated
-* `x0`: Location of the Cauchy, GEV, truncated normal and Lévy laws
-* `xi`: Shape of the GEV, deciding which extreme-value family it is
-* `Xmax`: Upper bound of the support
-* `Xmin`: Lower bound of the support
-* `xm`: Scale of the Pareto law, and the smallest value it can take
-* `xp`: Mode of the asymmetric triangular law
-
-One more name appears inside the formulas but never in the solver menu:
-`Jx`, the index of summation used by the discrete laws.
-
-Probability distributions, written as equation systems solved by Root. Each
-entry exposes the same three quantities — `PDF` the density, `CDF` the
-distribution function, `CDFc` its complement `1-CDF`, which is the upper tail —
-together with the parameters of the law and, where they exist, its mean `μ` and
-standard deviation `sx`.
-
-**The inverse needs no separate entry.** Give `CDF` and ask for `X`, and the
-solver returns the quantile. This is why no `CDF⁻¹` appears here: such an entry
-would place a Root inside a Root, which the solver cannot do.
-
-It can, however, return No solution? for some starting guesses while succeeding
-from others on the same law with the same parameters, because a distribution
-function is flat at both ends and the search can be trapped there; move the
-guess and try again. Where the quantile has to be reliable, use the Probability
-section of the Function Library instead, whose entries bisect rather than search
-and so cannot be trapped.
-
-**Naming.** `sx` rather than σ, `ap` rather than α, `sh` rather than k,
-`sc` rather than γ: those four names resolve to built-in constants — σ is
-the Stefan-Boltzmann constant — and would silently return the constant instead
-of the value entered.
-
-**The mean and the standard deviation** are computed, not entered, except where
-they are also parameters of the law (`Norml`, `Logis`). The Cauchy distribution
-returns Ⓒ? for both, since it has neither: its moments do not converge.
-
-**Turn on `AllVars` first.** These are systems of several equations, and by
-default the solver menu shows only the variables of the first one — for `Norml`
-that is `PDF`, `sx`, `μ` and `X`, with `CDF` and `CDFc` missing and no way to
-reach them. The `AllVars` setting, in the `UserInterfaceModes` menu, makes the
-menu show every variable of the system. The AllEquationVariables command does
-the same from the command line. Without it, NextEq steps from one equation of
-the system to the next, which reaches the same variables one screen at a time.
-
-**Beware of values left over from a previous computation.** The solver takes the
-first equation in which every variable but the unknown is already defined, so a
-stale `PDF` will be used in preference to the `CDF` you have just entered. Asking
-for `X` with `PDF=0.3989` still in memory returns zero — which is correct, since
-zero is where the normal density reaches its maximum, but it is not the question
-you meant to ask. `CDF` is placed first in each system so that it wins when both
-are defined; when in doubt, purge the quantity you are not using.
-
-#### Norml
-
-Normal distribution of mean `μ` and standard deviation `sx`. In closed form
-through the error function: `CDF=0.5·(1+erf((X-μ)/(sx·√2)))`.
-
-![Normal Distribution](img/Norml_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc]` from `μ`, `sx`, `X`:
-```rpl
-μ=0  sx=1  X=1.645
-@ Expecting [ PDF=0.10311 08110 92 CDF=0.95001 50944 61 CDFc=0.04998 49055 39 ]
-'ROOT(ⒺNorml;[PDF;CDF;CDFc];[1;0.5;0.5])'
-```
-
-* To obtain the quantile, give `CDF` and ask for `X`:
-```rpl
-μ=0  sx=1  CDF=0.95
-@ Expecting [ X=1.64485 36269 5 ]
-'ROOT(ⒺNorml;[X];[1])'
-```
-
-#### LgNrm
-
-Log-normal distribution: `LN(X)` is normal of mean `μl` and standard deviation
-`σl`. Its own mean and standard deviation differ from its parameters, which is
-why both are given: `μ=EXP(μl+σl²/2)`.
-
-![Lognormal Distribution](img/LgNrm_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `μl`, `σl`, `X`:
-```rpl
-μl=0  σl=1  X=2
-@ Expecting [ PDF=0.15687 40192 79 CDF=0.75589 14042 14 CDFc=0.24410 85957 86 μ=1.64872 12707 sx=2.16119 74159 ]
-'ROOT(ⒺLgNrm;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Expon
-
-Exponential distribution of rate `λ`, on `X≥0`. Mean and standard deviation are
-both `1/λ`. The quantile also has a closed form, `X=-LN(1-CDF)/λ`, faster than
-solving.
-
-![Exponential Distribution](img/Expon_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `λ`, `X`:
-```rpl
-λ=2  X=0.5
-@ Expecting [ PDF=0.73575 88823 43 CDF=0.63212 05588 29 CDFc=0.36787 94411 71 μ=0.5 sx=0.5 ]
-'ROOT(ⒺExpon;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Weibl
-
-Weibull distribution of shape `sh` and scale `λ`, on `X≥0`. Reduces to the
-exponential when `sh=1` and to Rayleigh when `sh=2`. Its moments use the gamma
-function: `μ=λ·Γ(1+1/sh)`.
-
-![Weibull Distribution](img/Weibl_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `sh`, `λ`, `X`:
-```rpl
-sh=2  λ=3  X=3
-@ Expecting [ PDF=0.24525 29607 81 CDF=0.63212 05588 29 CDFc=0.36787 94411 71 μ=2.65868 07763 6 sx=1.38975 41255 3 ]
-'ROOT(ⒺWeibl;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Rayleigh
-
-Rayleigh distribution of scale `s`, on `X≥0`. The law of the magnitude of a
-two-dimensional vector whose components are independent centred normals of the
-same variance — hence its use for wind speeds and for the modulus of a complex
-noise.
-
-![Rayleigh Distribution](img/Rayleigh_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `s`, `X`:
-```rpl
-s=2  X=2
-@ Expecting [ PDF=0.30326 53298 56 CDF=0.39346 93402 87 CDFc=0.60653 06597 13 μ=2.50662 82746 3 sx=1.31027 27551 2 ]
-'ROOT(ⒺRayleigh;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Logis
-
-Logistic distribution of location `μ` and scale `s`. Symmetric like the normal
-but with heavier tails, and its distribution function is elementary:
-`CDF=1/(1+EXP(-(X-μ)/s))`. Here `μ` is both a parameter and the mean; the
-standard deviation is `sx=s·π/√3`.
-
-![Logistic Distribution](img/Logis_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;sx]` from `μ`, `s`, `X`:
-```rpl
-μ=0  s=1  X=2
-@ Expecting [ PDF=0.10499 35854 04 CDF=0.88079 70779 78 CDFc=0.11920 29220 22 sx=1.81379 93642 3 ]
-'ROOT(ⒺLogis;[PDF;CDF;CDFc;sx];[1;0.5;0.5;1])'
-```
-
-#### Pareto
-
-Pareto distribution of minimum `xm` and index `ap`, on `X≥xm`. This is the power
-law: the density falls as `X^-(ap+1)`, so the tail is heavy and the moments exist
-only above certain values of `ap`. The section says which rather than returning a
-number that means nothing:
-
-* `ap>2` — both moments exist, and are the values below.
-* `1<ap≤2` — the mean exists; the variance integral diverges, so `sx` is infinite.
-* `ap≤1` — the mean is itself infinite, so there is nothing to take a deviation
-  from and `sx` is undefined. That is not the same as infinite: a Monte-Carlo
-  sample of an infinite mean grows without ever settling, whereas an undefined
-  deviation has no value to converge to at all.
-
-![Pareto Distribution](img/Pareto_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `xm`, `ap`, `X`:
-```rpl
-xm=1  ap=3  X=2
-@ Expecting [ PDF=0.1875 CDF=0.875 CDFc=0.125 μ=1.5 sx=0.86602 54037 84 ]
-'ROOT(ⒺPareto;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Cauch
-
-Cauchy distribution of location `x0` and scale `sc`. It has neither mean nor
-variance — both integrals diverge — so `μ` and `sx` return Ⓒ?, undefined. It
-cannot take part in an uncertainty propagation based on a standard deviation.
-
-The distribution function uses `UVAL(UBASE(ATAN(...)))` so that it does not
-depend on the current angle mode: ATAN returns an angle, which UBASE
-expresses in turns.
-
-![Cauchy Distribution](img/Cauch_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc]` from `x0`, `sc`, `X`:
-```rpl
-x0=0  sc=1  X=1
-@ Expecting [ PDF=0.15915 49430 92 CDF=0.75 CDFc=0.25 ]
-'ROOT(ⒺCauch;[PDF;CDF;CDFc];[1;0.5;0.5])'
-```
-
-#### UnifCont
-
-Continuous uniform distribution on `[Xmin;Xmax]`. Density `1/(Xmax-Xmin)` inside
-the interval and zero outside.
-
-![Continuous Uniform Distribution](img/UnifCont_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=2  Xmax=6  X=3
-@ Expecting [ PDF=0.25 CDF=0.25 CDFc=0.75 μ=4 sx=1.15470 05383 8 ]
-'ROOT(ⒺUnifCont;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### TriSym
-
-Symmetric triangular distribution on `[Xmin;Xmax]`, peaking at the midpoint. The
-density vanishes at both ends, so the half-width `(Xmax-Xmin)/2` appears in it,
-not the midpoint. Its distribution function is given in closed form rather than
-as an integral: integrating a density that is identically zero over part of the
-range loses precision.
-
-![Symmetric Triangular Distribution](img/TriSym_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=1  Xmax=3  X=2.5
-@ Expecting [ PDF=0.5 CDF=0.875 CDFc=0.125 μ=2 sx=0.40824 82904 64 ]
-'ROOT(ⒺTriSym;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-#### Chi2
-
-Chi-square distribution with `df` degrees of freedom, on `X≥0`. Its distribution
-function has no elementary form and is obtained by integrating the density, so
-it costs more than the others: about 90 ms for a `CDF` and 700 ms for a
-quantile, which is the order of what the Planck fraction in `Fluids` already
-costs.
-
-![Chi-Square Distribution](img/Chi2_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `df`, `X`:
-```rpl
-df=4  X=4
-@ Expecting [ PDF=0.13533 52832 37 CDF=0.59399 41502 9 CDFc=0.40600 58497 1 μ=4 sx=2.82842 71247 5 ]
-'ROOT(ⒺChi2;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
-* The quantile, by giving `CDF` and asking for `X`. This is the slowest entry of
-  the section, about 700 ms, since each step of the search integrates the
-  density afresh:
-```rpl
-df=4  CDF=0.95
-@ Expecting [ X=9.48772 90367 8 ]
-'ROOT(ⒺChi2;[X];[8])'
-```
-
-#### Beta
-
-Beta distribution of shapes `a` and `b`, on `[0;1]`. Like the chi-square, its
-distribution function is an integral. It is fast when `a` and `b` are integers,
-the integrand then being polynomial, and much slower otherwise — an unusual
-behaviour worth knowing about.
-
-![Beta Distribution](img/Beta_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc;μ;sx]` from `a`, `b`, `X`:
-```rpl
-a=2  b=3  X=0.5
-@ Expecting [ PDF=1.5 CDF=0.6875 CDFc=0.3125 μ=0.4 sx=0.2 ]
-'ROOT(ⒺBeta;[PDF;CDF;CDFc;μ;sx];[1;0.5;0.5;1;1])'
-```
-
----
-
-#### Phit
-
-Standard normal distribution — mean zero, standard deviation one. The special
-case of Norml that statistical tables are built on, kept separate because it
-takes no parameter at all.
-
-![Standard Normal Distribution](img/Phit_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc]` from `X`:
-```rpl
-X=1.645
-@ Expecting [ CDF=0.95001 50944 61 PDF=0.10311 08110 92 CDFc=0.04998 49055 39 ]
-'ROOT(ⒺPhit;[CDF;PDF;CDFc];[0.5;1;0.5])'
-```
-
-#### TriRight
-
-Right triangular distribution on `[Xmin;Xmax]` — density rising linearly from
-zero at `Xmin` to its maximum at `Xmax`. Useful when a quantity is more likely
-to sit near its upper bound.
-
-![Right Triangular Distribution](img/TriRight_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=0  Xmax=3  X=2
-@ Expecting [ CDF=0.44444 44444 44 PDF=0.44444 44444 44 CDFc=0.55555 55555 56 μ=2 sx=0.70710 67811 87 ]
-'ROOT(ⒺTriRight;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-#### TriLeft
-
-Left triangular distribution on `[Xmin;Xmax]` — the mirror of TriRight, its
-density falling from a maximum at `Xmin` to zero at `Xmax`.
-
-![Left Triangular Distribution](img/TriLeft_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=0  Xmax=3  X=1
-@ Expecting [ CDF=0.55555 55555 56 PDF=0.44444 44444 44 CDFc=0.44444 44444 44 μ=1 sx=0.70710 67811 87 ]
-'ROOT(ⒺTriLeft;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-#### TriAsym
-
-Asymmetric triangular distribution on `[Xmin;Xmax]` with its peak at `xp`. The
-three-point estimate of project planning: a minimum, a maximum, and a most
-likely value. TriSym, TriRight and TriLeft are its special cases.
-
-![Asymmetric Triangular Distribution](img/TriAsym_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `xp`, `X`:
-```rpl
-Xmin=0  Xmax=3  xp=1  X=1
-@ Expecting [ CDF=0.33333 33333 33 PDF=0.66666 66666 67 CDFc=0.66666 66666 67 μ=1.33333 33333 3 sx=0.62360 95644 62 ]
-'ROOT(ⒺTriAsym;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-#### UShape
-
-Arcsine distribution on `[Xmin;Xmax]` — U-shaped, with the density diverging at
-both ends and a minimum in the middle. It describes a quantity that spends most
-of its time near its extremes, such as the position of a harmonic oscillator
-sampled at random times.
-
-Its distribution function uses UVAL(UBASE(ASIN(...))) so that the result does
-not depend on the current angle mode, exactly as Cauch does with the arc
-tangent.
-
-![U-Shaped Distribution](img/UShape_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=0  Xmax=1  X=0.25
-@ Expecting [ CDF=0.33333 33333 33 PDF=0.73510 51938 96 CDFc=0.66666 66666 67 μ=0.5 sx=0.35355 33905 93 ]
-'ROOT(ⒺUShape;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-#### GEV
-
-Generalised extreme value distribution of location `x0`, scale `sc` and shape
-`xi` — the limiting law of a maximum, and the tool of choice for floods, wind
-loads and record temperatures. The shape decides the family: `xi` positive gives
-Fréchet, negative gives Weibull, and zero gives Gumbel, which the system handles
-as a separate branch since the general formula divides by `xi`.
-
-The mean exists only for `xi` below 1 and the standard deviation only for `xi`
-below one half; at `xi=0.5` the variance already diverges, and the two last
-equations then return nothing rather than an error.
-
-![Generalized Extreme Value Distribution](img/GEV_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `xi`, `X`:
-```rpl
-x0=0  sc=1  xi=0.2  X=1
-@ Expecting [ CDF=0.66906 26526 68 PDF=0.22406 77286 51 CDFc=0.33093 73473 32 μ=0.82114 85686 27 sx=1.82867 04356 7 ]
-'ROOT(ⒺGEV;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-* The Gumbel case, `xi=0`, where the mean is Euler's constant and the standard
-  deviation is `sc·π/√6`:
-```rpl
-x0=0  sc=1  xi=0  X=1
-@ Expecting [ CDF=0.69220 06275 55 PDF=0.25464 63800 44 CDFc=0.30779 93724 45 μ=0.57721 56649 02 sx=1.28254 98301 6 ]
-'ROOT(ⒺGEV;[CDF;PDF;CDFc;μ;sx];[0.5;1;0.5;1;1])'
-```
-
-#### Gamma
-
-Waiting time until the `a`-th event of a Poisson process of mean spacing `sc` —
-the sum of `a` exponential waits. Shape `a` and scale `sc` are both positive and
-`a` need not be an integer. Chi2 is the special case `a=df/2`, `sc=2`, and Expon
-the case `a=1`.
-
-Like Chi2 it has no closed form: the distribution function is obtained by
-integration, at about the same cost — a tenth of a second for a value, a second
-for a quantile.
-
-![Gamma Distribution](img/Gamma_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `a`, `sc`, `X`:
-```rpl
-a=2  sc=3  X=3
-@ Expecting [ CDF=0.26424 11176 57 PDF=0.12262 64803 9 CDFc=0.73575 88823 43 μ=6 sx=4.24264 06871 2 ]
-'ROOT(ⒺGamma;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-* The inverse, here the median, obtained by giving CDF and asking for X:
-```rpl
-a=2  sc=3  CDF=0.5
-@ Expecting [ X=5.03504 09700 5 PDF=0.10443 92303 83 CDFc=0.5 μ=6 sx=4.24264 06871 2 ]
-'ROOT(ⒺGamma;[X;PDF;CDFc;μ;sx];[5;0.1;0.5;1;1])'
-```
-
-#### NormTrunc
-
-The normal law of location `x0` and scale `sc`, restricted to the interval from
-`Xmin` to `Xmax` and renormalised over it. This is the law the NIST Uncertainty
-Machine uses for a quantity known to be normal but physically bounded — a
-concentration that cannot be negative, a transmittance that cannot exceed one.
-
-Beware that `x0` and `sc` are the parameters of the parent normal law, not the
-mean and the standard deviation of the truncated one: truncation shifts the mean
-towards the middle of the interval and shrinks the spread, and it is μ and sx
-that report the real ones. In the example below the parent is centred on zero
-with unit width, but cutting it at −1 and 2 moves the mean to 0.23 and brings
-the standard deviation down to 0.72.
-
-![Truncated Normal Distribution](img/NormTrunc_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `x0`, `sc`, `Xmin`, `Xmax`, `X`:
-```rpl
-x0=0  sc=1  Xmin=-1  Xmax=2  X=0
-@ Expecting [ CDF=0.41698 87514 29 PDF=0.48735 02384 7 CDFc=0.58301 12485 71 μ=0.22963 71790 91 sx=0.72094 55868 59 ]
-'ROOT(ⒺNormTrunc;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;0.5;0.5])'
-```
-
-* The 95th percentile, which falls well short of the 1.645 of the parent law:
-```rpl
-x0=0  sc=1  Xmin=-1  Xmax=2  CDF=0.95
-@ Expecting [ X=1.52459 66827 8 PDF=0.15244 22014 83 CDFc=0.05 μ=0.22963 71790 91 sx=0.72094 55868 59 ]
-'ROOT(ⒺNormTrunc;[X;PDF;CDFc;μ;sx];[1;0.1;0.05;0.5;0.5])'
-```
-
----
-
-#### Student
-
-Student's t distribution with `df` degrees of freedom — the law of a sample mean
-when the variance is estimated from the sample itself, and the reason a small
-sample needs wider intervals than a large one. As `df` grows it approaches the
-normal law; at `df=1` it is the Cauchy law, with no mean at all.
-
-The distribution function is the regularised incomplete beta, so it is closed
-form and immediate. The mean exists only for `df` above 1 and the standard
-deviation only above 2; below those the two entries return Ⓒ?.
-
-![Student t Distribution](img/Student_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `df`, `X`:
-```rpl
-df=4  X=1
-@ Expecting [ CDF=0.81304 95168 5 PDF=0.21466 25258 4 CDFc=0.18695 04831 5 μ=0 sx=1.41421 35623 7 ]
-'ROOT(ⒺStudent;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;0;1])'
-```
-
-* The 97.5th percentile, the critical value of the two-sided test at 5 per cent:
-```rpl
-df=4  CDF=0.975
-@ Expecting [ X=2.77644 51052 ]
-'ROOT(ⒺStudent;[X];[2])'
-```
-
-#### Fisher
-
-Fisher's F distribution with `dfn` degrees of freedom in the numerator and `dfd`
-in the denominator — the ratio of two independent estimates of the same
-variance, and the law behind the analysis of variance.
-
-Its distribution function is the regularised incomplete beta as well. The mean
-exists only for `dfd` above 2 and the standard deviation only above 4.
-
-![Fisher F Distribution](img/Fisher_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `dfn`, `dfd`, `X`:
-```rpl
-dfn=4  dfd=6  X=1
-@ Expecting [ CDF=0.5248 PDF=0.41472 CDFc=0.4752 μ=1.5 sx=2.12132 03435 6 ]
-'ROOT(ⒺFisher;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-* The 95th percentile, the critical value of the test:
-```rpl
-dfn=4  dfd=6  CDF=0.95
-@ Expecting [ X=4.53367 69502 8 ]
-'ROOT(ⒺFisher;[X];[4])'
-```
-
-#### Levy
-
-Lévy distribution of location `x0` and scale `sc`, on `X>x0`. It is the stable
-law of index one half, and one of the few whose distribution function is exact
-in closed form: `CDF=erfc(√(sc/(2·(X-x0))))`.
-
-Its tail is heavy enough that **neither moment exists**: both `μ` and `sx` are
-infinite, and the section says so with the infinity constant rather than
-returning a number. Sampling it shows the same thing — a running mean that
-climbs without ever settling.
-
-![Levy Distribution](img/Levy_Distribution.bmp)
-
-* To calculate: `[PDF;CDF;CDFc]` from `x0`, `sc`, `X`:
-```rpl
-x0=0  sc=1  X=1
-@ Expecting [ PDF=0.24197 07245 19 CDF=0.31731 05078 63 CDFc=0.68268 94921 37 ]
-'ROOT(ⒺLevy;[PDF;CDF;CDFc];[0.5;0.5;0.5])'
-```
-
-* To obtain the median, give `CDF` and ask for `X`:
-```rpl
-x0=0  sc=1  CDF=0.5
-@ Expecting [ X=2.19810 93383 2 ]
-'ROOT(ⒺLevy;[X];[2])'
-```
-
-
-### Discrete distributions
-
-For these seven laws PDF is the probability **mass** at X, not a density: the
-probability that the variable takes exactly that value. CDF sums the mass up to
-IP(X), so a non-integer X behaves as the step function does, and CDFc is the
-upper tail.
-
-They need no numerical integration. The sums are exact and quick — a Poisson
-tail of a hundred and twenty terms costs about sixteen milliseconds.
-
-The quantile, however, is **not** available here: giving CDF and asking for X
-fails on every one of these laws, and it is not a defect of any one of them. The
-distribution function of a discrete law is a staircase, flat between the
-integers, so its derivative is zero almost everywhere and the solver has nothing
-to follow; it returns Divide by zero.
-
-**Use the Function Library instead.** Its Probability section holds one quantile
-function per law — ⓁBernoulliQ, ⓁBinomQ, ⓁPoissQ, ⓁGeomQ, ⓁHyperQ, ⓁNegBinomQ
-and ⓁUnifDisQ — which sum the mass directly and return the integer, in a few
-milliseconds. Parameters go on the stack first and the probability last, so the
-95th percentile of twenty trials at three tenths reads `20 0.3 0.95 ⓁBinomQ`.
-See Probability functions for the convention they follow and for the boundary
-cases.
-
-Poiss and NegBinom, whose support has no upper end, stop summing beyond the
-mean plus forty standard deviations, where the distribution function is already
-one to every digit displayed; Hyper stops at nd, beyond which every draw is a
-success. Without those guards a solver sent wandering towards large X spends
-minutes on factorials that overflow anyway.
-
-#### Bernoulli
-
-A single trial with probability p of success. The building block of Binom, and
-the simplest law in the section.
-
-![Bernoulli Distribution](img/Bernoulli_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `p`, `X`:
-```rpl
-p=0.3  X=0
-@ Expecting [ CDF=0.7 PDF=0.7 CDFc=0.3 μ=0.3 sx=0.45825 75694 96 ]
-'ROOT(ⒺBernoulli;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;0.5;0.5])'
-```
-
-#### Binom
-
-Number of successes in `nt` independent trials, each with probability `p`. The
-mass uses COMB and the distribution function sums it, so both are exact.
-
-![Binomial Distribution](img/Binom_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `nt`, `p`, `X`:
-```rpl
-nt=20  p=0.3  X=8
-@ Expecting [ CDF=0.88666 85371 23 PDF=0.11439 67397 05 CDFc=0.11333 14628 77 μ=6. sx=2.04939 01531 9 ]
-'ROOT(ⒺBinom;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-#### Poiss
-
-Number of events in a fixed interval when they occur independently at mean rate
-`λ`. Mean and variance are both `λ`, which is the signature of the law.
-
-![Poisson Distribution](img/Poiss_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `λ`, `X`:
-```rpl
-λ=10  X=10
-@ Expecting [ CDF=0.58303 97501 93 PDF=0.12511 00357 21 CDFc=0.41696 02498 07 μ=10 sx=3.16227 76601 7 ]
-'ROOT(ⒺPoiss;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-#### Geom
-
-Number of trials up to and including the first success, each trial succeeding
-with probability `p`. Support starts at one, not zero. Its distribution function
-is elementary, `1-(1-p)^X`, so no sum is needed.
-
-![Geometric Distribution](img/Geom_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `p`, `X`:
-```rpl
-p=0.3  X=3
-@ Expecting [ CDF=0.657 PDF=0.147 CDFc=0.343 μ=3.33333 33333 3 sx=2.78886 67551 1 ]
-'ROOT(ⒺGeom;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-#### Hyper
-
-Number of successes when `nd` items are drawn **without replacement** from a
-population of `Np` containing `Ks` successes — the difference from Binom, which
-draws with replacement. Quality control and card games.
-
-![Hypergeometric Distribution](img/Hyper_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Np`, `Ks`, `nd`, `X`:
-```rpl
-Np=50  Ks=10  nd=5  X=1
-@ Expecting [ CDF=0.74189 99792 33 PDF=0.43133 71972 29 CDFc=0.25810 00207 67 μ=1 sx=0.85714 28571 43 ]
-'ROOT(ⒺHyper;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-#### UnifDis
-
-Discrete uniform law on the integers from `Xmin` to `Xmax`, each equally likely
-— a fair die is `Xmin=1`, `Xmax=6`. Note that the standard deviation is not the
-one of UnifCont over the same interval: counting `Xmax-Xmin+1` equally likely
-values is not the same as spreading the probability continuously between them.
-
-![Discrete Uniform Distribution](img/UnifDis_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `Xmin`, `Xmax`, `X`:
-```rpl
-Xmin=1  Xmax=6  X=3
-@ Expecting [ CDF=0.5 PDF=0.16666 66666 67 CDFc=0.5 μ=3.5 sx=1.70782 51276 6 ]
-'ROOT(ⒺUnifDis;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
-#### NegBinom
-
-Number of failures before the `rs`-th success, each trial succeeding with
-probability `p` — the mirror of Binom, which fixes the trials and counts the
-successes. It is the law the NIST Uncertainty Machine offers for overdispersed
-counts, where the variance exceeds the mean and Poisson will not do.
-
-Support starts at zero and has no upper end, so the sum is capped as described
-above. With `rs=1` it reduces to the geometric law counted from zero.
-
-![Negative Binomial Distribution](img/NegBinom_Distribution.bmp)
-
-* To calculate: `[CDF;PDF;CDFc;μ;sx]` from `rs`, `p`, `X`:
-```rpl
-rs=3  p=0.5  X=2
-@ Expecting [ CDF=0.5 PDF=0.1875 CDFc=0.5 μ=3. sx=2.44948 97427 8 ]
-'ROOT(ⒺNegBinom;[CDF;PDF;CDFc;μ;sx];[0.5;0.5;0.5;1;1])'
-```
-
----
-
-
-## Navigation
-
-The `Navigation` section computes routes, positions and distances on the
-surface of the earth. It serves air, marine and land navigation alike: a great
-circle is the shortest route for an aircraft, a ship or a traveller.
-
-The equations use a spherical earth. They are exact on the sphere, and within
-about 0.5% of the ellipsoidal (WGS-84) answer.
-
-**Conventions.** Latitudes are positive North. **Longitudes are positive East**,
-as in GPS coordinates: West longitudes are negative. True courses are measured
-clockwise from true North, from 0° to 360°. Angles can be entered in any
-angular unit, for instance `'33_°+57_arcmin'` for 33°57′.
-
-**Earth radius.** The radius `Rs` of the sphere is a variable. With
-`Rs='(10800_nmi)/Ⓒπ'`, one arc-minute of a great circle is exactly one
-nautical mile, the convention of the navigation references below. The WGS-84
-mean radius, `(2a+b)/3`, is 6 371 008.8 m.
-
-**Results and steps.** Each entry computes a few main results, listed first
-below. The other variables are intermediate steps: they keep each equation
-short enough to be shown on the screen of the solver, and they let you follow
-the calculation. A course, for instance, is the direction of a vector whose
-North component is `x` and East component is `y`; `180°+(-y)∠(-x)` gives
-that direction between 0° and 360°. Solving for all the variables of an
-entry, steps included, is the simplest way to use it.
-
-The 41 variables in the Navigation section are:
-
-*Positions, courses and distances*
-
-* `φ1`, `λ1`: Latitude and longitude of the departure point
-* `φ2`, `λ2`: Latitude and longitude of the destination
-* `φP`, `λP`: Latitude and longitude of the present position
-* `φv`, `λv`: Latitude and longitude of the northern vertex, the point of highest latitude of the great circle
-* `D`: Great-circle distance from departure to destination (dim.: length, in SI: m)
-* `Dv`: Great-circle distance from the departure point to the vertex (dim.: length, in SI: m)
-* `TC1`: Initial true course, at departure
-* `TC2`: Final true course, on arrival
-* `XTD`: Cross-track distance: how far the present position is from the route, positive when right of it (dim.: length, in SI: m)
-* `ATD`: Along-track distance: how far along the route the present position is (dim.: length, in SI: m)
-* `Rs`: Radius of the spherical earth (dim.: length, in SI: m)
-* `TC`: True course, or track: the direction actually followed over the ground (for a ship: course made good)
-* `TH`: True heading: the direction the aircraft or ship points to
-* `V`: Own speed through the air or the water: true airspeed of an aircraft, speed of a ship (dim.: speed)
-* `GS`: Ground speed (for a ship: speed made good) (dim.: speed)
-* `WD`: Direction the wind comes **from**. A current setting towards `set` acts as a wind from `set+180°`
-* `WS`: Wind speed, or drift of the current (dim.: speed)
-* `WCA`: Wind correction angle, `TH-TC`: negative when heading left of the track
-
-*Intermediate steps*
-
-* `θ`: Central angle between departure and destination; `D` is the arc `Rs·θ`
-* `θ1P`: Central angle between the departure point and the present position
-* `θv`: Central angle between the departure point and the vertex
-* `θXT`, `θAT`: Central angles across and along the track
-* `Δφ`, `Δλ`: Latitude and longitude differences
-* `Δλv`: Longitude difference from the departure point to the vertex
-* `hav`: Haversine of the central angle, `SIN(θ/2)²`
-* `x1`: North component of the initial course
-* `x2`: North component of the final course
-* `xP`: North component of the course towards the present position
-* `TC1P`: True course from the departure point towards the present position
-* `gN`, `gE`: North and East components of the ground speed vector
-* `wN`, `wE`: North and East components of the wind, pointing where it comes from
-* `aN`, `aE`: North and East components of the own speed vector
-
-* References:
-  [1] Ed Williams, *Aviation Formulary V1.47*, https://edwilliams.org/avform147.htm ;
-  [2] N. Bowditch, *The American Practical Navigator*, NGA Pub. 9 (2017), chapter 12, *The Sailings* ;
-  [3] FAA, *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C, chapter 16, *Navigation* ;
-  [4] N. Bowditch, *The American Practical Navigator*, NGA Pub. 9 (2024), chapter 10, *Dead Reckoning*, §1008.
-
-#### Great Circle
-
-The great circle is the shortest route between two points of a sphere.
-
-![Great circle route](img/GreatCircleRoute.bmp)
-
-* Main results: the distance `D` between departure `(φ1;λ1)` and destination
-  `(φ2;λ2)`, the initial true course `TC1` to steer at departure, and the final
-  true course `TC2` on arrival. On a great circle the course changes all along
-  the route, so `TC1` and `TC2` differ, except along a meridian or the equator.
-* Steps: the central angle `θ` comes from the haversine `hav`, which stays
-  accurate for short distances; each course comes from its North component,
-  `x1` or `x2`.
-
-* To calculate: `[D;TC1;TC2]` (Distance; Initial and final true courses) from Los Angeles (LAX, 33°57′N, 118°24′W) to New York (JFK, 40°38′N, 73°47′W) [1]:
-```rpl
-φ1='33_°+57_arcmin' λ1='-(118_°+24_arcmin)' φ2='40_°+38_arcmin' λ2='-(73_°+47_arcmin)' Rs='(10800_nmi)/Ⓒπ'
-@ Expecting [ Δφ=6.68333 33333 3 ° Δλ=44.61666 66667 ° hav=0.09410 47864 82 θ=35.72876 83542 ° D=2 143.72610 125 nmi x1=0.23851 69937 16 TC1=65.89216 65527 ° x2=3.92920 42824 5⁳⁻² TC2=93.85816 38167 ° ]
-'ROOT(ⒺGreat Circle;[Δφ;Δλ;hav;θ;D;x1;TC1;x2;TC2];[1_°;1_°;0;1_°;1_nmi;0;1_°;0;1_°])'
-```
-
-* To calculate: `[D;TC1;TC2]` from 22°S, 116°E to 20°S, 31°E [2, §1208, examples 1 and 3]. Note: the final course printed in [2], 287.4°, comes from an arithmetic slip in the book; the formula given there yields 289.35°.
-```rpl
-φ1=-22_° λ1=116_° φ2=-20_° λ2=31_° Rs='(10800_nmi)/Ⓒπ'
-@ Expecting [ Δφ=2 ° Δλ=-85 ° hav=0.39797 05023 5 θ=78.22558 092 ° D=4 693.53485 52 nmi x1=-0.28643 54215 54 TC1=252.98680 2724 ° x2=-0.32437 66098 13 TC2=289.35065 3611 ° ]
-'ROOT(ⒺGreat Circle;[Δφ;Δλ;hav;θ;D;x1;TC1;x2;TC2];[1_°;1_°;0;1_°;1_nmi;0;1_°;0;1_°])'
-```
-
-#### Great Circle Vertex
-
-The vertex is the point of highest latitude of a great circle. It tells how far
-toward the pole a great-circle route goes, which matters in high latitudes, in
-ice or in bad weather.
-
-* Main results: the latitude `φv` and longitude `λv` of the vertex, and the
-  distance `Dv` from the departure point to it, for a great circle leaving
-  `(φ1;λ1)` on the initial true course `TC1`.
-* Steps: `φv` follows from Clairaut's relation, `COS(φ)·SIN(TC)` being constant
-  along a great circle; `Δλv` is the longitude difference to the vertex.
-* The equations give the northern vertex; the southern one lies at `-φv`,
-  180° of longitude away.
-
-* To calculate: `[φv;λv;Dv]` (Vertex latitude and longitude; Distance to the vertex) from 28°N, 125°W, initial course 291° [2, §1210, example 1]:
-```rpl
-φ1=28_° λ1=-125_° TC1=291_° Rs='(10800_nmi)/Ⓒπ'
-@ Expecting [ φv=34.48215 17436 ° Δλv=-39.27119 44547 ° λv=-164.27119 4455 ° θv=33.97965 83431 ° Dv=2 038.77950 059 nmi ]
-'ROOT(ⒺGreat Circle Vertex;[φv;Δλv;λv;θv;Dv];[1_°;1_°;1_°;1_°;1_nmi])'
-```
-
-#### Great Circle Destination
-
-The *direct* problem: where does one arrive after a given distance along a
-great circle?
-
-* Main results: the latitude `φ2` and longitude `λ2` reached after a distance
-  `D` from `(φ1;λ1)`, on the initial true course `TC1`.
-* Steps: `θ` is the distance as an angle, and `Δλ` the change of longitude.
-
-* To calculate: `[φ2;λ2]` (Destination latitude and longitude) 100 nmi from LAX on the initial course from LAX to JFK, 1.150035 radians [1]:
-```rpl
-φ1='33_°+57_arcmin' λ1='-(118_°+24_arcmin)' TC1=1.150035_r D=100_nmi Rs='(10800_nmi)/Ⓒπ'
-@ Expecting [ θ=1.66666 66666 7 ° φ2=34.61697 31196 ° Δλ=1.84860 92394 8 ° λ2=-116.55139 0761 ° ]
-'ROOT(ⒺGreat Circle Destination;[θ;φ2;Δλ;λ2];[1_°;1_°;1_°;1_°])'
-```
-
-#### Cross Track Error
-
-How far is the present position from the planned route?
-
-![Cross-track distance](img/CrossTrackDistance.bmp)
-
-* Main results: the cross-track distance `XTD` between the present position
-  `(φP;λP)` and the great circle leaving `(φ1;λ1)` on the initial course
-  `TC1`, positive when right of the route; and the along-track distance `ATD`
-  already covered along the route. `TC1` can come from the `Great Circle`
-  equations.
-* Steps: the distance `θ1P` and course `TC1P` from the departure point to the
-  present position, computed as in `Great Circle`; then the angles `θXT` and
-  `θAT` across and along the route.
-
-* To calculate: `[XTD;ATD]` (Cross-track and along-track distances) on the route from LAX to JFK (initial course 1.150035 radians), from the present position 34°30′N, 116°30′W [1]:
-```rpl
-φ1='33_°+57_arcmin' λ1='-(118_°+24_arcmin)' TC1=1.150035_r φP=34.5_° λP=-116.5_° Rs='(10800_nmi)/Ⓒπ'
-@ Expecting [ Δφ=0.55 ° Δλ=1.9 ° hav=2.10961 90949 2⁳⁻⁴ θ1P=1.66444 68173 2 ° xP=9.85220 10852 5⁳⁻³ TC1P=70.17227 64696 ° θXT=0.12420 49673 24 ° θAT=1.65980 74133 7 ° XTD=7.45229 80394 5 nmi ATD=99.58844 48023 nmi ]
-'ROOT(ⒺCross Track Error;[Δφ;Δλ;hav;θ1P;xP;TC1P;θXT;θAT;XTD;ATD];[1_°;1_°;0;1_°;0;1_°;1_°;1_°;1_nmi;1_nmi])'
-```
-
-#### Wind Correction
-
-The wind triangle: what heading to fly, or to steer, to follow a given track?
-The aircraft moves through the air, and the air moves over the ground; the
-ground speed vector is the sum of the own speed vector and of the wind. The
-same triangle serves a ship in a current.
-
-![Wind triangle](img/WindTriangle.bmp)
-
-* Main results: the true heading `TH` and the ground speed `GS` needed to
-  follow the true course `TC` at the own speed `V`, with a wind of speed `WS`
-  coming from `WD`.
-* Steps: the wind correction angle `WCA` between heading and track.
-* For a current, give its drift as `WS`, and as `WD` the direction opposite to
-  its set: a current setting towards 170° acts as a wind from 350°.
-
-* To calculate: `[WCA;TH;GS]` (Wind correction angle; True heading; Ground speed) for a true course of 090° at 120 kt, with a wind from 045° at 40 kt. The book finds 14° left, 076° and 88 kt with the flight computer [3, figures 16-21 to 16-23]:
-```rpl
-TC=90_° V=120_knot WD=45_° WS=40_knot
-@ Expecting [ WCA=-13.63302 22254 ° TH=76.36697 77746 ° GS=88.33476 66494 knot ]
-'ROOT(ⒺWind Correction;[WCA;TH;GS];[1_°;1_°;1_knot])'
-```
-
-* To calculate: `[WCA;TH;GS]` for the flight from Chickasha to Guthrie, true course 031° at 115 kt, wind from 360° at 10 kt. The book gives 3° left, 028° and 106 kt [3, pages 16-19 and 16-20]:
-```rpl
-TC=31_° V=115_knot WD=360_° WS=10_knot
-@ Expecting [ WCA=-2.56690 27668 6 ° TH=28.43309 72331 ° GS=106.31293 6833 knot ]
-'ROOT(ⒺWind Correction;[WCA;TH;GS];[1_°;1_°;1_knot])'
-```
-
-* To calculate: `[WCA;TH;GS]` (Course to steer; Speed made good) for a ship at 12 kt which must make good 095°, in a current setting towards 170° at 2.5 kt, that is a wind from 350°. The book gives 083.5° and 12.4 kt [4, example 2]:
-```rpl
-TC=95_° V=12_knot WD=350_° WS=2.5_knot
-@ Expecting [ WCA=-11.60916 12726 ° TH=83.39083 87274 ° GS=12.40156 4643 knot ]
-'ROOT(ⒺWind Correction;[WCA;TH;GS];[1_°;1_°;1_knot])'
-```
-
-#### Ground Track
-
-Where does a heading lead? The ground track and speed that result from a
-heading and a speed through a moving air or water.
-
-* Main results: the true course `TC` actually followed over the ground, and
-  the ground speed `GS`, when heading `TH` at the own speed `V` with a wind of
-  speed `WS` coming from `WD`.
-* Steps: the North and East components `gN` and `gE` of the ground speed, and
-  the wind correction angle `WCA`, here the drift to be expected.
-
-* To calculate: `[TC;GS]` (Course and speed made good) for a ship steering 080° at 10 kt in a current setting towards 140° at 2 kt, that is a wind from 320°. The book reads 089° and 11.2 kt on its plot [4, example 1]:
-```rpl
-TH=80_° V=10_knot WD=320_° WS=2_knot
-@ Expecting [ gN=0.20439 28904 31 knot gE=11.13365 27495 knot GS=11.13552 87257 knot TC=88.94827 55646 ° WCA=-8.94827 55646 3 ° ]
-'ROOT(ⒺGround Track;[gN;gE;GS;TC;WCA];[1_knot;1_knot;1_knot;1_°;1_°])'
-```
-
-#### Wind Finding
-
-What is the wind? A pilot who knows the heading and airspeed, and measures the
-track and ground speed (with a GPS, for instance), can deduce the wind. The
-same calculation gives the set and drift of a current, the direction of which
-is then `WD-180°`.
-
-* Main results: the direction `WD` the wind comes from, and its speed `WS`.
-* Steps: the North and East components `wN` and `wE` of the wind.
-
-* To calculate: `[WD;WS]` (Wind direction and speed) from the heading 076.37° and airspeed 120 kt, with a track of 090° and a ground speed of 88.33 kt; this is the first `Wind Correction` example in reverse, and gives back the wind from 045° at 40 kt:
-```rpl
-TH=76.37_° V=120_knot TC=90_° GS=88.33_knot
-@ Expecting [ wN=28.27811 98124 knot wE=28.29052 96673 knot WS=40.00007 66122 knot WD=45.01256 93702 ° ]
-'ROOT(ⒺWind Finding;[wN;wE;WS;WD];[1_knot;1_knot;1_knot;1_°])'
-```
-
-#### Required Heading & Speed
-
-What heading and own speed are needed to make good both a given track and a
-given ground speed, for instance to reach a waypoint at a set time?
-
-* Main results: the true heading `TH` and the own speed `V` that make good the
-  true course `TC` at the ground speed `GS`, with a wind of speed `WS` coming
-  from `WD`.
-* Steps: the North and East components `aN` and `aE` of the own speed vector,
-  and the wind correction angle `WCA`.
-
-* To calculate: `[TH;V]` (Course and speed to steer) for a ship which must make good 265° at 15 kt, in a current setting towards 185° at 3 kt, that is a wind from 005°. The book reads 276° and 14.8 kt on its plot [4, example 3]:
-```rpl
-TC=265_° GS=15_knot WD=5_° WS=3_knot
-@ Expecting [ aN=1.68124 79530 6 knot aE=-14.68145 32431 knot V=14.77740 38319 knot TH=276.53277 4288 ° WCA=11.53277 42876 ° ]
-'ROOT(ⒺRequired Heading & Speed;[aN;aE;V;TH;WCA];[1_knot;1_knot;1_knot;1_°;1_°])'
-```
-
-
-## Aeronautics
-
-The `Aeronautics` section gathers the calculations of aircraft operation. Its
-first part, [Flight Management](#flight management), holds the pilot's
-calculations from the flight manual and the weather: wind components on a
-runway, time, speed and distance, fuel, weight and balance, altitudes,
-airspeeds, climb and descent, and the decision points of a flight. Its second
-part, [Performance](#performance), gives the performance of the aircraft from
-its drag polar: lift and drag, stall, turns, glide, climb, range and
-endurance, takeoff and landing.
-
-**Units.** The examples use the units of the FAA handbooks (knot, nmi, gal,
-lb, ft, inHg); every equation also accepts SI units.
-
-**Temperatures.** `°C` and `°F` are units with an offset: `20_°C` is
-293.15 K. A temperature **difference**, such as the deviation `ΔISA` from
-the standard temperature, must therefore be entered in `K` (or in `°R` for
-Fahrenheit degrees): 36 °F above standard is `20_K`, while `36_°F` is
-275.37 K.
-
-**Standard atmosphere.** The altitude entries use the troposphere of the
-standard atmosphere, valid up to 36 089 ft. Wind directions are where the wind
-comes **from**, as in [Navigation](#navigation), and the same names are used
-for the same quantities: `WD`, `WS`, `GS`, `D`.
-
-The 84 variables in the Flight Management section are:
-
-* `WS`: Wind speed (dim.: speed)
-* `WD`: Direction the wind comes **from**
-* `RWY`: Runway heading: runway 17 is 170°. Tower and ATIS winds are magnetic,
-  like runway headings; METAR and TAF winds are true
-* `HW`: Headwind component; negative for a tailwind (dim.: speed)
-* `XW`: Crosswind component; positive for a wind from the right (dim.: speed)
-* `D`: Distance (dim.: length)
-* `GS`: Ground speed (dim.: speed)
-* `ETE`: Estimated time en route (dim.: time)
-* `FFR`: Fuel flow (dim.: volume/time)
-* `Trip`: Fuel for the trip (dim.: volume)
-* `TRes`: Reserve time: under VFR in the United States, 30 min by day and
-  45 min by night [3] (dim.: time)
-* `Rsv`: Reserve fuel (dim.: volume)
-* `Taxi`: Fuel for start-up and taxi (dim.: volume)
-* `FReq`: Fuel required for the flight (dim.: volume)
-* `FOB`: Fuel on board (dim.: volume)
-* `Extra`: Fuel on board beyond what is required (dim.: volume)
-* `Endur`: Endurance, the flight time with the fuel on board (dim.: time)
-* `SpR`: Specific range, the distance flown per unit of fuel
-  (dim.: length/volume)
-* `Rng`: Range with the fuel on board (dim.: length)
-* `ρfuel`: Fuel density: 6 lb/gal for AVGAS, 6.8 lb/gal for Jet A and Jet A-1,
-  6.5 lb/gal for Jet B [1, chapter 10] (dim.: mass/volume)
-* `Wfuel`: Weight of the fuel on board (dim.: mass)
-* `Wt`: Weight of the aircraft (dim.: mass)
-* `CG`: Center of gravity, as an arm from the datum, positive aft (dim.: length)
-* `Wsh`: Weight shifted (dim.: mass)
-* `Dsh`: Distance it is shifted, negative forward (dim.: length)
-* `ΔCG`: Change of the center of gravity (dim.: length)
-* `CGn`: New center of gravity (dim.: length)
-* `Wch`: Weight added, negative when removed (dim.: mass)
-* `Arm`: Arm of the weight added or removed (dim.: length)
-* `Wn`: New weight of the aircraft (dim.: mass)
-* `MAC`: Mean aerodynamic chord (dim.: length)
-* `LEMAC`: Arm of the leading edge of the mean aerodynamic chord (dim.: length)
-* `PMAC`: Center of gravity in percent of the mean aerodynamic chord
-* `QNH`: Altimeter setting (dim.: pressure)
-* `Hind`: Indicated altitude, read on the altimeter set to `QNH`; on the ground, the elevation of the field (dim.: length)
-* `ΔHp`: Correction from the indicated altitude to the pressure altitude (dim.: length)
-* `Hp`: Pressure altitude, the altitude in the standard atmosphere where the pressure is the same (dim.: length)
-* `OAT`: Outside air temperature (dim.: temperature)
-* `Tstd`: Standard temperature at the pressure altitude (dim.: temperature)
-* `ΔISA`: Deviation from the standard temperature, a temperature difference: enter it in K, never in °C or °F (dim.: temperature)
-* `θr`: Temperature ratio `Tstd/OAT`
-* `Hd`: Density altitude, the altitude in the standard atmosphere where the air density is the same (dim.: length)
-* `RH`: Relative humidity, as a fraction: 0.8 for 80 %
-* `Tc`: Outside air temperature in °C, as a plain number
-* `fe`, `fHp`: Vapor pressure and altitude factors of the humidity correction
-* `ΔHd`: Increase of the density altitude due to humidity (dim.: length)
-* `Hstn`: Elevation of the altimeter setting station (dim.: length)
-* `ΔTA`: Correction from the indicated to the true altitude, negative in cold air (dim.: length)
-* `TA`: True altitude, above mean sea level (dim.: length)
-* `Tdp`: Dew point (dim.: temperature)
-* `Tdc`: Dew point in °C, as a plain number
-* `Hcb`: Height of the base of cumulus clouds above the ground (dim.: length)
-* `CAS`: Calibrated airspeed (dim.: speed)
-* `TAS`: True airspeed (dim.: speed)
-* `DRat`: Density ratio, the air density over its sea level standard value
-* `qc`: Impact pressure, total minus static pressure (dim.: pressure)
-* `Ps`: Static pressure (dim.: pressure)
-* `Mach`: Mach number
-* `IAT`: Indicated air temperature, read in flight (dim.: temperature)
-* `Kr`: Recovery factor of the temperature probe, 0.7 to 1
-* `Ti`: Indicated air temperature in K, as a plain number
-* `FPA`: Flight path angle, positive in climb, negative in descent
-* `Grd`: Gradient, the tangent of the flight path angle
-* `GPct`: Gradient in percent
-* `Gft`: Gradient in feet per nautical mile
-* `VS`: Vertical speed, with the sign of `FPA` (dim.: speed)
-* `Hcr`: Cruise altitude (dim.: length)
-* `Htgt`: Target altitude, at the end of the descent (dim.: length)
-* `ΔH`: Height to lose (dim.: length)
-* `DTOD`: Distance of the top of descent from the target (dim.: length)
-* `TTOD`: Time from the top of descent to the target (dim.: time)
-* `GSO`: Ground speed going on to the destination (dim.: speed)
-* `GSH`: Ground speed returning home (dim.: speed)
-* `DETP`, `TETP`: Distance and time from departure to the equal time point (dim.: length; time)
-* `TPNR`, `DPNR`: Time and distance from departure to the point of no return (dim.: time; length)
-* `Tbc`: Time for the bearing of a station to change by `ΔBrg` (dim.: time)
-* `ΔBrg`: Change of the bearing of the station
-* `TSta`, `DSta`: Time and distance to the station (dim.: time; length)
-* `Ptire`: Tire pressure of the main wheels (dim.: pressure)
-* `Vhp`: Speed above which dynamic hydroplaning can start (dim.: speed)
-
-* References:
-  [1] FAA, *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C,
-  chapters 10, *Weight and Balance*, 11, *Aircraft Performance*, and 16,
-  *Navigation* ;
-  [2] Ed Williams, *Aviation Formulary V1.47*, https://edwilliams.org/avform147.htm ;
-  [3] 14 CFR 91.151, *Fuel requirements for flight in VFR conditions* ;
-  [4] FAA, *Aircraft Weight and Balance Handbook*, FAA-H-8083-1B ;
-  [5] FAA, *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C,
-  chapters 8, *Flight Instruments*, and 12, *Weather Theory* ;
-  [6] J. G. Leishman, *Introduction to Aerospace Flight Vehicles*,
-  Embry-Riddle Aeronautical University, *Determination of Altitude* and
-  *Airspeed* ;
-  [7] FAA, *Terminal Procedures Publication*, legend, tables *Rate of Climb*
-  and *Rate of Descent* ;
-  [8] E. Davenport, *Equal Time Points*, code7700.com.
-
-### Flight Management
-
-The pilot's calculations from the flight manual and the weather, in
-seven submenus:
-[Runway](#runway),
-[Time & Distance](#time & distance),
-[Fuel & Endurance](#fuel & endurance),
-[Weight & Balance](#weight & balance),
-[Altitudes](#altitudes),
-[Airspeeds](#airspeeds) and
-[Climb & Descent](#climb & descent).
-
-#### Runway
-
-The wind on the runway, and the risk of hydroplaning on a wet one.
-
-Entries: [Headwind & Crosswind](#headwind & crosswind) and [Hydroplaning Speed](#hydroplaning speed).
-
-#### Headwind & Crosswind
-
-The components of the wind along and across a runway, which decide whether a
-takeoff or a landing stays within the crosswind the aircraft can handle.
-
-![Runway wind](img/RunwayWind.bmp)
-
-* Main results: the headwind `HW`, negative for a tailwind, and the crosswind
-  `XW`, positive for a wind from the right, for a wind of speed `WS` coming
-  from `WD` on a runway of heading `RWY`.
-* Solved the other way, the entry gives the strongest wind acceptable from a
-  given direction for a given crosswind limit.
-
-* To calculate: `[HW;XW]` (Headwind; Crosswind) for a wind from 060° at 20 kt on runway 03 [2]:
-```rpl
-WS=20_knot WD=60_° RWY=30_°
-@ Expecting [ HW=17.32050 80757 knot XW=10. knot ]
-'ROOT(ⒺHeadwind & Crosswind;[HW;XW];[1_knot;1_knot])'
-```
-
-* To calculate: `[HW;XW]` for a wind from 140° at 25 kt on runway 17. The book reads 22 kt and 13 kt on its crosswind chart; the crosswind comes from the left [1, chapter 11, sample problem 10]:
-```rpl
-WS=25_knot WD=140_° RWY=170_°
-@ Expecting [ HW=21.65063 50946 knot XW=-12.5 knot ]
-'ROOT(ⒺHeadwind & Crosswind;[HW;XW];[1_knot;1_knot])'
-```
-
-* To calculate: `[WS;HW]` (Strongest wind; its headwind) for a demonstrated crosswind of 15 kt, with the wind 30° off the runway:
-```rpl
-XW=15_knot WD=30_° RWY=0_°
-@ Expecting [ WS=30. knot HW=25.98076 21135 knot ]
-'ROOT(ⒺHeadwind & Crosswind;[WS;HW];[10_knot;1_knot])'
-```
-
-#### Hydroplaning Speed
-
-On a wet runway, above a speed that depends on the tire pressure, the tires
-can ride on a film of water and lose all braking.
-
-* Main result: the speed `Vhp` above which dynamic hydroplaning can start, for
-  the tire pressure `Ptire` of the main wheels.
-
-* To calculate: `Vhp` (Hydroplaning speed) for tires inflated to 36 psi. The book gives 54 kt [1, chapter 11]:
-```rpl
-Ptire=36_psi
-@ Expecting Vhp=54. knot
-'ROOT(ⒺHydroplaning Speed;Vhp;1_knot)'
-```
-
-#### Time & Distance
-
-Time, speed and distance, and the time to a radio station.
-
-Entries: [Time Speed & Distance](#time speed & distance) and [Time & Distance to Station](#time & distance to station).
-
-#### Time Speed & Distance
-
-The distance `D` flown at the ground speed `GS` during the time en route
-`ETE`. Solve it for whichever of the three is unknown.
-
-* To calculate: `ETE` (Time en route) for 210 nmi at a ground speed of 140 kt [1, chapter 16]:
-```rpl
-D=210_nmi GS=140_knot
-@ Expecting ETE=1.5 h
-'ROOT(ⒺTime Speed & Distance;ETE;1_h)'
-```
-
-#### Time & Distance to Station
-
-Flying across a radial, the time for the bearing of a station to change gives
-the time to fly to it: the "1 in 60" rule.
-
-* Main results: the time `TSta` and distance `DSta` to the station, when its
-  bearing changes by `ΔBrg` in the time `Tbc`, at the ground speed `GS`.
-
-* To calculate: `[TSta;DSta]` (Time; Distance to the station) when the bearing changes by 10° in 2 min, at 120 kt. The book gives 12 min [1, chapter 16]:
-```rpl
-Tbc=120_s ΔBrg=10_° GS=120_knot
-@ Expecting [ TSta=12. min DSta=24. nmi ]
-'ROOT(ⒺTime & Distance to Station;[TSta;DSta];[1_min;1_nmi])'
-```
-
-#### Fuel & Endurance
-
-The fuel for a flight, how long and how far it lasts, and the points
-that decide whether to go on or turn back.
-
-Entries: [Fuel Required](#fuel required), [Endurance & Range](#endurance & range), [Equal Time Point](#equal time point) and [Point of No Return](#point of no return).
-
-#### Fuel Required
-
-The fuel needed for a flight: the trip at the fuel flow `FFR` during `ETE`,
-a reserve for the time `TRes`, and the fuel for start-up and taxi.
-
-* Main results: the trip fuel `Trip`, the reserve `Rsv`, the fuel required
-  `FReq`, and `Extra`, the fuel on board `FOB` beyond what is required.
-
-* To calculate: `Trip` (Trip fuel) for 400 nmi at 100 kt, that is 4 h, at 5 gal/h [1, chapter 16]:
-```rpl
-FFR=5_gal/h ETE=4_h
-@ Expecting Trip=20 gal
-'ROOT(ⒺFuel Required;Trip;1_gal)'
-```
-
-* To calculate: `[Trip;Rsv;FReq;Extra]` (Trip fuel; Reserve; Fuel required; Extra fuel) for a 30 min flight at 8 gal/h, with the 30 min VFR day reserve, 1 gal for taxi and 38 gal on board [1, chapter 16; 3]:
-```rpl
-FFR=8_gal/h ETE=0.5_h TRes=0.5_h Taxi=1_gal FOB=38_gal
-@ Expecting [ Trip=4. gal Rsv=4. gal FReq=9. gal Extra=29. gal ]
-'ROOT(ⒺFuel Required;[Trip;Rsv;FReq;Extra];[1_gal;1_gal;1_gal;1_gal])'
-```
-
-#### Endurance & Range
-
-How long, and how far, the fuel on board lasts.
-
-* Main results: the endurance `Endur` at the fuel flow `FFR`, the specific
-  range `SpR` at the ground speed `GS`, the range `Rng`, and the weight
-  `Wfuel` of the fuel on board for a fuel density `ρfuel`.
-
-* To calculate: `[Endur;SpR;Rng;Wfuel]` (Endurance; Specific range; Range; Fuel weight) with 38 gal of AVGAS at 6.9 gal/h and 116 mph. The book's table gives 5.5 h and 635 mi; the exact values are 5.51 h and 555.1 nmi, that is 638.8 mi [1, chapter 11, sample problem 6]:
-```rpl
-FOB=38_gal FFR=6.9_gal/h GS=116_mph ρfuel=6_lb/gal
-@ Expecting [ Endur=5.50724 63768 1 h SpR=14.60887 59508 nmi/gal Rng=555.13728 613 nmi Wfuel=228 lb ]
-'ROOT(ⒺEndurance & Range;[Endur;SpR;Rng;Wfuel];[1_h;1_nmi/gal;1_nmi;1_lb])'
-```
-
-#### Equal Time Point
-
-The equal time point is the point of a route from which it takes as long to
-go on to the destination as to return: the point that decides whether to
-continue or turn back after an engine failure or a medical emergency.
-
-![Equal time point and point of no return](img/EqualTimePoint.bmp)
-
-* Main results: the distance `DETP` and time `TETP` from departure to the
-  equal time point, on a route of length `D`, with the ground speeds `GSO`
-  going on and `GSH` returning.
-
-* To calculate: `[DETP;TETP]` (Distance; Time to the equal time point) for a crossing of 1 722 nmi, at 502 kt going on and 384 kt returning. The source gives 746 nmi [8]:
-```rpl
-D=1722_nmi GSO=502_knot GSH=384_knot
-@ Expecting [ DETP=746.32957 1106 nmi TETP=1.48671 22930 4 h ]
-'ROOT(ⒺEqual Time Point;[DETP;TETP];[1_nmi;1_h])'
-```
-
-#### Point of No Return
-
-The point of no return is the farthest point from which the aircraft can
-still return to its departure with the fuel on board.
-
-![Equal time point and point of no return](img/EqualTimePoint.bmp)
-
-* Main results: the time `TPNR` and distance `DPNR` from departure to the
-  point of no return, for an endurance `Endur`, the usable fuel without the
-  reserve, and the ground speeds `GSO` going out and `GSH` returning.
-
-* To calculate: `[TPNR;DPNR]` (Time; Distance to the point of no return) with 5 h of usable fuel, at 120 kt going out and 180 kt returning. Check: 3 h out, then 360 nmi back at 180 kt in 2 h:
-```rpl
-Endur=5_h GSO=120_knot GSH=180_knot
-@ Expecting [ TPNR=3 h DPNR=360. nmi ]
-'ROOT(ⒺPoint of No Return;[TPNR;DPNR];[1_h;1_nmi])'
-```
-
-#### Weight & Balance
-
-The center of gravity when weights move, are added or removed, and its
-position on the mean aerodynamic chord.
-
-Entries: [Weight Shift](#weight shift), [Weight Change](#weight change) and [CG in % MAC](#cg in % mac).
-
-#### Weight Shift
-
-Moving a weight inside the aircraft moves its center of gravity, the weight
-of the aircraft staying the same. Arms are measured from the datum, positive
-aft.
-
-* Main results: the change `ΔCG` and the new center of gravity `CGn` when a
-  weight `Wsh` moves by `Dsh`, negative forward, in an aircraft of weight `Wt`
-  whose center of gravity is at `CG`.
-* Solved for `Wsh`, the entry gives the weight to move to bring the center of
-  gravity back within a limit.
-
-* To calculate: `[ΔCG;CGn]` (Change of CG; New CG) when 100 lb move from station 30 to station 150, in an aircraft of 8 000 lb with its CG at 77 in [1, chapter 10]:
-```rpl
-Wsh=100_lb Dsh=120_in Wt=8000_lb CG=77_in
-@ Expecting [ ΔCG=1.5 in CGn=78.5 in ]
-'ROOT(ⒺWeight Shift;[ΔCG;CGn];[1_in;1_in])'
-```
-
-* To calculate: `[ΔCG;Wsh]` (Change of CG; Weight to move) to bring the CG of a 7 800 lb aircraft from 81.5 in back to its aft limit of 80.5 in, by moving cargo 120 in forward [1, chapter 10]:
-```rpl
-Dsh=-120_in Wt=7800_lb CG=81.5_in CGn=80.5_in
-@ Expecting [ ΔCG=-1. in Wsh=65. lb ]
-'ROOT(ⒺWeight Shift;[ΔCG;Wsh];[1_in;1_lb])'
-```
-
-#### Weight Change
-
-Adding or removing a weight changes both the weight of the aircraft and its
-center of gravity.
-
-* Main results: the new weight `Wn` and the new center of gravity `CGn` when
-  a weight `Wch`, negative when removed, is added at the arm `Arm` to an
-  aircraft of weight `Wt` whose center of gravity is at `CG`.
-
-* To calculate: `[Wn;CGn]` (New weight; New CG) when 140 lb are added at station 150 to an aircraft of 6 860 lb with its CG at 80 in [1, chapter 10]:
-```rpl
-Wt=6860_lb CG=80_in Wch=140_lb Arm=150_in
-@ Expecting [ Wn=7 000 lb CGn=81.4 in ]
-'ROOT(ⒺWeight Change;[Wn;CGn];[1_lb;1_in])'
-```
-
-* To calculate: `[Wn;CGn]` when 100 lb are removed from station 150 in an aircraft of 6 100 lb with its CG at 80 in. The book rounds the change of CG to 1.2 in, and finds 78.8 in [1, chapter 10]:
-```rpl
-Wt=6100_lb CG=80_in Wch=-100_lb Arm=150_in
-@ Expecting [ Wn=6 000 lb CGn=78.83333 33333 in ]
-'ROOT(ⒺWeight Change;[Wn;CGn];[1_lb;1_in])'
-```
-
-#### CG in % MAC
-
-Large aircraft give the position of their center of gravity as a percentage
-of the mean aerodynamic chord `MAC`, counted from its leading edge `LEMAC`.
-
-![Mean aerodynamic chord](img/MeanAerodynamicChord.bmp)
-
-* Main result: `PMAC`, the center of gravity `CG` in percent of `MAC`.
-
-* To calculate: `PMAC` (CG in % MAC) for a CG at 161 in, with the leading edge of the MAC at 144 in and a MAC of 62 in. The book gives 27.4 % [4, chapter 3]:
-```rpl
-CG=161_in LEMAC=144_in MAC=62_in
-@ Expecting PMAC=27.41935 48387
-'ROOT(ⒺCG in % MAC;PMAC;1)'
-```
-
-* To calculate: `CG` for a CG at 27.4 % of the same MAC. The book writes 160.9 in, cutting off the digits instead of rounding them [4, chapter 3]:
-```rpl
-PMAC=27.4 LEMAC=144_in MAC=62_in
-@ Expecting CG=160.988 in
-'ROOT(ⒺCG in % MAC;CG;150_in)'
-```
-
-#### Altitudes
-
-Pressure and density altitude, the standard temperature, the cold
-temperature correction, and the base of cumulus clouds.
-
-Entries: [Pressure Altitude](#pressure altitude), [ISA Deviation](#isa deviation), [Density Altitude](#density altitude), [Humidity Correction](#humidity correction), [True Altitude](#true altitude) and [Cloud Base](#cloud base).
-
-#### Pressure Altitude
-
-The pressure altitude `Hp` is what the altimeter reads when set to the
-standard pressure, 29.92 inHg or 1 013.25 hPa. It is the starting point of
-the performance charts, and the flight level above the transition altitude.
-
-* Main results: the correction `ΔHp` and the pressure altitude `Hp` for an
-  indicated altitude `Hind` read with the altimeter set to `QNH`. On the
-  ground, `Hind` is the elevation of the field.
-* The rule of thumb, 1 000 ft per inHg or about 27 ft per hPa, is close to
-  this exact formula near sea level.
-
-* To calculate: `[ΔHp;Hp]` (Correction; Pressure altitude) for a field at 5 883 ft with an altimeter setting of 30.10 inHg. The book finds 5 718 ft [1, chapter 11, sample problem 1]:
-```rpl
-Hind=5883_ft QNH=30.10_inHg
-@ Expecting [ ΔHp=-164.90698 7072 ft Hp=5 718.09301 293 ft ]
-'ROOT(ⒺPressure Altitude;[ΔHp;Hp];[1_ft;1_ft])'
-```
-
-* To calculate: `[ΔHp;Hp]` at sea level with an altimeter setting of 28.0 inHg. The table of the book gives +1 824 ft [1, chapter 11, figure 11-3]:
-```rpl
-Hind=0_ft QNH=28.0_inHg
-@ Expecting [ ΔHp=1 824.91706 57 ft Hp=1 824.91706 57 ft ]
-'ROOT(ⒺPressure Altitude;[ΔHp;Hp];[1_ft;1_ft])'
-```
-
-#### ISA Deviation
-
-The standard temperature `Tstd` at a pressure altitude, and the deviation
-`ΔISA` of the outside air temperature `OAT` from it. Performance charts are
-often entered with `ΔISA`.
-
-* `ΔISA` is a temperature difference: enter it in `K`, never in `°C` or
-  `°F`.
-
-* To calculate: `[Tstd;OAT]` (Standard temperature; Outside air temperature) at 6 000 ft, 36 °F above standard, that is 20 K. The result, 296.26 K, is 23.11 °C [1, chapter 11, sample problem 7]:
-```rpl
-Hp=6000_ft ΔISA=20_K
-@ Expecting [ Tstd=276.2628 K OAT=296.2628 K ]
-'ROOT(ⒺISA Deviation;[Tstd;OAT];[1_K;1_K])'
-```
-
-* To calculate: `[Tstd;ΔISA]` (Standard temperature; Deviation) at sea level with 22 °C [1, chapter 11, sample problem 5]:
-```rpl
-Hp=0_ft OAT=22_°C
-@ Expecting [ Tstd=288.15 K ΔISA=7. K ]
-'ROOT(ⒺISA Deviation;[Tstd;ΔISA];[1_K;1_K])'
-```
-
-#### Density Altitude
-
-The density altitude `Hd` is the altitude in the standard atmosphere where
-the air has the same density. It governs engine power, lift and propeller
-thrust: on a hot day at a high field, the aircraft performs as if it were
-much higher.
-
-* Main results: the density altitude `Hd` for a pressure altitude `Hp` and an
-  outside air temperature `OAT`, with the standard temperature `Tstd` and the
-  temperature ratio `θr` as steps. The formula is exact in the troposphere.
-* The rule of thumb, `Hd ≈ Hp + 118.6 ft/K·ΔISA` (the FAA rounds it to
-  120 ft per °C), is close to it for moderate deviations.
-
-* To calculate: `[Tstd;θr;Hd]` (Standard temperature; Temperature ratio; Density altitude) at a pressure altitude of 8 000 ft and 18 °C. The source gives 10 145 ft, and 10 236 ft by the rule of thumb [2]:
-```rpl
-Hp=8000_ft OAT=18_°C
-@ Expecting [ Tstd=272.3004 K θr=0.93525 81143 74 Hd=10 144.65994 68 ft ]
-'ROOT(ⒺDensity Altitude;[Tstd;θr;Hd];[1_K;1;1_ft])'
-```
-
-* To calculate: `[Tstd;θr;Hd]` at a pressure altitude of 6 300 m and 32 °C. The result, 26 693.5 ft, is 8 136 m, as in the source [6]:
-```rpl
-Hp=6300_m OAT=32_°C
-@ Expecting [ Tstd=247.2 K θr=0.81009 33966 9 Hd=26 693.49310 57 ft ]
-'ROOT(ⒺDensity Altitude;[Tstd;θr;Hd];[1_K;1;1_ft])'
-```
-
-#### Humidity Correction
-
-Humid air is lighter than dry air: it raises the density altitude. This
-empirical correction by Ed Williams gives the increase `ΔHd` to add to the
-density altitude computed for dry air.
-
-* Main result: `ΔHd` for a relative humidity `RH`, given as a fraction (0.8
-  for 80 %), an outside air temperature `OAT` and a pressure altitude `Hp`.
-* Steps: `Tc`, the temperature in °C as a plain number, and the factors `fe`
-  and `fHp` of the formula.
-
-* To calculate: `[Tc;fe;fHp;ΔHd]` (Temperature; Factors; Humidity correction) at sea level, 30 °C and 100 % humidity. The source gives 565 ft [2]:
-```rpl
-Hp=0_ft OAT=30_°C RH=1
-@ Expecting [ Tc=30. fe=6.98538 58062 5 fHp=1. ΔHd=565.12469 7111 ft ]
-'ROOT(ⒺHumidity Correction;[Tc;fe;fHp;ΔHd];[1;1;1;1_ft])'
-```
-
-* To calculate: `[Tc;fe;fHp;ΔHd]` at 5 000 ft, 40 °C and 80 % humidity. The source gives 977 ft [2]:
-```rpl
-Hp=5000_ft OAT=40_°C RH=0.8
-@ Expecting [ Tc=40. fe=12.16052 37341 fHp=1.20217 14995 ΔHd=977.38190 267 ft ]
-'ROOT(ⒺHumidity Correction;[Tc;fe;fHp;ΔHd];[1;1;1;1_ft])'
-```
-
-#### True Altitude
-
-In cold air, the atmosphere is compressed, and the aircraft is lower than its
-altimeter shows: a hazard over terrain, which approach procedures correct.
-This is the form given by Ed Williams.
-
-* Main results: the correction `ΔTA`, negative in cold air, and the true
-  altitude `TA` for an indicated altitude `Hind`, with the altimeter set at a
-  station of elevation `Hstn`, a deviation `ΔISA` from the standard
-  temperature and an outside air temperature `OAT`, both at the aircraft.
-
-* To calculate: `[ΔTA;TA]` (Correction; True altitude) 1 000 ft above a sea level station where it is −10 °C, that is −11.98 °C and 25 K below standard at the aircraft. The ICAO cold temperature table, rounded up to tens, gives 100 ft [2; 5, chapter 8]:
-```rpl
-Hind=1000_ft Hstn=0_ft ΔISA=-25_K OAT=-11.98_°C
-@ Expecting [ ΔTA=-95.72309 22388 ft TA=904.27690 7761 ft ]
-'ROOT(ⒺTrue Altitude;[ΔTA;TA];[1_ft;1_ft])'
-```
-
-#### Cloud Base
-
-The base of cumulus clouds, where rising air cools down to its dew point:
-the temperature and the dew point converge by about 4.4 °F per 1 000 ft.
-
-* Main result: the height `Hcb` of the cloud base above the ground, for an
-  outside air temperature `OAT` and a dew point `Tdp` measured at the ground.
-* Steps: `Tc` and `Tdc`, both temperatures in °C as plain numbers.
-
-* To calculate: `[Tc;Tdc;Hcb]` (Temperature; Dew point; Cloud base) for 85 °F and a dew point of 71 °F. The book gives 3 180 ft, cutting off the digits of 14/4.4 [5, chapter 12]:
-```rpl
-OAT=85_°F Tdp=71_°F
-@ Expecting [ Tc=29.44444 44444 Tdc=21.66666 66667 Hcb=3 181.81811 111 ft ]
-'ROOT(ⒺCloud Base;[Tc;Tdc;Hcb];[1;1;1_ft])'
-```
-
-#### Airspeeds
-
-From the calibrated airspeed to the true airspeed, at low speed and with
-the compressibility of the air.
-
-Entries: [True Airspeed](#true airspeed) and [Mach & True Airspeed](#mach & true airspeed).
-
-#### True Airspeed
-
-The true airspeed `TAS` from the calibrated airspeed `CAS`, at low speed
-(Mach below 0.3, where the calibrated and equivalent airspeeds are the same).
-The airspeed indicator measures the dynamic pressure, which depends on the
-air density: the thinner the air, the faster the aircraft for the same
-reading.
-
-* Main result: `TAS` for a pressure altitude `Hp` and an outside air
-  temperature `OAT`, with the density ratio `DRat` as a step.
-* The rule of thumb adds 2 % per 1 000 ft. The correction from indicated to
-  calibrated airspeed comes from the table of the flight manual.
-
-* To calculate: `[DRat;TAS]` (Density ratio; True airspeed) at 4 200 ft and 68.4 °F, for a calibrated airspeed of 134.9 kt. The source rounds the density ratio to 0.841, and finds 147.1 kt [6]:
-```rpl
-Hp=4200_ft OAT=68.4_°F CAS=134.9_knot
-@ Expecting [ DRat=0.84200 27064 51 TAS=147.01281 9202 knot ]
-'ROOT(ⒺTrue Airspeed;[DRat;TAS];[1;1_knot])'
-```
-
-#### Mach & True Airspeed
-
-The Mach number and the true airspeed from the calibrated airspeed, with the
-compressibility of the air, as an air data computer does. Above about 200 kt
-the low speed formula of True Airspeed is no longer accurate.
-
-* Main results: the Mach number `Mach`, the outside air temperature `OAT` and
-  the true airspeed `TAS`, for a calibrated airspeed `CAS`, a pressure
-  altitude `Hp` and the indicated air temperature `IAT` read by a probe of
-  recovery factor `Kr`.
-* Steps: the impact pressure `qc`, the static pressure `Ps`, and `Ti`, the
-  indicated temperature in K as a plain number.
-* The `Mach Number` equation of the Waves section computes the same Mach
-  number from the speed of sound.
-
-* To calculate: `[qc;Ps;Mach;Ti;OAT;TAS]` (Impact pressure; Static pressure; Mach; Temperatures; True airspeed) at 250 kt, 10 000 ft, with an indicated temperature of 2 °C and a recovery factor of 0.8. The source gives Mach 0.4523, −6.72 °C and 287.7 kt [2]:
-```rpl
-CAS=250_knot Hp=10000_ft IAT=2_°C Kr=0.8
-@ Expecting [ qc=104.98222 864 hPa Ps=696.81641 3877 hPa Mach=0.45227 51142 87 Ti=275.15 OAT=266.43015 5408 K TAS=287.67416 9311 knot ]
-'ROOT(ⒺMach & True Airspeed;[qc;Ps;Mach;Ti;OAT;TAS];[1_hPa;1_hPa;0.5;1;1_K;1_knot])'
-```
-
-#### Climb & Descent
-
-The gradient of a climb or a descent, the vertical speed, and where to
-start a descent.
-
-Entries: [Climb & Descent Gradient](#climb & descent gradient) and [Top of Descent](#top of descent).
-
-#### Climb & Descent Gradient
-
-The gradient of a flight path, in its three usual forms, and the vertical
-speed that follows it at a given ground speed.
-
-* Main results: the gradient `Grd`, in percent `GPct` and in feet per
-  nautical mile `Gft`, and the vertical speed `VS`, for a flight path angle
-  `FPA` at a ground speed `GS`.
-* `FPA` and `VS` are positive in climb and negative in descent: one entry
-  serves both.
-* The rules of thumb: a 3° glide path is about 318 ft per nautical mile, and
-  its vertical speed about 5 times the ground speed.
-
-* To calculate: `[Grd;GPct;Gft;VS]` (Gradient; Percent; ft/nmi; Vertical speed) for a 3° climb at 120 kt. The FAA table gives 318 ft/nmi and 637 ft/min [7]:
-```rpl
-FPA=3_° GS=120_knot
-@ Expecting [ Grd=0.05240 77792 83 GPct=5.24077 79283 Gft=318.43571 9498 VS=636.87143 8531 ft/min ]
-'ROOT(ⒺClimb & Descent Gradient;[Grd;GPct;Gft;VS];[0.1;1;1;1_ft/min])'
-```
-
-* To calculate: `[Grd;FPA;GPct;VS]` for a departure procedure requiring 200 ft/nmi, at 120 kt. The FAA table gives 3.29 % and 400 ft/min [7]:
-```rpl
-Gft=200 GS=120_knot
-@ Expecting [ Grd=0.03291 57667 15 FPA=1.88525 38508 1 ° GPct=3.29157 66714 6 VS=399.99999 9708 ft/min ]
-'ROOT(ⒺClimb & Descent Gradient;[Grd;FPA;GPct;VS];[0.1;1_°;1;1_ft/min])'
-```
-
-* To calculate: `[Grd;GPct;Gft;VS]` for a 3° descent at 90 kt. The FAA table gives 478 ft/min [7]:
-```rpl
-FPA=-3_° GS=90_knot
-@ Expecting [ Grd=-0.05240 77792 83 GPct=-5.24077 79283 Gft=-318.43571 9498 VS=-477.65357 8899 ft/min ]
-'ROOT(ⒺClimb & Descent Gradient;[Grd;GPct;Gft;VS];[0.1;1;1;1_ft/min])'
-```
-
-#### Top of Descent
-
-Where to start the descent, to reach a target altitude along a given flight
-path angle, or at a given vertical speed.
-
-![Top of descent](img/TopOfDescent.bmp)
-
-* Main results: the distance `DTOD` of the top of descent before the target,
-  the vertical speed `VS` and the time `TTOD`, for a descent from `Hcr` to
-  `Htgt` at a ground speed `GS` along the flight path angle `FPA`, negative
-  in descent. Give `VS` instead of `FPA` to descend at a set vertical speed.
-* The rule of thumb, 3 nmi per 1 000 ft, corresponds to a 3° path.
-
-* To calculate: `[Grd;ΔH;DTOD;VS;TTOD]` (Gradient; Height to lose; Distance; Vertical speed; Time) for a descent from 9 500 to 2 000 ft on a 3° path at 120 kt. The rule of thumb gives 22.5 nmi:
-```rpl
-Hcr=9500_ft Htgt=2000_ft FPA=-3_° GS=120_knot
-@ Expecting [ Grd=-0.05240 77792 83 ΔH=7 500 ft DTOD=23.55263 41621 nmi VS=-636.87143 8531 ft/min TTOD=11.77631 7081 min ]
-'ROOT(ⒺTop of Descent;[Grd;ΔH;DTOD;VS;TTOD];[0.1;1_ft;1_nmi;1_ft/min;1_min])'
-```
-
-* To calculate: `[Grd;FPA;ΔH;DTOD;TTOD]` for the same descent at 500 ft/min and 150 kt:
-```rpl
-Hcr=9500_ft Htgt=2000_ft VS=-500_ft/min GS=150_knot
-@ Expecting [ Grd=-0.03291 57667 39 FPA=-1.88525 38521 8 ° ΔH=7 500 ft DTOD=37.5 nmi TTOD=15. min ]
-'ROOT(ⒺTop of Descent;[Grd;FPA;ΔH;DTOD;TTOD];[0.1;1_°;1_ft;1_nmi;1_min])'
-```
-
-### Performance
-
-The aircraft as it is, from its drag polar: lift and drag, stall and load
-factor, turns, glide, climb, range and endurance, takeoff and landing, in
-seven submenus:
-[Lift & Drag](#lift & drag),
-[Stall & Load Factor](#stall & load factor),
-[Turns](#turns),
-[Glide](#glide),
-[Climb & Power](#climb & power),
-[Range & Endurance](#range & endurance) and
-[Takeoff & Landing](#takeoff & landing).
-
-**Mass and weight.** As in [Flight Management](#flight management), `Wt` is
-the **mass** of the aircraft, in lb or kg; its weight is the force
-`(Wt_lb)·Ⓒg`. Lift, drag and thrust are forces, in lbf or N.
-
-**Air density.** The entries that need the air density `ρa` compute it from
-the density ratio `DRat` of [True Airspeed](#true airspeed): `ρa` is
-1.225 kg/m³ times `DRat`. Give `DRat=1` for the sea level standard air, the
-density at which the flight manual gives its stall speeds; they are then
-calibrated airspeeds. Or give `ρa` directly: the `ρ♁StdAtm` function of the
-library gives it in the standard atmosphere, for a geometric altitude.
-
-**Coefficients.** The lift and drag coefficients `CL` and `CD` are plain
-numbers. The drag polar is parabolic: `CD` is `CD0+Kind·CL²`, the drag at
-zero lift plus the drag induced by the lift.
-
-**Sources.** The FAA handbook often rounds its figures, and a few of them are
-wrong; the examples give the book value next to the computed one.
-
-The 78 variables in the Performance section are:
-
-* `ρa`: Air density (dim.: mass/volume)
-* `qd`: Dynamic pressure, `ρa·TAS²/2` (dim.: pressure)
-* `Lift`: Lift (dim.: force)
-* `nLF`: Load factor, lift over weight: 1 in level flight
-* `Sw`: Wing area (dim.: area)
-* `CL`: Lift coefficient
-* `bw`: Wingspan (dim.: length)
-* `AR`: Aspect ratio of the wing, span squared over area
-* `eO`: Oswald efficiency factor, 0.7 to 0.85 for most airplanes
-* `Kind`: Induced drag factor of the drag polar
-* `CD0`: Drag coefficient at zero lift
-* `CD`: Drag coefficient
-* `LD`: Lift to drag ratio, also called the glide ratio or finesse
-* `Drag`: Drag (dim.: force)
-* `LDmax`: Maximum lift to drag ratio
-* `CLmd`: Lift coefficient of minimum drag, at `LDmax`
-* `Vmd`: Speed of minimum drag (dim.: speed)
-* `Vmp`: Speed of minimum power (dim.: speed)
-* `Vbrj`: Speed of best range of a jet at constant altitude (dim.: speed)
-* `CLmax`: Maximum lift coefficient, for the configuration of flaps and gear
-* `Vst`: Stall speed (dim.: speed)
-* `φb`: Bank angle
-* `Vstn`: Stall speed at the load factor `nLF` (dim.: speed)
-* `nlim`: Limit load factor
-* `VA`: Maneuvering speed (dim.: speed)
-* `Vref`: Reference speed, given for the weight `Wt0` or planned for the
-  takeoff or the landing (dim.: speed)
-* `Wt0`: Reference weight of the aircraft (dim.: mass)
-* `Vadj`: Speed adjusted to the weight `Wt` (dim.: speed)
-* `nPU`: Load factor at the bottom of a pull up
-* `Rpu`: Radius of the pull up (dim.: length)
-* `TRad`: Radius of turn (dim.: length)
-* `TRate`: Rate of turn (dim.: angular speed)
-* `Ttrn`: Time for a full turn (dim.: time)
-* `Hpv`: Pivotal altitude, above the ground (dim.: length)
-* `Dgl`: Distance of the glide over the ground (dim.: length)
-* `Tgl`: Time of the glide (dim.: time)
-* `CLms`: Lift coefficient of minimum sink
-* `LDms`: Lift to drag ratio at minimum sink
-* `Vms`: Speed of minimum sink (dim.: speed)
-* `VSms`: Minimum sink rate, negative (dim.: speed)
-* `Preq`: Power required, drag times speed (dim.: power)
-* `ηp`: Propeller efficiency, 0.8 to 0.85 in cruise
-* `Psh`: Shaft power of the engine (dim.: power)
-* `Pav`: Shaft power available (dim.: power)
-* `Thr`: Thrust (dim.: force)
-* `ROC0`: Rate of climb at sea level (dim.: speed)
-* `Habs`: Absolute ceiling, where the rate of climb falls to zero
-  (dim.: length)
-* `Hsc`: Service ceiling, where the rate of climb falls to 100 ft/min
-  (dim.: length)
-* `Hini`, `Hfin`: Initial and final altitudes (dim.: length)
-* `Tclb`: Time to climb (dim.: time)
-* `BSFC`: Brake specific fuel consumption of a piston engine, the mass of
-  fuel per unit of energy (dim.: mass/energy)
-* `TSFC`: Thrust specific fuel consumption of a jet engine, in `1/h`: the
-  value the handbooks give in lb/(lbf·h) (dim.: 1/time)
-* `FFm`: Fuel flow, as a mass (dim.: mass/time)
-* `Wini`, `Wfin`: Initial and final weights of the aircraft (dim.: mass)
-* `Vini`, `Vfin`: Initial and final speeds (dim.: speed)
-* `Ebat`: Usable energy of the battery (dim.: energy)
-* `ηe`: Efficiency from the battery to the propeller thrust
-* `fLO`: Liftoff speed over stall speed, about 1.2
-* `fTD`: Touchdown speed over stall speed, about 1.3
-* `fav`: Fraction of the liftoff or touchdown speed where the forces are
-  averaged, about 0.7
-* `μr`: Rolling friction coefficient: 0.02 on a dry paved runway, 0.04 to
-  0.06 on short grass, 0.08 to 0.12 on long or wet grass; 0.4 when braking
-  on a dry runway
-* `VLO`: Liftoff speed (dim.: speed)
-* `VTD`: Touchdown speed (dim.: speed)
-* `qLO`, `qTD`: Dynamic pressure at `fav·VLO` or `fav·VTD` (dim.: pressure)
-* `Rav`: Average resistance, drag plus rolling friction (dim.: force)
-* `sLO`: Takeoff ground roll (dim.: length)
-* `sLD`: Landing ground roll (dim.: length)
-* `s0`: Distance in the reference conditions (dim.: length)
-* `sWnd`: Distance corrected for the wind (dim.: length)
-* `xW`: Exponent of the weight: 2 for a takeoff, 1 for a landing
-* `fW`: Weight factor
-* `Vact`: Actual speed, compared to the reference speed `Vref`
-  (dim.: speed)
-* `fV`: Speed factor
-* `sCor`: Distance corrected for weight and speed (dim.: length)
-
-The entries also use `Wt`, `TAS`, `GS`, `DRat`, `FPA`, `VS`, `ΔH`, `HW`,
-`Endur`, `Rng` and `Wfuel`, with the same meaning as in Flight Management.
-
-* References:
-  [1] FAA, *Pilot's Handbook of Aeronautical Knowledge*, FAA-H-8083-25C,
-  chapters 5, *Aerodynamics of Flight*, and 11, *Aircraft Performance* ;
-  [2] J. G. Leishman, *Introduction to Aerospace Flight Vehicles*,
-  Embry-Riddle Aeronautical University, chapters *Flight Range & Endurance*,
-  *Climbing, Ceiling & Gliding*, *Takeoff & Landing Performance*, *Maximum
-  Lift, Stalling & Spinning*, *Finite Wing Characteristics*, *Maneuvers &
-  Gusts* and *Worked Examples: Airplane Performance* ;
-  [3] Ed Williams, *Aviation Formulary V1.47*, https://edwilliams.org/avform147.htm ;
-  [4] 14 CFR 23.337, *Limit maneuvering load factors*, before amendment 23-64
-  of 2017.
-
-#### Lift & Drag
-
-The lift and the drag of the aircraft from its drag polar, and the speeds that
-follow from it.
-
-Entries: [Lift](#lift), [Drag Polar](#drag polar) and [Characteristic Speeds](#characteristic speeds).
-
-#### Lift
-
-The lift equals the weight times the load factor; it is the dynamic pressure
-times the wing area times the lift coefficient.
-
-* Main results: the lift coefficient `CL` needed to fly the mass `Wt` at the
-  true airspeed `TAS`, with the wing area `Sw`, at the load factor `nLF`, 1 in
-  level flight; or the speed for a given `CL`.
-* Steps: the air density `ρa` and the dynamic pressure `qd`.
-* At the same lift coefficient, twice the speed gives four times the lift.
-* The handbook says that at 18 000 ft the air has half the density of sea
-  level [1, chapter 5]: it is the pressure that is halved there. The density
-  ratio of the standard atmosphere is 0.57.
-
-* To calculate: `[DRat;qd;Lift;CL]` (Density ratio; Dynamic pressure; Lift; Lift coefficient) for a Cessna 172 of 2 100 lb at 120 kt, in air of 0.00216 slug/ft³, with a wing of 174 ft². The source gives 0.272 [2]:
-```rpl
-Wt=2100_lb TAS=120_knot ρa=0.00216_slug/ft^3 Sw=174_ft^2 nLF=1
-@ Expecting [ DRat=0.90874 95899 83 qd=2 121.23984 487 Pa Lift=2 100. lbf CL=0.27241 86027 28 ]
-'ROOT(ⒺLift;[DRat;qd;Lift;CL];[1;1_Pa;1_lbf;0.5])'
-```
-
-* To calculate: `[DRat;qd;Lift;CL]` for an airliner of 16 000 kg at 253 kt, in air of 0.9048 kg/m³, with a wing of 60 m². The source gives 0.341 [2]:
-```rpl
-Wt=16000_kg TAS=253_knot ρa=0.9048_kg/m^3 Sw=60_m^2 nLF=1
-@ Expecting [ DRat=0.73861 22448 98 qd=7 663.73716 447 Pa Lift=35 273.96194 96 lbf CL=0.34123 12570 94 ]
-'ROOT(ⒺLift;[DRat;qd;Lift;CL];[1;1_Pa;1_lbf;0.5])'
-```
-
-* To calculate: `[ρa;Lift;qd;TAS]` (Density; Lift; Dynamic pressure; True airspeed) to fly the same Cessna at a lift coefficient of 0.5, at a density ratio of 0.7385:
-```rpl
-Wt=2100_lb DRat=0.7385 Sw=174_ft^2 nLF=1 CL=0.5
-@ Expecting [ ρa=0.90466 25 kg/m↑3 Lift=2 100. lbf qd=1 155.73038 918 Pa TAS=98.25654 49074 knot ]
-'ROOT(ⒺLift;[ρa;Lift;qd;TAS];[1_kg/m^3;1_lbf;1_Pa;100_knot])'
-```
-
-#### Drag Polar
-
-The parabolic drag polar: the drag coefficient is the drag at zero lift plus
-the drag induced by the lift, which decreases with the aspect ratio of the
-wing.
-
-![Drag polar](img/DragPolar.bmp)
-
-* Main results: the aspect ratio `AR`, the induced drag factor `Kind`, the
-  drag coefficient `CD`, the lift to drag ratio `LD` and the drag `Drag`, for
-  a wingspan `bw`, a wing area `Sw`, an Oswald factor `eO`, a drag
-  coefficient at zero lift `CD0`, and the lift coefficient `CL` and lift
-  `Lift` of the Lift entry.
-* Solved the other way, a measured drag gives `CD0`.
-* The Drag Force equation of the Forces and Energy section gives the drag
-  of any body from its drag coefficient.
-
-* To calculate: `[AR;Kind;CD;LD;Drag]` (Aspect ratio; Induced drag factor; Drag coefficient; Lift to drag ratio; Drag) for the Cessna 172 of the Lift entry: 36 ft of span, `CD0` 0.02 and an Oswald factor of 0.81. The source gives 7.45, 0.0239 and 11.38, from rounded coefficients [2]:
-```rpl
-bw=36_ft Sw=174_ft^2 CD0=0.02 eO=0.81 CL=0.272419 Lift=2100_lbf
-@ Expecting [ AR=7.44827 58620 7 Kind=0.05276 05549 8 CD=2.39154 72192 2⁳⁻² LD=11.39091 03617 Drag=184.35752 1332 lbf ]
-'ROOT(ⒺDrag Polar;[AR;Kind;CD;LD;Drag];[1;0.1;0.1;10;1_lbf])'
-```
-
-* To calculate: `[AR;Kind;LD;CD;CD0]` for an airplane of 2 105 lb that needs 245 lbf of thrust in level flight at a lift coefficient of 0.315, with a wing of 30 ft by 5.25 ft and an Oswald factor of 0.75. The source gives `CD0` 0.0293 [2]:
-```rpl
-Lift=2105_lbf Drag=245_lbf CL=0.315 bw=30_ft Sw=157.5_ft^2 eO=0.75
-@ Expecting [ AR=5.71428 57142 9 Kind=0.07427 23067 76 LD=8.59183 67346 9 CD=0.03666 27078 38 CD0=0.02929 30381 99 ]
-'ROOT(ⒺDrag Polar;[AR;Kind;LD;CD;CD0];[1;0.1;10;0.1;0.01])'
-```
-
-#### Characteristic Speeds
-
-The speeds that follow from the drag polar.
-
-* Main results: the maximum lift to drag ratio `LDmax`, reached at the lift
-  coefficient `CLmd` and the speed of minimum drag `Vmd`; the speed of
-  minimum power `Vmp`; the speed of best range of a jet at constant altitude
-  `Vbrj`.
-* `Vmd` gives the longest glide, the best range of a propeller airplane and
-  the longest endurance of a jet. `Vmp` gives the longest endurance of a
-  propeller airplane and the minimum sink rate; it is about 76 % of `Vmd`.
-* These speeds are true airspeeds; with `DRat=1`, calibrated airspeeds.
-
-* To calculate: `[ρa;LDmax;CLmd;Vmd;Vmp;Vbrj]` (Density; Maximum lift to drag ratio; Its lift coefficient; Speeds of minimum drag, of minimum power, of best jet range) for an airplane of 2 550 lb with a wing of 174 ft², `CD0` 0.0319 and `Kind` 0.0610515, at sea level. The source gives `Vmp` 58.8 kt, with a density of 0.002378 slug/ft³ [2]:
-```rpl
-Wt=2550_lb Sw=174_ft^2 CD0=0.0319 Kind=0.0610515 DRat=1
-@ Expecting [ ρa=1.225 kg/m↑3 LDmax=11.32991 08712 CLmd=0.72284 83135 81 Vmd=77.38532 25844 knot Vmp=58.80012 96453 knot Vbrj=101.84481 2037 knot ]
-'ROOT(ⒺCharacteristic Speeds;[ρa;LDmax;CLmd;Vmd;Vmp;Vbrj];[1_kg/m^3;10;1;100_knot;100_knot;100_knot])'
-```
-
-* To calculate: `[DRat;LDmax;CLmd;Vmd;Vmp;Vbrj]` for a jet of 5 000 lb with a wing of 180 ft², `CD0` 0.018 and `Kind` 0.095, in air of 0.001066 slug/ft³. The source gives 270 kt for the best range [2]:
-```rpl
-Wt=5000_lb Sw=180_ft^2 CD0=0.018 Kind=0.095 ρa=0.001066_slug/ft^3
-@ Expecting [ DRat=0.44848 47513 53 LDmax=12.09127 08352 CLmd=0.43528 57500 66 Vmd=205.00969 5811 knot Vmp=155.77368 2781 knot Vbrj=269.80793 306 knot ]
-'ROOT(ⒺCharacteristic Speeds;[DRat;LDmax;CLmd;Vmd;Vmp;Vbrj];[1;10;1;100_knot;100_knot;100_knot])'
-```
-
-#### Stall & Load Factor
-
-The stall speed, how it grows with the load factor and changes with the
-weight, the maneuvering speed, and the limit load factor.
-
-Entries: [Stall Speed](#stall speed), [Load Factor & Accelerated Stall](#load factor & accelerated stall), [Maneuvering Speed & Weight](#maneuvering speed & weight), [Pull Up](#pull up) and [Limit Load Factor](#limit load factor).
-
-#### Stall Speed
-
-The speed at which the wing reaches its maximum lift coefficient in level
-flight.
-
-* Main result: the stall speed `Vst` for the mass `Wt`, the wing area `Sw` and
-  the maximum lift coefficient `CLmax` of the configuration of flaps and gear.
-* With `DRat=1`, the stall speed is a calibrated airspeed, the one of the
-  flight manual; with the density of the day, a true airspeed.
-
-* To calculate: `[ρa;Vst]` (Density; Stall speed) for an airplane of 20 000 lb with a wing of 340 ft² and a `CLmax` of 1.7, at a density ratio of 0.7385. The source gives 117.6 kt [2]:
-```rpl
-Wt=20000_lb Sw=340_ft^2 CLmax=1.7 DRat=0.7385
-@ Expecting [ ρa=0.90466 25 kg/m↑3 Vst=117.64203 9787 knot ]
-'ROOT(ⒺStall Speed;[ρa;Vst];[1_kg/m^3;100_knot])'
-```
-
-* To calculate: `[ρa;Vst]` for an airplane of 5 200 lb with a wing of 160 ft² and a `CLmax` of 2.1 in landing configuration, at sea level. The source gives 67.6 kt [2]:
-```rpl
-Wt=5200_lb Sw=160_ft^2 CLmax=2.1 DRat=1
-@ Expecting [ ρa=1.225 kg/m↑3 Vst=67.61121 65536 knot ]
-'ROOT(ⒺStall Speed;[ρa;Vst];[1_kg/m^3;100_knot])'
-```
-
-#### Load Factor & Accelerated Stall
-
-In a level turn, the lift must hold up the weight and turn the aircraft: the
-load factor grows with the bank angle, and the stall speed with the square
-root of the load factor.
-
-* Main results: the load factor `nLF` for the bank angle `φb`, and the stall
-  speed `Vstn` at that load factor, from the stall speed `Vst` in level
-  flight.
-* 60° of bank gives 2 G; a stall speed of 50 kt becomes 100 kt at 4 G.
-
-* To calculate: `[nLF;Vstn]` (Load factor; Stall speed) at 45° of bank, for a stall speed of 57 kt. The table of the handbook gives 68 kt [1, chapter 11]:
-```rpl
-φb=45_° Vst=57_knot
-@ Expecting [ nLF=1.41421 35623 7 Vstn=67.78480 55552 knot ]
-'ROOT(ⒺLoad Factor & Accelerated Stall;[nLF;Vstn];[1;100_knot])'
-```
-
-* To calculate: `[φb;Vstn]` (Bank angle; Stall speed) for a load factor of 3, with a stall speed of 45 kt. The handbook says that a bank of 72° gives 3 G, and that the speed must stay above 75 kt; 72° gives 3.24 G [1, chapter 5]:
-```rpl
-nLF=3 Vst=45_knot
-@ Expecting [ φb=70.52877 93655 ° Vstn=77.94228 63406 knot ]
-'ROOT(ⒺLoad Factor & Accelerated Stall;[φb;Vstn];[45_°;100_knot])'
-```
-
-#### Maneuvering Speed & Weight
-
-Below the maneuvering speed, the wing stalls before the load factor reaches its
-limit. All the speeds flown at a given lift coefficient (stall, maneuvering,
-best glide, approach) change with the square root of the weight.
-
-* Main results: the maneuvering speed `VA` for a stall speed `Vst` and a limit
-  load factor `nlim`; and the speed `Vadj` at the weight `Wt`, from the speed
-  `Vref` given for the weight `Wt0`.
-* A lighter aircraft has a lower maneuvering speed.
-
-* To calculate: `nlim` (Limit load factor) when the maneuvering speed is 1.7 times the stall speed. The handbook says 3 G [1, chapter 5]:
-```rpl
-Vst=60_knot VA=102_knot
-@ Expecting nlim=2.89
-'ROOT(ⒺManeuvering Speed & Weight;nlim;3)'
-```
-
-* To calculate: `Vadj` (Adjusted speed) at 2 800 lb, for an approach speed of 70 kt at 2 950 lb. The table of the handbook gives 68 kt [1, chapter 11]:
-```rpl
-Vref=70_knot Wt=2800_lb Wt0=2950_lb
-@ Expecting Vadj=68.19712 20626 knot
-'ROOT(ⒺManeuvering Speed & Weight;Vadj;70_knot)'
-```
-
-#### Pull Up
-
-At the bottom of a pull up or of a loop, the lift must hold up the weight and
-curve the path.
-
-* Main result: the load factor `nPU` for the true airspeed `TAS` and the
-  radius `Rpu`.
-* At the top of a loop, the weight helps curve the path: the load factor is
-  `nPU-2`.
-
-* To calculate: `nPU` (Load factor) at 120 kt, on a radius of 1 000 ft:
-```rpl
-TAS=120_knot Rpu=1000_ft
-@ Expecting nPU=2.27498 13056 9
-'ROOT(ⒺPull Up;nPU;2)'
-```
-
-#### Limit Load Factor
-
-The limit load factor of the normal category of 14 CFR part 23, before its
-rewrite of 2017: the certification of older light airplanes.
-
-* Main result: the limit load factor `nlim` for the maximum weight `Wt`: 3.8,
-  or less above 4 118 lb. The utility category requires 4.4, the acrobatic
-  category 6.
-
-* To calculate: `nlim` for a maximum weight of 6 000 lb [4]:
-```rpl
-Wt=6000_lb
-@ Expecting nlim=3.6
-'ROOT(ⒺLimit Load Factor;nlim;3)'
-```
-
-#### Turns
-
-The radius and rate of a level turn, and the pivotal altitude.
-
-Entries: [Level Turn](#level turn) and [Pivotal Altitude](#pivotal altitude).
-
-#### Level Turn
-
-A coordinated turn at constant altitude: the horizontal part of the lift turns
-the aircraft.
-
-![Level turn](img/LevelTurn.bmp)
-
-* Main results: the load factor `nLF`, the radius `TRad`, the rate `TRate` and
-  the time `Ttrn` of a full turn, for a true airspeed `TAS` and a bank angle
-  `φb`. Give `TRate=3_°/s` for the bank of a standard rate turn.
-* The radius grows with the square of the speed; the rate falls with it.
-* The rules of thumb divide the square of the speed in knots by 11.26 times
-  the tangent of the bank [1, chapter 5] or by 11.23 [3], for a radius in
-  feet: the exact constant is 11.294, and the radii of the handbook are 0.3 %
-  too large.
-
-* To calculate: `[nLF;TRad;TRate;Ttrn]` (Load factor; Radius; Rate; Time for 360°) at 120 kt and 30° of bank. The handbook gives 2 215 ft, 5.25 °/s and 68.6 s [1, chapter 5]:
-```rpl
-TAS=120_knot φb=30_°
-@ Expecting [ nLF=1.15470 05383 8 TRad=2 208.33240 015 ft TRate=5.25488 18154 °/s Ttrn=68.50772 53203 s ]
-'ROOT(ⒺLevel Turn;[nLF;TRad;TRate;Ttrn];[1;1_ft;1_°/s;1_s])'
-```
-
-* To calculate: `[φb;nLF;TRad;Ttrn]` (Bank angle; Load factor; Radius; Time) for a standard rate turn at 100 kt. The source gives 15.4° [3]:
-```rpl
-TAS=100_knot TRate=3_°/s
-@ Expecting [ φb=15.35884 67547 ° nLF=1.03703 68440 1 TRad=3 223.47938 108 ft Ttrn=120 s ]
-'ROOT(ⒺLevel Turn;[φb;nLF;TRad;Ttrn];[10_°;1;1_ft;1_s])'
-```
-
-#### Pivotal Altitude
-
-The height above the ground at which a point on the ground seems to stay fixed
-behind the wingtip, whatever the bank: the eights on pylons are flown there.
-
-* Main result: the pivotal altitude `Hpv` for the ground speed `GS`.
-
-* To calculate: `Hpv` (Pivotal altitude) at a ground speed of 100 kt. The source gives 890 ft [3]:
-```rpl
-GS=100_knot
-@ Expecting Hpv=885.40368 4504 ft
-'ROOT(ⒺPivotal Altitude;Hpv;1_ft)'
-```
-
-#### Glide
-
-The distance of a glide, and the speed of the least sink rate.
-
-Entries: [Glide Distance](#glide distance) and [Minimum Sink](#minimum sink).
-
-#### Glide Distance
-
-Without engine, the aircraft glides along a path whose slope is the inverse of
-its lift to drag ratio: the glide ratio is the lift to drag ratio.
-
-![Glide](img/GlideDistance.bmp)
-
-* Main results: the flight path angle `FPA`, negative, the distance over the
-  ground `Dgl`, the vertical speed `VS` and the time `Tgl`, for a height to
-  lose `ΔH`, a lift to drag ratio `LD`, a true airspeed `TAS` and a ground
-  speed `GS`.
-* The longest glide is at `LDmax`, flown at the speed of minimum drag `Vmd`
-  of Characteristic Speeds. A headwind shortens it.
-* The time is the distance over the ground speed; the time along the path,
-  `ΔH` over `VS`, is 0.2 % longer at a glide ratio of 15.
-
-* To calculate: `[FPA;Dgl;VS;Tgl]` (Flight path angle; Distance; Vertical speed; Time) for Air Transat flight 236, the Airbus A330 that ran out of fuel over the Atlantic on 24 August 2001 and that captain Robert Piché glided to Lajes, in the Azores. The source models it as a glide from 30 000 ft at 195 kt, at a lift to drag ratio of 15, and finds about 74 nmi and 22.8 min [2]:
-```rpl
-LD=15 ΔH=30000_ft TAS=195_knot GS=195_knot
-@ Expecting [ FPA=-3.81407 48342 9 ° Dgl=74.06047 5162 nmi VS=-1 313.57586 727 ft/min Tgl=22.78783 85114 min ]
-'ROOT(ⒺGlide Distance;[FPA;Dgl;VS;Tgl];[-3_°;1_nmi;1_ft/min;1_min])'
-```
-
-* To calculate: `[FPA;Dgl;VS;Tgl]` for a glider at a glide ratio of 30, losing 3 400 ft at 50 kt against a headwind of 10 kt:
-```rpl
-LD=30 ΔH=3400_ft TAS=50_knot GS=40_knot
-@ Expecting [ FPA=-1.90915 2433 ° Dgl=13.42963 28294 nmi VS=-168.68729 6563 ft/min Tgl=20.14444 92441 min ]
-'ROOT(ⒺGlide Distance;[FPA;Dgl;VS;Tgl];[-3_°;1_nmi;1_ft/min;1_min])'
-```
-
-#### Minimum Sink
-
-The speed at which a glider, or an airplane without engine, loses height the
-most slowly: it stays longest in the air, but does not go farthest.
-
-* Main results: the lift coefficient `CLms`, the lift to drag ratio `LDms`,
-  the speed `Vms` and the sink rate `VSms` at minimum sink, from the drag
-  polar `CD0` and `Kind`, the mass `Wt` and the wing area `Sw`.
-* The speed of minimum sink is the speed of minimum power of Characteristic
-  Speeds.
-
-* To calculate: `[ρa;CLms;LDms;Vms;VSms]` (Density; Lift coefficient; Lift to drag ratio; Speed; Sink rate) for the airplane of 2 550 lb of Characteristic Speeds, engine off, at sea level:
-```rpl
-Wt=2550_lb Sw=174_ft^2 CD0=0.0319 Kind=0.0610515 DRat=1
-@ Expecting [ ρa=1.225 kg/m↑3 CLms=1.25201 00052 9 LDms=9.81199 06370 5 Vms=58.80012 96453 knot VSms=-603.74295 4129 ft/min ]
-'ROOT(ⒺMinimum Sink;[ρa;CLms;LDms;Vms;VSms];[1_kg/m^3;1;10;60_knot;-500_ft/min])'
-```
-
-#### Climb & Power
-
-The power the aircraft needs, the rate and angle of climb it gets from its
-engine, and the time to climb.
-
-Entries: [Power Required](#power required), [Rate & Angle of Climb](#rate & angle of climb) and [Time to Climb & Ceilings](#time to climb & ceilings).
-
-#### Power Required
-
-The power needed to fly is the drag times the speed; the engine must give more,
-since the propeller does not turn all of its power into thrust.
-
-* Main results: the power required `Preq` for the drag `Drag` at the true
-  airspeed `TAS`, and the shaft power `Psh` with a propeller efficiency `ηp`.
-* From 100 to 200 kt, the parasite drag grows four times and its power eight
-  times; the induced drag and its power fall to a fourth and to a half
-  [1, chapter 11].
-
-* To calculate: `[Preq;Psh]` (Power required; Shaft power) for a Cessna 172 with 183.7 lbf of drag at 120 kt, and a propeller efficiency of 0.85. The source gives 79.6 hp [2]:
-```rpl
-Drag=183.672_lbf TAS=120_knot ηp=0.85
-@ Expecting [ Preq=67.63710 80888 hp Psh=79.57306 83397 hp ]
-'ROOT(ⒺPower Required;[Preq;Psh];[1_hp;1_hp])'
-```
-
-#### Rate & Angle of Climb
-
-The excess power gives the rate of climb, the excess thrust the angle of
-climb.
-
-![Climb speeds](img/ClimbSpeeds.bmp)
-
-* Main results: the vertical speed `VS` from the power available `Pav` of the
-  engine, the propeller efficiency `ηp` and the power required `Preq`; and
-  the flight path angle `FPA` from the thrust `Thr` and the drag `Drag`.
-* The best rate of climb, at the speed Vy, gains the most height in a given
-  time; the best angle, at the speed Vx, in a given distance. For a
-  propeller airplane, Vy is about the speed of minimum power.
-* A climb at 10° needs a thrust equal to the drag plus 17 % of the weight
-  [1, chapter 5].
-
-* To calculate: `VS` (Vertical speed) for an airplane of 2 550 lb with 180 hp at 0.8 of propeller efficiency, needing 46.9 hp at its speed of minimum power. The source gives 1 257 ft/min [2]:
-```rpl
-Pav=180_hp ηp=0.8 Preq=46.8836_hp Wt=2550_lb
-@ Expecting VS=1 256.80047 059 ft/min
-'ROOT(ⒺRate & Angle of Climb;VS;1000_ft/min)'
-```
-
-* To calculate: `FPA` (Flight path angle) for an airplane of 2 000 lb with 400 lbf of thrust and 200 lbf of drag:
-```rpl
-Wt=2000_lb Thr=400_lbf Drag=200_lbf
-@ Expecting FPA=5.73917 04772 7 °
-'ROOT(ⒺRate & Angle of Climb;FPA;5_°)'
-```
-
-#### Time to Climb & Ceilings
-
-When the rate of climb falls linearly with altitude, from `ROC0` at sea level
-to zero at the absolute ceiling `Habs`, the time to climb has a closed form.
-
-* Main results: the service ceiling `Hsc`, where the rate of climb is
-  100 ft/min, and the time `Tclb` to climb from `Hini` to `Hfin`.
-* Two rates of climb read in the flight manual at two altitudes give `ROC0`
-  and `Habs`.
-
-* To calculate: `[Hsc;Tclb]` (Service ceiling; Time to climb) from 1 000 to 9 000 ft, for a rate of climb of 973.5 ft/min at sea level and an absolute ceiling of 20 072 ft. The source gives 11.2 min [2]:
-```rpl
-ROC0=973.5_ft/min Habs=20072.2_ft Hini=1000_ft Hfin=9000_ft
-@ Expecting [ Hsc=18 010.34072 93 ft Tclb=11.21227 34995 min ]
-'ROOT(ⒺTime to Climb & Ceilings;[Hsc;Tclb];[1_ft;1_min])'
-```
-
-* To calculate: `Hsc` (Service ceiling) for a rate of climb of 1 235 ft/min at sea level and an absolute ceiling of 14 790 ft. The source gives 13 593 ft [2]:
-```rpl
-ROC0=1235_ft/min Habs=14790.4_ft
-@ Expecting Hsc=13 592.79676 11 ft
-'ROOT(ⒺTime to Climb & Ceilings;Hsc;1_ft)'
-```
-
-#### Range & Endurance
-
-The fuel flow of piston and jet engines, the Breguet equations for the range
-and the endurance, and the range of an electric airplane.
-
-Entries: [Fuel Flow](#fuel flow), [Breguet Range Propeller](#breguet range propeller), [Breguet Endurance Propeller](#breguet endurance propeller), [Breguet Jet](#breguet jet), [Jet Range at Constant Altitude](#jet range at constant altitude) and [Battery Range & Endurance](#battery range & endurance).
-
-#### Fuel Flow
-
-The fuel flow from the specific consumption of the engine, and the endurance
-of the fuel on board.
-
-* Main results: the fuel flow `FFm`, as a mass, of a piston engine from its
-  specific consumption `BSFC` and its shaft power `Psh`, or of a jet engine
-  from its specific consumption `TSFC` and its thrust `Thr`; and the endurance
-  `Endur` of the fuel `Wfuel`.
-* `TSFC` is entered in `1/h`: the 0.5 lb/(lbf·h) of the handbooks is
-  `0.5_h^-1`.
-* The Endurance & Range entry of Flight Management works with a volume of
-  fuel; `ρfuel` converts.
-
-* To calculate: `[FFm;Endur]` (Fuel flow; Endurance) for a Cessna 172 using 79.6 hp at 0.45 lb/(hp·h), with 48 lb of fuel. The source gives 35.8 lb/h and 1.34 h [2]:
-```rpl
-BSFC=0.45_lb/(hp*h) Psh=79.573_hp Wfuel=48_lb
-@ Expecting [ FFm=35.80785 lb/h Endur=1.34048 81890 4 h ]
-'ROOT(ⒺFuel Flow;[FFm;Endur];[1_lb/h;1_h])'
-```
-
-* To calculate: `FFm` for a jet with 1 374 lbf of thrust at 0.5 lb/(lbf·h). The source gives 687 lb/h [2]:
-```rpl
-TSFC=0.5_h^-1 Thr=1373.97_lbf
-@ Expecting FFm=686.985 lb/h
-'ROOT(ⒺFuel Flow;FFm;1_lb/h)'
-```
-
-#### Breguet Range Propeller
-
-The range of a propeller airplane that flies at its best lift to drag ratio
-while it burns its fuel.
-
-* Main result: the range `Rng` from the propeller efficiency `ηp`, the lift to
-  drag ratio `LD`, the specific consumption `BSFC`, and the initial and final
-  weights `Wini` and `Wfin`.
-* One source finds 170 nmi for a Cessna 172 where the formula gives 162, and
-  160.9 nmi by the hourly consumption [2].
-
-* To calculate: `Rng` (Range) for an airplane of the class of the Cessna 182, from 2 890 to 2 620 lb, with a lift to drag ratio of 13.6, a propeller efficiency of 0.8 and 0.45 lb/(hp·h). The source gives 889 statute miles, or 772.5 nmi [2]:
-```rpl
-ηp=0.8 LD=13.6 Wini=2890_lb Wfin=2620_lb BSFC=0.45_lb/(hp*h)
-@ Expecting Rng=772.76186 4125 nmi
-'ROOT(ⒺBreguet Range Propeller;Rng;1_nmi)'
-```
-
-#### Breguet Endurance Propeller
-
-The endurance of a propeller airplane flown at a constant lift coefficient:
-the speed falls with the square root of the weight as the fuel burns.
-
-* Main results: the final speed `Vfin` and the endurance `Endur`, from the
-  initial speed `Vini`, the lift to drag ratio `LD` at that lift coefficient,
-  the propeller efficiency `ηp`, the specific consumption `BSFC`, and the
-  weights `Wini` and `Wfin`.
-* For the longest endurance, start at the speed of minimum power `Vmp`, with
-  the lift to drag ratio `LDms` of Minimum Sink.
-
-* To calculate: `[Vfin;Endur]` (Final speed; Endurance) for the same airplane, from 117.3 ft/s at a lift to drag ratio of 11.79. The source gives 9.9 h [2]:
-```rpl
-Vini=117.309_ft/s ηp=0.8 LD=11.7865 Wini=2890_lb Wfin=2620_lb BSFC=0.45_lb/(hp*h)
-@ Expecting [ Vfin=66.17737 52512 knot Endur=9.87589 53051 2 h ]
-'ROOT(ⒺBreguet Endurance Propeller;[Vfin;Endur];[1_knot;1_h])'
-```
-
-#### Breguet Jet
-
-The endurance of a jet, and its range in a cruise climb: at constant speed and
-lift coefficient, the jet climbs as it gets lighter.
-
-* Main results: the endurance `Endur` from the lift to drag ratio `LD`, the
-  specific consumption `TSFC` and the weights `Wini` and `Wfin`; and the range
-  `Rng` at the true airspeed `TAS`.
-
-* To calculate: `Endur` (Endurance) for a business jet from 18 815 to 13 215 lb, with a lift to drag ratio of 16.85 and 0.6 lb/(lbf·h). The source gives 9.9 h [2]:
-```rpl
-LD=16.85 Wini=18815_lb Wfin=13215_lb TSFC=0.6_h^-1
-@ Expecting Endur=9.92189 43507 h
-'ROOT(ⒺBreguet Jet;Endur;1_h)'
-```
-
-* To calculate: `[Endur;Rng]` (Endurance; Range) in a cruise climb for the jet of Jet Range at Constant Altitude, at 269.8 kt, from 5 000 to 4 000 lb. At constant altitude it flies 596.5 nmi:
-```rpl
-LD=10.4713 Wini=5000_lb Wfin=4000_lb TSFC=1_h^-1 TAS=269.808_knot
-@ Expecting [ Endur=2.33660 30688 8 h Rng=630.43420 0807 nmi ]
-'ROOT(ⒺBreguet Jet;[Endur;Rng];[1_h;1_nmi])'
-```
-
-#### Jet Range at Constant Altitude
-
-The range of a jet that keeps its altitude and its lift coefficient: it must
-slow down as it gets lighter.
-
-* Main results: the final speed `Vfin` and the range `Rng`, from the initial
-  speed `Vini`, the lift to drag ratio `LD`, the specific consumption `TSFC`
-  and the weights `Wini` and `Wfin`.
-* For the best range, start at the speed `Vbrj` of Characteristic Speeds.
-* One source finds that drop tanks add 10.4 % to the range, where its own
-  figures give 9.8 % [2].
-
-* To calculate: `[Vfin;Rng]` (Final speed; Range) for a jet of 5 000 lb that burns 1 000 lb of fuel from 269.8 kt, with a lift to drag ratio of 10.47 and 1 lb/(lbf·h). The source gives 596 nmi [2]:
-```rpl
-Vini=269.808_knot LD=10.4713 Wini=5000_lb Wfin=4000_lb TSFC=1_h^-1
-@ Expecting [ Vfin=241.32361 1549 knot Rng=596.53715 3568 nmi ]
-'ROOT(ⒺJet Range at Constant Altitude;[Vfin;Rng];[1_knot;1_nmi])'
-```
-
-#### Battery Range & Endurance
-
-An electric airplane does not get lighter as it flies: its range and its
-endurance follow from the energy of its battery.
-
-* Main results: the endurance `Endur` from the usable energy `Ebat`, the
-  efficiency `ηe` from the battery to the thrust, and the power required
-  `Preq`; and the range `Rng` from the lift to drag ratio `LD` and the mass
-  `Wt`.
-* The efficiency `ηe` is the product of the efficiencies of the battery, the
-  motor and the propeller, about 0.95, 0.95 and 0.8.
-* Enter the energy in `kW*h`.
-
-* To calculate: `[Endur;Rng]` (Endurance; Range) for an electric airplane of 1 300 kg with 60 kWh, an efficiency of 0.75, a lift to drag ratio of 15, needing 40 hp at 68 kt:
-```rpl
-Ebat=60_(kW*h) ηe=0.75 Preq=40_hp LD=15 Wt=1300_kg
-@ Expecting [ Endur=1.50864 98507 9 h Rng=102.92035 2116 nmi ]
-'ROOT(ⒺBattery Range & Endurance;[Endur;Rng];[1_h;1_nmi])'
-```
-
-#### Takeoff & Landing
-
-The ground roll at takeoff and landing, and how the wind, the weight and the
-speed change the distances of the flight manual.
-
-Entries: [Takeoff Ground Roll](#takeoff ground roll), [Landing Ground Roll](#landing ground roll), [Wind on Runway Distances](#wind on runway distances) and [Weight & Speed Corrections](#weight & speed corrections).
-
-#### Takeoff Ground Roll
-
-An estimate of the ground roll to liftoff, with the forces averaged at 70 % of
-the liftoff speed.
-
-![Takeoff roll](img/TakeoffRoll.bmp)
-
-* Main results: the stall speed `Vst`, the liftoff speed `VLO`, the average
-  resistance `Rav` and the ground roll `sLO`, for the mass `Wt`, the wing area
-  `Sw`, the `CLmax` in takeoff configuration, the thrust `Thr`, the
-  coefficients `CL` and `CD` during the roll, and the rolling friction `μr`.
-* `fLO` is usually 1.2, `fav` 0.7.
-
-* To calculate: `[ρa;Vst;VLO;qLO;Rav;sLO]` (Density; Stall speed; Liftoff speed; Dynamic pressure; Resistance; Ground roll) for an airplane of 6 600 lb with 1 200 lbf of thrust, a wing of 160 ft², a `CLmax` of 1.6, rolling at a `CL` of 0.4 and a `CD` of 0.0388 on a dry runway. The source finds 3 247 ft, with the stall speed of 6 000 lb instead of 6 600 [2]:
-```rpl
-Wt=6600_lb Thr=1200_lbf Sw=160_ft^2 CLmax=1.6 CD=0.0388 CL=0.4 μr=0.02 DRat=1 fLO=1.2 fav=0.7
-@ Expecting [ ρa=1.225 kg/m↑3 Vst=87.26472 05797 knot VLO=104.71766 4696 knot qLO=871.00176 1176 Pa Rav=221.64648 lbf sLO=3 274.90985 284 ft ]
-'ROOT(ⒺTakeoff Ground Roll;[ρa;Vst;VLO;qLO;Rav;sLO];[1_kg/m^3;1_knot;1_knot;1_Pa;1_lbf;1_ft])'
-```
-
-#### Landing Ground Roll
-
-An estimate of the ground roll from touchdown to stop, with the brakes and
-the forces averaged at 70 % of the touchdown speed.
-
-* Main results: the stall speed `Vst`, the touchdown speed `VTD`, the average
-  resistance `Rav` and the ground roll `sLD`, for the mass `Wt`, the wing area
-  `Sw`, the `CLmax` in landing configuration, the coefficients `CL` and `CD`
-  during the roll, and the braking friction `μr`.
-* `fTD` is usually 1.3, `fav` 0.7. Spoilers bring `CL` near zero and put the
-  weight on the wheels.
-
-* To calculate: `[ρa;Vst;VTD;qTD;Rav;sLD]` (Density; Stall speed; Touchdown speed; Dynamic pressure; Resistance; Ground roll) for an airplane of 5 200 lb with a wing of 160 ft², a `CLmax` of 2.1, spoilers out, braking at 0.4. The source gives 814.6 ft [2]:
-```rpl
-Wt=5200_lb Sw=160_ft^2 CLmax=2.1 CD=0.05 CL=0 μr=0.4 DRat=1 fTD=1.3 fav=0.7
-@ Expecting [ ρa=1.225 kg/m↑3 Vst=67.61121 65536 knot VTD=87.89458 15196 knot qTD=613.62541 9049 Pa Rav=2 182.52666 667 lbf sLD=814.85309 5344 ft ]
-'ROOT(ⒺLanding Ground Roll;[ρa;Vst;VTD;qTD;Rav;sLD];[1_kg/m^3;1_knot;1_knot;1_Pa;1_lbf;1_ft])'
-```
-
-#### Wind on Runway Distances
-
-A headwind shortens the takeoff and landing distances, a tailwind lengthens
-them more.
-
-* Main result: the distance `sWnd` for the headwind `HW` of Headwind &
-  Crosswind, negative for a tailwind, from the distance `s0` without wind
-  and the liftoff or touchdown speed `Vref`.
-* A headwind of 10 % of the speed shortens the distance by 19 %, a tailwind of
-  10 % lengthens it by 21 % [1, chapter 11].
-
-* To calculate: `sWnd` (Distance with wind) for a distance of 1 000 ft without wind and a tailwind of 10 kt, at a touchdown speed of 100 kt. The handbook says that 10 kt of tailwind add about 21 % [1, chapter 11], which holds at 100 kt:
-```rpl
-s0=1000_ft HW=-10_knot Vref=100_knot
-@ Expecting sWnd=1 210 ft
-'ROOT(ⒺWind on Runway Distances;sWnd;1_ft)'
-```
-
-#### Weight & Speed Corrections
-
-The takeoff distance grows with the square of the weight, the landing distance
-in proportion to it, and both with the square of the speed.
-
-* Main results: the weight factor `fW`, the speed factor `fV` and the
-  distance `sCor`, from the distance `s0` of the flight manual at the weight
-  `Wt0` and the speed `Vref`, for the weight `Wt` and the speed `Vact`.
-* Give `xW=2` for a takeoff, `xW=1` for a landing.
-* 10 % more weight at takeoff means 21 % more distance [1, chapter 11].
-
-* To calculate: `[fW;fV;sCor]` (Weight factor; Speed factor; Distance) for a landing of 1 600 ft at 70 kt, flown at 80 kt. The handbook counts 20 % more, 1 920 ft [1, chapter 11]:
-```rpl
-s0=1600_ft Wt=2400_lb Wt0=2400_lb xW=1 Vact=80_knot Vref=70_knot
-@ Expecting [ fW=1 fV=1.30612 24489 8 sCor=2 089.79591 837 ft ]
-'ROOT(ⒺWeight & Speed Corrections;[fW;fV;sCor];[1;1;1_ft])'
-```
 # Menus
 
 Menus display at the bottom of the screen, and can be activated using the keys
@@ -17494,30 +14078,25 @@ Here are the main menus in DB48X, in alphabetical order.
 
 ## MainMenu
 
-The *Main menu* gives access to _all_ the functions in your calculator, sorted
-by cathegory. It includes the following submenus:
+Open MAIN with the blue shift plane and the gear key (A). The standard
+three-row menu is arranged as follows:
 
-* [Math](#MathMenu): Mathematical operations
-* [Symb](#SymbolicMenu): Symbolic operations
-* [Units](#UnitsMenu): Unit conversions
-* [System](#SystemMenu): System configuration
-* [Prog](#ProggramMenu): Programming
-* [Vars](#VariablesMenu): User variables
+* Unshifted F1–F6: Help, Math, Prog, Plot, Solve, Modes.
+* Yellow F1–F6: Cat, Real, Matrix, Symb, Stack, UI.
+* Blue F1–F6: Lib, Eqns, Const, Time, I/O, Chars.
+
+For the full hierarchy and exact positions, see MainMenu Reference.
 
 
 ## MathMenu
 
-The *Math menu* gives access to mathematical functions like [SIN](#sin) in your
-calculator. It includes the following submenus:
+Open MTH (E) without shift. The standard menu has:
 
-* [Arith](#ArithmeticMenu): Arithmetic functions
-* [Base](#BaseMenu): Based numbers
-* [Trans](#TranscendentalMenu): Transcendental functions
-* [Stats](#StatisticsMenu): Statistics
-* [Lists](#ListsMenu): List operations
-* [Matrix](#MatrixMenu): Matrices and vectors
-* [Solve](#SolverMenu): Numerical solver
+* Unshifted: Real, Cmplx, Trig, Powers, Matrix, Ranges.
+* Yellow: Hyper, Proba, Stats, Solver, Const, Eqns.
+* Blue: Signal, Bases, Angles, Poly, Symb, Frac.
 
+See MathMenu Reference for the full menu tree.
 
 ## VariablesMenu
 
@@ -22610,7 +19189,7 @@ the formula written out.
 
 ```rpl
 15±σ0.1_cm 'L' Sto  '60…80_°' →Num 'θmax' Sto
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁσROOT
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁσROOT
 @ Expecting { ω:8.08564 57173 6±σ0.02695 21524 66 r/s Treal:0.85638 34442 86±σ1.45730 83375 9⁳⁻² s T:0.77707 89775 87±σ2.59026 32600 6⁳⁻³ s f:1.28687 04840 1±σ4.28956 82919 4⁳⁻³ Hz }
 ```
 
@@ -22621,7 +19200,7 @@ period only 0.40°: to know the amplitude better, measure the length better.
 
 ```rpl
 15±σ0.1_cm 'L' Sto  0.8564±σ0.001_s 'Treal' Sto
-'ROOT(ⒺSimple Pendulum;[ω;θmax;T;f];[1_(r/s);50_°;1_s;1_Hz])' ⓁσROOT 2 Get
+'ROOT(ⒺSimPend;[ω;θmax;T;f];[1_(r/s);50_°;1_s;1_Hz])' ⓁσROOT 2 Get
 @ Expecting θmax:70.00668 81164±σ1.22184 90395 5 °
 ```
 
@@ -22634,7 +19213,7 @@ a better clock.
 
 ```rpl
 0_V 'Vi' Sto  10±σ0.02_V 'Vf' Sto  100±5%_Ω 'R' Sto  2±σ0.01_ms 't' Sto  3.30±σ0.02_V 'V' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁσROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁσROOT
 @ Expecting { C:49.94037 53622±σ1.51471 94838 9 μF }
 ```
 
@@ -22647,7 +19226,7 @@ and applies to the next calls: purge it when done.
 ```rpl
 0_V 'Vi' Sto  10±σ0.02_V 'Vf' Sto  100±1%_Ω 'R' Sto  2±σ0.01_ms 't' Sto  3.30±σ0.02_V 'V' Sto
 { { Vf V 0.9 } } 'ρij' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁσROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁσROOT
 'ρij' Purge
 @ Expecting { C:49.94037 53622±σ0.46565 38593 03 μF }
 ```
@@ -22694,7 +19273,7 @@ the amplitude.
 
 ```rpl
 15_cm 'L' Sto  '60…80_°' →Num 'θmax' Sto
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁΔROOT
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁΔROOT
 @ Expecting { ω:8.08564 57173 6…8.08564 57173 6 r/s Treal:0.83393 48521 94…0.88361 42622 96 s T:0.77707 89775 87…0.77707 89775 87 s f:1.28687 04840 1…1.28687 04840 1 Hz }
 ```
 
@@ -22704,7 +19283,7 @@ capacitance is guaranteed within the range found.
 
 ```rpl
 0_V 'Vi' Sto  10±0.05_V 'Vf' Sto  100±5%_Ω 'R' Sto  2_ms 't' Sto  '3.28…3.32_V' →Num 'V' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁΔROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁΔROOT
 @ Expecting { C:46.91904 5145…53.28814 92172 μF }
 ```
 
@@ -22715,7 +19294,7 @@ largest range is 1 243 ft. The tag warns of it.
 
 ```rpl
 0_ft 'x0' Sto  0_ft 'y0' Sto  200_ft/s 'v0' Sto  10_s 't' Sto  '35…65_°' →Num 'θ0' Sto
-'ROOT(ⒺProjectile Motion;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])' ⓁΔROOT 1 Get
+'ROOT(ⒺProjectile;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])' ⓁΔROOT 1 Get
 @ Expecting R (inner extremum?):952.37556 6631…1 224.35042 8 ft
 ```
 
@@ -26407,20 +22986,17 @@ The name can be given as a symbol or as text.
 
 ## StandardUncertainty
 
-Returns the standard uncertainty of a constant from the constants library.
-The name can be given as a symbol or as text. The result is the absolute
-uncertainty (denoted Ⓢ*X* in expressions) conforming to CODATA.
-
-`'c'` `StandardUncertainty` ▶ `0_m/s`
+Return the explicit standard uncertainty of a user-defined CSV constant that
+supplies uncertainty metadata. Built-in OS84 constants are nominal-only;
+this command reports an invalid or unknown constant for missing metadata,
+not a fabricated zero.
 
 
 ## RelativeUncertainty
 
-Returns the relative uncertainty of a constant from the constants library.
-The name can be given as a symbol or as text. The result is the relative
-uncertainty (denoted Ⓡ*X* in expressions) conforming to CODATA.
-
-`'c'` `RelativeUncertainty` ▶ `0`
+Return the explicit relative uncertainty of a user-defined CSV constant that
+supplies uncertainty metadata. Built-in OS84 constants have no such metadata.
+Missing metadata reports an error.
 
 
 ## LibraryEquation
@@ -26428,7 +23004,8 @@ uncertainty (denoted Ⓡ*X* in expressions) conforming to CODATA.
 Returns the value of a library equation from the equation library.
 The name can be given as a symbol or as text.
 
-`"RelativityMassEnergy"` ▶ `"'E=m*c^2'"`
+For example, `"LinMotion" LibEq` retrieves the Linear Motion equation set.
+Text names are matched to the catalog, including names with punctuation.
 
 
 ## LibraryItem
@@ -26464,6 +23041,10 @@ Return the value for a given constant
 This also works for library items, library equations, standard and relative
 uncertainties.
 
+The legacy ConstantRange command can still construct a range from a constant
+with explicit uncertainty metadata supplied by a user CSV. A built-in nominal
+constant without that metadata reports Invalid constant; no range is fabricated.
+
 # Precision control
 
 Scientific calculations lead to the numerical evaluation of expressions whose
@@ -26485,9 +23066,9 @@ statistical nature for a given probability distribution or of extreme limits or
 other estimations) for the values ​​of `Xval`: `Xval = X ± ΔX = X ± UsX` noted
 also as `Xval = X @ (UrX*100)%`.
 
-A constant like `G` when edited shows as `ⒸG`.
-Its relative uncertainty `UrG` is shown as `ⓇG` on DB48x, whether on the stack
-or while editing. Its standard uncertainty `UsG` is shown as `ⓈG`.
+A constant like `G` when edited shows as `ⒸG`. OS84 built-in constants
+provide nominal values only. Users may supply their own uncertainties and use
+ordinary range arithmetic or the independent uncertainty calculation commands.
 
 ## Calculating uncertainty
 
@@ -27391,8 +23972,9 @@ Pack a directory in an editable object
 
 ## If
 
-The `if` statement provides conditional structurs that let a program make
-decisions. It comes in two forms:
+The Tests menu IfThen and IfElse keys insert compound program structures
+with the cursor in the condition. These differ from the stack commands IFT
+and IFTE. The `if` statement comes in two forms:
 
 * `if` *condition* `then` *true-clause* `end`: This evaluates *condition* and,
   if true, evaluates *true-clause*.
@@ -28135,6 +24717,29 @@ Draw a line between two points specified by level 1 and level 2 of the stack.
 The width of the line is specified by [LineWidth](#linewidth). The line is drawn
 using the [foreground](#foreground) pattern.
 
+
+## Graphics circle operation
+
+DrawCircle draws a circle from a center at level 2 and a radius at level 1,
+using the current plot coordinate scales, line width and foreground pattern.
+Consumes both inputs. This is not the Circle equation set.
+
+## Graphics ellipse operation
+
+DrawEllipse draws an ellipse in the rectangle defined by the corner
+coordinates at levels 2 and 1. Uses the current line width and foreground
+pattern and consumes both inputs. This is not the Ellipse equation set.
+
+## Graphics rectangle operation
+
+DrawRectangle draws a rectangle between corners at levels 2 and 1, using
+current plot coordinate scales, line width and foreground pattern. Consumes
+both inputs; it is distinct from the Rect equation set.
+
+## DrawRoundedRectangle
+
+DrawRoundedRectangle uses corner coordinates at levels 3 and 2 and a
+rounding radius at level 1. It consumes the three arguments.
 
 ## Pict
 
@@ -29707,7 +26312,7 @@ from predefined categories.
 
 ## CharactersMenu
 
-The `CharactersMenu`, which can be accessed using 🟦 _2_ (_CHAR_), presents a
+The `CharactersMenu`, which can be accessed using 🟦 _F (letter key)_ (_CHAR_), presents a
 convenient way to insert characters.
 
 While entering text, the [Catalog](#Catalog) also presents matching characters,
@@ -29732,11 +26337,9 @@ options, in that case `ά` and `a` before cycling back to `α`.
 
 The `ConstantsMenu` gives access to numerous [constants](#constants), shown in
 various categories. This includes basic mathematical constants such as `π` or
-`e`, as well as constants related to chemistry, physics, computer science or
-history.
+`e`, as well as constants related to chemistry, physics, astronomy, materials and computer science.
 
-The constants menu is defined by the `config/constants.csv` file. You are
-encouraged to tailor this file to suit your own needs.
+The built-in catalog is nominal-only and provides Name and Value actions. The optional `config/constants.csv` file extends or overrides built-in entries. Display abbreviations may differ from the canonical names.
 
 
 ## ToggleCustomMenu
@@ -30237,6 +26840,7 @@ DB48X supports multiple plotting modes:
 * **Function** - Standard y=f(x) plots
 * **Polar** - Polar coordinate plots
 * **Parametric** - Parametric curve plots
+* **Truth** - Plot the truth or intensity of an expression
 * **Scatter** - Scatter plots from data
 * **Bar** - Bar charts from data
 * **Histogram** - Histogram plots for frequency distributions
@@ -30247,6 +26851,25 @@ DB48X supports multiple plotting modes:
 Clear the retained plot set without changing the current screen or menu.
 The stack, EQ, plot parameters and independent Pict data are preserved.
 The next intentional Draw begins with a fresh retained plot canvas.
+
+## PlotBitmap
+
+Internal name for the retained plot state stored in HOME. The command pushes
+that name object, not a bitmap image. Use ClrPlot for ordinary plot clearing.
+
+## PlotGeometry
+
+Legacy internal retained-plot geometry name. The command pushes that name
+object. It is preserved for compatibility; ClrPlot removes the legacy entry.
+
+## DrawRetained
+
+PLOT Draw adds the current EQ (or the selected native statistical plot data)
+to the retained plot set and displays the curves on common axes. Identical entries are not duplicated. Previously retained entries are
+replayed if the scale changes. It does not replace EQ.
+PLOT > Types takes its input from level 1, unlike Draw, and retains the result on the ordinary display. A failed managed plot restores the input. Programmed plot commands retain their original stack-driven behavior.
+Use ClrPlot to clear retained entries. In an explicit graphics target or
+when user display is disabled, the command uses the ordinary plot path.
 
 ## PlotMin
 
@@ -30387,6 +27010,8 @@ the current directory as well as the parents from any `PlotParameters` value:
 
 ## FunctionPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Plot a function in the form y=f(x). The function is taken from the stack.
 
 ```rpl
@@ -30397,6 +27022,8 @@ Plot a function in the form y=f(x). The function is taken from the stack.
 
 ## PolarPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Plot a function in polar coordinates, where r=f(θ).
 
 ```rpl
@@ -30406,6 +27033,8 @@ Plot a function in polar coordinates, where r=f(θ).
 
 
 ## ParametricPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Plot a parametric curve where x and y are both functions of a parameter.
 
@@ -30420,6 +27049,8 @@ position along the y axis.
 ```
 
 ## TruthPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Plot a curve where an expression in `x` and `y` is tested.
 
@@ -30517,6 +27148,8 @@ colours.
 
 ## ScatterPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Create a scatter plot from the first two columns of a matrix, the first column
 representing the horizontal axis, the second column representing the vertical
 axis.
@@ -30537,6 +27170,8 @@ ScatterPlot
 
 ## BarPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Create a bar chart from a vector of values.
 
 The size of the vector defines the number of bars being displayed.
@@ -30555,6 +27190,8 @@ axis is set by `StatsPlotBins`.
 
 
 ## HistogramPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Create a histogram from a data vector on the stack.
 
@@ -30577,6 +27214,48 @@ HistogramPlot
 
 When `Res` is at the default value `0`, the number of bins along the X and Y
 axis is set by `StatsPlotBins`.
+
+## Resolution
+
+PLOT > Options > Res takes a real number from level 1 and stores the sampling
+resolution in PPAR. Zero selects automatic resolution.
+
+## PlotCenter
+
+PLOT > Options > Center takes a complex coordinate and centers the current
+X and Y ranges on its real and imaginary parts without changing their spans.
+
+## PlotScale
+
+PLOT > Options > Scale takes two real scale factors: X at level 2 and Y at
+level 1. Each current range is scaled about its center. Factors greater than
+one widen the corresponding visible range.
+
+## LineWidth
+
+Set the stroke width used by plotting and graphics, from 0 to 255.
+
+## CurveFilling
+
+PLOT > Options > Lines enables filling between curve samples. This setting
+also affects the subdivision rendering of truth plots. NoCurveFilling
+disables it. Statistical Scatter uses disconnected markers; JoinPts connects
+points regardless of this general setting.
+
+## DrawPlotAxes
+
+PLOT > Options > Axes enables the automatic axes on a new plot canvas.
+NoPlotAxes disables automatic axes. DrAxes draws axes explicitly.
+
+## DrawAxes
+
+Draw the axes with the current plot parameters and display the graphics.
+This is the DrAxes key in PLOT > Options.
+
+## PlotRefreshRate
+
+Set the plot drawing refresh interval in milliseconds (50 to 1000000,
+default 500). The setting is in Modes > UI, not PLOT > Options.
 # Operations with Ranges
 
 Operations on ranges include traditional mathematical operations such as `+` or
@@ -31383,8 +28062,7 @@ example, `7 Precision` will ensure at least 7 decimal digits for computation,
 and `1.0 3 /` will compute `0.3333333` in that case.
 
 DB48X supports an arbitrary precision for [decimal numbers](#decimal-numbers),
-limited only by memory, performance and the size of built-in constants needed
-for the computation of transcendental functions.
+with a configurable range of 3 to 9999 digits and a default of 24. Memory, performance and the available precision of constants also matter.
 
 ## SolverImprecision
 
@@ -31571,6 +28249,37 @@ Display menus using rounded black or white tabs.
 
 Display menus using square white tabs.
 
+## StaticMenuLabels
+
+Keep soft-key labels still. A label that fits is centered. A label that is too
+wide starts at the left edge of the tab so its first characters are visible.
+Open MAIN (blue A, gear key), then UI (yellow F6). In the standard three-row menu, go to page 4 and press F3 (Static). Blue +/- (N, UI) also opens UI directly. The Static key toggles this setting. A filled circle means
+it is enabled, and a hollow circle means it is disabled. It is off by default.
+
+## NoStaticMenuLabels
+
+Disable StaticMenuLabels and restore the native animated softkey label behavior.
+
+## DirPathOff
+
+Hide the current directory path. Leave the selected date and time status bar unchanged.
+
+## DirPathLine
+
+Show the current directory path on its own line below the status bar. The line
+uses a whole stack row. This is the Line option in Setup > Status bar > Directory path.
+
+## DirPathHead
+
+Show the directory path in the status bar instead of its date and time.
+Battery and other native status indicators are retained.
+
+## DirectoryPathMode
+
+Setting for the directory path display: DirPathOff, DirPathLine, or DirPathHead.
+The corresponding Off, Line, and Header choices are in Setup > Status bar.
+The default is Line. Long paths are truncated on the left; the actual directory is unchanged.
+
 ## CursorBlinkRate
 
 Set the cursor blink rate in millisecond, between 50ms (20 blinks per second)
@@ -31755,9 +28464,8 @@ SiDensity
 
 ## LinearFitSums
 
-When this setting is active, statistics functions that return sums, such as
-`ΣXY` or `ΣX²`, operate without any adjustment to the data, i.e. as if the
-fitting model in `ΣParameters` was `LinearFit`.
+When this setting is active, the five selected-column sums (ΣX, ΣY, ΣXY, ΣX², ΣY²) operate without any adjustment to the data, i.e. as if the
+fitting model in `ΣParameters` was `LinearFit`. STAT RawΣ selects this mode; it does not change regression or the chosen model.
 
 ## CurrentFitSums
 
@@ -32011,6 +28719,8 @@ The following information is stored in state files:
 * Global variables
 * Stack contents
 * Settings
+
+Saved directory objects can include native special names such as EQ, PPAR, ΣData, ΣParameters, Pict, PlotBitmap, Header and KeyMap. OS84 restores these names in nested directory literals, including legacy Header data, without treating an arbitrary argument-taking command as a variable name. A normal state load replaces current state; save before loading or merging.
 # Numeric solvers
 
 ## NUMINT
@@ -32374,11 +29084,13 @@ Move object from level 1 to level 3
 
 
 ## IFT
-Evaluate objects on the stack conditionally
+Evaluate objects on the stack conditionally. This is the stack operation,
+not the [IfThen program structure](#if) inserted by the Tests menu.
 
 
 ## IFTE
-Evaluate objects on the stack conditionally
+Evaluate objects on the stack conditionally. This is the stack operation,
+not the [IfElse program structure](#if) inserted by the Tests menu.
 
 
 ## STKPUSH
@@ -32457,7 +29169,7 @@ The `xcol` value is an integer starting at 1, indicating the independent column.
 The `ycol` value similarly indicates the dependent column.
 
 The `intercept` and `slope` are the parameters for the linear regression.
-The `fit` value is the type of fit being used:
+The `fit` value is the regression model:
 (`LinFit`, `ExpFit`, `PwrFit`, `LogFit`);
 
 *Note*: The `ΣParameters` name is considered a command internally, and as such,
@@ -32465,28 +29177,35 @@ is subject to `CommandDisplayMode` and not `NamesDisplayMode`.
 
 ## Σ+
 
-Add data to the statistics data array `ΣData`.
-
-* If data is a real or complex number, statistics data is single-column
-
-* If data is a vector, statistics data has the same number of columns as the
-  size of the vector.
+Append a row to `ΣData`. Enter the first row as a number (one column) or
+vector (multiple columns). Later rows can use a vector or the established
+number of stack values in column order. The STAT Σ+ key commits a vector
+editor directly. Invalid rows leave the data and stack unchanged. For an example, enter [ 1 2 ] then Σ+, then 3 ENTER 4 followed by Σ+; the second row is [ 3 4 ].
 
 ## Σ-
 
-Remove the last data entered in the statistics array, and pushes it on the stack.
+Remove the last row in the statistics array and push the row vector onto the stack.
+
+## RecallΣ
 
 ## RecallΣ (RCLΣ)
 
-Recall statistics data and puts it on the stack
+Recall the statistics array onto the stack. Alias: RclΣ.
+
+## StoreΣ
 
 ## StoreΣ (STOΣ)
 
 Stores an array from the stack as statistics data in the `ΣData` variable.
+The command also accepts a text or symbol reference. Alias: StoΣ.
+
+## ClearΣ
 
 ## ClearΣ (CLΣ)
 
-Clear statistics data.
+Clear statistics data. Alias: ClΣ. The STAT ClrΣ and StoΣ keys also reset
+the model, coefficients and columns to linear, zero coefficients, X=1, Y=2.
+Programmatic commands preserve the parameters.
 
 ## Average
 
@@ -32500,11 +29219,11 @@ Compute the median of the values in the statistics data array `ΣData`.
 
 ## MinΣ
 
-Compute the smallest of the values in the statistics data array `ΣData`.
+Compute the minimum per column of ΣData (scalar for one column, vector for multiple columns). STAT Min is not arithmetic Min.
 
 ## MaxΣ
 
-Compute the largest of the values in the statistics data array `ΣData`.
+Compute the maximum per column of ΣData (scalar for one column, vector for multiple columns). STAT Max is not arithmetic Max.
 
 ## ΣSize
 
@@ -32549,36 +29268,27 @@ Returns the sum of all columns in the statistics data array `ΣData`.
 
 ## Variance
 
-Calculates the sample variance of the coordinate values in each of the columns
-in the current statistics matrix (`ΣData`).
+Sample variance per column (s²), dividing by n-1. Population variance (σ²) divides by n.
 
 ## Correlation
 
-Returns the correlation coefficient of the independent and dependent data
-columns in the current statistics matrix (reserved variable `ΣData`).
+Pearson correlation of the selected X/Y columns in the fitted coordinates.
+For ExpFit and PwrFit the response is ln(y); for LogFit and PwrFit the
+predictor is ln(x). RawΣ affects only the five selected-column sums.
 
-The columns are specified by the first two elements in the reserved variable
-`ΣParameters`, set by `XCol` and `YCol`, respectively. If `ΣParameters` does not
-exist, `Correlation` creates it and sets the elements to their default values
-(1 and 2).
+## RSquared
+
+R²: square of correlation in the fitted coordinates, not original-scale
+residual R² for log-transformed responses.
 
 ## Covariance
 
-Returns the sample covariance of the independent and dependent data columns in
-the current statistics matrix (reserved variable `ΣData`).
-
-The columns are specified by the first two elements in the reserved variable
-`ΣParameters`, set by `XCol` and `YCol`, respectively. If `ΣParameters` does not
-exist, `Correlation` creates it and sets the elements to their default values
-(1 and 2).
+Sample covariance (sCOV), divisor n-1, in the fitted coordinates. σCOV
+uses n. XCol/YCol select the columns (defaults 1 and 2).
 
 ## StandardDeviation
 
-Calculates the sample standard deviation of each of the columns of coordinate values in the current statistics matrix (reserved variable `ΣData`).
-
-`StandardDeviation`  returns a vector of numbers, or a single number there is only one column of data.
-
-The standard deviation is the square root of the `Variance`.
+s and σ are square roots of sample and population variance.
 
 ## LinearRegression
 
@@ -32590,9 +29300,14 @@ The columns of independent and dependent data are specified by the first two
 elements in the reserved variable `ΣParameters`, set by `XCol` and `YCol`, respectively.
 The default independent and dependent columns are 1 and 2.
 
-The selected statistical model is the fifth element in `ΣParameters`.
-LR stores the intercept and slope (untagged) as the third and fourth elements,
-respectively, in `ΣParameters`.
+LR stores intercept and slope in `ΣParameters`. The STAT LinFit, LogFit,
+ExpFit, PwrFit and BestFit softkeys return a single fitted expression with
+numerical coefficients, ready for StEq (>EQ). Equation refits the selected
+model and returns the same form. Coeffs (LR) returns both coefficients;
+m and b retrieve slope and intercept separately. The selected fit is stored,
+but EQ and numerical settings are not changed by the fit action. The
+programmed model selectors, BestFit and ΣLine retain their RPL behavior.
+The STAT prediction and individual coefficient keys refit current data.
 
 The coefficients of the exponential (`ExpFit`), logarithmic (`LogFit`),
 and power (`PwrFit`) models are calculated using transformations that allow
@@ -32605,43 +29320,66 @@ The equations for these transformations are:
 * `ExpFit`: `y = intercept * exp(slope * x)`
 * `PwrFit`: `y = intercept * x ^ slope`
 
-where b is the intercept and m is the slope. The logarithmic model requires
-positive x-values (XCOL), the exponential model requires positive y-values
-(YCOL), and the power model requires positive x- and y-values.
+LogFit requires x>0, ExpFit y>0, PwrFit both. Linear fit accepts signed data.
 
 ## Intercept
 
-Return the intercept value last computed by `LinearRegression`
+STAT b refits current data and returns the intercept. Programmed `Intercept`
+returns the saved intercept.
 
 This is a DB48X extension, not present on HP calculators
 
 ## Slope
 
-Return the slope value last computed by `LinearRegression`
+STAT m refits current data and returns the slope. Programmed `Slope`
+returns the saved slope.
 
 This is a DB48X extension, not present on HP calculators
 
 ## BestFit
 
-Select the best linear regression mode based on current data, i.e. the
-regression mode where the correlation value is the highest.
+Select the eligible regression model with the largest absolute correlation
+on its fitted scale. Models with invalid logarithm domains are skipped.
+The STAT BestFit key returns the fitted expression; programmed BestFit
+selects the model and saves its coefficients without pushing a result.
 
 ## LinearFit
 
-Select linear fit, i.e. try to model data with a linear equation `y = a*x+b`.
+STAT LinFit fits `y = m*x+b` and returns one fitted expression.
+Programmed `LinearFit` selects the model without returning a fitted expression.
 
 ## ExponentialFit
 
-Select exponential fit, i.e. try to model data with an equation `y = b*exp(a*x)`
+STAT ExpFit fits `y = b*exp(m*x)` and returns one fitted expression.
+Y values must be positive. Programmed `ExponentialFit` selects the model.
 
 ## LogarithmicFit
 
-Select logarithmic fit, i.e. try to model data with an equation `y = a*ln(x)+b`.
+STAT LogFit fits `y = m*ln(x)+b` and returns one fitted expression.
+X values must be positive. Programmed `LogarithmicFit` selects the model.
 
 ## PowerFit
 
-Select power fit, i.e. try to model data with an equation `y = x^a * b`.
+STAT PwrFit fits `y = b*x^m` and returns one fitted expression.
+X and Y values must be positive. Programmed `PowerFit` selects the model.
 
+
+## RegressionFormula
+
+STAT Equation refits the selected model to the current X/Y columns and
+returns one algebraic expression in x with decimal coefficients. It does
+not store that expression in EQ. Programmed `ΣLine` uses the saved model
+and coefficients without refitting.
+
+## PredictX
+
+STAT x̂ takes a Y value from level 1, refits the selected model and replaces
+that value with the predicted X. Programmed `PredX` uses the saved coefficients.
+
+## PredictY
+
+STAT ŷ takes an X value from level 1, refits the selected model and replaces
+that value with the predicted Y. Programmed `PredY` uses the saved coefficients.
 
 ## FrequencyBins
 
@@ -32679,29 +29417,28 @@ than the maximum value 13.
 
 ## PopulationVariance
 
-Calculates the population variance of the coordinate values in each of the m
-columns in the current statistics matrix (`ΣData`).
-
-The population variance (equal to the square of the population standard
-deviation) is returned as a vector of m real numbers, or as a single real number
-if there is a single column of data.
+PopVar: variance per column, divisor n, scalar for one column.
 
 ## PopulationStandardDeviation
 
-Calculates the population standard deviation of each of the m columns of
-coordinate values in the current statistics matrix (reserved variable `ΣData`).
-
-The command returns a vector of m real numbers, or a single real number if there
-is a single column of data.
+PopSD: square root of PopVar.
 
 ## PopulationCovariance
 
-Computes the population covariance of the independent and dependent data columns
-in the current statistics matrix (reserved variable `ΣData`).
+PopCov: selected-column covariance, divisor n.
 
-The columns are specified by the first two elements in reserved variable
-`ΣParameters`, set by `XCol` and `YCol` respectively. If `ΣParameters` does not
-exist, `PCOV` creates it and sets the elements to their default values, 1 and 2.
+## StatsScatter
+
+STAT Scatter: auto-range selected columns, disconnected visible markers. No stack input is needed. The automatically chosen ranges are saved in PPAR.
+
+## StatsFitPlot
+
+FitPlot: scatter plus a freshly fitted curve for the selected model. No stack input is needed. Neither changes LineWidth.
+
+## StatsJoinPlot
+
+JoinPts: connected selected data in entry order. All three retain plot
+snapshots; Draw rescales them and ClrPlot clears them. EQ is untouched.
 
 ## IndependentColumn
 
@@ -33538,7 +30275,7 @@ spelling is what `TypeName` returns:
 * local (local variable name)
 * symbol (global variable name)
 * constant (reference to constant library, e.g. `ⒸNA`)
-* equation (reference to equation library, e.g. `ⒺSimple Shear`)
+* equation (reference to equation library, e.g. `ⒺSimShear`)
 * xlib (reference to library, e.g. `ⓁDedicace`)
 * array
 * menu
@@ -33680,6 +30417,39 @@ This is the default setting, and presumably should use less energy.
 
 On hardware calculator, use the software display refresh.
 This should be used for debugging purpose only.
+
+## PowerView
+
+Power Stats displays battery/USB on time, active ticks, derived other time,
+return counts, off time, recorded voltages and clock-error count. It does not
+reset statistics or measure battery current directly.
+
+## PowerDiag
+
+Displays off-state return and flag-rise counters, tick time, timers, interval
+refresh counters and pending/lost history-record counts.
+
+## PowerHistory
+
+Shows up to five most recent recorded intervals with ending time, battery/USB/
+off state, duration and start/end voltage, plus pending and lost record counts.
+
+## PowerSave
+
+Finishes the current interval, begins a new one and requests a power-log flush.
+Requires USB power and a ready USB power state. The CSV file is DB50X-power-v2.csv at the disk root. A failed write reports an error.
+
+## PowerStats
+
+Power Raw returns an array of tagged passive diagnostic readings. Time values
+use ms, voltage values use mV, and counters are integers. This is a snapshot,
+not a reset; other time is derived from elapsed time minus active ticks.
+
+## PowerReset
+
+Ends the current interval, resets cumulative elapsed/active times, return
+counts, selected diagnostic counters and voltage extrema, then begins a new
+interval. It is not a command to erase the CSV history file.
 # Tagged objects
 
 Tagged objects are a way to indicate what a value represents, using a *tag*
@@ -34656,6 +31426,7 @@ Soft-menu hierarchy of the DB48X calculator for dm42 keyboard
 
 Buttons are shown as they appear on the calculator screen:
 **6 columns** (F1–F6) and **3 rows** per page.
+This reference describes the standard three-row layout and default DB48X keymap; labels and dynamic menus can vary with settings or custom bindings.
 
 **Legend**
 
@@ -34663,12 +31434,12 @@ Buttons are shown as they appear on the calculator screen:
 |:------|:--------|
 | \[Menu\] | Opens a sub-menu (defined in this document) |
 | [Command](#add) | Executes a command — link leads to the reference doc |
-| Command | Command with no documentation entry found |
+| Command | No unambiguous source-identity topic link generated |
 | _Unimplemented_ | Not yet implemented |
 | `text` | Inserts literal text in the command line |
-| 🟨 KEY | Press the yellow shift key once, then KEY |
-| 🟦 KEY | Press the yellow shift key twice, then KEY |
-| ▶ Fn | Navigate to next page, then press Fn |
+| 🟨 KEY | Select the yellow shift plane, then press KEY |
+| 🟦 KEY | Select the blue shift plane, then press KEY |
+| ▶ Fn | Press unshifted F6 (next page), then select the indicated key |
 
 ---
 
@@ -34680,12 +31451,14 @@ Buttons are shown as they appear on the calculator screen:
 - [ArithmeticMenu](#arithmeticmenu)
 - [BasesMenu](#basesmenu)
 - [CalculationMenu](#calculationmenu)
+- [Catalog](#catalog-reference)
 - [CharactersMenu](#charactersmenu-reference)
 - [CircularMenu](#circularmenu)
 - [ClearThingsMenu](#clearthingsmenu)
 - [CompareMenu](#comparemenu)
 - [ComplexMenu](#complexmenu)
 - [ConstantsMenu](#constantsmenu-reference)
+- [CustomMenu](#custommenu-reference)
 - [DateMenu](#datemenu-reference)
 - [DebugMenu](#debugmenu-reference)
 - [DifferentialSolverMenu](#differentialsolvermenu)
@@ -34694,6 +31467,7 @@ Buttons are shown as they appear on the calculator screen:
 - [EquationsMenu](#equationsmenu)
 - [ExpLogIdentitiesMenu](#explogidentitiesmenu)
 - [FilesMenu](#filesmenu)
+- [FinanceSolverMenu](#financesolvermenu-reference)
 - [FlagsMenu](#flagsmenu)
 - [FractionsMenu](#fractionsmenu)
 - [GraphicsMenu](#graphicsmenu)
@@ -34716,8 +31490,11 @@ Buttons are shown as they appear on the calculator screen:
 - [ObjectMenu](#objectmenu)
 - [PartsMenu](#partsmenu)
 - [PlotMenu](#plotmenu)
+- [PlotOptionsMenu](#plotoptionsmenu)
+- [PlotTypesMenu](#plottypesmenu)
 - [PolynomialsMenu](#polynomialsmenu)
 - [PolynomialSolverMenu](#polynomialsolvermenu)
+- [PowerMenu](#powermenu)
 - [PowersMenu](#powersmenu)
 - [PrintingMenu](#printingmenu)
 - [ProbabilitiesMenu](#probabilitiesmenu)
@@ -34727,6 +31504,7 @@ Buttons are shown as they appear on the calculator screen:
 - [SeparatorModesMenu](#separatormodesmenu-reference)
 - [SignalProcessingMenu](#signalprocessingmenu)
 - [SolverMenu](#solvermenu)
+- [SolvingMenu](#solvingmenu)
 - [StackMenu](#stackmenu)
 - [StatisticsMenu](#statisticsmenu)
 - [SymbolicMenu](#symbolicmenu)
@@ -34734,11 +31512,13 @@ Buttons are shown as they appear on the calculator screen:
 - [TestsMenu](#testsmenu)
 - [TextMenu](#textmenu)
 - [TimeMenu](#timemenu-reference)
+- [ToolsMenu](#toolsmenu-reference)
 - [TrigIdentitiesMenu](#trigidentitiesmenu)
 - [UnitsConversionsMenu](#unitsconversionsmenu)
 - [UnitsMenu](#unitsmenu)
 - [UserInterfaceModesMenu](#userinterfacemodesmenu)
 - [UserModeMenu](#usermodemenu-reference)
+- [VariablesMenu](#variablesmenu-reference)
 - [VectorMenu](#vectormenu)
 
 ---
@@ -34760,8 +31540,8 @@ Access: 🟦 D (LOG); [SymbolicMenu](#symbolicmenu) F6
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Ⓓ](#algebraconfiguration) | [ⓧ](#algebravariable) | [Stoⓧ](#storealgebravariable) | [Final](#finalalgebraresults) | &Wild | \[[Symb](#symbolicmenu)\] |
-| [∂](#derivative) | ∫ | ∑ | ∏ | _∆_ | [→Qπ](#q-1) |
-| [↓Match](#match-1) | [↑Match](#match) | [Isolate](#isolate) | Apply | Subst | [\|](#where) |
+| [∂](#derivative) | ∫ | ∑ | ∏ | _∆_ | [→Qπ](#→qπ) |
+| [↓Match](#↓match) | [↑Match](#↑match) | [Isolate](#isolate) | Apply | Subst | [\|](#where) |
 
 ### AnglesMenu
 
@@ -34769,9 +31549,9 @@ Access: 🟦 L (TAN); [ComplexMenu](#complexmenu) 🟦 F5; [MathMenu](#mathmenu-
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [→DMS](#dms) | [DMS→](#dms-1) | [DMS+](#dms-2) | [DMS-](#dms-) | [Hypot](#hypot) | [Atan2](#atan2) |
-| →Deg | →Rad | →Grad | →πr | [→Polar](#topolar) | [→Rect](#torectangular) |
-| Deg | Rad | Grad | [πr](#piradians) | [D→R](#dr) | [R→D](#rd) |
+| [→DMS](#→dms) | [DMS→](#dms→) | [DMS+](#dms+) | [DMS-](#dms-) | [Hypot](#hypot) | [Atan2](#atan2) |
+| [→Deg](#→degrees) | [→Rad](#→radians) | [→Grad](#→grads) | [→πr](#→piradians) | [→Polar](#topolar) | [→Rect](#torectangular) |
+| [Deg](#degrees) | [Rad](#radians) | [Grad](#grads) | [πr](#piradians) | [D→R](#d→r) | [R→D](#r→d) |
 
 ### ArithmeticMenu
 
@@ -34793,9 +31573,9 @@ Access: 🟨 T (4); [MathMenu](#mathmenu-reference) 🟦 F2; [ProgramMenu](#prog
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [WordSize](#wordsize) | [NAnd](#nand) | [NOr](#nor) | [Implies](#implies) | [Excludes](#excludes) |   |
-| [Base](#base) | Bin | Oct | Dec | Hex | ◀ |
-| `#` | [And](#and) | [Or](#or) | [Xor](#xor) | [Not](#not) | ▶ |
+| [WordSize](#wordsize) | [nand](#nand) | [nor](#nor) | [implies](#implies) | [excludes](#excludes) |   |
+| [Base](#base) | [Bin](#binary) | [Oct](#octal) | [Dec](#decimal) | [Hex](#hexadecimal) | ◀ |
+| `#` | [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | ▶ |
 
 **Page 2**
 
@@ -34830,7 +31610,7 @@ Access: 🟦 K (COS); [MathMenu](#mathmenu-reference) F3; [RealMenu](#realmenu) 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-| [sec](#sec) | [csc](#csc) | [cot](#cot) | [sec⁻¹](#sec-1) | [csc⁻¹](#csc-1) | [cot⁻¹](#cot-1) |
+| [sec](#sec) | [csc](#csc) | [cot](#cot) | [sec⁻¹](#sec⁻¹) | [csc⁻¹](#csc⁻¹) | [cot⁻¹](#cot⁻¹) |
 | [sin](#sin) | [cos](#cos) | [tan](#tan) | [sin⁻¹](#asin) | [cos⁻¹](#acos) | [tan⁻¹](#atan) |
 
 ### ClearThingsMenu
@@ -34840,8 +31620,8 @@ Access: 🟨 (⌫)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   |   |
-| [Stack](#clearstack) | [Purge](#purge) | Stats | [Mem](#availablememory) | Error | [LCD](#clearlcd) |
+| [ClrPlot](#clrplot) |   |   |   |   |   |
+| [Stack](#clearstack) | [Purge](#purge) | [Stats](#clearΣ) | [Mem](#availablememory) | Error | [LCD](#clearlcd) |
 
 ### CompareMenu
 
@@ -34850,8 +31630,8 @@ Access: [ProgramMenu](#programmenu) 🟨 F3; [TestsMenu](#testsmenu) 🟦 F4
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [true](#true) | [false](#false) | \[[Tests](#testsmenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |   |
-| [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | [==](#-2) | _Unimplemented_ |
-| [<](#-3) | [=](#) | [>](#-5) | [≤](#-4) | [≠](#-1) | [≥](#-6) |
+| [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | [==](#==) | _Unimplemented_ |
+| [<](#<) | [=](#=) | [>](#>) | [≤](#≤) | [≠](#≠) | [≥](#≥) |
 
 ### ComplexMenu
 
@@ -34873,7 +31653,7 @@ Access: [AlarmMenu](#alarmmenu) 🟨 F3; [TimeMenu](#timemenu-reference) 🟦 F4
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 | [→Time](#settime) | [→Date](#setdate) | [JDN](#juliandaynumber) | [JDN→](#datefromjuliandaynumber) | \[[Time](#timemenu-reference)\] | \[[Alarms](#alarmmenu)\] |
-| `_date` | `_d` | [Date](#date-1) | [Dt+Tm](#datetime) | ∆Date | [Date+](#date) |
+| `_date` | `_d` | [Date](#date) | [Dt+Tm](#datetime) | [∆Date](#ddays) | [Date+](#date+) |
 
 ### DebugMenu Reference
 
@@ -34885,7 +31665,7 @@ Access: 🟦 X (1); [ProgramMenu](#programmenu) 🟦 F2
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Run](#run) | [ErrDbg](#debugonerror) | \[[Prog](#programmenu)\] | Record | WSLog | DumpSome |
 | [Halt](#halt) | [Step↑](#stepout) | DoErr | ErrMsg | ErrNum | ClrErr |
-| [Debug](#debug) | [Step](#step) | [Over](#over) | [Steps](#multiplesteps) | [Continue](#continue) | [Kill](#kill) |
+| [Debug](#debug) | [Step](#singlestep) | [Over](#stepover) | [Steps](#multiplesteps) | [Continue](#continue) | [Kill](#kill) |
 
 ### DifferentialSolverMenu
 
@@ -34907,7 +31687,7 @@ Access: 🟨 O (EEX); [MathModesMenu](#mathmodesmenu-reference) 🟦 F6; [ModesM
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [1 1/2](#mixedfractions) | [3/2](#improperfractions) | [1/3](#bigfractions) | [¹/₃](#smallfractions) | \[[UI](#userinterfacemodesmenu)\] | \[[Math](#mathmodesmenu-reference)\] |
 | [MantissaSpacing](#mantissaspacing) | [FractionSpacing](#fractionspacing) | [BasedSpacing](#basedspacing) | [StandardExponent](#standardexponent) | [MinimumSignificantDigits](#minimumsignificantdigits) | \[[Seps](#separatormodesmenu-reference)\] |
-| Std | Fix | Sci | Eng | Sig | [Precision](#precision) |
+| [Std](#standarddisplay) | [Fix](#fixeddisplay) | [Sci](#scientificdisplay) | [Eng](#engineeringdisplay) | [Sig](#significantdisplay) | [Precision](#precision) |
 
 ### EditMenu
 
@@ -34916,7 +31696,7 @@ Access: 🟦 (▼)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | Stack | Hist↑ | Hist↓ |   |   |   |
-| Csr⇄Sel | \|← | →\| | Replace | [Copy](#copy) | Clear |
+| Csr⇄Sel | \|← | →\| | Replace | [Copy](#editorcopy) | Clear |
 | Select | ←Word | Word→ | [Search](#editorsearch) | [Cut](#editorcut) | [Paste](#editorpaste) |
 
 ### ExpLogIdentitiesMenu
@@ -34955,23 +31735,23 @@ Access: 🟦 I (R↓); [MathMenu](#mathmenu-reference) 🟦 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Frac→](#explode) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) | FractionIterations | FractionLargestPrime | FractionDigits |
-| [%Total](#percenttotal) | [%Chg](#percentchange) | [DMS+](#dms-2) | [DMS-](#dms-) | [→HMS](#hms) | [HMS→](#hms-1) |
-| `/` | [%](#percent) | [→DMS](#dms) | [DMS→](#dms-1) | [→Num](#num) | →Frac |
+| [Frac→](#explode) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) | [FractionIterations](#→qiterations) | [FractionLargestPrime](#→qπmaxprime) | [FractionDigits](#→qdigits) |
+| [%Total](#percenttotal) | [%Chg](#percentchange) | [DMS+](#dms+) | [DMS-](#dms-) | [→HMS](#→hms) | [HMS→](#hms→) |
+| `/` | [%](#percent) | [→DMS](#→dms) | [DMS→](#dms→) | [→Num](#→num) | [→Frac](#→q) |
 
 ### GraphicsMenu
 
 Access: 🟦 (.)
 
-*4 pages · 59 items total*
+*4 pages · 55 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | PixOn | PixOff | [Pix?](#pixtest) | [PixCol?](#pixcolor) | _Arc_ |   |
-| [RGB](#rgb) | [Gray](#gray) | Foregnd | Bckgnd | LnWidth | ◀ |
-| [Line](#drawline) | Rect | RndRect | Ellipse | Circle | ▶ |
+| [RGB](#rgb) | [Gray](#gray) | Foregnd | Bckgnd | [LnWidth](#linewidth) | ◀ |
+| [Line](#drawline) | [Rect](#graphics-rectangle-operation) | [RndRect](#drawroundedrectangle) | [Ellipse](#graphics-ellipse-operation) | [Circle](#graphics-circle-operation) | ▶ |
 
 **Page 2**
 
@@ -34993,9 +31773,9 @@ Access: 🟦 (.)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [BlankPixmap](#blankpixmap) | _Unimplemented_ | [GraphicPicture](#pict) | \[[Plot](#plotmenu)\] |   |   |
-| _Unimplemented_ | [→Grob](#togrob) | [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | ◀ |
-| [LCD→](#fromlcd) | [→LCD](#tolcd) | [→Bitmap](#tobitmap) | [→HPGrob](#tohpgrob) | [→Pixmap](#topixmap) | ▶ |
+|   |   |   |   |   |   |
+| [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | [Pict](#pict) | \[[Plot](#plotmenu)\] | ◀ |
+| [LCD→](#fromlcd) | [→LCD](#tolcd) | [→Bitmap](#tobitmap) | [→HPGrob](#tohpgrob) | [→Grob](#togrob) | ▶ |
 
 ### HyperbolicMenu
 
@@ -35004,7 +31784,7 @@ Access: 🟦 J (SIN); [MathMenu](#mathmenu-reference) 🟨 F1; [PowersMenu](#pow
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-| [csch](#csch) | [sech](#sech) | [coth](#coth) | [csch⁻¹](#csch-1) | [sech⁻¹](#sech-1) | [coth⁻¹](#coth-1) |
+| [csch](#csch) | [sech](#sech) | [coth](#coth) | [csch⁻¹](#csch⁻¹) | [sech⁻¹](#sech⁻¹) | [coth⁻¹](#coth⁻¹) |
 | [sinh](#sinh) | [cosh](#cosh) | [tanh](#tanh) | [sinh⁻¹](#asinh) | [cosh⁻¹](#acosh) | [tanh⁻¹](#atanh) |
 
 ### IntegrationMenu
@@ -35049,7 +31829,7 @@ Access: 🟨 (-); [ProgramMenu](#programmenu) 🟦 F4
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Sort](#sort) | [RSort](#reversesort) | [Map](#map) | [Reduce](#reduce) | [Filter](#filter) |   |
 | [QSort](#quicksort) | [RQSort](#reversequicksort) | [∑List](#listsum) | [∏List](#listproduct) | [∆List](#listdifferences) | ◀ |
-| [→List](#list) | [List→](#list-1) | [Size](#size) | [Head](#head) | [Tail](#tail) | ▶ |
+| [→List](#→list) | [List→](#list→) | [Size](#size) | [Head](#head) | [Tail](#tail) | ▶ |
 
 **Page 2**
 
@@ -35067,7 +31847,7 @@ Access: 🟦 Y (2); [CompareMenu](#comparemenu) 🟦 F4; [FlagsMenu](#flagsmenu)
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 | \[[Compare](#testsmenu)\] | \[[Prog](#programmenu)\] | _Label_ | _Goto_ | _Gosub_ | _Return_ |
-| [Start](#start) | StStep | [For](#for) | ForStep | [Until](#until) | [While](#while) |
+| Start | StStep | For | ForStep | Until | While |
 
 ### MainMenu Reference
 
@@ -35078,7 +31858,7 @@ Access: 🟦 A (Σ+)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Lib](#library-reference)\] | \[[Eqns](#equationsmenu)\] | \[[Const](#constantsmenu-reference)\] | \[[Time](#timemenu-reference)\] | \[[I/O](#iomenu)\] | \[[Chars](#charactersmenu-reference)\] |
-| [Cat](#catalog) | \[[Real](#realmenu)\] | \[[Matrix](#matrixmenu)\] | \[[Symb](#symbolicmenu)\] | \[[Stack](#stackmenu)\] | \[[UI](#userinterfacemodesmenu)\] |
+| \[[Cat](#catalog-reference)\] | \[[Real](#realmenu)\] | \[[Matrix](#matrixmenu)\] | \[[Symb](#symbolicmenu)\] | \[[Stack](#stackmenu)\] | \[[UI](#userinterfacemodesmenu)\] |
 | Help | \[[Math](#mathmenu-reference)\] | \[[Prog](#programmenu)\] | \[[Plot](#plotmenu)\] | \[[Solve](#solvermenu)\] | \[[Modes](#modesmenu-reference)\] |
 
 ### MathMenu Reference
@@ -35102,7 +31882,7 @@ Access: [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F6; [ModesMenu](#mo
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | Lazy | Lossy | [LinFitΣ](#linearfitsums) | x·y | [Angles](#setangleunits) | \[[Disp](#displaymodesmenu-reference)\] |
-| [MaxNumberBits](#maxnumberbits) | [MaxRewrites](#maxrewrites) | FractionIterations | FractionDigits | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) |
+| [MaxNumberBits](#maxnumberbits) | [MaxRewrites](#maxrewrites) | [FractionIterations](#→qiterations) | [FractionDigits](#→qdigits) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) |
 | [Sym](#symbolicresults) | [Simpl](#autosimplify) | 0^0=1 | HwFP | Auto ℂ | Princ |
 
 ### MatrixMenu
@@ -35116,8 +31896,8 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [RowNrm](#rownorm) | [ColNrm](#columnnorm) | _CondNum_ | [Size](#size) | \[[Vector](#vectormenu)\] |   |
-| [Det](#determinant) | [Norm](#norm) | [→Array](#array) | [Array→](#array-1) | [Random](#random) | ◀ |
-| `[]` | [Idnty](#identitymatrix) | [Const](#constantarray) | Transp | TrConj | ▶ |
+| [Det](#determinant) | [Norm](#norm) | [→Array](#→array) | [Array→](#array→) | [Random](#randommatrix) | ◀ |
+| `[]` | [Idnty](#identitymatrix) | [Const](#constantarray) | [Transp](#tran) | [TrConj](#trn) | ▶ |
 
 **Page 2**
 
@@ -35125,7 +31905,7 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | _SVD_ | _SVL_ | _Diag→_ | _→Diag_ | _SpecRad_ |   |
 | [LU](#lu) | _LQ_ | _QR_ | _Schur_ | _Cholesky_ | ◀ |
-| [Col+](#col) | [Col-](#col-) | →Col | Col→ | ColSwp | ▶ |
+| [Col+](#col+) | [Col-](#col-) | [→Col](#→columns) | [Col→](#columns→) | [ColSwp](#cswp) | ▶ |
 
 **Page 3**
 
@@ -35133,20 +31913,20 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Row+](#row) | [Row-](#row-) | →Row | Row→ | RowSwp | ▶ |
+| [Row+](#row+) | [Row-](#row-) | [→Row](#→rows) | [Row→](#rows→) | [RowSwp](#rswp) | ▶ |
 
 ### MemoryMenu
 
 Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 
-*3 pages · 35 items total*
+*3 pages · 36 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Free](#freememory) | [TVars](#typedvariables) | [PgAll](#purgeall) | CurDir | [GCStats](#garbagecollectorstatistics) |   |
-| [Avail](#availablememory) | [Vars](#variables) | [Home](#homedirectory) | [Path](#directorypath) | [GC](#garbagecollect) | ◀ |
+| [Avail](#availablememory) | Vars | [Home](#homedirectory) | [Path](#directorypath) | [GC](#garbagecollect) | ◀ |
 | [Store](#store) | [Recall](#recall) | [Purge](#purge) | [CrDir](#createdirectory) | [UpDir](#updirectory) | ▶ |
 
 **Page 2**
@@ -35154,16 +31934,16 @@ Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Bytes](#bytes) | System | [RunStats](#runtimestatistics) | GC Clr | RT Clr |   |
-| [Recall](#recall) | Recall+ | Recall- | Recall× | Recall÷ | ◀ |
-| [Store](#store) | Store+ | Store- | Store× | Store÷ | ▶ |
+| [Recall](#recall) | [Recall+](#rcl+) | [Recall-](#rcl-) | [Recall×](#rcl×) | [Recall÷](#rcl÷) | ◀ |
+| [Store](#store) | [Store+](#sto+) | [Store-](#sto-) | [Store×](#sto×) | [Store÷](#sto÷) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| `Ⓥ` | [▶](#copy) | Clone | [Incr](#increment) | [Decr](#decrement) | ▶ |
+| \[[Power](#powermenu)\] |   |   |   |   | ◀ |
+| `Ⓥ` | [▶](#copy) | [Clone](#newob) | [Incr](#increment) | [Decr](#decrement) | ▶ |
 
 ### ModesMenu Reference
 
@@ -35174,8 +31954,8 @@ Access: 🟨 N (+/-); [FlagsMenu](#flagsmenu) 🟦 F3; [MainMenu](#mainmenu-refe
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Modes](#modes) | [Reset](#resetmodes) | [System](#systemsetup) |   |   |   |
-| Grad | \[[Angles](#anglesmenu)\] | Beep | Flash | \[[Display](#displaymodesmenu-reference)\] | \[[Seps](#separatormodesmenu-reference)\] |
-| Deg | Rad | [n×π](#piradians) | \[[Math](#mathmodesmenu-reference)\] | \[[User](#usermodemenu-reference)\] | \[[UI](#userinterfacemodesmenu)\] |
+| [Grads](#grads) | \[[Angles](#anglesmenu)\] | Beep | Flash | \[[Display](#displaymodesmenu-reference)\] | \[[Seps](#separatormodesmenu-reference)\] |
+| [Deg](#degrees) | [Rad](#radians) | [n×π](#piradians) | \[[Math](#mathmodesmenu-reference)\] | \[[User](#usermodemenu-reference)\] | \[[UI](#userinterfacemodesmenu)\] |
 
 ### MultiSolverMenu
 
@@ -35193,9 +31973,9 @@ Access: 🟦 W (×)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| →Int | [IsPrime](#isprime) | [NextPr](#nextpr) | [PrevPr](#prevpr) | [GCD](#gcd) | [LCM](#lcm) |
-| [→Num](#num) | [→Q](#q) | [→Qπ](#q-1) | R#Seed | [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |
-| Σ | ∏ | QuoRem | [Factors](#factors) | Ran# | [Random](#random) |
+| [→Int](#→integer) | [IsPrime](#isprime) | [NextPr](#nextpr) | [PrevPr](#prevpr) | [GCD](#gcd) | [LCM](#lcm) |
+| [→Num](#→num) | [→Q](#→q) | [→Qπ](#→qπ) | [R#Seed](#rdz) | [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |
+| Σ | ∏ | [QuoRem](#quotientremainder) | [Factors](#factors) | [Ran#](#rand) | [Random](#random) |
 
 ### NumericalSolverMenu
 
@@ -35211,9 +31991,9 @@ Access: [ListMenu](#listmenu) ▶ 🟦 F5; [ProgramMenu](#programmenu) 🟦 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Eval](#evaluate) | [Run](#run) | Clone | [DTag](#deletetag) | [Tag→](#tag-1) | \[[Tools](#toolsmenu)\] |
-| [→List](#list) | [→Text](#totext) | [→Tag](#tag) | [→Graph](#togrob) | [→Prog](#program) | [→Array](#array) |
-| [Bytes](#bytes) | [Type](#type) | [TypeName](#typename) | [Obj→](#explode) | [→Num](#num) | →Frac |
+| [Eval](#evaluate) | [Run](#run) | [Clone](#newob) | [DTag](#deletetag) | [Tag→](#tag→) | \[[Tools](#toolsmenu-reference)\] |
+| [→List](#→list) | [→Text](#totext) | [→Tag](#→tag) | [→Graph](#togrob) | [→Prog](#→program) | [→Array](#→array) |
+| [Bytes](#bytes) | [Type](#type) | [TypeName](#typename) | [Obj→](#explode) | [→Num](#→num) | [→Frac](#→q) |
 
 ### PartsMenu
 
@@ -35225,47 +32005,55 @@ Access: 🟦 E (LN); [RealMenu](#realmenu) 🟦 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| R→I | →ℚ | →ℚπ | [→Decimal](#decimal) | [SignificantDigits](#sigdig) |   |
-| Truncate | [Mantissa](#mant) | [Exponent](#xpon) | [ceil](#ceil) | [floor](#floor) | ◀ |
-| [abs](#abs) | [sign](#sign) | [IntegerPart](#intpart) | [FractionalPart](#fracpart) | Round | ▶ |
+| [R→I](#→integer) | [→ℚ](#→q) | [→ℚπ](#→qπ) | [→Decimal](#→num) | [SignificantDigits](#sigdig) |   |
+| [Truncate](#trnc) | [Mantissa](#mant) | [Exponent](#xpon) | [ceil](#ceil) | [floor](#floor) | ◀ |
+| [abs](#abs) | [sign](#sign) | [IntegerPart](#intpart) | [FractionalPart](#fracpart) | [Round](#rnd) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [→2D](#to2dvector) | [→3D](#to3dvector) | [→Rectangular](#torectangular) | [→Cylindrical](#tocylindrical) | [→Spherical](#tospherical) |   |
-| [Object→](#explode) | [Range→](#fromrange) | [List→](#list-1) | Arry→ | [Vector→](#fromvector) | ◀ |
+| [Object→](#explode) | [Range→](#fromrange) | [List→](#list→) | [Arry→](#array→) | [Vector→](#fromvector) | ◀ |
 | [re](#re) | [im](#im) | [arg](#arg) | [Size](#size) | [Get](#get) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Tag→](#tag-1) | [→Tag](#tag) | [DeleteTag](#deletetag) | [Polynomial→](#frompolynomial) | [→Polynomial](#topolynomial) |   |
-| [StdRnd](#standardround) | [RelRnd](#relativeround) | [→StdUnc](#us) | [→RelUnc](#ur) | [PrcRnd](#precisionround) | ◀ |
+| [Tag→](#tag→) | [→Tag](#→tag) | [DeleteTag](#deletetag) | [Polynomial→](#frompolynomial) | [→Polynomial](#topolynomial) |   |
+| [StdRnd](#standardround) | [RelRnd](#relativeround) | [→StdUnc](#→us) | [→RelUnc](#→ur) | [PrcRnd](#precisionround) | ◀ |
 | [CstName](#constantname) | [CstValue](#constantvalue) | CstRng | [StdUnc](#standarduncertainty) | [RelUnc](#relativeuncertainty) | ▶ |
 
 ### PlotMenu
 
-Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F4; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
-
-*2 pages · 20 items total*
-
-**Page 1**
-
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-| Lines | Axes | [StatsPlotBins](#statsplotbins) | [XYPlotBins](#xyplotbins) | PlotRefreshRate |   |
-| Foregnd | Backgnd | LineWdth | [Xrange](#xrange) | [Yrange](#yrange) | ◀ |
-| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Scatter](#scatterplot) | [Truth](#truthplot) | ▶ |
-
-**Page 2**
+Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟨 F5; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| [Bar](#barplot) | [Histogrm](#histogramplot) | [Clear](#clearlcd) | Freeze | DrAxes | ▶ |
+|   |   |   |   |   |   |
+| [Draw](#drawretained) | [Xrange](#xrange) | [Yrange](#yrange) | \[[Types](#plottypesmenu)\] | \[[Options](#plotoptionsmenu)\] |   |
+
+### PlotOptionsMenu
+
+Access: [PlotMenu](#plotmenu) F5
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Lines](#curvefilling) | [Axes](#drawplotaxes) | [DrAxes](#drawaxes) | [StatsBins](#statsplotbins) | [XYBins](#xyplotbins) |   |
+| [Indep](#indep) | [Depnd](#depnd) | [Res](#resolution) | [Center](#plotcenter) | [Scale](#plotscale) | [LineWdth](#linewidth) |
+
+### PlotTypesMenu
+
+Access: [PlotMenu](#plotmenu) F4
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Histogrm](#histogramplot) |   |   |   |   |   |
+| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Truth](#truthplot) | [Scatter](#scatterplot) | [Bar](#barplot) |
 
 ### PolynomialsMenu
 
@@ -35278,7 +32066,7 @@ Access: 🟦 Q (8); [MathMenu](#mathmenu-reference) 🟦 F4; [SymbolicMenu](#sym
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Zeros](#zeros) | [MRoot](#multipleequationssolver) | \[[MSolvr](#solvermenu)\] | [Solve](#root) | [TVMRoot](#tvmroot) |   |
-| [PRoot](#proot) | [Obj→](#explode) | Display | QuoRem | [Root](#root) | ◀ |
+| [PRoot](#proot) | [Obj→](#explode) | Display | [QuoRem](#quotientremainder) | [Root](#root) | ◀ |
 | `Ⓟ''` | [→Poly](#topolynomial) | [Poly→](#frompolynomial) | [PEval](#peval) | [PCoef](#pcoef) | ▶ |
 
 **Page 2**
@@ -35299,13 +32087,23 @@ Access: [SolverMenu](#solvermenu) 🟨 F5
 |   |   |   |   |   |   |
 | [Eq](#equation) | [Indep](#indep) | [Root](#root) | \[[SolverMenu](#solvermenu)\] |   |   |
 
+### PowerMenu
+
+Access: [MemoryMenu](#memorymenu) ▶×2 🟨 F1
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Reset](#powerreset) |   |   |   |   |   |
+| [Stats](#powerview) | [Diag](#powerdiag) | [Hist](#powerhistory) | [Save](#powersave) | [Raw](#powerstats) | Back |
+
 ### PowersMenu
 
 Access: 🟨 E (LN); [MathMenu](#mathmenu-reference) F4; [RealMenu](#realmenu) 🟦 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [pow](#pow) | [xroot](#xroot) | FstSet | LstSet | popcnt | \[[Hyper](#hyperbolicmenu)\] |
+| [↑](#pow) | [xroot](#xroot) | FstSet | LstSet | popcnt | \[[Hyper](#hyperbolicmenu)\] |
 | [exp2](#exp2) | log2 | [expm1](#expm1) | [ln1p](#ln1p) | x³ | [∛](#cbrt) |
 | [exp](#exp) | [ln](#ln) | [exp10](#exp10) | [log10](#log10) | [x²](#sq) | [√](#sqrt) |
 
@@ -35328,8 +32126,8 @@ Access: 🟨 W (×); [MathMenu](#mathmenu-reference) 🟨 F2; [RealMenu](#realme
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | _Normal_ | _Student_ | _Chi²_ | _F-Distr_ | _FFT_ |   |
-| Γ | ln(Γ) | erf | erfc | RSeed | ◀ |
-| Comb | Perm | x! | Ran# | [Random](#random) | ▶ |
+| Γ | ln(Γ) | erf | erfc | [RSeed](#rdz) | ◀ |
+| Comb | Perm | [x!](#factorial) | [Ran#](#rand) | [Random](#random) | ▶ |
 
 **Page 2**
 
@@ -35356,7 +32154,7 @@ Access: [MathMenu](#mathmenu-reference) F6
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Size](#size) |   |   |   |   |   |
-| [→Range](#range) | [→∆Range](#range-1) | [→%Range](#range-2) | [→σRange](#range-3) | [∪](#rangeunion) | [∩](#rangeintersect) |
+| [→Range](#→range) | [→∆Range](#→∆range) | [→%Range](#→%range) | [→σRange](#→σrange) | [∪](#rangeunion) | [∩](#rangeintersect) |
 | `…` | `±` | `±%` | `±σ` | [Range→](#fromrange) | `ρ` |
 
 ### RealMenu
@@ -35367,7 +32165,7 @@ Access: 🟦 G (STO); [MainMenu](#mainmenu-reference) 🟨 F2; [MathMenu](#mathm
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Trig](#circularmenu)\] | \[[Hyper](#hyperbolicmenu)\] | \[[Powers](#powersmenu)\] | \[[Prob](#probabilitiesmenu)\] | \[[Angles](#anglesmenu)\] | \[[Parts](#partsmenu)\] |
 | [Ceil](#ceil) | [Floor](#floor) | rem | [%](#percent) | [%Chg](#percentchange) | [%Total](#percenttotal) |
-| [Min](#min) | [Max](#max) | [mod](#mod) | [abs](#abs) | [→Num](#num) | [→Q](#q) |
+| [Min](#min) | [Max](#max) | [mod](#mod) | [abs](#abs) | [→Num](#→num) | [→Q](#→q) |
 
 ### SeparatorModesMenu Reference
 
@@ -35378,8 +32176,8 @@ Access: [DisplayModesMenu](#displaymodesmenu-reference) 🟨 F6; [ModesMenu](#mo
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [1.2x10³²](#fancyexponent) | [1.2E32](#classicexponent) | [1.0→1.](#trailingdecimal) | [1→1.0](#showasdecimal) | Fixed0 |   |
-| #1 000 | #1.000 | #1'000 | #1_000 | \[[Disp](#displaymodesmenu-reference)\] | \[[Modes](#modesmenu-reference)\] |
-| [1 000](#numberspaces) | [1.000,](#numberdotorcomma) | [1'000](#numberticks) | [1_000](#numberunderscore) | [2.3](#decimaldot) | [2,3](#decimalcomma) |
+| #1 000 | #1.000 / #1,000 | #1'000 | #1_000 | \[[Disp](#displaymodesmenu-reference)\] | \[[Modes](#modesmenu-reference)\] |
+| [1 000](#numberspaces) | [1.000, / 1,000.](#numberdotorcomma) | [1'000](#numberticks) | [1_000](#numberunderscore) | [2.3](#decimaldot) | [2,3](#decimalcomma) |
 
 ### SignalProcessingMenu
 
@@ -35397,7 +32195,7 @@ Access: 🟨 P (7); [DifferentialSolverMenu](#differentialsolvermenu) F4; [Linea
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| \[[Multi](#multisolvermenu)\] | \[[Finance](#financesolvermenu)\] | \[[Plot](#plotmenu)\] | \[[Eqns](#equationsmenu)\] | [SolverImprecision](#solverimprecision) | [SolverIterations](#solveriterations) |
+| \[[Multi](#multisolvermenu)\] | \[[Finance](#financesolvermenu-reference)\] | \[[Plot](#plotmenu)\] | \[[Eqns](#equationsmenu)\] | SolverImprecision | [SolverIterations](#solveriterations) |
 | [▶Eq](#steq) | [Stoⓧ](#storealgebravariable) | \[[Symb](#symbolicsolvermenu)\] | \[[Diff](#differentialsolvermenu)\] | \[[Poly](#polynomialsolvermenu)\] | \[[Linear](#linearsolvermenu)\] |
 | [Eq▶](#rceq) | [ⓧ](#algebravariable) | [Root](#root) | [EvalEq](#evaleq) | [NxtEq](#nexteq) | \[[Solve](#solvingmenu)\] |
 
@@ -35433,26 +32231,25 @@ Access: 🟨 S (÷); [MathMenu](#mathmenu-reference) 🟨 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Σx² | Σy² | Min | Max | Σxy |  |
-| Σx | Σy | s | σ | ClrΣ | ◀ |
-| Σ+ | Σ− | n | x̄,ȳ | Med | ▶ |
+| [Σx²](#Σx²) | [Σy²](#Σy²) | [Min](#minΣ) | [Max](#maxΣ) | [Σxy](#Σxy) |   |
+| [Σx](#Σx) | [Σy](#Σy) | [s](#standarddeviation) | [σ](#populationstandarddeviation) | [ClrΣ](#clearΣ) | ◀ |
+| [Σ+](#Σ+) | [Σ−](#Σ-) | [n](#Σsize) | [x̄,ȳ](#average) | [Med](#median) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Scatter | FitPlot | Equation | m | b |  |
-| r | x̂ | ŷ | sCOV | σCOV | ◀ |
-| LinFit | LogFit | ExpFit | PwrFit | BestFit | ▶ |
+| [Scatter](#statsscatter) | [FitPlot](#statsfitplot) | [Equation](#regressionformula) | [m](#slope) | [b](#intercept) |   |
+| [r](#correlation) | [x̂](#predictx) | [ŷ](#predicty) | [sCOV](#covariance) | [σCOV](#populationcovariance) | ◀ |
+| [LinFit](#linearfit) | [LogFit](#logarithmicfit) | [ExpFit](#exponentialfit) | [PwrFit](#powerfit) | [BestFit](#bestfit) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| RawΣ | Bins | JoinPts | Prob | Plot |  |
-| s² | σ² | R² | Cols | Coeffs | ◀ |
-| StoΣ | RclΣ | Σ | XCol | YCol | ▶ |
-
+| [RawΣ](#linearfitsums) | [Bins](#frequencybins) | [JoinPts](#statsjoinplot) | \[[Prob](#probabilitiesmenu)\] | \[[Plot](#plotmenu)\] |   |
+| [s²](#variance) | [σ²](#populationvariance) | [R²](#rsquared) | [Cols](#datacolumns) | [Coeffs](#linearregression) | ◀ |
+| [StoΣ](#storeΣ) | [RclΣ](#recallΣ) | [Σ](#Σtotal) | [XCol](#independentcolumn) | [YCol](#dependentcolumn) | ▶ |
 
 ### SymbolicMenu
 
@@ -35462,7 +32259,7 @@ Access: 🟦 P (7); [AlgebraMenu](#algebramenu) 🟦 F6; [ArithmeticMenu](#arith
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Integ](#integrationmenu)\] | \[[DSolve](#differentialsolvermenu)\] | [Simplify](#autosimplify) | [KeepAll](#noautosimplify) |   |   |
 | \[[Arith](#arithmeticmenu)\] | \[[Calc](#calculationmenu)\] | \[[Trig](#trigidentitiesmenu)\] | \[[Exp/Ln](#explogidentitiesmenu)\] | \[[Poly](#polynomialsmenu)\] | \[[Graph](#plotmenu)\] |
-| Collect | Expand | Simplify | [→Poly](#topolynomial) | [→Prog](#program) | \[[Algbra](#algebramenu)\] |
+| Collect | Expand | Simplify | [→Poly](#topolynomial) | [→Prog](#→program) | \[[Algbra](#algebramenu)\] |
 
 ### SymbolicSolverMenu
 
@@ -35480,9 +32277,9 @@ Access: 🟦 Z (3); [CompareMenu](#comparemenu) 🟦 F3; [FlagsMenu](#flagsmenu)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Case](#case) | Then | When | \[[Compare](#comparemenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |
-| IfThen | IfElse | [IfErr](#iferr) | IfErrElse | [IFT](#ift) | [IFTE](#ifte) |
-| [<](#-3) | [=](#) | [>](#-5) | [≤](#-4) | [≠](#-1) | [≥](#-6) |
+| Case | Then | When | \[[Compare](#comparemenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |
+| [IfThen](#if) | [IfElse](#if) | IfErr | IfErrElse | [IFT](#ift) | [IFTE](#ifte) |
+| [<](#<) | [=](#=) | [>](#>) | [≤](#≤) | [≠](#≠) | [≥](#≥) |
 
 ### TextMenu
 
@@ -35491,8 +32288,8 @@ Access: 🟦 T (4)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [T→Real](#compiletoreal) | [T→Expr](#compiletoexpression) | [T→Int](#compiletointeger) | [T→Pos](#compiletopositive) |   |   |
-| [T→Code](#textcode) | [Code→T](#codetext) | [Extract](#extract) | [T→Obj](#compiletoobject) | [T→Alg](#compiletoalgebraic) | [T→Num](#compiletonumber) |
-| [→Text](#totext) | [Text→](#compile) | [Length](#size) | [Append](#add) | [Repeat](#repeat) | [C→Code](#charcode) |
+| [T→Code](#text→code) | [Code→T](#code→text) | [Extract](#extract) | [T→Obj](#compiletoobject) | [T→Alg](#compiletoalgebraic) | [T→Num](#compiletonumber) |
+| [→Text](#totext) | [Text→](#compile) | [Length](#size) | [Append](#add) | [Repeat](#multiply) | [C→Code](#char→code) |
 
 ### TimeMenu Reference
 
@@ -35504,7 +32301,7 @@ Access: 🟦 V (6); [AlarmMenu](#alarmmenu) 🟨 F2; [DateMenu](#datemenu-refere
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [→Time](#settime) | [→Date](#setdate) | _ClkAdj_ | \[[Dates](#datemenu-reference)\] | \[[Alarms](#alarmmenu)\] |   |
 | Chrono | [Ticks](#ticks) | [Dt+Tm](#datetime) | [T→Str](#totext) | [Wait](#wait) | [TEval](#teval) |
-| _hms | [Time](#time) | [→HMS](#hms) | [HMS→](#hms-1) | [HMS+](#hms-2) | [HMS-](#hms-) |
+| _hms | [Time](#time) | [→HMS](#→hms) | [HMS→](#hms→) | [HMS+](#hms+) | [HMS-](#hms-) |
 
 ### TrigIdentitiesMenu
 
@@ -35528,13 +32325,13 @@ Access: 🟦 U (5)
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | µ (-6) | n (-9) | p (-12) | T (+12) | P (+15) |   |
 | m (-3) | c (-2) | k (+3) | M (+6) | G (+9) | ◀ |
-| [Convert](#convert) | [Base](#base) | [Value](#unitvalue) | [Factor](#factorunit) | [→Unit](#unit) | ▶ |
+| [Convert](#convert) | [Base](#baseunits) | [Value](#unitvalue) | [Factor](#factorunit) | [→Unit](#→unit) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Ki | Mi | Gi | Ti | [Pi](#pi) |   |
+| Ki | Mi | Gi | Ti | Pi |   |
 | y (-24) | z (-21) | a (-18) | Z (+21) | Y (+24) | ◀ |
 | f (-15) | d (-1) | da (+1) | h (+2) | E (+18) | ▶ |
 
@@ -35550,13 +32347,13 @@ Access: 🟦 U (5)
 
 Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [MainMenu](#mainmenu-reference) 🟨 F6; [ModesMenu](#modesmenu-reference) F6
 
-*4 pages · 47 items total*
+*4 pages · 48 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [3-lines](#threerowsmenus) | [1-line](#singlerowmenus) | [Flat](#flatmenus) | [Round](#roundedmenus) | \[[Hide](#hideemptymenu)\] |   |
+| [3-lines](#threerowsmenus) | [1-line](#singlerowmenus) | [Flat](#flatmenus) | [Round](#roundedmenus) | [Hide](#hideemptymenu) |   |
 | ResultFont | StackFont | EditorFont | MultilineEditorFont | [CursorBlinkRate](#cursorblinkrate) | ◀ |
 | [GrRes](#graphicresultdisplay) | [GrStk](#graphicstackdisplay) | Beep | Flash | \[[User](#usermodemenu-reference)\] | ▶ |
 
@@ -35564,7 +32361,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Fixed0 | VProg | BusyIndicatorRefresh | \[[ExitMenu](#exitclearsmenu)\] | [ListEval](#listasprogram) |   |
+| Fixed0 | VProg | BusyIndicatorRefresh | [ExitMenu](#exitclearsmenu) | [ListEval](#listasprogram) |   |
 | [EditorWrapColumn](#editorwrapcolumn) | [TabWidth](#tabwidth) | [MaximumShowWidth](#maximumshowwidth) | [MaximumShowHeight](#maximumshowheight) | ErrorBeepFrequency | ◀ |
 | [cmd](#lowercase) | [CMD](#uppercase) | [Cmd](#capitalized) | [Command](#longform) | ErrorBeepDuration | ▶ |
 
@@ -35572,9 +32369,9 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [TextRenderingSizeLimit](#textrenderingsizelimit) | [GraphRenderingSizeLimit](#graphrenderingsizelimit) | PlotRefreshRate | AllVars | [SIPrefixCycle](#unitssiprefixcycle) |   |
+| [TextRenderingSizeLimit](#textrenderingsizelimit) | [GraphRenderingSizeLimit](#graphrenderingsizelimit) | [PlotRefreshRate](#plotrefreshrate) | AllVars | [SIPrefixCycle](#unitssiprefixcycle) |   |
 | [ResultGraphingTimeLimit](#resultgraphingtimelimit) | [StackGraphingTimeLimit](#stackgraphingtimelimit) | [GraphingTimeLimit](#graphingtimelimit) | [ShowTimeLimit](#showtimelimit) | [MinimumBatteryVoltage](#minimumbatteryvoltage) | ◀ |
-| [Units](#showbuiltinunits) | Const | [Eqns](#eqns) | [Libs](#libs) | Chars | ▶ |
+| [Units](#showbuiltinunits) | Const | Eqns | Libs | Chars | ▶ |
 
 **Page 4**
 
@@ -35582,7 +32379,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-|   |   |   |   |   | ▶ |
+|   |   | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 
@@ -35606,29 +32403,80 @@ Access: [MatrixMenu](#matrixmenu) 🟦 F5
 | [→Vec2](#to2dvector) | [→Vec3](#to3dvector) | [Vec→](#fromvector) | [→Cylind](#tocylindrical) | \[[Complex](#complexmenu)\] | \[[Matrix](#matrixmenu)\] |
 | [Norm](#norm) | [Dot](#dot) | [Cross](#cross) | [→Rect](#torectangular) | [→Polar](#topolar) | [→Spher](#tospherical) |
 
+### Catalog Reference
+
+See also: [Catalog](#catalog) user documentation
+
+Access: 🟨 (+); [MainMenu](#mainmenu-reference) 🟨 F1
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
 ### CharactersMenu Reference
 
 See also: [CharactersMenu](#charactersmenu) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟦 F (XEQ); [MainMenu](#mainmenu-reference) 🟦 F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### ConstantsMenu Reference
 
 See also: [ConstantsMenu](#constantsmenu) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟨 I (R↓); [MainMenu](#mainmenu-reference) 🟦 F3; [MathMenu](#mathmenu-reference) 🟨 F5
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### CustomMenu Reference
+
+See also: [CustomMenu](#custommenu) user documentation
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### EquationsMenu
 
-_Content loaded dynamically at runtime._
+Access: 🟨 F (XEQ); [MainMenu](#mainmenu-reference) 🟦 F2; [MathMenu](#mathmenu-reference) 🟨 F6; [SolverMenu](#solvermenu) 🟦 F4
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### FinanceSolverMenu Reference
+
+See also: [FinanceSolverMenu](#financesolvermenu) user documentation
+
+Access: 🟦 S (÷); [SolverMenu](#solvermenu) 🟦 F2
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### Library Reference
 
 See also: [Library](#library) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟦 H (RCL); [MainMenu](#mainmenu-reference) 🟦 F1
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### SolvingMenu
+
+Access: [SolverMenu](#solvermenu) F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### ToolsMenu Reference
+
+See also: [ToolsMenu](#toolsmenu) user documentation
+
+Access: A (Σ+); [ObjectMenu](#objectmenu) 🟦 F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### UnitsMenu
 
-_Content loaded dynamically at runtime._
+Access: 🟨 U (5)
 
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### VariablesMenu Reference
+
+See also: [VariablesMenu](#variablesmenu) user documentation
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._

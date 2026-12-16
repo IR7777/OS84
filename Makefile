@@ -483,12 +483,20 @@ help/$(NAME).md: $(HELP_SOURCES)
 	$(PRINT_COMMAND) mkdir -p help/img
 	$(PRINT_COMMAND) rsync -a --delete doc/img/*.bmp help/img/ 2>/dev/null || true
 
-doc/8-menus-tree-%.md: src/menu.cc src/ids.tbl tools/gen-menu-doc.py
+# The generator scans menu implementations, the default keymap, command IDs,
+# and documentation headings. Include directories to detect removed inputs.
+MENU_DOC_INPUTS := $(filter-out doc/8-menus-tree-%.md,$(wildcard doc/*.md doc/calc-help/*.md doc/commands/*.md))
+doc/8-menus-tree-%.md: $(wildcard src/*.cc) src/ids.tbl tools/gen-menu-doc.py $(MENU_DOC_INPUTS) doc doc/commands doc/calc-help
 	$(PRINT_GENERATE) python3 tools/gen-menu-doc.py --model $*
 
-help/$(NAME).idx: help/$(NAME).md
-	$(PRINT_GENERATE) grep -b '^#\|^\* `[^`]*`' $< | sed -e 's/:\(\* `[^`]*`\).*/:\1/g' | sort -k2 -t: > $@
-	$(PRINT_COMMAND) [ "$$(cat $@ | wc -L)" -lt 80 ] || { echo "Some help header exceeds 80 bytes"; exit 2; }
+check-menu-docs:
+	$(PRINT_COMMAND) python3 tools/test-gen-menu-doc.py
+.PHONY: check-menu-docs
+
+# Byte-exact, locale-independent index generation. The runtime scans this
+# format in order, so ordering affects case/alias collisions.
+help/$(NAME).idx: help/$(NAME).md tools/gen-help-index.py
+	$(PRINT_GENERATE) python3 tools/gen-help-index.py $< $@
 
 
 # ------------------------------------------------------------------------------

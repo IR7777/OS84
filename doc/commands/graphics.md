@@ -321,6 +321,29 @@ The width of the line is specified by [LineWidth](#linewidth). The line is drawn
 using the [foreground](#foreground) pattern.
 
 
+## Graphics circle operation
+
+DrawCircle draws a circle from a center at level 2 and a radius at level 1,
+using the current plot coordinate scales, line width and foreground pattern.
+Consumes both inputs. This is not the Circle equation set.
+
+## Graphics ellipse operation
+
+DrawEllipse draws an ellipse in the rectangle defined by the corner
+coordinates at levels 2 and 1. Uses the current line width and foreground
+pattern and consumes both inputs. This is not the Ellipse equation set.
+
+## Graphics rectangle operation
+
+DrawRectangle draws a rectangle between corners at levels 2 and 1, using
+current plot coordinate scales, line width and foreground pattern. Consumes
+both inputs; it is distinct from the Rect equation set.
+
+## DrawRoundedRectangle
+
+DrawRoundedRectangle uses corner coordinates at levels 3 and 2 and a
+rounding radius at level 1. It consumes the three arguments.
+
 ## Pict
 
 `Pict` is the name given to the graphics shown on the calculator's screen.

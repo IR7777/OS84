@@ -9,6 +9,23 @@ Any simulation of the library can also be run with uncertain inputs: the
 σROOT command, in the Functions submenu of the Uncertainty section of the
 Function Library, gives every unknown with its standard uncertainty.
 
+## Phys
+
+Physics equations supplied by the shipped config/equations.csv file.
+These single equations differ from the compiled equation sets in Force&E and Gas.
+
+### RelativityMassEnergy
+
+Mass-energy equivalence E = m c². E is energy in joules and m is mass in kg.
+Retrieve the equation with `"RelativityMassEnergy" LibEq`.
+
+### IdealGas
+
+Ideal gas equation P V = n R T. Pressure is in Pa, volume in m³, amount in mol,
+and temperature in kelvin. Retrieve with `"IdealGas" LibEq`.
+
+## Beam&Col
+
 ## Columns and Beams
 
 The 21 variables in the Columns and Beams section are:
@@ -44,6 +61,8 @@ For simply supported beams and cantilever beams ([Simple Deflection](#Simple�
 * Internal bending moment is positive counterclockwise on the left-hand part.
 * Shear force is positive downward on the left-hand part.
 
+### ElastBukl
+
 ### Elastic Buckling
 
 These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
@@ -54,8 +73,10 @@ These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
 ```rpl
 L=7.3152_m  r=4.1148_cm  E=199947961.502_kPa  A=53.0967_cm^2  K=0.7  I=8990598.7930_mm^4
 @ Expecting [ Pcr=676.60192 6324 kN σcr=127 428.24437 8 kPa ]
-'ROOT(ⒺElastic Buckling;[Pcr;σcr];[1_kN;1_kPa])'
+'ROOT(ⒺElastBukl;[Pcr;σcr];[1_kN;1_kPa])'
 ```
+
+### EccCol
 
 ### Eccentric Columns
 
@@ -67,8 +88,10 @@ These equations apply to a slender column (`K·L/r>100`) with length factor `K`.
 ```rpl
 L=6.6542_m  A=187.9351_cm^2  r=8.4836_cm  E=206842718.795_kPa  K=1  P=1908.2571_kN  c=15.24_cm  ε=1.1806_cm
 @ Expecting [ σmax=140 853.09700 6 kPa I=135 259 652.161 mm↑4 ]
-'ROOT(ⒺEccentric Columns;[σmax;I];[1_kPa;1_mm^4])'
+'ROOT(ⒺEccCol;[σmax;I];[1_kPa;1_mm^4])'
 ```
+
+### SimDefl
 
 ### Simple Deflection
 
@@ -78,8 +101,10 @@ L=6.6542_m  A=187.9351_cm^2  r=8.4836_cm  E=206842718.795_kPa  K=1  P=1908.2571_
 ```rpl
 L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ y=-0.60048 54094 96 in ]
-'ROOT(ⒺSimple Deflection;[y];[1_in])'
+'ROOT(ⒺSimDefl;[y];[1_in])'
 ```
+
+### SimSlope
 
 ### Simple Slope
 
@@ -90,8 +115,10 @@ L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_f
 L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf
  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ θ=-8.76317 82526 7⁳⁻² ° ]
-'ROOT(ⒺSimple Slope;[θ];[0_°])'
+'ROOT(ⒺSimSlope;[θ];[0_°])'
 ```
+
+### SimMom
 
 ### Simple Moment
 
@@ -101,8 +128,10 @@ L=20_ft  E=29000000_psi  I=40_in^4  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_f
 ```rpl
 L=20_ft  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ Mx=9 782.1945 ft·lbf ]
-'ROOT(ⒺSimple Moment;[Mx];[1_ft*lbf])'
+'ROOT(ⒺSimMom;[Mx];[1_ft*lbf])'
 ```
+
+### SimShear
 
 ### Simple Shear
 
@@ -112,8 +141,10 @@ L=20_ft  a=10_ft  P=674.427_lbf  c=17_ft  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=
 ```rpl
 L=20_ft  a=10_ft  P=674.427_lbf  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 @ Expecting [ V=624.387 lbf ]
-'ROOT(ⒺSimple Shear;[V];[1_lbf])'
+'ROOT(ⒺSimShear;[V];[1_lbf])'
 ```
+
+### CantDefl
 
 ### Cantilever Deflection
 
@@ -123,8 +154,10 @@ L=20_ft  a=10_ft  P=674.427_lbf  M=3687.81_ft*lbf  w=102.783_lbf/ft  x=9_ft
 ```rpl
 L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ y=-0.33163 03448 28 in ]
-'ROOT(ⒺCantilever Deflection;[y];[0_in])'
+'ROOT(ⒺCantDefl;[y];[0_in])'
 ```
+
+### CantSlope
 
 ### Cantilever Slope
 
@@ -134,8 +167,10 @@ L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=1
 ```rpl
 L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ θ=-0.26522 01876 49 ° ]
-'ROOT(ⒺCantilever Slope;[θ];[0_°])'
+'ROOT(ⒺCantSlope;[θ];[0_°])'
 ```
+
+### CantMom
 
 ### Cantilever Moment
 
@@ -145,8 +180,10 @@ L=10_ft  E=29000000_psi  I=15_in^4  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=1
 ```rpl
 L=10_ft  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 @ Expecting [ Mx=-200 ft·lbf ]
-'ROOT(ⒺCantilever Moment;[Mx];[1_ft*lbf])'
+'ROOT(ⒺCantMom;[Mx];[1_ft*lbf])'
 ```
+
+### CantShear
 
 ### Cantilever Shear
 
@@ -156,9 +193,11 @@ L=10_ft  P=500_lbf  M=800_ft*lbf  a=3_ft  c=6_ft  w=100_lbf/ft  x=8_ft
 ```rpl
 L=10_ft  P=500_lbf  a=3_ft  x=8_ft  w=100_lbf/ft
 @ Expecting [ V=200 lbf ]
-'ROOT(ⒺCantilever Shear;[V];[1_lbf])'
+'ROOT(ⒺCantShear;[V];[1_lbf])'
 ```
 
+
+## Electric
 
 ## Electricity
 
@@ -243,6 +282,8 @@ The 78 variables in the Electricity section are:
 * `meeff`: Electron effective mass
 * `mheff`: Hole effective mass
 
+### Coulomb
+
 ### Coulomb’s Law & E Field
 
 These equations describe the electrostatic force between two point charged particles and the electric field observed at the position of a test charge which replaces one of the two charges `q1` or `q2` in the expression of the electric force. A finite object carrying a net charge `q1` can be considered as a point charge if the distance to the position of the point charge `q2` is much greater than the object dimension, see example 2, for the approximate calculations of the electric force and electric field far away from a charged plate.
@@ -251,7 +292,7 @@ These equations describe the electrostatic force between two point charged parti
 ```rpl
 q1=1.6E-19_C  q2=1.6E-19_C  r=4.00E-13_cm  εr=1  qtest=1.6E-19_C
 @ Expecting [ F=14.38008 28579 N Er=8.98755 17861 7⁳¹⁹ N/C ]
-'ROOT(ⒺCoulomb’s Law & E Field;[F;Er];[1_N;1_N/C])'
+'ROOT(ⒺCoulomb;[F;Er];[1_N;1_N/C])'
 ```
 
 * **Example 2**. A square metal plate `L = 8_cm` on a side carries a charge of `q1 = 6_μC`. Approximate values of the electric force & electric field for a point charge `q2 = 1_μC` located at `r = 3_m` can be calculated with Coulomb’s law if the separation distance is much greater than the plate dimension `r >> L`. The whole plate is indeed considered as being a point charge providing that `r > 10 · L`. Therefore, to calculate `[F_N;Er_N/C]`:
@@ -259,9 +300,11 @@ q1=1.6E-19_C  q2=1.6E-19_C  r=4.00E-13_cm  εr=1  qtest=1.6E-19_C
 L=8_cm r=3_m q1=6E-6_C  q2=1E-6_C  r=3_m  εr=1  qtest=1E-6_C
 @ Expecting [ F=5.99170 11907 8⁳⁻³ N Er=5 991.70119 078 N/C ]
 if 'r > 10*L' then
- 'ROOT(ⒺCoulomb’s Law & E Field;[F;Er];[1_N;1_N/C])'
+ 'ROOT(ⒺCoulomb;[F;Er];[1_N;1_N/C])'
 end
 ```
+
+### E-InfLine
 
 ### E Field Infinite Line
 
@@ -271,7 +314,7 @@ The expression for the radial electric field at the distance `r` is approximatel
 ```rpl
 Q=5E-6_C  L=3_m  r=0.05_m  εr=1
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=599 170.11907 8 N/C ]
-'ROOT(ⒺE Field Infinite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-InfLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 @ Keep
 ```
 The code below saves the reference value for comparison with the example 2 in [E Field Finite Line](#E Field Finite Line):
@@ -279,6 +322,8 @@ The code below saves the reference value for comparison with the example 2 in [E
 @ Save the reference value for comparison below
 Er0=Er
 ```
+
+### E-FinLine
 
 ### E Field Finite Line
 
@@ -291,7 +336,7 @@ The expression of the radial electric field at the distance `r` depends on the s
 r='(3_m)/(2*tan 30_°)' θ₂='360_°-30_°'
 Q=5E-6_C  L=3_m  r=2.5981_m  εr=1  θ₁=30_°
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=5 765.46436 894 N/C ]
-'ROOT(ⒺE Field Finite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-FinLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 @ Keep
 ```
 
@@ -300,7 +345,7 @@ Q=5E-6_C  L=3_m  r=2.5981_m  εr=1  θ₁=30_°
 Q=5E-6_C  L=3_m  r=5_cm  εr=1  θ₁='atan(L/2/r)' θ₂='360_°-θ₁'
 if 'r < L/10' then
 @ Expecting [ λ=1.66666 66666 7⁳⁻⁶ C/m Er=598 837.52392 7 N/C ]
-'ROOT(ⒺE Field Finite Line;[λ;Er];[1_C/m;1_N/C])'
+"E-FinLine" LibEq [λ Er] [1_C/m 1_N/C] ROOT
 end
 @ Keep
 ```
@@ -311,6 +356,8 @@ Er0 Er %Ch
 @ % of relative difference
 ```
 
+### E-InfPlt
+
 ### E Field Infinite Plate
 
 The expression of the perpendicular electric field is constant over an infinite plate and can approximate the field at a distance `d` from a finite plate if it is very small compare to the dimensions (length or width `L`) of the plate. On the contrary if `d >> L`, `Ep` can be approximated if we consider the whole plate as being a point charge with `q = σ·A` (where `σ` is the surface charge density), see example 2 of [Coulomb’s Law & E Field](#Coulomb’s Law & E Field).
@@ -320,9 +367,11 @@ The expression of the perpendicular electric field is constant over an infinite 
 L=8_cm A='L^2' d=5_mm Q=6E-6_C  A=64_cm^2  εr=1
 @ Expecting [ σ=0.00000 00937 5 C/cm↑2 Ep=52 941 049.9972 N/C ]
 if 'd < L/10' then
- 'ROOT(ⒺE Field Infinite Plate;[σ;Ep];[1_C/cm^2;1_N/C])'
+ "E-InfPlt" LibEq [σ Ep] [1_C/cm^2 1_N/C] ROOT
 end
 ```
+
+### Ohm&Pwr
 
 ### Ohm’s Law & Power
 
@@ -330,8 +379,10 @@ end
 ```rpl
 V=24_V  I=16_A
 @ Expecting [ R=1.5 Ω P=384 W ]
-'ROOT(ⒺOhm’s Law & Power;[R;P];[1_Ω;1_W])'
+'ROOT(ⒺOhm&Pwr;[R;P];[1_Ω;1_W])'
 ```
+
+### VoltDiv
 
 ### Volt Divider
 
@@ -339,8 +390,10 @@ V=24_V  I=16_A
 ```rpl
 R1=40_Ω  R2=10_Ω  V=100_V
 @ Expecting [ V1=80. V ]
-'ROOT(ⒺVolt Divider;[V1];[1_V])'
+'ROOT(ⒺVoltDiv;[V1];[1_V])'
 ```
+
+### CurrDiv
 
 ### Current Divider
 
@@ -348,8 +401,10 @@ R1=40_Ω  R2=10_Ω  V=100_V
 ```rpl
 R1=10_Ω  R2=6_Ω  I=15_A
 @ Expecting [ I1=5.625 A ]
-'ROOT(ⒺCurrent Divider;[I1];[1_A])'
+'ROOT(ⒺCurrDiv;[I1];[1_A])'
 ```
+
+### WireRes
 
 ### Wire Resistance
 
@@ -357,8 +412,10 @@ R1=10_Ω  R2=6_Ω  I=15_A
 ```rpl
 ρ=0.0035_Ω*cm  L=50_cm  A=1_cm^2
 @ Expecting [ R=0.175 Ω ]
-'ROOT(ⒺWire Resistance;[R];[1_Ω])'
+'ROOT(ⒺWireRes;[R];[1_Ω])'
 ```
+
+### Res&Cond
 
 ### Resistivity & Conductivity
 
@@ -368,8 +425,10 @@ The electrical resistivity `ρ` of most materials changes with temperature. If t
 ```rpl
 ρ0=1.68E-8_Ω*m  αT=4.04E-3_K^-1  T0=293,15_K  T=373,15_K
 @ Expecting [ ρ=2.22297 6⁳⁻⁸ Ω·m σ=44 984 741.1758 S/m ]
-'ROOT(ⒺResistivity & Conductivity;[ρ;σ];[1_(Ω*m);1_(S/m)])'
+'ROOT(ⒺRes&Cond;[ρ;σ];[1_(Ω*m);1_(S/m)])'
 ```
+
+### Ser/Par R
 
 ### Series & Parallel R
 
@@ -379,8 +438,10 @@ The electrical resistivity `ρ` of most materials changes with temperature. If t
 ```rpl
 R1=2_Ω  R2=3_Ω
 @ Expecting [ Rs=5 Ω Rp=1.2 Ω ]
-'ROOT(ⒺSeries & Parallel R;[Rs;Rp];[1_Ω;1_Ω])'
+"Ser/Par R" LibEq [Rs Rp] [1_Ω 1_Ω] ROOT
 ```
+
+### Ser/Par C
 
 ### Series & Parallel C
 
@@ -390,8 +451,10 @@ R1=2_Ω  R2=3_Ω
 ```rpl
 C1=2_μF  C2=3_μF
 @ Expecting [ Cs=1.2 μF Cp=5 μF ]
-'ROOT(ⒺSeries & Parallel C;[Cs;Cp];[1_μF;1_μF])'
+"Ser/Par C" LibEq [Cs Cp] [1_μF 1_μF] ROOT
 ```
+
+### Ser/Par L
 
 ### Series & Parallel L
 
@@ -401,8 +464,10 @@ C1=2_μF  C2=3_μF
 ```rpl
 L1=17_mH  L2=16.5_mH
 @ Expecting [ Ls=33.5 mH Lp=8.37313 43283 6 mH ]
-'ROOT(ⒺSeries & Parallel L;[Ls;Lp];[1_mH;1_mH])'
+"Ser/Par L" LibEq [Ls Lp] [1_mH 1_mH] ROOT
 ```
+
+### CapEnrg
 
 ### Capacitive Energy
 
@@ -410,8 +475,10 @@ L1=17_mH  L2=16.5_mH
 ```rpl
 E=0.025_J  C=20_μF
 @ Expecting [ V=50. V q=1 000. μC ]
-'ROOT(ⒺCapacitive Energy;[V;q];[1_V;1_μC])'
+'ROOT(ⒺCapEnrg;[V;q];[1_V;1_μC])'
 ```
+
+### E-Density
 
 ### Volumic Density Electric Energy
 
@@ -419,8 +486,10 @@ E=0.025_J  C=20_μF
 ```rpl
 E=5_V/m  εr=1
 @ Expecting [ uE=1.10677 34773 5⁳⁻¹⁰ J/m↑3 ]
-'ROOT(ⒺVolumic Density Electric Energy;[uE];[1_(J/m^3)])'
+"E-Density" LibEq [uE] [1_(J/m^3)] ROOT
 ```
+
+### IndEnrg
 
 ### Inductive Energy
 
@@ -428,8 +497,10 @@ E=5_V/m  εr=1
 ```rpl
 E=4_J L=15_mH
 @ Expecting [ I=23.09401 07676 A ]
-'ROOT(ⒺInductive Energy;[I];[1_A])'
+'ROOT(ⒺIndEnrg;[I];[1_A])'
 ```
+
+### RLCdelay
 
 ### RLC Current Delay
 
@@ -439,8 +510,10 @@ E=4_J L=15_mH
 ```rpl
 f=107_Hz  C=80_μF  L=20_mH  R=5_Ω
 @ Expecting [ ω=672.30082 7868 r/s φs=-45.82915 71488 ° φp=-5.87715 65317 1 ° XC=18.59286 71836 Ω XL=13.44601 65574 Ω ]
-'ROOT(ⒺRLC Current Delay;[ω;φs;φp;XC;XL];[1_r/s;1_°;1_°;1_Ω;1_Ω])'
+'ROOT(ⒺRLCdelay;[ω;φs;φp;XC;XL];[1_r/s;1_°;1_°;1_Ω;1_Ω])'
 ```
+
+### DCcapI
 
 ### DC Capacitor Current
 
@@ -450,8 +523,10 @@ These equations approximate the dc current required to charge the voltage on a c
 ```rpl
 C=15_μF  Vi=2.3_V  Vf=3.2_V  I=10_A  ti=0_μs
 @ Expecting [ ΔV=0.9 V Δt=1.35 μs tf=1.35 μs ]
-'ROOT(ⒺDC Capacitor Current;[ΔV;Δt;tf];[1_V;1_μs;1_μs])'
+'ROOT(ⒺDCcapI;[ΔV;Δt;tf];[1_V;1_μs;1_μs])'
 ```
+
+### CapChrg
 
 ### Capacitor Charge
 
@@ -459,8 +534,10 @@ C=15_μF  Vi=2.3_V  Vf=3.2_V  I=10_A  ti=0_μs
 ```rpl
 C=20_μF  V=100_V
 @ Expecting [ q=0.002 C ]
-'ROOT(ⒺCapacitor Charge;[q];[1_C])'
+'ROOT(ⒺCapChrg;[q];[1_C])'
 ```
+
+### DCindV
 
 ### DC Inductor Voltage
 
@@ -470,8 +547,10 @@ These equations approximate the dc voltage induced in an inductor by a change in
 ```rpl
 L=100_mH  V=52_V  Δt=32_μs  ILi=23_A  ti=0_μs
 @ Expecting [ ΔIL=-1.664⁳⁻² A ILf=22.98336 A tf=32 μs ]
-'ROOT(ⒺDC Inductor Voltage;[ΔIL;ILf;tf];[1_A;1_A;1_μs])'
+'ROOT(ⒺDCindV;[ΔIL;ILf;tf];[1_A;1_A;1_μs])'
 ```
+
+### RCtrans
 
 ### RC Transient
 
@@ -481,8 +560,10 @@ L=100_mH  V=52_V  Δt=32_μs  ILi=23_A  ti=0_μs
 ```rpl
 Vi=0_V  C=50_μF  Vf=10_V  R=100_Ω  t=2_ms
 @ Expecting [ V=3.29679 95396 4 V ]
-'ROOT(ⒺRC Transient;[V];[1_V])'
+'ROOT(ⒺRCtrans;[V];[1_V])'
 ```
+
+### RLtrans
 
 ### RL Transient
 
@@ -492,8 +573,10 @@ Vi=0_V  C=50_μF  Vf=10_V  R=100_Ω  t=2_ms
 ```rpl
 Vi=0_V  Vf=5_V  R=50_Ω  L=50_mH  t=75_μs
 @ Expecting [ I=7.22565 13671 4⁳⁻³ A ]
-'ROOT(ⒺRL Transient;[I];[1_A])'
+'ROOT(ⒺRLtrans;[I];[1_A])'
 ```
+
+### ResFreq
 
 ### Resonant Frequency
 
@@ -501,8 +584,10 @@ Vi=0_V  Vf=5_V  R=50_Ω  L=50_mH  t=75_μs
 ```rpl
 L=500_mH  C=8_μF  R=10_Ω
 @ Expecting [ ω₀=500. r/s Qs=25. Qp=0.04 f0=79.57747 15459 Hz ]
-'ROOT(ⒺResonant Frequency;[ω₀;Qs;Qp;f0];[1_r/s;1;1;1_Hz])'
+'ROOT(ⒺResFreq;[ω₀;Qs;Qp;f0];[1_r/s;1;1;1_Hz])'
 ```
+
+### PlateCap
 
 ### Plate Capacitor
 
@@ -512,8 +597,10 @@ L=500_mH  C=8_μF  R=10_Ω
 ```rpl
 C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 @ Expecting [ d=80.04185 7882 pm σ=750 000. μC/m↑2 Ein=3.74803 89378 6⁳¹⁰ N/C ΔV=3. V ]
-'ROOT(ⒺPlate Capacitor;[d;σ;Ein;ΔV];[1_pm;1_(μC/m^2);1_(N/C);1_V])'
+'ROOT(ⒺPlateCap;[d;σ;Ein;ΔV];[1_pm;1_(μC/m^2);1_(N/C);1_V])'
 ```
+
+### CylCap
 
 ### Cylindrical Capacitor
 
@@ -523,8 +610,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 εr=1  Q=75_μC  ro=1_cm  ri=.999_cm  L=10_cm
 @ Expecting [ C=5 560.46819 203 pF ΔV=13 488.07284 02 V ]
-'ROOT(ⒺCylindrical Capacitor;[C;ΔV];[1_pF;1_V])'
+'ROOT(ⒺCylCap;[C;ΔV];[1_pF;1_V])'
 ```
+
+### SolInd
 
 ### Solenoid Inductance
 
@@ -534,8 +623,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 μr=2.5  n=40_1/cm  A=0.2_cm^2  h=3_cm
 @ Expecting [ L=0.03015 92894 7 mH ]
-'ROOT(ⒺSolenoid Inductance;[L];[1_mH])'
+'ROOT(ⒺSolInd;[L];[1_mH])'
 ```
+
+### TorInd
 
 ### Toroid Inductance
 
@@ -545,8 +636,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 μr=1  N=5000  h=2_cm  ri=2_cm  ro=4_cm
 @ Expecting [ L=69.31471 80468 mH ]
-'ROOT(ⒺToroid Inductance;[L];[1_mH])'
+'ROOT(ⒺTorInd;[L];[1_mH])'
 ```
+
+### SinVolt
 
 ### Sinusoidal Voltage
 
@@ -554,8 +647,10 @@ C=25_μF  εr=2.26  A=1_cm^2  Q=75_μC
 ```rpl
 Vmax=110_V  t=30_μs  f=60_Hz  φ=15_°
 @ Expecting [ ω=376.99111 8431 r/s V=29.66992 85671 V ]
-'ROOT(ⒺSinusoidal Voltage;[ω;V];[1_r/s;1_V])'
+'ROOT(ⒺSinVolt;[ω;V];[1_r/s;1_V])'
 ```
+
+### SinCurr
 
 ### Sinusoidal Current
 
@@ -563,8 +658,10 @@ Vmax=110_V  t=30_μs  f=60_Hz  φ=15_°
 ```rpl
 t=3.2_s  Imax=10_A  ω=636_r/s  φ=30_°
 @ Expecting [ f=101.22254 3806 Hz I=-0.28436 91656 8 A ]
-'ROOT(ⒺSinusoidal Current;[f;I];[1_Hz;1_A])'
+'ROOT(ⒺSinCurr;[f;I];[1_Hz;1_A])'
 ```
+
+### DriftSpd
 
 ### Drift Speed & Current Density
 
@@ -572,8 +669,10 @@ t=3.2_s  Imax=10_A  ω=636_r/s  φ=30_°
 ```rpl
 I=1_A  n=8.5e28_(m^-3)  r=0.1_cm  A='Ⓒπ*(r_cm)^2'  ρ='Ⓒqe*n' σ='CONVERT(→NUM(Ⓒqe*(n_(m^-3))*40_(cm^2/(V*s)));1_S/m)'
 @ Expect [ vd=2.33733 41683 6⁳⁻⁵ m/s J=31.83098 86184 A/cm↑2 E=5.84333 54209⁳⁻³ V/m ]
-'ROOT(ⒺDrift Speed & Current Density;[vd;J;E];[1_m/s;1_(A/cm^2);1_(V/m)])'
+'ROOT(ⒺDriftSpd;[vd;J;E];[1_m/s;1_(A/cm^2);1_(V/m)])'
 ```
+
+### Mobility
 
 ### Electron & Hole Mobilities
 
@@ -583,7 +682,7 @@ In accordance with microscopic Ohm's law, the current density is proportional to
 ```rpl
 τc=4.09365 36801 40e-15_s meeff=1.09312 60456 68e-31 kg mheff=4.55469 18569 5e-31 kg nh=6.0e18_(m^-3) ne=1.04e19_(m^-3) E=6.0e-9_V/m
 @ Expecting [ μe=60. cm↑2/(V·s) μh=14.4 cm↑2/(V·s) Je=5.99854 93177⁳⁻¹¹ A/m↑2 Jh=8.30568 36706 6⁳⁻¹² A/m↑2 J=6.82911 76847 6⁳⁻¹¹ A/m↑2 σ=0.01138 18628 08 S/m ]
-'ROOT(ⒺElectron & Hole Mobilities;[μe;μh;Je;Jh;J;σ];[1_(cm^2/(V*s));1_(cm^2/(V*s));1_(A/m^2);1_(A/m^2);1_(A/m^2);1_(S/m)])'
+'ROOT(ⒺMobility;[μe;μh;Je;Jh;J;σ];[1_(cm^2/(V*s));1_(cm^2/(V*s));1_(A/m^2);1_(A/m^2);1_(A/m^2);1_(S/m)])'
 ```
 
 ## Fluids
@@ -621,6 +720,8 @@ The 30 variables in the Fluids section are:
 * `y1`: Initial height
 * `y2`: Final height
 
+### PresDepth
+
 ### Pressure At Depth
 
 This equation describes hydrostatic pressure for an incompressible fluid. Depth `h` is positive downwards from the reference.
@@ -631,8 +732,10 @@ This equation describes hydrostatic pressure for an incompressible fluid. Depth 
 ```rpl
 h=100_m  ρ=1025.1817_kg/m^3  P0=1_atm
 @ Expecting [ P=1 106.68481 183 kPa ]
-'ROOT(ⒺPressure at Depth;[P];[1_kPa])'
+'ROOT(ⒺPresDepth;[P];[1_kPa])'
 ```
+
+### Bernoulli
 
 ### Bernoulli Equation
 
@@ -644,8 +747,10 @@ These equations represent the streamlined flow of an incompressible fluid.
 ```rpl
 P2=25_psi  P1=75_psi  y2=35_ft  y1=0_ft  D1=18_in  ρ=64_lb/ft^3  v1=100_ft/s
 @ Expect [ A1=254.46900 4941 in↑2 ΔP=-50. psi Δy=35. ft Q=10 602.87520 59 ft↑3/min M=678 584.01317 5 lb/min v2=122.42131 1569 ft/s A2=207.86332 19 in↑2 D2=16.26836 81217 in ]
-'ROOT(ⒺBernoulli Equation;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
+'ROOT(ⒺBernoulli;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
 ```
+
+### FlowLoss
 
 ### Flow with Losses
 
@@ -657,8 +762,10 @@ These equations extend Bernoulli’s equation to include power input (or output)
 ```rpl
 P2=30_psi  P1=65_psi  y2=100_ft  y1=0_ft  ρ=64_lb/ft^3  D1=24_in  hL=2.0_(ft/s)^2  W=25_hp  v1=100_ft/s
 @ Expecting [ A1=452.38934 2117 in↑2 ΔP=-35 psi Δy=100 ft Q=18 849.55592 15 ft↑3/min M=1 206 371.57898 lb/min v2=93.12684 14502 ft/s A2=485.77760 7264 in↑2 D2=24.86988 66004 in ]
-'ROOT(ⒺFlow with Losses;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
+'ROOT(ⒺFlowLoss;[A1;ΔP;Δy;Q;M;v2;A2;D2];[1_in^2;1_psi;1_ft;1_ft^3/min;1_lb/min;1_ft/s;1_in^2;1_in])'
 ```
+
+### PipeFlow
 
 ### Flow In Full Pipes
 
@@ -670,9 +777,11 @@ These equations adapt Bernoulli’s equation for flow in a round, full pipe, inc
 ```rpl
 ρ=62.4_lb/ft^3  D=12_in  vavg=8_ft/s  P2=15_psi  P1=20_psi  y2=40_ft  y1=0_ft  μ=0.00002_lbf*s/ft^2  ΣK=2.25  ϵ=0.02_in  L=250_ft
 @ Expect [ ΔP=-5. psi Δy=40. ft A=113.09733 5529 in↑2 n=1.03121 95050 1⁳⁻⁵ ft↑2/s Q=376.99111 8431 ft↑3/min M=23 524.24579 01 lb/min Reynolds=775 780.51628 2 f=4.32637 07915 4⁳⁻³ W=24.95162 12864 hp ]
-'ROOT(ⒺFlow In Full Pipes;[ΔP;Δy;A;n;Q;M;Reynolds;f;W];[1_psi;1_ft;1_in^2;1_ft^2/s;1_ft^3/min;1_lb/min;1;1;1_hp])'
+'ROOT(ⒺPipeFlow;[ΔP;Δy;A;n;Q;M;Reynolds;f;W];[1_psi;1_ft;1_in^2;1_ft^2/s;1_ft^3/min;1_lb/min;1;1;1_hp])'
 ```
 'Reynolds='(D_m)*(vavg_(m/s))*(ρ_(kg/m^3))/(μ_(kg/(m*s)))'  Reynolds=775 780.51628 23186 30725 06
+## Force&E
+
 ## Forces and Energy
 
 The 37 variables in the Force and Energy section are:
@@ -716,6 +825,8 @@ force ([Law of Gravitation](#Law of Gravitation)), or Drag force ([Drag force](#
 * `UGi`: Initial gravitational potential energy (dim.: force·length, in SI: joule, J)
 * `UGf`: Final gravitational potential energy (dim.: force·length, in SI: joule, J)
 
+### LinMech
+
 ### Linear Mechanics
 
 * To calculate `[F_lbf;Ki_ft*lbf;vf_ft/s;Kf_ft*lbf;W_ft*lbf;x_ft;Pavg_hp]` (Force at `x`; Initial kinetic energy; Final speed; Final kinetic energy; Work; Average Power) from 4 known variables:
@@ -723,8 +834,10 @@ force ([Law of Gravitation](#Law of Gravitation)), or Drag force ([Drag force](#
 t=10_s  m=50_lb  a=12.5_ft/s^2  vi=0_ft/s
 @ Expecting [ F=19.42559 38572 lbf Ki=0. ft·lbf vf=125. ft/s Kf=12 140.99616 08 ft·lbf W=12 140.99616 08 ft·lbf x=625. ft Pavg=2.20745 38474 1 hp ]
 @ Note Ki is approximately 0
-'ROOT(ⒺLinear Mechanics;[F;Ki;vf;Kf;W;x;Pavg];[1_lbf;1_ft*lbf;1_ft/s;1_ft*lbf;1_ft*lbf;1_ft;1_hp])'
+'ROOT(ⒺLinMech;[F;Ki;vf;Kf;W;x;Pavg];[1_lbf;1_ft*lbf;1_ft/s;1_ft*lbf;1_ft*lbf;1_ft;1_hp])'
 ```
+
+### AngMech
 
 ### Angular Mechanics
 
@@ -732,8 +845,10 @@ t=10_s  m=50_lb  a=12.5_ft/s^2  vi=0_ft/s
 ```rpl
 I=1750_lb*in^2  θ=360_°  r=3.5_in  α=10.5_r/min^2  ωi=0_r/s
 @ Expecting [ τ=1.10168 29849 6⁳⁻³ ft·lbf Ki=0. ft·lbf W=6.92207 83442 6⁳⁻³ ft·lbf Kf=6.92207 83442 6⁳⁻³ ft·lbf at=8.50694 44444 4⁳⁻⁴ ft/s↑2 Ni=0. rpm ωf=11.48681 38076 r/min t=1.09398 22673 9 min Nf=0.29096 43928 17 rpm Pavg=1.91739 80792 8⁳⁻⁷ hp ]
-'ROOT(ⒺAngular Mechanics;[τ;Ki;W;Kf;at;Ni;ωf;t;Nf;Pavg];[1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft/s^2;1_rpm;1_r/min;1_min;1_rpm;1_hp])'
+'ROOT(ⒺAngMech;[τ;Ki;W;Kf;at;Ni;ωf;t;Nf;Pavg];[1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft*lbf;1_ft/s^2;1_rpm;1_r/min;1_min;1_rpm;1_hp])'
 ```
+
+### CentForce
 
 ### Centripetal Force
 
@@ -741,8 +856,10 @@ I=1750_lb*in^2  θ=360_°  r=3.5_in  α=10.5_r/min^2  ωi=0_r/s
 ```rpl
 m=1_kg  r=5_cm  N=2000_Hz
 @ Expecting [ ω=12 566.37061 44 r/s F=7 895 683.52087 N v=628.31853 0718 m/s ar=7 895 683.52087 m/s↑2 ]
-'ROOT(ⒺCentripetal Force;[ω;F;v;ar];[1_r/s;1_N;1_m/s;1_m/s^2])'
+'ROOT(ⒺCentForce;[ω;F;v;ar];[1_r/s;1_N;1_m/s;1_m/s^2])'
 ```
+
+### Hooke
 
 ### Hooke’s Law
 
@@ -754,8 +871,10 @@ The force is that exerted by the spring.
 ```rpl
 k=1725_lbf/in  x=1.25_in
 @ Expecting [ F=-2 156.25 lbf W=-112.30468 75 ft·lbf ]
-'ROOT(ⒺHooke’s Law;[F;W];[1_lbf;1_ft*lbf])'
+'ROOT(ⒺHooke;[F;W];[1_lbf;1_ft*lbf])'
 ```
+
+### 1D Elast
 
 ### 1D Elastic Collisions
 
@@ -765,8 +884,10 @@ k=1725_lbf/in  x=1.25_in
 ```rpl
 m1=10_kg  m2=25_kg  v1i=100_m/s
 @ Expecting [ v1f=-42.85714 28571 m/s v2f=57.14285 71429 m/s ]
-'ROOT(Ⓔ1D Elastic Collisions;[v1f;v2f];[1_m/s;1_m/s])'
+"1D Elast" LibEq [v1f v2f] [1_m/s 1_m/s] ROOT
 ```
+
+### Drag
 
 ### Drag Force
 
@@ -774,8 +895,10 @@ m1=10_kg  m2=25_kg  v1i=100_m/s
 ```rpl
 Cd=0.05  ρ=1000_kg/m^3  A=7.5E6_cm^2  v=35_m/s
 @ Expecting [ F=22 968 750. N ]
-'ROOT(ⒺDrag Force;[F];[1_N])'
+'ROOT(ⒺDrag;[F];[1_N])'
 ```
+
+### Gravity
 
 ### Gravitation Law
 
@@ -783,10 +906,10 @@ Cd=0.05  ρ=1000_kg/m^3  A=7.5E6_cm^2  v=35_m/s
 ```rpl
 m1=2E15_kg  m2=2E18_kg  r=1000000_km  ri=1000000_km  rf=5000000_km
 @ Expecting [ F=266 972. N UGf=-5.33944⁳¹³ J UGi=-2.66972⁳¹⁴ J W=2.13577 6⁳¹⁴ J ]
-'ROOT(ⒺGravitation Law;[F;UGf;UGi;W];[1_N;1_J;1_J;1_J])'
+'ROOT(ⒺGravity;[F;UGf;UGi;W];[1_N;1_J;1_J;1_J])'
 ```
 
-### RelativityMassEnergy
+### E=mc²
 
 ### Relativity Mass Energy
 
@@ -794,8 +917,10 @@ m1=2E15_kg  m2=2E18_kg  r=1000000_km  ri=1000000_km  rf=5000000_km
 ```rpl
 m=9.1E-31_kg
 @ Expecting [ E=8.17867 21265 1⁳⁻¹⁴ J ]
-'ROOT(ⒺRelativity Mass Energy;[E];[1_J])'
+"E=mc²" LibEq [E] [1_J] ROOT
 ```
+
+## Gas
 
 ## Gases
 
@@ -840,7 +965,7 @@ The 38 variables in the Gases section are:
 * `Zi`: Initial gas compressibility correction factor
 * `Zf`: Final gas compressibility correction factor
 
-### IdealGas
+### Ideal Gas
 
 ### Ideal Gas
 
@@ -848,8 +973,10 @@ The 38 variables in the Gases section are:
 ```rpl
 T=16.85_°C  P=1_atm  V=25_l  MW=36_g/mol
 @ Expecting [ n=1.05056 86529 9 mol m=3.78204 71507 7⁳⁻² kg ]
-'ROOT(ⒺIdeal Gas;[n;m];[1_mol;1_kg])'
+"Ideal Gas" LibEq [n m] [1_mol 1_kg] ROOT
 ```
+
+### IdealChg
 
 ### Ideal Gas Law Change
 
@@ -857,8 +984,10 @@ T=16.85_°C  P=1_atm  V=25_l  MW=36_g/mol
 ```rpl
 Pin=1.5_kPa  Pf=1.5_kPa  Vi=2_l  Ti=100_°C  Tf=373.15_K
 @ Expecting [ Vf=2. l ]
-'ROOT(ⒺIdeal Gas Law Change;[Vf];[1_l])'
+'ROOT(ⒺIdealChg;[Vf];[1_l])'
 ```
+
+### IsoTherm
 
 ### Isothermal Expansion
 
@@ -868,8 +997,10 @@ These equations apply to an ideal gas.
 ```rpl
 Vi=2_l  Vf=125_l  T=300_°C  n=0.25_mol  MW=64_g/mol
 @ Expecting [ m=0.016 kg W=4 926.46608 432 J ]
-'ROOT(ⒺIsothermal Expansion;[m;W];[1_kg;1_J])'
+'ROOT(ⒺIsoTherm;[m;W];[1_kg;1_J])'
 ```
+
+### Polytrop
 
 ### Polytropic Processes
 
@@ -879,8 +1010,10 @@ These equations describe a reversible pressure-volume change of an ideal gas suc
 ```rpl
 Pin=15_psi  Pf=35_psi  Vi=1_ft^3  Vf=0.50_ft^3  Ti=75_°F
 @ Expecting [ n=1.22239 24213 4 Tf=346.54537 037 K ]
-'ROOT(ⒺPolytropic Processes;[n;Tf];[1;1_K])'
+'ROOT(ⒺPolytrop;[n;Tf];[1;1_K])'
 ```
+
+### Isentrop
 
 ### Isentropic Flow
 
@@ -892,8 +1025,10 @@ The calculation differs at velocities below and above Mach 1. The Mach number is
 ```rpl
 k=2  M=0.9  T0=26.85_°C  T=373.15_K  ρ0=100_kg/m^3  P0=100_kPa  A=1_cm^2
 @ Expecting [ P=154.71213 6111 kPa ρ=124.38333 3333 kg/m↑3 At=0.99280 71853 34 cm↑2 ]
-'ROOT(ⒺIsentropic Flow;[P;ρ;At];[1_kPa;1_kg/m^3;1_cm^2])'
+'ROOT(ⒺIsentrop;[P;ρ;At];[1_kPa;1_kg/m^3;1_cm^2])'
 ```
+
+### RealGas
 
 ### Real Gas Law
 
@@ -903,8 +1038,10 @@ These equations adapt the ideal gas law to emulate real-gas behavior.
 ```rpl
 Pc=48_atm  Tc=298_K  P=5_kPa  V=10_l  MW=64_g/mol  T=348.15_K
 @ Expecting [ Z=0.99977 57972 69 n=1.72769 39032 1⁳⁻² mol m=1.10572 40980 5⁳⁻³ kg ]
-'ROOT(ⒺReal Gas Law;[Z;n;m];[1;1_mol;1_kg])'
+'ROOT(ⒺRealGas;[Z;n;m];[1;1_mol;1_kg])'
 ```
+
+### RealChg
 
 ### Real Gas State Change
 
@@ -914,8 +1051,10 @@ This equation adapts the ideal gas state-change equation to emulate real-gas beh
 ```rpl
 Pc=48_atm  Pin=100_kPa  Pf=50_kPa  Ti=348.15_K  Tc=298_K  Vi=10_l  Tf=523.15_K
 @ Expecting [ Zi=0.99550 62096 36 Zf=0.99938 68303 14 Vf=30.17028 92973 l ]
-'ROOT(ⒺReal Gas State Change;[Zi;Zf;Vf];[1;1;1_l])'
+'ROOT(ⒺRealChg;[Zi;Zf;Vf];[1;1;1_l])'
 ```
+
+### KinTheory
 
 ### Kinetic Theory
 
@@ -925,9 +1064,11 @@ These equations describe properties of an ideal gas.
 ```rpl
 P=100_kPa  V=2_l  T=300_K  MW=18_g/mol  d=2.5_nm
 @ Expecting [ vrms=644.76595 0487 m/s n=8.01815 70028 5⁳⁻² mol m=1.44326 82605 1⁳⁻³ kg λ=1.49162 49859 nm ]
-'ROOT(ⒺKinetic Theory;[vrms;n;m;λ];[1_m/s;1_mol;1_kg;1_nm])'
+'ROOT(ⒺKinTheory;[vrms;n;m;λ];[1_m/s;1_mol;1_kg;1_nm])'
 ```
 
+
+## HeatTr
 
 ## Heat transfer
 
@@ -965,14 +1106,18 @@ The 31 variables in the Heat Transfer section are:
 * `Tf`: Final temperature
 * `U`: Overall heat transfer coefficient (dim.: power/(area·temperature) in SI: W/(m^2·K))
 
+### HeatCap
+
 ### Heat Capacity
 
 * To calculate `[Tf_°C;c_kJ/(kg*K)]` (Final temperature; Specific heat) from 4 known variables:
 ```rpl
 ΔT=15_°C  Ti=0_°C  m=10_kg  Q=25_kJ
 @ Expecting [ Tf=15 °C c=0.16666 66666 67 kJ/(kg·K) ]
-'ROOT(ⒺHeat Capacity;[Tf;c];[1_°C;1_kJ/(kg*K)])'
+'ROOT(ⒺHeatCap;[Tf;c];[1_°C;1_kJ/(kg*K)])'
 ```
+
+### ThermExp
 
 ### Thermal Expansion
 
@@ -982,8 +1127,10 @@ The 31 variables in the Heat Transfer section are:
 ```rpl
 ΔT=15_°C  L=10_m  Tf=25_°C  δ=1_cm
 @ Expecting [ α=6.66666 66666 7⁳⁻⁵ K⁻¹ Ti=10 °C ]
-'ROOT(ⒺThermal Expansion;[α;Ti];[1_K^-1;1_°C])'
+'ROOT(ⒺThermExp;[α;Ti];[1_K^-1;1_°C])'
 ```
+
+### Conduct
 
 ### Conduction
 
@@ -993,8 +1140,10 @@ The 31 variables in the Heat Transfer section are:
 ```rpl
 Tc=25_°C  Th=75_°C  A=12.5_m^2  L=1.5_cm  k=0.12_W/(m*K)
 @ Expecting [ qr=5 000. W ΔT=50 °C ]
-'ROOT(ⒺConduction;[qr;ΔT];[1_W;1_°C])'
+'ROOT(ⒺConduct;[qr;ΔT];[1_W;1_°C])'
 ```
+
+### Convect
 
 ### Convection
 
@@ -1004,8 +1153,10 @@ Tc=25_°C  Th=75_°C  A=12.5_m^2  L=1.5_cm  k=0.12_W/(m*K)
 ```rpl
 Tc=26.85_°C  A=200_m^2  h=0.005_W/(m^2*K)  qr=10_W
 @ Expecting [ Th=36.85 °C ΔT=10. °C ]
-'ROOT(ⒺConvection;[Th;ΔT];[1_°C;1_°C])'
+'ROOT(ⒺConvect;[Th;ΔT];[1_°C;1_°C])'
 ```
+
+### CondConv
 
 ### Conduction & Convection
 
@@ -1017,8 +1168,10 @@ If you have fewer than three layers, give the extra layers a zero thickness and 
 ```rpl
 ΔT=35_°C  Th=55_°C  A=10_m^2  h1=0.05_W/(m^2*K)  h3=0.05_W/(m^2*K)  L1=3_cm  L2=5_cm  L3=3_cm  k1=0.1_W/(m*K)  k2=.5_W/(m*K)  k3=0.1_W/(m*K)
 @ Expecting [ qr=8.59950 85995 1 W Tc=20 °C U=0.02457 00245 7 W/(m↑2·K) ]
-'ROOT(ⒺConduction & Convection;[qr;Tc;U];[1_W;1_°C;1_W/(m^2*K)])'
+'ROOT(ⒺCondConv;[qr;Tc;U];[1_W;1_°C;1_W/(m^2*K)])'
 ```
+
+### BlackBody
 
 ### Black Body Radiation
 
@@ -1030,9 +1183,11 @@ F0λ(λ_m, T_K) is the black body emissive power Function which returns the frac
 ```rpl
 T=1273,15_K  Tmax=1273,15_K  λ1=1000_nm  λ2=600_nm  A=1_cm^2
 @ Expecting [ λmax=2 276.06484 325 nm eb=148 980.70811 W/m↑2 f=3.60911 40468 1⁳⁻³ eb12=537.68836 6343 W/m↑2 q=14.89807 0811 W ]
-'ROOT(ⒺBlack Body Radiation;[λmax;eb;f;eb12;q];[1_nm;1_W/m^2;1;1_W/m^2;1_W])'
+'ROOT(ⒺBlackBody;[λmax;eb;f;eb12;q];[1_nm;1_W/m^2;1;1_W/m^2;1_W])'
 ```
 
+
+## Magnet
 
 ## Magnetism
 
@@ -1067,6 +1222,8 @@ The 28 variables in the Magnetism section are:
 * `T`: Period (dim.: time)
 * `VH`: Hall tension (dim.: energy/charge, in SI: volt, V)
 
+#### InfWire
+
 #### Straight Wire Infinite
 
 The magnetic field expression differs depending upon whether the point at `r` is inside or outside the wire of radius `rw` and the calculations are done accordingly. The expression for the magnetic field at the distance `r` is approximately valid if the distance is such that `r << L` and therefore also applies for a wire of finite length `L` providing that `r < L/10` (see the following example 2 compared to example 2 of "Straight Wire Finite"). Note that if an electric current passes through a straight wire, one must use the following right-hand rule te determine the direction of the `B` field: when the thumb is pointed in the direction of conventional current (from positive to negative), the curled fingers will then point in the direction of the magnetic field (see fig.).
@@ -1078,14 +1235,14 @@ The magnetic field expression differs depending upon whether the point at `r` is
 ```rpl
 μr=1  rw=0.25_cm  r=0.2_cm  I=25_A
 @ Expecting [ B=1.59999 99997 9⁳⁻³ T ]
-'ROOT(ⒺStraight Wire Infinite;[B];[1_T])'
+'ROOT(ⒺInfWire;[B];[1_T])'
 ```
 
 * **Example 2.** Outside the wire, to calculate `[B_T]` (Magnetic field) from 4 known variables:
 ```rpl
 μr=1  rw=0.25_cm  r=5_cm  I=25_A
 @ Expecting [ B=9.99999 99986 8⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Infinite;[B];[1_T])'
+'ROOT(ⒺInfWire;[B];[1_T])'
 @ Save B for later
 ```
 
@@ -1094,6 +1251,8 @@ The code below saves the reference value for comparison with the example 2 in [B
 @ Save the reference value for comparison below
 B0=B
 ```
+
+#### FinWire
 
 #### Straight Wire Finite
 
@@ -1105,7 +1264,7 @@ The expression for the magnetic field at the distance `r` depends on the subtend
 ```rpl
 μr=1_1  rw=0.25_cm  r=5_cm  I=25_A  θ₁=30_°  θ₂=150_°
 @ Expecting [ B=8.66025 40367⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Finite;[B];[1_T])'
+'ROOT(ⒺFinWire;[B];[1_T])'
 @ Save for test below
 ```
 
@@ -1114,7 +1273,7 @@ The expression for the magnetic field at the distance `r` depends on the subtend
 L=3_m  μr=1  rw=0.25_cm  r=5_cm  I=25_A  θ₁='atan(r/L/2)'  θ₂='180_°-θ₁'
 if 'r < L/10' then
 @ Expecting [ B=9.99965 27945 4⁳⁻⁵ T ]
-'ROOT(ⒺStraight Wire Finite;[B];[1_T])'
+'ROOT(ⒺFinWire;[B];[1_T])'
 end
 @ Save for test below
 ```
@@ -1124,6 +1283,8 @@ B0 B %Ch
 @ Expecting -3.47204 13877 8⁳⁻³
 @ % of relative difference
 ```
+
+#### WireForce
 
 #### Force Between Wires
 
@@ -1135,8 +1296,10 @@ The force between wires is positive for an attractive force (for currents having
 ```rpl
 Ia=10_A  Ib=20_A  μr=1  L=50_cm  d=1_cm
 @ Expecting [ Fba=1.99999 99997 4⁳⁻³ N ]
-'ROOT(ⒺForce Between Wires;[Fba];[1_N])'
+'ROOT(ⒺWireForce;[Fba];[1_N])'
 ```
+
+#### B-InfSol
 
 #### B Field In Infinite Solenoid
 
@@ -1148,7 +1311,7 @@ The expression for the magnetic field in the center is approximately valid if th
 ```rpl
 μr=10  nl=5000_m^-1  I=1.25_A
 @ Expecting [ B=0.07853 98163 29 T ]
-'ROOT(ⒺB Field In Infinite Solenoid;[B];[1_T])'
+"B-InfSol" LibEq [B] [1_T] ROOT
 @ Save B for later use
 ```
 The code below saves the reference value for comparison with the example 2 in [B Field Finite Solenoid](#B Field Finite Solenoid):
@@ -1157,6 +1320,8 @@ The code below saves the reference value for comparison with the example 2 in [B
 B0=B
 @ Save B0 for later use
 ```
+
+#### B-FinSol
 
 #### B Field In Finite Solenoid
 
@@ -1168,7 +1333,7 @@ The expression for the magnetic field in the center depends on the subtended int
 ```rpl
 μr=10  nl=5_mm^-1  I=1.25_A  α1=150_°  α2=30_°
 @ Expecting [ B=0.06801 74761 5 T ]
-'ROOT(ⒺB Field In Finite Solenoid;[B];[1_T])'
+"B-FinSol" LibEq [B] [1_T] ROOT
 @ Save variables for later use
 ```
 
@@ -1177,7 +1342,7 @@ The expression for the magnetic field in the center depends on the subtended int
 L=3_m  μr=10  r=10_cm  nl=5000_m^-1  I=1.25_A  α2='atan(r/L/2)'  α1='180_°-α2'
 if 'r < L/10' then
 @ Expecting [ B=0.07852 89102 94 T ]
-'ROOT(ⒺB Field In Finite Solenoid;[B];[1_T])'
+"B-FinSol" LibEq [B] [1_T] ROOT
 end
 @ Save variables for later use
 ```
@@ -1187,6 +1352,8 @@ B0 B %Ch
 @ Expecting -0.01388 59960 4
 @ % of relative difference
 ```
+
+#### B-Toroid
 
 #### B Field In Toroid
 
@@ -1198,8 +1365,10 @@ The magnetic field `B` is calculated in the center of the torroid. The right-han
 ```rpl
 μr=10  N=50  ri=5_cm  ro=7_cm  I=10_A
 @ Expecting [ B=1.66666 66664 5⁳⁻² T ]
-'ROOT(ⒺB Field In Toroid;[B];[1_T])'
+"B-Toroid" LibEq [B] [1_T] ROOT
 ```
+
+#### Hall
 
 #### Hall Effect
 
@@ -1211,8 +1380,10 @@ When a conductor carrying a current (to the right) is suddenly plunged into a pe
 ```rpl
 n=5e28_(1/m^3)  B=0.641_T  q=1.60217 6634e-19_C  L=2_mm  I=10_A
 @ Expecting [ VH=4.00080 73167 3⁳⁻⁷ V ]
-'ROOT(ⒺHall Effect;[VH];[1_V])'
+'ROOT(ⒺHall;[VH];[1_V])'
 ```
+
+#### Cyclotron
 
 #### Cyclotron Motion
 
@@ -1224,8 +1395,10 @@ Under the perpendicular magnetic field, the moving charge has a circular traject
 ```rpl
 m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s
 @ Expecting [ Rc=0.60028 18834 15 m fc=12 196 149.1501 Hz T=8.19930 93696 5⁳⁻⁸ s ]
-'ROOT(ⒺCyclotron Motion;[Rc;fc;T];[1_m;1_Hz;1_s])'
+'ROOT(ⒺCyclotron;[Rc;fc;T];[1_m;1_Hz;1_s])'
 ```
+
+#### Helical
 
 #### Helicoidal Motion
 
@@ -1237,8 +1410,10 @@ Under the magnetic field lines (at angle `θ` with the speed vector), the moving
 ```rpl
 m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s  θ=30_°
 @ Expecting [ Rc=0.30014 09417 08 m T=8.19930 93696 5⁳⁻⁸ s Dpitch=3.26637 26955 m ]
-'ROOT(ⒺHelicoidal Motion;[Rc;T;Dpitch];[1_m;1_s;1_m])'
+'ROOT(ⒺHelical;[Rc;T;Dpitch];[1_m;1_s;1_m])'
 ```
+
+#### B-Energy
 
 #### Volumic Density Magnetic Energy
 
@@ -1246,7 +1421,7 @@ m=1.67262 19259 5e-27_kg  B=0.8_T  q=1.60217 6634e-19_C  v=4.6e7_m/s  θ=3
 ```rpl
 μr=3.0  B=0.8_T
 @ Expecting [ uB=84 882.63632 69 J/m↑3 ]
-'ROOT(ⒺVolumic Density Magnetic Energy;[uB];[1_(J/m^3)])'
+"B-Energy" LibEq [uB] [1_(J/m^3)] ROOT
 ```
 
 
@@ -1293,14 +1468,18 @@ The 38 variables in the Motion section are:
 * `y`: Vertical position at `t`
 * `y0`: Initial vertical position
 
+#### LinMotion
+
 #### Linear Motion
 
 * To calculate `[a_m/s^2;v_m/s]` (Acceleration; Velocity at time `t`) from 4 known variables:
 ```rpl
 x0=0_m  x=100_m  t=10_s  v0=1_m/s
 @ Expecting [ a=1.8 m/s↑2 v=19. m/s ]
-'ROOT(ⒺLinear Motion;[a;v];[1_m/s^2;1_m/s])'
+'ROOT(ⒺLinMotion;[a;v];[1_m/s^2;1_m/s])'
 ```
+
+#### FreeFall
 
 #### Object In Free Fall
 
@@ -1310,8 +1489,10 @@ By definition, an object in free fall only experiences local gravitational accel
 ```rpl
 y0=1000_ft  y=0_ft  v0=0_ft/s  gloc=9.80665_m/s↑2  φ=45_°  h=1000_m  Mp=5.9722e24_kg
 @ Expecting [ t=7.88428 18533 5 s v=-253.66926 7182 ft/s r=6 375 433.14029 m gearth=9.80321 00310 8 m/s↑2 ]
-'ROOT(ⒺObject In Free Fall;[t;v;r;gearth];[1_s;1_ft/s;1_m;1_m/s^2])'
+'ROOT(ⒺFreeFall;[t;v;r;gearth];[1_s;1_ft/s;1_m;1_m/s^2])'
 ```
+
+#### Projectile
 
 #### Projectile Motion
 
@@ -1323,8 +1504,10 @@ During the time of flight `tf`, the motion of a projectile follows a symetric pa
 ```rpl
 x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 @ Expecting [ R=1 243.23800 686 ft vcx=141.42135 6237 ft/s vcy=-180.31912 9327 ft/s x=1 414.21356 237 ft y=-194.48886 5448 ft hmax=310.80950 1716 ft tf=8.79102 02528 1 s ]
-'ROOT(ⒺProjectile Motion;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])'
+'ROOT(ⒺProjectile;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])'
 ```
+
+#### AngMotion
 
 #### Angular Motion
 
@@ -1332,8 +1515,10 @@ x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 ```rpl
 θ0=0_°  ω₀=0_r/min  α=1.5_r/min^2  t=30_s
 @ Expecting [ ω=0.75 r/min θ=10.74295 86587 ° ]
-'ROOT(ⒺAngular Motion;[ω;θ];[1_r/min;1_°])'
+'ROOT(ⒺAngMotion;[ω;θ];[1_r/min;1_°])'
 ```
+
+#### CircMotion
 
 #### Uniform Circular Motion
 
@@ -1341,8 +1526,10 @@ x0=0_ft  y0=0_ft  θ0=45_°  v0=200_ft/s  t=10_s
 ```rpl
 rc=25_in  v=2500_ft/s
 @ Expecting [ ω=72 000. r/min ar=3 000 000. ft/s↑2 N=11 459.15590 26 rpm ]
-'ROOT(ⒺUniform Circular Motion;[ω;ar;N];[1_r/min;1_ft/s^2;1_rpm])'
+'ROOT(ⒺCircMotion;[ω;ar;N];[1_r/min;1_ft/s^2;1_rpm])'
 ```
+
+#### TermVel
 
 #### Terminal Velocity
 
@@ -1352,15 +1539,17 @@ Terminal velocity is the maximum speed attainable by an object as it falls throu
 ```rpl
 Cd=0.15  ρ=0.025_lb/ft^3  Ah=100000_in^2  m=1250_lb  t=5_s  fr=0.95
 @ Expecting [ vt=175.74722 3631 ft/s v=127.18655 2185 ft/s tfr=10.00590 25332 s xfr=1 117.39339 247 ft ]
-'ROOT(ⒺTerminal Velocity;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
+'ROOT(ⒺTermVel;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
 ```
 
 * **Example 2**. For a human skydiving head first, to calculate `[vt_m/s;v_m/s;tfr_s;xfr_m]` (Terminal velocity; Velocity at time `t`; Time required to reach the fraction `fr` of `vt`; Displacement during `tfr`) from 6 known variables:
 ```rpl
 Cd=0.7  ρ=1.29_kg/m^3  Ah=0.18_m^2  m=75_kg  t=5_s  fr=0.95
 @ Expecting [ vt=312.11229 4878 ft/s v=147.99138 9715 ft/s tfr=17.76964 17471 s xfr=3 524.12177 429 ft ]
-'ROOT(ⒺTerminal Velocity;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
+'ROOT(ⒺTermVel;[vt;v;tfr;xfr];[1_ft/s;1_ft/s;1_s;1_ft])'
 ```
+
+#### Buoy&Vel
 
 #### Buoyancy & Terminal Velocity
 
@@ -1370,15 +1559,17 @@ Terminal velocity is the maximum speed attainable by an object as it falls throu
 ```rpl
 Cd=0.5  ρ=1077,5_(kg/m^3)  ρf=1000_(kg/m^3)  d=4.282_cm  Ah=14.40068 68745_cm↑2  Vol=41.10916 07978_cm↑3  t=3e-2_s  fr=0.95
 @ Expecting [ vt=0.29459 06011 51 m/s v=0.22419 40616 41 m/s tfr=0.05502 64783 43 s xfr=1.03003 49562 7⁳⁻² m ]
-'ROOT(ⒺBuoyancy & Terminal Velocity;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
+'ROOT(ⒺBuoy&Vel;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
 ```
 
 * **Example 2**. For a CO2 bubble in a glass of champagne, to calculate `[vt_m/s;v_m/s;tfr_s;xfr_m]` (Terminal velocity; Velocity at time `t`; Time required to reach the fraction `fr` of `vt`; Displacement during `tfr`) from 8 known variables:
 ```rpl
 Cd=0.01  ρ=1.98_(kg/m^3)  ρf=998_(kg/m^3)  d=0.1_cm  Ah=7.85398 16339 7e-3_cm↑2  Vol=5.23598 77559 8e-4_cm↑3  t=0.1_s  fr=0.95
 @ Expecting [ vt=-1.14234 81034 5 m/s v=-0.79446 37698 68 m/s tfr=0.21337 88142 9 s xfr=-0.15488 56277 51 m ]
-'ROOT(ⒺBuoyancy & Terminal Velocity;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
+'ROOT(ⒺBuoy&Vel;[vt;v;tfr;xfr];[1_m/s;1_m/s;1_s;1_m])'
 ```
+
+#### EscOrbVel
 
 #### Escape & Orbital Velocity
 
@@ -1390,9 +1581,11 @@ The escape velocity is the speed required to completely free oneself from the gr
 ```rpl
 Mp=1.5E23_lb  R=5000_mi
 @ Expecting [ ve=3 485.55509 628 ft/s vo=2 464.65964 478 ft/s ]
-'ROOT(ⒺEscape & Orbital Velocity;[ve;vo];[1_ft/s;1_ft/s])'
+'ROOT(ⒺEscOrbVel;[ve;vo];[1_ft/s;1_ft/s])'
 ```
 
+
+## Optic
 
 ## Optics
 
@@ -1441,6 +1634,8 @@ The 40 variables in the Optics section are:
 
 For reflection and refraction problems, the focal length and radius of curvature are positive in the direction of the outgoing light (reflected or refracted). The object distance is positive in front of the surface. The image distance is positive in the direction of the outgoing light (reflected or refracted). The magnification is positive for an upright image.
 
+#### Snell
+
 #### Refraction Law
 
 ![Refraction Law](img/LawOfRefraction.bmp)
@@ -1449,8 +1644,10 @@ For reflection and refraction problems, the focal length and radius of curvature
 ```rpl
 n1=1  n2=1.333  θ₁=45_°
 @ Expecting [ θ₂=32.03672 30399 ° v1=299 792 458 m/s v2=224 900 568.642 m/s ]
-'ROOT(ⒺRefraction Law;[θ₂;v1;v2];[1_°;1_m/s;1_m/s])'
+'ROOT(ⒺSnell;[θ₂;v1;v2];[1_°;1_m/s;1_m/s])'
 ```
+
+#### CritAngle
 
 #### Critical Angle
 
@@ -1460,8 +1657,10 @@ n1=1  n2=1.333  θ₁=45_°
 ```rpl
 n1=1  n2=1.5
 @ Expecting [ θc=41.81031 48958 ° v1=299 792 458 m/s v2=199 861 638.667 m/s ]
-'ROOT(ⒺCritical Angle;[θc;v1;v2];[1_°;1_m/s;1_m/s])'
+'ROOT(ⒺCritAngle;[θc;v1;v2];[1_°;1_m/s;1_m/s])'
 ```
+
+#### FiberOpt
 
 #### Fiber Optic
 
@@ -1471,8 +1670,10 @@ n1=1  n2=1.5
 ```rpl
 nf0=1.2  nf1=1.5  nf2=1.45
 @ Expecting [ vf0=249 827 048.333 m/s vf1=199 861 638.667 m/s vf2=206 753 419.31 m/s NA=0.32004 77394 95 θ0=18.66581 19909 ° ]
-'ROOT(ⒺFiber Optic;[vf0;vf1;vf2;NA;θ0];[1_m/s;1_m/s;1_m/s;1;1_°])'
+'ROOT(ⒺFiberOpt;[vf0;vf1;vf2;NA;θ0];[1_m/s;1_m/s;1_m/s;1;1_°])'
 ```
+
+#### Brewster
 
 #### Brewster’s Law
 
@@ -1484,8 +1685,10 @@ The Brewster angle is the angle of incidence at which the reflected wave is comp
 ```rpl
 n1=1  n2=1.5
 @ Expecting [ v1=299 792 458 m/s v2=199 861 638.667 m/s θB=56.30993 2474 ° θ₂=33.69006 7526 ° ]
-'ROOT(ⒺBrewster’s Law;[v1;v2;θB;θ₂];[1_m/s;1_m/s;1_°;1_°])'
+'ROOT(ⒺBrewster;[v1;v2;θB;θ₂];[1_m/s;1_m/s;1_°;1_°])'
 ```
+
+#### SphRefl
 
 #### Spherical Reflection
 
@@ -1495,8 +1698,10 @@ n1=1  n2=1.5
 ```rpl
 u=10_cm  v=300_cm  r=19.35_cm
 @ Expecting [ m=-30 f=9.67741 93548 4 cm ]
-'ROOT(ⒺSpherical Reflection;[m;f];[1;1_cm])'
+'ROOT(ⒺSphRefl;[m;f];[1;1_cm])'
 ```
+
+#### SphRefr
 
 #### Spherical Refraction
 
@@ -1506,8 +1711,10 @@ u=10_cm  v=300_cm  r=19.35_cm
 ```rpl
 u=8_cm  v=12_cm  r=2_cm  n1=1
 @ Expecting [ n2=1.5 v1=299 792 458 m/s v2=199 861 638.667 m/s ]
-'ROOT(ⒺSpherical Refraction;[n2;v1;v2];[1;1_m/s;1_m/s])'
+'ROOT(ⒺSphRefr;[n2;v1;v2];[1;1_m/s;1_m/s])'
 ```
+
+#### ThinLens
 
 #### Thin Lens
 
@@ -1517,8 +1724,10 @@ u=8_cm  v=12_cm  r=2_cm  n1=1
 ```rpl
 r1=5_cm  r2=20_cm  n=1.5  u=50_cm
 @ Expecting [ f=13.33333 33333 cm v=18.18181 81818 cm m=-0.36363 63636 36 vn=199 861 638.667 m/s ]
-'ROOT(ⒺThin Lens;[f;v;m;vn];[1_cm;1_cm;1;1_m/s])'
+'ROOT(ⒺThinLens;[f;v;m;vn];[1_cm;1_cm;1;1_m/s])'
 ```
+
+#### Rayleigh
 
 #### Rayleigh’s Criterion
 
@@ -1528,8 +1737,10 @@ r1=5_cm  r2=20_cm  n=1.5  u=50_cm
 ```rpl
 λ=550_nm  d=9_mm  L=18.7_km
 @ Expecting [ θr=4.27056 28265⁳⁻³ ° y=1.39381 16503 9 m ]
-'ROOT(ⒺRayleigh’s Criterion;[θr;y];[1_°;1_m])'
+'ROOT(ⒺRayleigh;[θr;y];[1_°;1_m])'
 ```
+
+#### Malus
 
 #### Malus Law
 
@@ -1541,8 +1752,10 @@ If lineraly polarized light is incident on a perfect linear polarizer the transm
 ```rpl
 θ=30_°  I₀=10_(W/m^2)  fx₀=3e17_Hz  fx=2.7e17_Hz  I₀x=0.1_(W/m^2)
 @ Expecting [ I=7.5 W/m↑2 Ix=0.06751 63889 32 W/m↑2 E₀=86.80210 98145 V/m ]
-'ROOT(ⒺMalus Law;[I;Ix;E₀];[1_(W/m^2);1_(W/m^2);1_V/m])'
+'ROOT(ⒺMalus;[I;Ix;E₀];[1_(W/m^2);1_(W/m^2);1_V/m])'
 ```
+
+#### Young
 
 #### 2 Slits Young Interference
 
@@ -1550,8 +1763,10 @@ If lineraly polarized light is incident on a perfect linear polarizer the transm
 ```rpl
 L=2_m  d=800._μm  λ=600_nm  θ='ASIN(0.6*(λ_nm)/(d_μm))'  Imax=10_(W/m^2)
 @ Expecting [ Δφ=3.76991 11843 1 r I=6.54508 49718 7 W/m↑2 y=9.00000 09112 5⁳⁻⁴ m Δyint=0.0015 m ]
-'ROOT(Ⓔ2 Slits Young Interference;[Δφ;I;y;Δyint];[1_r;1_(W/m^2);1_m;1_m])'
+'ROOT(ⒺYoung;[Δφ;I;y;Δyint];[1_r;1_(W/m^2);1_m;1_m])'
 ```
+
+#### 1SlitDif
 
 #### One Slit Diffraction
 
@@ -1559,9 +1774,11 @@ L=2_m  d=800._μm  λ=600_nm  θ='ASIN(0.6*(λ_nm)/(d_μm))'  Imax=10_(W/m^2)
 ```rpl
 L=3_m  a=1000._μm  λ=600_nm  θ='ASIN(0.3*(λ_nm)/(a_μm))'  Imax=10_(W/m^2)
 @ Expecting [ Δα=1.88495 55921 5 r I=7.36839 72932 2 W/m↑2 y=5.40000 00874 8⁳⁻⁴ m Δydiff=0.0036 m ]
-'ROOT(ⒺOne Slit Diffraction;[Δα;I;y;Δydiff];[1_r;1_(W/m^2);1_m;1_m])'
+'ROOT(Ⓔ1SlitDif;[Δα;I;y;Δydiff];[1_r;1_(W/m^2);1_m;1_m])'
 ```
 
+
+## Oscill
 
 ## Oscillations
 
@@ -1593,6 +1810,8 @@ The 25 variables in the Oscillations section are:
 * `xh`: Displacement amplitude of harmonic motion
 * `xp`: Resulting displacement amplitude of driven & damped oscillations
 
+#### MassSprg
+
 #### Mass‐Spring System
 
 #### Mass-Spring System
@@ -1603,8 +1822,10 @@ The 25 variables in the Oscillations section are:
 ```rpl
 k=20_N/m  m=5_kg
 @ Expecting [ ω=2. r/s T=3.14159 26535 9 s f=0.31830 98861 84 Hz ]
-'ROOT(ⒺMass‐Spring System;[ω;T;f];[1_(r/s);1_s;1_Hz])'
+'ROOT(ⒺMassSprg;[ω;T;f];[1_(r/s);1_s;1_Hz])'
 ```
+
+#### SimPend
 
 #### Simple Pendulum
 
@@ -1614,14 +1835,16 @@ k=20_N/m  m=5_kg
 ```rpl
 L=15_cm  θmax=80_°
 @ Expecting [ ω=8.08564 57173 6 r/s  Treal=0.88361 42622 96 s   T=0.77707 89775 87 s  f=1.28687 04840 1 Hz ]
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])'
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])'
 ```
 ```rpl
 @ Without Treal, MSOLVER works fine for the remaining 3 unknowns:
 L=15_cm  θmax=80_°
 @ Expecting [ ω=8.08564 57173 6 r/s T=0.77707 89775 87 s f=1.28687 04840 1 Hz ]
-'ROOT(ⒺSimple Pendulum;[ω;T;f];[1_(r/s);1_s;1_Hz])'
+'ROOT(ⒺSimPend;[ω;T;f];[1_(r/s);1_s;1_Hz])'
 ```
+
+#### ConPend
 
 #### Conical Pendulum
 
@@ -1631,8 +1854,10 @@ L=15_cm  θmax=80_°
 ```rpl
 L=25_cm  h=20_cm
 @ Expecting [ θ=36.86989 76458 ° ω=7.00237 45972 3 r/s T=0.89729 35137 83 s f=1.11446 25305 3 Hz ]
-'ROOT(ⒺConical Pendulum;[θ;ω;T;f];[1_°;1_r/s;1_s;1_Hz])'
+'ROOT(ⒺConPend;[θ;ω;T;f];[1_°;1_r/s;1_s;1_Hz])'
 ```
+
+#### TorsPend
 
 #### Torsional Pendulum
 
@@ -1642,8 +1867,10 @@ L=25_cm  h=20_cm
 ```rpl
 G=1000_kPa  J=17_mm^4  L=26_cm  I=50_kg*m^2
 @ Expecting [ ω=1.14354 37497 9⁳⁻³ r/s T=5 494.48616 051 s f=1.82000 64042 2⁳⁻⁴ Hz ]
-'ROOT(ⒺTorsional Pendulum;[ω;T;f];[1_r/s;1_s;1_Hz])'
+'ROOT(ⒺTorsPend;[ω;T;f];[1_r/s;1_s;1_Hz])'
 ```
+
+#### SHM
 
 #### Simple Harmonic
 
@@ -1651,8 +1878,10 @@ G=1000_kPa  J=17_mm^4  L=26_cm  I=50_kg*m^2
 ```rpl
 xm=10_cm  ω₀=15_r/s  φ=25_°  t=25_μs  k=10_N/m
 @ Expecting [ x=9.06149 24146 7 cm v=-63.44371 46156 cm/s a=-20.38835 7933 m/s↑2 m=4.44444 44444 4⁳⁻² kg E=0.05 J ]
-'ROOT(ⒺSimple Harmonic;[x;v;a;m;E];[1_cm;1_cm/s;1_m/s^2;1_kg;1_J])'
+'ROOT(ⒺSHM;[x;v;a;m;E];[1_cm;1_cm/s;1_m/s^2;1_kg;1_J])'
 ```
+
+#### UndrDamp
 
 #### Underdamped Oscillations
 
@@ -1662,7 +1891,7 @@ We are considering here a damped mass-spring oscillator having the natural angul
 ```rpl
 xm=10_cm  ω₀=15_r/s  φ=25_°  t=25_μs  k=10_N/m  b=0.2_(kg/s)
 @ Expecting [ m=4.44444 44444 4⁳⁻² kg γ=4.5 r/s ωu=14.83028 995 r/s x=9.06100 06640 3 cm v=-83.10906 53488 cm/s a=-16.64734 35534 m/s↑2 E=5.64000 14834 9⁳⁻² J Q=3.33333 33333 3 ]
-'ROOT(ⒺUnderdamped Oscillations;[m;γ;ωu;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_cm;1_cm/s;1_m/s^2;1_J;1])'
+'ROOT(ⒺUndrDamp;[m;γ;ωu;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_cm;1_cm/s;1_m/s^2;1_J;1])'
 @ Save E for later use
 ```
 
@@ -1672,6 +1901,8 @@ The code below saves the reference value for comparison with the example in [Dri
 E₀=E
 @ Save E₀ for later
 ```
+
+#### DrvDamp
 
 #### Driven Damped Oscillations
 
@@ -1683,7 +1914,7 @@ We are considering here a damped mass-spring oscillator where the external drivi
 ```rpl
 ω=14.99_r/s  ω₀=15_r/s  θ=25_°  t=500_s  k=10_N/m  b=0.2_(kg/s)  xh=10_cm  Fd=0.9_N
 @ Expecting [ m=4.44444 44444 4⁳⁻² kg γ=4.5 r/s ωu=14.83028 995 r/s φ=-89.74526 88301 ° xp=0.30019 71665 48 m x=-22.26611 11734 cm v=301.81823 6224 cm/s a=50.03197 40728 m/s↑2 E=0.45032 15149 87 J Q=3.33333 33333 3 ]
-'ROOT(ⒺDriven Damped Oscillations;[m;γ;ωu;φ;xp;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_°;1_m;1_cm;1_cm/s;1_m/s^2;1_J;1])'
+'ROOT(ⒺDrvDamp;[m;γ;ωu;φ;xp;x;v;a;E;Q];[1_kg;1_(r/s);1_(r/s);1_°;1_m;1_cm;1_cm/s;1_m/s^2;1_J;1])'
 @ Save E for comparison
 ```
 
@@ -1694,6 +1925,8 @@ E₀ E %Ch
 @ % of relative augmentation which illustrates the huge energy gain due to the driving force acting very near the resonance frequency.
 ```
 
+
+## 2D Geo
 
 ## Plane Geometry
 
@@ -1751,8 +1984,10 @@ b=17.85_μm  h=78.9725_μin  d=.00000012_ft
 ```rpl
 b=4_chain  h=7_rd  d=39.26_in
 @ Expecting [ P=23 134.32 cm A=28 327 994.9568 cm↑2 I=2.92569 11916 2⁳⁻⁷ km↑4 J=1.82109 34968 2⁳⁻⁶ km↑4 Id=2.95386 09978 8⁳⁻⁷ km↑4 ]
-'ROOT(ⒺRectangle;[P;A;I;J;Id];[1_cm;1_cm^2;1_km^4;1_km^4;1_km^4])'
+'ROOT(ⒺRect;[P;A;I;J;Id];[1_cm;1_cm^2;1_km^4;1_km^4;1_km^4])'
 ```
+
+#### RegPoly
 
 #### Regular Polygon
 
@@ -1762,8 +1997,10 @@ b=4_chain  h=7_rd  d=39.26_in
 ```rpl
 n=8  L=0.5_yd
 @ Expecting [ P=365.76 cm A=10 092.95006 19 cm↑2 rs=55.18892 20358 cm rv=59.73605 87541 cm θ=135. ° β=45 ° ]
-'ROOT(ⒺRegular Polygon;[P;A;rs;rv;θ;β];[1_cm;1_cm^2;1_cm;1_cm;1_°;1_°])'
+'ROOT(ⒺRegPoly;[P;A;rs;rv;θ;β];[1_cm;1_cm^2;1_cm;1_cm;1_°;1_°])'
 ```
+
+#### CircRing
 
 #### Circular Ring
 
@@ -1774,7 +2011,7 @@ n=8  L=0.5_yd
 ro=4_μm  ri=25_Å  d=0.1_mil
 @ Expecting [ A=5.02654 62822 5⁳⁻⁷ cm↑2 I=2.01061 92983⁳⁻¹⁰ mm↑4 J=4.02123 85965 9⁳⁻¹⁰ mm↑4 Id=5.25354 58977 5⁳⁻¹⁰ mm↑4 ]
 @ Note these answers are OK, the manual HP50g_AUR (p.5-46) is definitively in error (as calculated  directly)
-'ROOT(ⒺCircular Ring;[A;I;J;Id];[1_cm^2;1_mm^4;1_mm^4;1_mm^4])'
+'ROOT(ⒺCircRing;[A;I;J;Id];[1_cm^2;1_mm^4;1_mm^4;1_mm^4])'
 ```
 
 #### Triangle
@@ -1788,6 +2025,8 @@ h=4.33012781892_in  v=2.5_in  P=15_in  d=2_in
 'ROOT(ⒺTriangle;[b;A;Ix;Iy;J;Id];[1_in;1_in^2;1_in^4;1_in^4;1_in^4;1_in^4])'
 ```
 
+
+## 3D Geo
 
 ## Solid geometry
 The 12 variables in the Solid Geometry section are:
@@ -1827,6 +2066,8 @@ r=8.5_in  h=65_in  m=12000_lb  d=2.5_in
 'ROOT(ⒺCylinder;[V;A;Ixx;Izz;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2;1_lb*in^2])'
 ```
 
+#### Parallelep
+
 #### Parallelepiped
 
 ![Parallelepiped](img/Parallelepiped.bmp)
@@ -1835,7 +2076,7 @@ r=8.5_in  h=65_in  m=12000_lb  d=2.5_in
 ```rpl
 b=36_in  h=12_in  t=72_in  m=83_lb  d=7_in
 @ Expecting [ V=31 104 in↑3 A=7 776 in↑2 I=36 852. lb·in↑2 Id=40 919. lb·in↑2 ]
-'ROOT(ⒺParallelepiped;[V;A;I;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2])'
+'ROOT(ⒺParallelep;[V;A;I;Id];[1_in^3;1_in^2;1_lb*in^2;1_lb*in^2])'
 ```
 
 #### Sphere
@@ -1849,6 +2090,8 @@ d=14_cm  m=3.75_kg  Id=486.5_lb*in^2
 'ROOT(ⒺSphere;[I;r;V;A];[1_kg*m^2;1_cm;1_cm^3;1_cm^2])'
 ```
 
+
+## SolidSt
 
 ## Solid State Device
 
@@ -1910,6 +2153,8 @@ The 54 variables in the Solid State Devices section are:
 * `xdmax`: Depletion-layer width
 * `xj`: Junction depth
 
+#### PN Jct
+
 #### PN Step Junctions
 
 These equations for a silicon PN-junction diode use a “two-sided step-junction” model–the doping density changes abruptly at the junction. The equation assume the current density is determined by minority carries injected across the depletion region and the PN junction is rectangular in its layout, The temperature should be between 77 and 500 K.
@@ -1920,8 +2165,10 @@ These equations for a silicon PN-junction diode use a “two-sided step-junction
 ```rpl
 ND=1E22_cm^-3  NA=1E15_cm^-3  T=300_K  Js=1e-6_μA/cm^2  Va=-20_V  E1=3.3E5_V/cm  W=10_μ  ΔW=1_μ  L=10_μ  ΔL=1_μ  xj=2_μ
 @ Expecting [ ni=9.64987 39813 5⁳⁹ (cm↑3)⁻¹ Vbi=1.01379 20414 3 V xd=5.25726 51776 7 μ Cj=2 004.17577 358 pF/cm↑2 Emax=79 941.91402 29 V/cm BV=358.08260 5881 V J=-1.⁳⁻¹² A/cm↑2 Aj=2.57097 33552 9⁳⁻⁶ cm↑2 I=-2.57097 33552 9⁳⁻¹⁵ mA ]
-'ROOT(ⒺPN Step Junctions;[ni;Vbi;xd;Cj;Emax;BV;J;Aj;I];[1_cm^-3;1_V;1_μ;1_pF/cm^2;1_V/cm;1_V;1_A/cm^2;1_cm^2;1_mA])'
+"PN Jct" LibEq [ni Vbi xd Cj Emax BV J Aj I] [1_cm^-3 1_V 1_μ 1_pF/cm^2 1_V/cm 1_V 1_A/cm^2 1_cm^2 1_mA] ROOT
 ```
+
+#### NMOS
 
 #### NMOS Transistor
 
@@ -1933,8 +2180,10 @@ These equations for a silicon NMOS transistor use a two-port network model. They
 ```rpl
 tox=700_Å  NA=1e15_1/cm^3  μn=600_(cm^2)/(V*s)  T=26.85_°C  Vt0=0.75_V  VGS=5_V  VBS=0_V  VDS=5_V  W=25_μ  ΔW=1_μ  L=4_μ  ΔL=0.75_μ  λ=0.05_1/V
 @ Expecting [ ni=9.64987 39813 5⁳⁹ (cm↑3)⁻¹ We=23 μ Le=2.5 μ Cox=49 330.47499 05 pF/cm↑2 γ=0.37247 98153 1 V↑(¹/₂) φp=-0.29855 35180 52 V Vt=0.75 V VDsat=4.25 V IDS=2.97832 74275 5 mA gds=1.48916 37137 7⁳⁻⁴ S gm=1.42391 28597 5 mA/V ]
-'ROOT(ⒺNMOS Transistor;[ni;We;Le;Cox;γ;φp;Vt;VDsat;IDS;gds;gm];[1_cm^-3;1_μ;1_μ;1_pF/cm^2;1_V^(1/2);1_V;1_V;1_V;1_mA;1_S;1_mA/V])'
+'ROOT(ⒺNMOS;[ni;We;Le;Cox;γ;φp;Vt;VDsat;IDS;gds;gm];[1_cm^-3;1_μ;1_μ;1_pF/cm^2;1_V^(1/2);1_V;1_V;1_V;1_mA;1_S;1_mA/V])'
 ```
+
+#### BJT
 
 #### Bipolar Transistors
 
@@ -1946,7 +2195,7 @@ These equations for an NPN silicon bipolar transistor are based on large-signal 
 ```rpl
 IES=1e-5_nA  ICS=2e-5_nA  T=26.85_°C  αF=0.98  αR=0.49  IC=1_mA  VBC=-10_V
 @ Expecting [ VBE=0.63739 37622 77 V IS=0.00000 98 nA ICO=0.00001 0396 nA ICEO=0.00051 98 nA IE=-0.51020 40816 27 mA IB=-0.48979 59183 73 mA VCEsat=-5.95264 29332 3 V ]
-'ROOT(ⒺBipolar Transistors;[VBE;IS;ICO;ICEO;IE;IB;VCEsat];[1_V;1_nA;1_nA;1_nA;1_mA;1_mA;1_V])'
+'ROOT(ⒺBJT;[VBE;IS;ICO;ICEO;IE;IB;VCEsat];[1_V;1_nA;1_nA;1_nA;1_mA;1_mA;1_V])'
 ```
 
 #### JFETs
@@ -1966,6 +2215,8 @@ ND=1e16_1/cm^3  W=6_μ  a=1_μ  L=2_μ  μn=1248_cm^2/(V*s)  VGS=-4_V  VDS=4_V  
 'ROOT(ⒺJFETs;[ni;Vbi;xdmax;G0;ID;VDsat;Vt;gm];[1_(cm^-3);1_V;1_μ;1_S;1_mA;1_V;1_V;1_mA/V])'
 ```
 
+
+## Stress
 
 ## Stress Analysis
 The 28 variables in the Stress Analysis section are:
@@ -1999,6 +2250,8 @@ The 28 variables in the Stress Analysis section are:
 * `r`: Radius
 * `T`: Torque (dim.: force·length, in SI: N·m)
 
+#### NormStr
+
 #### Normal Stress
 
 ![Normal Stress](img/NormalStress.bmp)
@@ -2007,8 +2260,10 @@ The 28 variables in the Stress Analysis section are:
 ```rpl
 P=40000_lbf  L=1_ft  A=3.14159265359_in^2  E=10e6_psi
 @ Expecting [ σ=12 732.39544 73 psi δ=0.01527 88745 37 in ε=1.27323 95447 3⁳⁻³ ]
-'ROOT(ⒺNormal Stress;[σ;δ;ε];[1_psi;1_in;1])'
+'ROOT(ⒺNormStr;[σ;δ;ε];[1_psi;1_in;1])'
 ```
+
+#### ShearStr
 
 #### Shear Stress
 
@@ -2018,8 +2273,10 @@ P=40000_lbf  L=1_ft  A=3.14159265359_in^2  E=10e6_psi
 ```rpl
 L=6_ft  r=2_in  J=10.4003897419_in^4  G=12000000_psi  τ=12000_psi
 @ Expecting [ T=5 200.19487 095 ft·lbf γ=0.05729 57795 13 ° φ=2.06264 80624 7 ° ]
-'ROOT(ⒺShear Stress;[T;γ;φ];[1_ft*lbf;1_°;1_°])'
+'ROOT(ⒺShearStr;[T;γ;φ];[1_ft*lbf;1_°;1_°])'
 ```
+
+#### ElemStr
 
 #### Stress On An Element
 
@@ -2031,8 +2288,10 @@ Stresses and strains are positive in the directions shown in the picture.
 ```rpl
 σx=15000_kPa  σy=4755_kPa  τxy=7500_kPa  θ=30_°
 @ Expecting [ σx1=18 933.94052 84 kPa σy1=821.05947 1617 kPa τx1y1=-686.21513 0886 kPa ]
-'ROOT(ⒺStress On An Element;[σx1;σy1;τx1y1];[1_kPa;1_kPa;1_kPa])'
+'ROOT(ⒺElemStr;[σx1;σy1;τx1y1];[1_kPa;1_kPa;1_kPa])'
 ```
+
+#### Mohr
 
 #### Mohr’s Circle
 
@@ -2042,7 +2301,7 @@ Stresses and strains are positive in the directions shown in the picture.
 ```rpl
 σx=-5600_psi  σy=-18400_psi  τxy=4800_psi
 @ Expecting [ σ1=-1 755.00122 011 psi σ2=-22 244.99877 99 psi θp1=18.43494 88229 ° θp2=108.43494 8823 ° τmax=10 244.99877 99 psi θs=-26.56505 11771 ° σavg=-12 000 psi ]
-'ROOT(ⒺMohr’s Circle;[σ1;σ2;θp1;θp2;τmax;θs;σavg];[1_psi;1_psi;1_°;1_°;1_psi;1_°;1_psi])'
+'ROOT(ⒺMohr;[σ1;σ2;θp1;θp2;τmax;θs;σavg];[1_psi;1_psi;1_°;1_°;1_psi;1_°;1_psi])'
 ```
 
 
@@ -2090,14 +2349,18 @@ The 39 variables in the Waves section are:
 * `x`: Position
 * `y`: Transverse displacement at `x` and `t`
 
+#### TransWave
+
 #### Transverse Waves
 
 * To calculate `[f_Hz;λ_cm;v_cm/s;y_cm;vy_cm/s;ay_cm/s^2]` (Frequency; Wavelength; Transverse displacement at `x` and `t`; Wave speed; Velocity & Acceleration at `x` and `t` of vibrating particles) from 5 known variables:
 ```rpl
 ym=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 @ Expecting [ f=1 114.08460 164 Hz λ=0.19567 69015 cm v=218.00062 2859 cm/s y=2.66549 26430 5 cm vy=-40 498.52342 4 cm/s ay=-312 130 000. cm/s↑2 ]
-'ROOT(ⒺTransverse Waves;[f;λ;v;y;vy;ay];[1_Hz;11_cm;1_cm/s;1_cm;1_cm/s;1_cm/s^2])'
+'ROOT(ⒺTransWave;[f;λ;v;y;vy;ay];[1_Hz;11_cm;1_cm/s;1_cm;1_cm/s;1_cm/s^2])'
 ```
+
+#### LongWave
 
 #### Longitudinal Waves
 
@@ -2105,8 +2368,10 @@ ym=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 ```rpl
 sm=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 @ Expecting [ s=5.78550 33462 8 cm λ=0.19567 69015 cm f=1 114.08460 164 Hz v=2.18000 62285 9 m/s vs=18 658.44850 13 cm/s as=-283 489 663.968 cm/s↑2 ]
-'ROOT(ⒺLongitudinal Waves;[s;λ;f;v;vs;as];[1_cm;1_cm;1_Hz;1_m/s;1_cm/s;1_cm/s^2])'
+'ROOT(ⒺLongWave;[s;λ;f;v;vs;as];[1_cm;1_cm;1_Hz;1_m/s;1_cm/s;1_cm/s^2])'
 ```
+
+#### SoundWave
 
 #### Sound Waves
 
@@ -2114,14 +2379,16 @@ sm=6.37_cm  k=32.11_r/cm  x=0.03_cm  ω=7000_r/s  t=1_s φ=0_r
 ```rpl
 sm=10_cm  ω=6000_r/s  B=12500_kPa  ρ=65_kg/m^3   x=2_cm   t=0_s  r=10_m   k=13.6821_r/m  φ=2_r
 @ Expecting [ v=438.52900 9654 m/s f=954.92965 8551 Hz I=5.13078 94129 5⁳⁹ W/m↑2 s=7.63005 85995 9 cm vs=-38 783.49400 98 cm/s as=-274 682 109.585 cm/s↑2 Δpm=17 102 631.3765 Pa Δp=11 054 996.6924 Pa Ps=6.44754 01307 3⁳¹² W β=217.10184 1899 dB ]
-'ROOT(ⒺSound Waves;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
+'ROOT(ⒺSoundWave;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
 ```
 * **Example 2**. For a sound wave propagating in air at a pressure of 1 atm and temperature of 20°C, to calculate `[v_m/s;f_Hz;I_W/m^2;s_cm;vs_cm/s;as_cm/s^2;Δpm_Pa;Δp_Pa;Ps_W;β_dB]` (Wave speed; Frequency; Sound intensity; Sound intensity; Longitudinal displacement, Velocity & Acceleration at `x` and `t` of vibrating particles; Amplitude of sound pressure variafion around atmospheric pressure; Sound pressure variafion; Power of the source; Sound level in dB) from 9 known variables:
 ```rpl
 sm=1e-5_m  ω=2 513.27412 287_r/s  B=141_kPa  ρ=1.29_kg/m^3   x=2_cm   t=0_s  r=5_m   k=7.59297 31808 8_r/m  φ=2_r
 @ Expecting [ v=330.60902 2232 m/s f=400. Hz I=0.13469 58251 68 W/m↑2 s=8.35879 55288 8⁳⁻⁴ cm vs=-1.37956 85902 cm/s as=-5 279.87232 893 cm/s↑2 Δpm=10.71875 31947 Pa Δp=5.88366 19129 6 Pa Ps=42.31594 14818 W β=111.29354 1352 dB ]
-'ROOT(ⒺSound Waves;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
+'ROOT(ⒺSoundWave;[v;f;I;s;vs;as;Δpm;Δp;Ps;β];[1_m/s;1_Hz;1_(W/(m^2));1_cm;1_cm/s;1_cm/s^2;1_Pa;1_Pa;1_W;1_dB])'
 ```
+#### Doppler
+
 #### Doppler Effect
 
 In the classical Doppler effect it is assumed that the speed of the observer and the source are lower than the speed of sound in the air. The speed of the receiver relative to the air `vr` is added to the speed of sound in the air if the receiver is moving towards the source, subtracted if the receiver is moving away from the source whatever the movement of the source. The speed of the source relative to the air `vs` is subtracted from the speed of sound in the air if the source is moving towards the receiver, added if the source is moving away from the receiver whatever the movement of the receiver.
@@ -2130,15 +2397,17 @@ In the classical Doppler effect it is assumed that the speed of the observer and
 ```rpl
 Tair=20_°C  f0=1200_Hz  vr=-90_km/h  vs=180_km/h
 @ Expecting [ vsair=343.23616 5602 m/s f=1 302.30661 671 Hz ]
-'ROOT(ⒺDoppler Effect;[vsair;f];[1_(m/s);1_Hz])'
+'ROOT(ⒺDoppler;[vsair;f];[1_(m/s);1_Hz])'
 ```
 
 * **Example 2**. A police car with a siren frequency of 1200 Hz is driving at 180 km/h in the same direction as a truck moving at 90 km/h. To calculate the frequency heard by the trucker when the police are in front of him: `[vsair_(m/s);f_Hz]` (Propagation speed of sound waves; Frequency) from 4 known variables:
 ```rpl
 Tair=20_°C  f0=1200_Hz  vr=90_km/h  vs=-180_km/h
 @ Expecting [ vsair=343.23616 5602 m/s f=1 123.70996 713 Hz ]
-'ROOT(ⒺDoppler Effect;[vsair;f];[1_(m/s);1_Hz])'
+'ROOT(ⒺDoppler;[vsair;f];[1_(m/s);1_Hz])'
 ```
+
+#### Mach
 
 #### Mach Number
 
@@ -2148,8 +2417,10 @@ For an object moving at a supersonic speed, the shockwave describes a cone havin
 ```rpl
 Tair=-20_°C  u=2200_km/h
 @ Expecting [ vsair=318.96061 3718 m/s M=1.91594 53701 4 θcone=31.46217 41236 ° ]
-'ROOT(ⒺMach Number;[vsair;M;θcone];[1_(m/s);1;1_°])'
+'ROOT(ⒺMach;[vsair;M;θcone];[1_(m/s);1;1_°])'
 ```
+
+#### StandWave
 
 #### String Standing Waves
 
@@ -2159,8 +2430,10 @@ A string being fixed or free at its ends admits only discrete harmonics as stand
 ```rpl
 λ=1.2_m  f=112_Hz  μ=1.8_(g/m)  L=0.6_m  ninteger=2  nodd=3  x=10_cm  t=5_s  ym=2_cm
 @ Expecting [ v=134.4 m/s k=5.23598 77559 8 r/m ω=703.71675 4404 r/s Ts=32.51404 8 N y=0.01 m ffixedfixed=224. Hz ffixedfree=168. Hz ]
-'ROOT(ⒺString Standing Waves;[v;k;ω;Ts;y;ffixedfixed;ffixedfree];[1_m/s;1_(r/m);1_(r/s);1_N;1_m;1_Hz;1_Hz])'
+'ROOT(ⒺStandWave;[v;k;ω;Ts;y;ffixedfixed;ffixedfree];[1_m/s;1_(r/m);1_(r/s);1_N;1_m;1_Hz;1_Hz])'
 ```
+
+#### SoundHarm
 
 #### Sound Wave Harmonics
 
@@ -2170,8 +2443,10 @@ A tube being open or closed at its ends admits only discrete harmonics as standi
 ```rpl
 λ=3_m f=110_Hz L=0.6_m ninteger=2 nodd=3 x=10_cm t=5_s sm=2e-6_m
 @ Expecting [ vsair=330 m/s k=2.09439 51023 9 r/m ω=691.15038 379 r/s Tair=-2.17345 88932 4 °C s=4.15823 38163 6⁳⁻⁷ m fopenopen=550. Hz fopenclose=412.5 Hz ]
-'ROOT(ⒺSound Wave Harmonics;[vsair;k;ω;Tair;s;fopenopen;fopenclose];[1_m/s;1_(r/m);1_(r/s);1_°C;1_m;1_Hz;1_Hz])'
+'ROOT(ⒺSoundHarm;[vsair;k;ω;Tair;s;fopenopen;fopenclose];[1_m/s;1_(r/m);1_(r/s);1_°C;1_m;1_Hz;1_Hz])'
 ```
+
+#### BeatAcous
 
 #### Beat Acoustics
 
@@ -2181,8 +2456,10 @@ In acoustics, a beat is an interference pattern between two sounds of slightly d
 ```rpl
 f1=400_Hz f2=402_Hz t=5_s sm=2e-6_m
 @ Expecting [ favg=401 Hz fbeat=2 Hz s=0.00000 2 m ]
-'ROOT(ⒺBeat Acoustics;[favg;fbeat;s];[1_Hz;1_Hz;1_m])'
+'ROOT(ⒺBeatAcous;[favg;fbeat;s];[1_Hz;1_Hz;1_m])'
 ```
+
+#### EM Wave
 
 #### Electromagnetic Waves
 
@@ -2190,9 +2467,11 @@ f1=400_Hz f2=402_Hz t=5_s sm=2e-6_m
 ```rpl
 λ=500_nm  Em=5_N/C  x=1e-8_m  t=5e-13_s  φ=25_°
 @ Expecting [ f=5.99584 916⁳¹⁴ Hz k=12 566 370.6144 r/m ω=3.76730 31346 2⁳¹⁵ r/s E=4.78368 41812 N/C B=1.59566 52856 2⁳⁻⁸ T ]
-'ROOT(ⒺElectromagnetic Waves;[f;k;ω;E;B];[1_Hz;1_(r/m);1_(r/s);1_(N/C);1_T])'
+"EM Wave" LibEq [f k ω E B] [1_Hz 1_(r/m) 1_(r/s) 1_(N/C) 1_T] ROOT
 ```
 
+
+## Relativ
 
 ## Relativity
 The 110 variables in the Relativity section are:
@@ -2310,6 +2589,8 @@ The 110 variables in the Relativity section are:
 
 The relativistic transformations are parametrized by the real constant `v` representing a velocity confined to the x-direction. The respective inverse transformation is then parameterized by the negative of this velocity.
 
+#### Lorentz
+
 #### Lorentz Transformation
 
 The primed reference frame `[xp yp zp]` is travelling with velocity `v` in the positive x direction. Therefore, the y and z coordinates of the rest frame remain unchanged.
@@ -2318,8 +2599,10 @@ The primed reference frame `[xp yp zp]` is travelling with velocity `v` in the p
 ```rpl
 x=1_m  y=2_m  z=3_m  t=4_s  v=239 833 966.4_m/s
 @ Expecting [ β=0.8 γ=1.66666 66666 7 xp=-1.59889 31076 7⁳⁹ m tp=6.66666 66622 2 s yp=2 m zp=3 m ]
-'ROOT(ⒺLorentz Transformation;[β;γ;xp;tp;yp;zp];[1;1;1_m;1_s;1_m;1_m])'
+'ROOT(ⒺLorentz;[β;γ;xp;tp;yp;zp];[1;1;1_m;1_s;1_m;1_m])'
 ```
+
+#### TimeDil
 
 #### Time Dilation
 
@@ -2329,8 +2612,10 @@ The dilation comes from the fact that the Lorentz factor `γ` is greater or equa
 ```rpl
 Δt=4_s  v=239 833 966.4_m/s
 @ Expecting [ β=0.8 γ=1.66666 66666 7 Δtp=6.66666 66666 7 s ]
-'ROOT(ⒺTime Dilation;[β;γ;Δtp];[1;1;1_s])'
+'ROOT(ⒺTimeDil;[β;γ;Δtp];[1;1;1_s])'
 ```
+
+#### SpaceCon
 
 #### Space Contraction
 
@@ -2340,8 +2625,10 @@ The contraction comes from the fact that the Lorentz factor `γ` is greater or e
 ```rpl
 Δx=2_m  v=284 802 835.1_m/s
 @ Expecting [ β=0.95 γ=3.20256 30761 Δxp=0.62449 97998 4 m ]
-'ROOT(ⒺSpace Contraction;[β;γ;Δxp];[1;1;1_m])'
+'ROOT(ⒺSpaceCon;[β;γ;Δxp];[1;1;1_m])'
 ```
+
+#### VelSuper
 
 #### Velocity Superposition
 
@@ -2351,21 +2638,23 @@ These expressions replace the usual Galilean addition of velocities. It can be c
 ```rpl
 v=296 794 533.42_m/s  ux=284 802 835.1_(m/s)  uy=200 000 000_(m/s)  uz=250 000 000_(m/s)
 @ Expecting [ β=0.99 γ=7.08881 20500 8 upx=-201 541 148.235 m/s upy=474 175 999.317 m/s upz=592 719 999.146 m/s ]
-'ROOT(ⒺVelocity Superposition;[β;γ;upx;upy;upz];[1;1;1_(m/s);1_(m/s);1_(m/s)])'
+'ROOT(ⒺVelSuper;[β;γ;upx;upy;upz];[1;1;1_(m/s);1_(m/s);1_(m/s)])'
 ```
 * **Example 2** First attempt to cross the `c` speed limit, to calculate `[upx_(m/s)]` (Relativistic speed ratio; Lorentz factor; Transformed x, y & z component of the velocity observed in the moving frame) from 2 known variables:
 ```rpl
 v=299 792 458_m/s  ux=284 802 835.1_m/s
 @ Expecting [ upx=-299 792 458. m/s ]
-'ROOT(ⒺVelocity Superposition;[upx];[1_(m/s)])'
+'ROOT(ⒺVelSuper;[upx];[1_(m/s)])'
 ```
 * **Example 3** Second attempt to cross the `c` speed limit, to calculate `[upx_(m/s)]` (Relativistic speed ratio; Lorentz factor; Transformed x, y & z component of the velocity observed in the moving frame) from 2 known variables:
 ```rpl
 ux=299 792 458_m/s  v=284 802 835.1_m/s
 @ Expecting [ upx=299 792 458. m/s ]
-'ROOT(ⒺVelocity Superposition;[upx];[1_(m/s)])'
+'ROOT(ⒺVelSuper;[upx];[1_(m/s)])'
 ```
 
+
+#### AccSuper
 
 #### Acceleration Superposition
 
@@ -2375,8 +2664,10 @@ Even if the velocity `v` is confined to the x-direction, all components of the o
 ```rpl
 v=298 293 495.71_m/s  ax=100_(m/s^2)  ay=200_(m/s^2)  az=300_(m/s^2)  ux=284 802 835.1_(m/s)  uy=200 000 000_(m/s)  uz=250 000 000_(m/s)
 @ Expecting [ β=0.995 γ=10.01252 34864 apx=607.03954 8234 m/s↑2 apy=4 700.07036 316 m/s↑2 apz=6 041.47314 191 m/s↑2 ]
-'ROOT(ⒺAcceleration Superposition;[β;γ;apx;apy;apz];[1;1;1_(m/s^2);1_(m/s^2);1_(m/s^2)])'
+'ROOT(ⒺAccSuper;[β;γ;apx;apy;apz];[1;1;1_(m/s^2);1_(m/s^2);1_(m/s^2)])'
 ```
+
+#### EBTrans
 
 #### E & B Fields Transformation
 
@@ -2386,8 +2677,10 @@ Even if the velocity `v` is confined to the x-direction, only the `y` & `z` tran
 ```rpl
 v=298 293 495.71_m/s  Ex=100_(N/C)  Ey=200_(N/C)  Ez=300_(N/C)  Bx=50e-8_T  By=80e-8_T Bz=8.17135 28774 3⁳⁻⁷ T
 @ Expecting [ β=0.995 γ=10.01252 34864 Epx=100 N/C Epy=-438.00926 8698 N/C Epz=5 393.09355 125 N/C Bpx=0.00000 05 T Bpy=1.79793 76526 3⁳⁻⁵ T Bpz=1.53534 77686 9⁳⁻⁶ T E=374.16573 8677 N/C B=1.24808 25607 6⁳⁻⁶ T Ep=5 411.77514 056 N/C Bp=1.80517 38781 8⁳⁻⁵ T EDB=299 792 458. m/s EpDBp=299 792 458. m/s ]
-'ROOT(ⒺE & B Fields Transformation;[β;γ;Epx;Epy;Epz;Bpx;Bpy;Bpz;E;B;Ep;Bp;EDB;EpDBp];[1;1;1_(N/C);1_(N/C);1_(N/C);1_T;1_T;1_T;1_(N/C);1_T;1_(N/C);1_T;1;1])'
+'ROOT(ⒺEBTrans;[β;γ;Epx;Epy;Epz;Bpx;Bpy;Bpz;E;B;Ep;Bp;EDB;EpDBp];[1;1;1_(N/C);1_(N/C);1_(N/C);1_T;1_T;1_T;1_(N/C);1_T;1_(N/C);1_T;1;1])'
 ```
+
+#### LongDopp
 
 #### Longitudinal Doppler Effect
 
@@ -2395,8 +2688,10 @@ v=298 293 495.71_m/s  Ex=100_(N/C)  Ey=200_(N/C)  Ez=300_(N/C)  Bx=50e-8_T  
 ```rpl
 v=298 293 495.71_m/s  fs=2e3_Hz
 @ Expecting [ β=0.995 frl=100.12523 4864 Hz ]
-'ROOT(ⒺLongitudinal Doppler Effect;[β;frl];[1;1_Hz])'
+'ROOT(ⒺLongDopp;[β;frl];[1;1_Hz])'
 ```
+
+#### TransDopp
 
 #### Transverse Doppler Effect
 
@@ -2404,8 +2699,10 @@ v=298 293 495.71_m/s  fs=2e3_Hz
 ```rpl
 v=298 293 495.71_m/s  fs=2e3_Hz
 @ Expecting [ β=0.995 γ=10.01252 34864 frt=20 025.04697 29 Hz ]
-'ROOT(ⒺTransverse Doppler Effect;[β;γ;frt];[1;1;1_Hz])'
+'ROOT(ⒺTransDopp;[β;γ;frt];[1;1;1_Hz])'
 ```
+
+#### LightProp
 
 #### Light Propagation
 
@@ -2413,8 +2710,10 @@ v=298 293 495.71_m/s  fs=2e3_Hz
 ```rpl
 v=298 293 495.71_m/s  f=2e3_Hz  α=20_°  θ=10_°
 @ Expecting [ β=0.995 γ=10.01252 34864 fpr=38 748.34889 98 Hz θp=120.44203 7302 ° Pθ=2.14021 57038 4 ]
-'ROOT(ⒺLight Propagation;[β;γ;fpr;θp;Pθ];[1;1;1_Hz;1_°;1])'
+'ROOT(ⒺLightProp;[β;γ;fpr;θp;Pθ];[1;1;1_Hz;1_°;1])'
 ```
+
+#### E&Mom
 
 #### Energy & Momentum
 
@@ -2424,8 +2723,10 @@ The total relativistic energy `E` and the norm of the momentum `p` form the inva
 ```rpl
 v=299 192 873.084 m/s  px=10_(kg*(m/s))  py=20_(kg*(m/s))  pz=30_(kg*(m/s))  E=1.42176 77735 4e19_J
 @ Expecting [ β=0.998 γ=15.81929 99292 ppx=-7.48730 91346 7⁳¹¹ kg·m/s ppy=20 kg·m/s ppz=30 kg·m/s Ep=2.24913 70834 6⁳²⁰ J E₀=8.98755 17873 9⁳¹⁷ J m0=10. kg p=4.73302 17960 1⁳¹⁰ kg·m/s K=1.33189 22556 7⁳¹⁹ J ]
-'ROOT(ⒺEnergy & Momentum;[β;γ;ppx;ppy;ppz;Ep;E₀;m0;p;K];[1;1;1_(kg*(m/s));1_(kg*(m/s));1_(kg*(m/s));1_J;1_J;1_kg;1_(kg*(m/s));1_J])'
+'ROOT(ⒺE&Mom;[β;γ;ppx;ppy;ppz;Ep;E₀;m0;p;K];[1;1;1_(kg*(m/s));1_(kg*(m/s));1_(kg*(m/s));1_J;1_J;1_kg;1_(kg*(m/s));1_J])'
 ```
+
+#### UltraRel
 
 #### Ultrarelativistic Cases
 
@@ -2433,7 +2734,7 @@ v=299 192 873.084 m/s  px=10_(kg*(m/s))  py=20_(kg*(m/s))  pz=30_(kg*(m/s)
 ```rpl
 K=6.8_TeV  m0='Ⓒmp'  Δx=27_km  Δtp='Δx/(299 792 455.147_m/s)'  Δtp=0.00009 00623 07_s
 @ Expecting [ E₀=1.50327 76180 2⁳⁻¹⁰ J γ=7 248.36782 709 β=0.99999 99904 83 v=299 792 455.147 m/s Δt=1.24251 84420 6⁳⁻⁸ s Δxp=3.72497 65249 3 m ]
-'ROOT(ⒺUltrarelativistic Cases;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
+'ROOT(ⒺUltraRel;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
 ```
 * **Example 2** The "Oh-My-God" particle (probably a proton) had a kinetic energy of 3.2e20 eV. To calculate `[E₀_J;γ;β;v_m/s;Δt_s;Δxp_m]` (Rest energy; Lorentz factor; Relativistic speed ratio; Speed; Proper time; Contracted space interval) from 4 known variables, in order to calculate the speed, the contracted space interval and proper time of the proton, the precision needs to be set to 32 digits and 28 significant digits:
 ```rpl
@@ -2442,9 +2743,11 @@ Modes 'MyModes' STO
 K=3.2e20_eV  m0='Ⓒmp'  Δx=100_km  Δtp='Δx/(299 792 457.99999 99999 99998 7113_m/s)'  Δtp=0.00033 35640 95198 15204 95755 781 s
 781_s
 @ Expecting [ E₀=1.50327 76180 2⁳⁻¹⁰ J γ=3.41052 60362 9⁳¹¹ β=1. v=299 792 458 m/s Δt=9.78042 95187 6⁳⁻¹⁶ s Δxp=2.93209 90057 2⁳⁻⁷ m ]
-'ROOT(ⒺUltrarelativistic Cases;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
+'ROOT(ⒺUltraRel;[E₀;γ;β;v;Δt;Δxp];[1_J;1;1;1_(m/s);1_s;1_m])'
 ResetModes MyModes @ Restore initial state
 ```
+
+#### GravTD
 
 #### Gravitational Time Dilation
 
@@ -2452,8 +2755,10 @@ ResetModes MyModes @ Restore initial state
 ```rpl
 M=2.32e30_kg  r=6.96e3_m  Δt=1e6_s
 @ Expecting [ ve=210 939 169.746 m/s βe=0.70361 73329 83 γG=1.40730 28724 7 ΔtpG=1 407 302.87247 s ]
-'ROOT(ⒺGravitational Time Dilation;[ve;βe;γG;ΔtpG];[1_m/s;1;1;1_s])'
+'ROOT(ⒺGravTD;[ve;βe;γG;ΔtpG];[1_m/s;1;1;1_s])'
 ```
+
+#### GravRed
 
 #### Gravitational Redshift
 
@@ -2461,8 +2766,10 @@ M=2.32e30_kg  r=6.96e3_m  Δt=1e6_s
 ```rpl
 λe=550_nm  λ2=550_nm  M=2.32e30_kg  Remp=70_km  R2=50e6_km  R1=10e6_km  M=4.10227 55e30_kg
 @ Expecting [ rs=6 092.83106 622 m λ∞=575.62138 4944 nm z=0.04658 43362 62 λ1=549.99986 5958 nm zNL=4.35202 21901 5⁳⁻² ]
-'ROOT(ⒺGravitational Redshift;[rs;λ∞;z;λ1;zNL];[1_m;1_nm;1;1_nm;1])'
+'ROOT(ⒺGravRed;[rs;λ∞;z;λ1;zNL];[1_m;1_nm;1;1_nm;1])'
 ```
+
+#### CircNav
 
 #### Circumnavigating Airplanes
 
@@ -2472,14 +2779,16 @@ It is assumed that the planes are circumnavigating at the same altitude `h`, sam
 ```rpl
 vp=500_mph  Tday=86400_s  R=6371_km  hp=1e4_m  M=5.972168e24_kg  φ=7_°
 @ Expecting [ Δt=177 754.98724 2 s vg=459.85873 5513 m/s βp=7.45582 46558 7⁳⁻⁷ βg=1.53392 36303⁳⁻⁶ MGu=4.43502 76722 1⁳⁻³ m Δτg=177 754.98711 8 s ΔτpE=177 754.98711 8 s ΔτpW=177 754.98711 8 s ΔτE=-58.77919 8501 ns ΔτW=347.80567 188 ns ΔτWE=406.58487 0381 ns ]
-'ROOT(ⒺCircumnavigating Airplanes;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
+'ROOT(ⒺCircNav;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
 ```
 * **Example 2** To calculate for the circumnavigation of the Concorde at maximal speed (Mach 2.04) flying at an altitude of 60000 feet `[Δt_s;vg_m/s;βp;βg;MGu_m;Δτg_ns;ΔτpE_ns;ΔτpW_ns;ΔτE_ns;ΔτW_ns;ΔτWE_ns]` (Flight time duration of the circumnavigation trip at latitude `φ`; Ground speed of rotating earth at latitude `φ`; Plane speed ratio; Ground speed ratio; Reduced gravitational mass given in geometrized units; Elapsed time variation due to the ground tangential velocity; Elapsed time variation due to the plane altitude and velocity in the Eastward & Westward direction; Flight time in the Eastward & Westward direction; Time difference between westward and eastward flights) from 6 known variables:
 ```rpl
 vp=605.27777 77777 77777 77777_m/s  Tday=86400_s  R=6371e3_m  hp=18288_m  M=5.972168e24_kg  φ=12_°
 @ Expecting [ Δt=64 689.99803 66 s vg=453.18771 1296 m/s βp=2.01898 93428 8⁳⁻⁶ βg=1.51167 14887 4⁳⁻⁶ MGu=4.43502 76722 1⁳⁻³ m Δτg=64 689.99799 14 s ΔτpE=64 689.99799 12 s ΔτpW=64 689.99799 16 s ΔτE=-200.38946 8271 ns ΔτW=194.48457 0936 ns ΔτWE=394.87403 9207 ns ]
-'ROOT(ⒺCircumnavigating Airplanes;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
+'ROOT(ⒺCircNav;[Δt;vg;βp;βg;MGu;Δτg;ΔτpE;ΔτpW;ΔτE;ΔτW;ΔτWE];[1_s;1_m/s;1;1;1_m;1_s;1_s;1_s;1_ns;1_ns;1_ns])'
 ```
+
+#### ClockAlt
 
 #### Clocks at different heights
 
@@ -2489,7 +2798,7 @@ It is assumed that the two clocks are at rest with respect to the ground at a la
 ```rpl
 Tday=86400_s  R=6371e3_m  h1=0_m  h2=2000_m  M=5.972168e24_kg  φ=15_°
 @ Expecting [ ω=7.27220 52166 4⁳⁻⁵ r/s v1=447.52521 416 m/s v2=447.66570 2376 m/s MGu=4.43502 76722 1⁳⁻³ m γv1=1. γv2=1. γG1=1.00000 00007 γG2=1.00000 00007 γ21=1. ]
-'ROOT(ⒺClocks at different heights;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
+'ROOT(ⒺClockAlt;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
 @ Save result for later use
 ```
 * **Consequence** To check the validity of a well-known APPROXIMATION which is valid when `Δh/R < 0.1%` => special relativity corrections are negligible which means `ABS(γv1/γv2-1) < 0.1%` => `γ21=γG1/γG2` Then the APPROXIMATE RESULT is `γG1/γG2 ≈ 1 + gloc*Δh/Ⓒc^2` with `gloc=ⒸG*M/R^2`. Let's verify precisely these relations in 3 steps with the final CONSEQUENCE:
@@ -2523,7 +2832,7 @@ Tday=86400_s  R=6371e3_m  h1=0_m  h2=2000_m  M=5.972168e24_kg  φ=15_°
 ```rpl
 Tday=86400_s  R=6371e3_m  h1=5200_m  h2=8860_m  M=5.972168e24_kg  φ=15_°
 @ Expecting [ ω=7.27220 52166 4⁳⁻⁵ r/s v1=447.89048 3523 m/s v2=448.14757 6959 m/s MGu=4.43502 76722 1⁳⁻³ m γv1=1. γv2=1. γG1=1.00000 00007 γG2=1.00000 00007 γ21=1. ]
-'ROOT(ⒺClocks at different heights;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
+'ROOT(ⒺClockAlt;[ω;v1;v2;MGu;γv1;γv2;γG1;γG2;γ21];[1_r/s;1_m/s;1_m/s;1_m;1;1;1;1;1])'
 @ Save result for later use
 ```
 * **Consequence** To check the validity of a well-known APPROXIMATION which is valid when `Δh/R < 0.1%` => special relativity corrections are negligible which means `ABS(γv1/γv2-1) < 0.1%` => `γ21=γG1/γG2` Then the APPROXIMATE RESULT is `γG1/γG2 ≈ 1 + gloc*Δh/Ⓒc^2` with `gloc=ⒸG*M/R^2`. Let's verify precisely these relations in 3 steps with the final CONSEQUENCE:
@@ -2552,14 +2861,18 @@ Tday=86400_s  R=6371e3_m  h1=5200_m  h2=8860_m  M=5.972168e24_kg  φ=15_°
 @ Expecting 1.09086 86778 4⁳⁻¹⁶ m⁻¹
 ```
 
+#### Schwarz
+
 #### B H Schwarzschild Geometry
 
 * For Sagittarius A*, the supermassive black hole at the Galactic Center of the Milky Way to calculate `[rs_m;ve_(m/s);Vs_(m^3);Vxsun;rxearth;Mxsun;Mxearth]` (Schwarzschild radius; Escape velocity; Schwarzschild volume; Factor multiplicative of Sun volume, of Earth radius, of Sun mass & of Earth mass) from 3 known variables (maintain 24 digits of precision):
 ```rpl
 M=8.54e36_kg  r=12e9_m  V=8.54105 09309e30_m^3
 @ Expecting [ rs=1.26838 81739 7⁳¹⁰ m ve=299 792 458. m/s Vs=8.54761 91182 1⁳³⁰ m↑3 Vxsun=6 048.90292 557 rxearth=1 883.53476 691 Mxsun=4 294 694.49334 Mxearth=1.42996 64711 4⁳¹² ]
-'ROOT(ⒺB H Schwarzschild Geometry;[rs;ve;Vs;Vxsun;rxearth;Mxsun;Mxearth];[1_m;1_(m/s);1_(m^3);1;1;1;1])'
+'ROOT(ⒺSchwarz;[rs;ve;Vs;Vxsun;rxearth;Mxsun;Mxearth];[1_m;1_(m/s);1_(m^3);1;1;1;1])'
 ```
+
+#### BHTherm
 
 #### B H Thermodynamics
 
@@ -2567,14 +2880,16 @@ M=8.54e36_kg  r=12e9_m  V=8.54105 09309e30_m^3
 ```rpl
 M=1.708e45_kg  t=4.18902 53989e119_s
 @ Expecting [ rs=2.53677 63479 3⁳¹⁸ m As=8.08675 38442 8⁳³⁷ m↑2 TH=7.18325 91955 2⁳⁻²³ K PBH=1.22087 75567 7⁳⁻⁵⁸ W SBH=1.06850 79039 3⁳⁸⁴ J/K tev=4.19117 60841 4⁳¹¹⁹ s Mxsun=8.58938 89866 7⁳¹⁴ MxSagA=200 000 000. Mxearth=2.85993 29422 7⁳²⁰ txyr=1.32742 20469 6⁳¹¹² ]
-'ROOT(ⒺB H Thermodynamics;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
+'ROOT(ⒺBHTherm;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
 ```
 * **Example 2** For a very small black hole having the mass of 1000_kg, to calculate `[rs_m;As_(m^2);TH_K;PBH_W;SBH_(J/K);tev_s;Mxsun;MxSagA;Mxearth;txyr]` (Schwarzschild radius; Schwarzschild area; Black hole temperature; Black hole evaporation power; Black hole entropy; Evaporation time; Factor multiplicative of Sun mass, of Sagittarius A* mass & of Earth mass; Multiplicative factor of a year) from 2 known variables (maintain 24 digits of precision):
 ```rpl
 M=1000_kg  t=8.40716 15834 7⁳⁻⁸ s
 @ Expecting [ rs=1.48523 20538 2⁳⁻²⁴ m As=2.77203 36055 6⁳⁻⁴⁷ m↑2 TH=1.22690 06705 9⁳²⁰ K PBH=3.56162 21447 8⁳²⁶ W SBH=0.36627 05548 53 J/K tev=8.41147 78997⁳⁻⁸ s Mxsun=5.02891 62685 4⁳⁻²⁸ MxSagA=1.17096 01873 5⁳⁻³⁴ Mxearth=1.67443 38069 5⁳⁻²² txyr=2.66406 87452 4⁳⁻¹⁵ ]
-'ROOT(ⒺB H Thermodynamics;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
+'ROOT(ⒺBHTherm;[rs;As;TH;PBH;SBH;tev;Mxsun;MxSagA;Mxearth;txyr];[1_m;1_(m^2);1_K;1_W;1_(J/K);1_s;1;1;1;1])'
 ```
+
+## ModPhys
 
 ## Modern Physics
 
@@ -2624,6 +2939,8 @@ The 43 variables in the Modern Physics section are :
 * `v`: Speed of emitted electron
 * `vmax`: Maximum speed of ejected photoelectron
 
+#### PlanckW
+
 #### Planck & Wien Comparison
 
 In this section, two comparisons are done between the Planck and Wien spectral distributiona. Based on a incomplete thermodynamic argument, the latter is an approximation of the true Planck law describing the spectral distribution for the light emitted by a black-body. The choice of temperature `T` determines the frequency ranges for integration between `f1` & `f2`, or between `f3` & `f4`. One shall determine in which frequency interval both distribution differs notably or agree. The asymptotic agreement for large frequency is clearly illustrated in the picture. The user is free to choose one or the other comparison fractions (replacing it in `Frfafb`) to compute the corresponding enissive power `ebfafb` and the heat transfer rate `q` from the black-body. Or, For the Planck distribution, one can choose any other values for `fa` & `fb` and compute the corresponding `FrPlab`, `ebfafb` and `q`.
@@ -2634,8 +2951,10 @@ In this section, two comparisons are done between the Planck and Wien spectral d
 ```rpl
 T=1273.15_K  A=100_cm^2  fa=7.48475 43283 5⁳¹³ Hz  fb=3.18337 69964 2⁳¹⁴ Hz  Frfafb=0.64388 90934 2
 @ Expecting [ fpeak=74.84754 32835 THz f1=106.11256 6547 THz f2=238.75327 4732 THz FrPl12=0.38336 04816 94 FrWn12=0.38088 77248 71 %rFr12=0.64502 13155 81 f3=0.26528 14163 69 THz f4=66.32035 40922 THz FrPl34=0.28402 76245 74 FrWn34=0.22398 47200 01 %rFr34=21.13981 15457 FrPlab=0.64388 90934 2 eb=148 980.70811 W/m↑2 ebfafb=95 927.05308 19 W/m↑2 q=959.27053 0819 W ]
-'ROOT(ⒺPlanck & Wien Comparison;[fpeak;f1;f2;FrPl12;FrWn12;%rFr12;f3;f4;FrPl34;FrWn34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
+'ROOT(ⒺPlanckW;[fpeak;f1;f2;FrPl12;FrWn12;%rFr12;f3;f4;FrPl34;FrWn34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
 ```
+
+#### PlanckRJ
 
 #### Planck & Rayleigh‐Jeans Comparison
 
@@ -2649,8 +2968,10 @@ In this section, two comparisons are done between the Planck and Rayleigh-Jeans 
 ```rpl
 T=1273.15_K  A=100_cm^2  fa=2.65281 41636 9⁳¹⁰ Hz  fb=7.48475 43283 5⁳¹³ Hz  Frfafb=0.35399 34269 15
 @ Expecting [ fpeak=74.84754 32835 THz f1=45.09784 07827 THz f2=98.15412 40564 THz FrPl12=0.41306 62386 78 FrRJ12=2.34783 01416 5 %rFr12=468.39071 3596 f3=2.65281 41636 9⁳⁻² THz f4=1.32640 70818 4 THz FrPl34=6.29668 51249 6⁳⁻⁶ FrRJ34=6.41618 75792 7⁳⁻⁶ %rFr34=1.89786 29538 3 FrPlab=0.35399 34269 15 eb=148 980.70811 W/m↑2 ebfafb=52 738.19140 8 W/m↑2 q=527.38191 408 W ]
-'ROOT(ⒺPlanck & Rayleigh‐Jeans Comparison;[fpeak;f1;f2;FrPl12;FrRJ12;%rFr12;f3;f4;FrPl34;FrRJ34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
+'ROOT(ⒺPlanckRJ;[fpeak;f1;f2;FrPl12;FrRJ12;%rFr12;f3;f4;FrPl34;FrRJ34;%rFr34;FrPlab;eb;ebfafb;q];[1_THz;1_THz;1_THz;1;1;1;1_THz;1_THz;1;1;1;1;1_(W/m^2);1_(W/m^2);1_W])'
 ```
+
+#### PhotoElec
 
 #### Photoelectric Effect
 
@@ -2660,8 +2981,10 @@ Einstein explained the photoelectric effect with the energy quantification of th
 ```rpl
 φ=4.01_eV  λ=207_nm
 @ Expecting [ f=1 448.27274 396 THz Eph=5.98957 22016 1 eV f0=969.61410 7285 THz λ0=309.18739 2951 nm Kmax=1.97957 22016 1 eV Vo=1.97957 30615 6 V vmax=834 471.41457 5 m/s ]
-'ROOT(ⒺPhotoelectric Effect;[f;Eph;f0;λ0;Kmax;Vo;vmax];[1_THz;1_eV;1_THz;1_nm;1_eV;1_V;1_m/s])'
+'ROOT(ⒺPhotoElec;[f;Eph;f0;λ0;Kmax;Vo;vmax];[1_THz;1_eV;1_THz;1_nm;1_eV;1_V;1_m/s])'
 ```
+
+#### Compton
 
 #### Compton Scattering
 
@@ -2673,8 +2996,10 @@ In the Compton Scattering, both energy and momentum are conserved during the col
 ```rpl
 θ=40_°  λ=0.024_nm
 @ Expecting [ λp=2.45676 48762 3⁳⁻² nm K=1 193.63352 749 eV γ=1.00233 58835 6 β=6.82308 49980 3⁳⁻² v=20 455 094.227 m/s Eph=51 660.06023 89 eV Epph=50 466.42671 14 eV p=1.86768 55511 5⁳⁻²³ kg·m/s φ=68.16075 25239 ° ]
-'ROOT(ⒺCompton Scattering;[λp;K;γ;β;v;Eph;Epph;p;φ];[1_nm;1_eV;1;1;1_m/s;1_eV;1_eV;1_(kg*m/s);1_°])'
+'ROOT(ⒺCompton;[λp;K;γ;β;v;Eph;Epph;p;φ];[1_nm;1_eV;1;1;1_m/s;1_eV;1_eV;1_(kg*m/s);1_°])'
 ```
+
+#### DeBroglie
 
 #### De Broglie Wave
 
@@ -2684,8 +3009,10 @@ At all scales where measurements have been possible, matter exhibits wave-like b
 ```rpl
 θ=40_°  p=1e-23_kg*m/s m=Ⓒme n=2
 @ Expecting [ λ=0.06626 07015 nm K=342.58664 2473 eV v=10 977 691.0426 m/s d=0.10308 33521 08 nm ]
-'ROOT(ⒺDe Broglie Wave;[λ;K;v;d];[1_nm;1_eV;1_m/s;1_nm])'
+'ROOT(ⒺDeBroglie;[λ;K;v;d];[1_nm;1_eV;1_m/s;1_nm])'
 ```
+
+#### Bohr
 
 #### Bohr Atomic Model
 
@@ -2695,14 +3022,16 @@ Since the hydrogen atom is a bound system between the proton of the nucleus and 
 ```rpl
 np=2  n=1  Z=1
 @ Expecting [ Enp=-3.40142 18031 3 eV En=-13.60568 72125 eV r=5.29177 21054 4⁳⁻¹¹ m f=2 467.38147 018 THz Eph=10.20426 54094 eV λ=121.50227 3411 nm ]
-'ROOT(ⒺBohr Atomic Model;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
+'ROOT(ⒺBohr;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
 ```
 * **Example 2** In the case of an absorption, to calculate `[Enp_eV;En_eV;r_m;f_THz;Eph_eV;λ_nm]` (Energy of the final atomic level `np`; Energy of the initial atomic level `n`; Radius of the initial atomic level n; Frequency, Energy & Wavelength of the absorbed photon) from 3 known variables (Note: instead to `n→∞` one can choose `n=9.99999E999999`):
 ```rpl
 np=2  n=9.99999E999999  Z=1
 @ Expecting [ Enp=-3.40142 18031 3 eV En=-1.36057 14423 9⁳⁻¹⁹⁹⁹⁹⁹⁹ eV r=5.29176 15219⁳¹⁹⁹⁹⁹⁸⁹ m f=-822.46049 0061 THz Eph=-3.40142 18031 3 eV λ=-364.50682 0234 nm ]
-'ROOT(ⒺBohr Atomic Model;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
+'ROOT(ⒺBohr;[Enp;En;r;f;Eph;λ];[1_eV;1_eV;1_m;1_THz;1_eV;1_nm])'
 ```
+
+## NucPhys
 
 ## Nuclear Physics
 The 52 variables in the Nuclear Physics section are:
@@ -2762,20 +3091,24 @@ The 52 variables in the Nuclear Physics section are:
 
 For all nuclear reactions, including nuclear decays, we have charge conservation `Zp = Z` and mass number conservation `Mp = M` (the same number of nucleons). This therefore requires assigning numbers `A` and `Z` to incident particles `a` and `b` whether they are for example gamma photons or neutrinos (`A = 0`, `Z = 0`), positrons (`A = 0`, `Z = +1`) or others. The reaction energy `Q` is always calculated with the mass-energy equivalence by the mass default `Δm` between the reactants and the products. For instance, spontaneous decays and fissions are always exothermic `Q > 0` while some nuclear reactions can also be endothermic `Q < 0` (like nucleosynthesis of heavy elements). The mass difference should be computed with at least 9 significant digits because reactants and products masses can be of the same order of magnitude.
 
+#### RadioAct
+
 #### Radioactivity
 
 * **Example 1** For a sample of 1 g of radium, to calculate `[Thl_s;abtot;N0;A0_Bq;N;A_Bq]` (Half-life of radionuclide, Total abundance, Initial number of nuclide, Initial total activity; Final number of nuclide at time `t`; Final total activity at time `t`) from 6 known variables:
 ```rpl
 m=1_g  MW=226_(g/mol)  λ=1.37364 03205 5⁳⁻¹¹_s^-1  abparent=1  abdaughter=1  t=400_yr
 @ Expecting [ Thl=5.04606 02400 1⁳¹⁰ s abtot=1 N0=2.66466 40531⁳²¹ A0=3.66028 99840 5⁳¹⁰ Bq N=2.24047 19403 2⁳²¹ A=3.07760 25942 9⁳¹⁰ Bq ]
-'ROOT(ⒺRadioactivity;[Thl;abtot;N0;A0;N;A];[1_s;1;1;1_Bq;1;1_Bq])'
+'ROOT(ⒺRadioAct;[Thl;abtot;N0;A0;N;A];[1_s;1;1;1_Bq;1;1_Bq])'
 ```
 * **Example 2** For the C14 datation (present in the atmosphere) of a 10 g sample of carbon having an activity of 30 decays/min, to calculate `[λ_s^-1;abtot;N0;A0_Bq;t_yr]` (Decay constant; Total abundance, Initial number of nuclide, Initial total activity; Final number of nuclide at time `t`; Age of the sample) from 6 known variables:
 ```rpl
 m=10_g  MW=12.01_(g/mol)  Thl=5730_yr  abparent=0.989  abdaughter=1.3e-12  A=30_min^-1
 @ Expecting [ λ=3.83332 95627⁳⁻¹² s⁻¹ abtot=1.2857⁳⁻¹² N0=6.44684 96046 1⁳¹¹ A0=2.47128 99175 6 Bq t=13 209.16426 31 yr ]
-'ROOT(ⒺRadioactivity;[λ;abtot;N0;A0;t];[1_s^-1;1;1;1_Bq;1_yr])'
+'ROOT(ⒺRadioAct;[λ;abtot;N0;A0;t];[1_s^-1;1;1;1_Bq;1_yr])'
 ```
+
+#### Rad&BE
 
 #### Radius & Binding Energy
 
@@ -2783,14 +3116,16 @@ m=10_g  MW=12.01_(g/mol)  Thl=5730_yr  abparent=0.989  abdaughter=1.3e-12  A=30_
 ```rpl
 N=6  Z=6  mX=12_u
 @ Expecting [ A=12 R=2.74731 41821 3⁳⁻¹⁵ m V=8.68587 53686 5⁳⁻⁴⁴ m↑3 EB=92.16169 75587 MeV EBse=89.61225 87145 MeV ]
-'ROOT(ⒺRadius & Binding Energy;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
+'ROOT(ⒺRad&BE;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
 ```
 * **Example 2** For the U238, to calculate `[A;R_m;V_m^3;EB_MeV;EBse_MeV]` (Mass number of the nuclide; Radius & Volume of the nucleus; Binding energy; Semiempirical binding energy) from 3 known variables:
 ```rpl
 N=92  Z=146  mX=238.0507847_u
 @ Expecting [ A=238 R=7.43658 53216 9⁳⁻¹⁵ m V=1.72269 86147 8⁳⁻⁴² m↑3 EB=1 759.44468 491 MeV EBse=346.41011 9506 MeV ]
-'ROOT(ⒺRadius & Binding Energy;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
+'ROOT(ⒺRad&BE;[A;R;V;EB;EBse];[1;1_m;1_m^3;1_MeV;1_MeV])'
 ```
+
+#### αDecay
 
 #### α Decay
 
@@ -2798,14 +3133,16 @@ N=92  Z=146  mX=238.0507847_u
 ```rpl
 A=238  Z=92  AXα=238  ZXα=92  mX=238.0507847_u  mY=234.0436014_u
 @ Expecting [ N=146 Δm=0.00458 00458 7 u Qα=4.26628 38693 5 MeV Kα=4.19573 64506 9 MeV γ=1.00112 53451 3 β=4.74014 42424 1⁳⁻² AYα=234 ZYα=90 ]
-'ROOT(Ⓔα Decay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(ⒺαDecay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
 * **Example 2** For the α decay of Pu239 into U235, to calculate `[N;Δm_u;Qα_MeV;Kα_MeV;γ;β;AYα;ZYα]` (Number of neutron of Pu239; Mass default; Net energy balance; Kinetic energy of the α particle, Lorentz factor; Relativistic speed ratio; Mass number & Proton number of the daughter nuclide) from 6 known variables:
 ```rpl
 A=239  Z=94  AXα=239  ZXα=94  mX=239.052157_u  mY=235.043924_u
 @ Expecting[ [ N=145 Δm=0.0064 u Qα=5.9614 MeV Kα=5.86324 MeV γ=1.00157 β=0.05684 AYα=235 ZYα=92 ]
-'ROOT(Ⓔα Decay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(ⒺαDecay;[N;Δm;Qα;Kα;γ;β;AYα;ZYα];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
+
+#### β−Decay
 
 #### β⊖ Decay
 
@@ -2815,14 +3152,16 @@ The β⊖ Decay reaction has 3 products: the daughter nuclide, an electron & a
 ```rpl
 A=234  Z=90  AXβ⊖=234  ZXβ⊖=90  mX=234.0436014_u  mY=234.0433085_u
 @ Expecting [ N=144 Δm=0.00029 29 u Qβ⊖=0.27283 45044 57 MeV Kmax=0.27283 45044 57 MeV γmax=1.53392 40376 3 βmax=0.75828 53739 86 AYβ⊖=234 ZYβ⊖=91 ]
-'ROOT(Ⓔβ⊖ Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(Ⓔβ−Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
 * **Example 2** For the β⊖ decay of C14 into N14, to calculate `[N;Δm_u;Qβ⊖_MeV;Kmax_MeV;γmax;βmax;AYβ⊖;ZYβ⊖]` (Number of neutron of C14; Mass default; Reaction energy; Maximum kinetic energy of the electron, Maximum Lorentz factor; Maximum relativistic speed ratio; Mass number & Proton number of the daughter nuclide) from 6 known variables:
 ```rpl
 A=14  Z=6  AXβ⊖=14  ZXβ⊖=6  mX=14.0032419884_u  mY=14.00307400443_u
 @ Expecting [ N=8 Δm=0.00016 79839 7 u Qβ⊖=0.15647 60096 MeV Kmax=0.15647 60096 MeV γmax=1.30621 60447 9 βmax=0.64335 24392 36 AYβ⊖=14 ZYβ⊖=7 ]
-'ROOT(Ⓔβ⊖ Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+'ROOT(Ⓔβ−Decay;[N;Δm;Qβ⊖;Kmax;γmax;βmax;AYβ⊖;ZYβ⊖];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
 ```
+
+#### β+Decay
 
 #### β⊕ Decay
 
@@ -2832,8 +3171,10 @@ The β⊕ Decay reaction has 3 products: the daughter nuclide, a positron & a 
 ```rpl
 A=40  Z=19  AXβ⊕=40  ZXβ⊕=19  mX=39.963998166_u  mY=39.9623831237_u
 @ Expecting [ N=21 Δm=5.17882 48191 5⁳⁻⁴ u Qβ⊕=0.48240 42687 62 MeV Kmax=0.48240 42687 62 MeV γmax=1.94404 20135 3 βmax=0.85755 50653 48 AYβ⊕=40 ZYβ⊕=18 ]
-'ROOT(Ⓔβ⊕ Decay;[N;Δm;Qβ⊕;Kmax;γmax;βmax;AYβ⊕;ZYβ⊕];[1;1_u;1_MeV;1_MeV;1;1;1;1])'
+"β+Decay" LibEq [N Δm Qβ⊕ Kmax γmax βmax AYβ⊕ ZYβ⊕] [1 1_u 1_MeV 1_MeV 1 1 1 1] ROOT
 ```
+
+#### NucReact
 
 #### General Nuclear Reaction
 
@@ -2841,20 +3182,22 @@ A=40  Z=19  AXβ⊕=40  ZXβ⊕=19  mX=39.963998166_u  mY=39.9623831237_u
 ```rpl
 A=14  Z=7  AX=14  ZX=7  Aa=4  Ab=1  Za=2  Zb=1  mX=14.00307400443_u  mY=16.99913175650_u  ma=4.00260325413_u  mb=1.00782503223_u
 @ Expecting [ N=7 Δm=-0.00127 95301 7 u Q=-1.19187 42911 2 MeV ΔKtot=-1.19187 42911 2 MeV AY=17 ZY=8 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 2**  For the nuclear reaction: α + Al27 → P30 + n (represented as a + X → Y + b), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY;ZY]` (Number of neutron of Al27; Mass default; Reaction energy; Variation of total kinetic energy, Mass number & Proton number of the daughter nuclide) from 12 known variables (note: to balance `Z`, α is replaced by the neutral atom He4):
 ```rpl
 A=27  Z=13  AX=27  ZX=13  Aa=4  Ab=1  Za=2  Zb=0  mX=14.00307400443_u  mY=16.99913175650_u  ma='ⒸmHe'  mb='Ⓒmn'
 @ Expecting [ N=14 Δm=-2.11941 39960 6⁳⁻³ u Q=-1.97422 07830 5 MeV ΔKtot=-1.97422 07830 5 MeV AY=30 ZY=15 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 3**  For the fusion nuclear reaction: D2 + Li6 → He4 + He4 (represented as a + X → Y + b), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY;ZY]` (Number of neutron of Li6; Mass default; Reaction energy; Variation of total kinetic energy, Mass number & Proton number of one of the daughter nuclide) from 12 known variables :
 ```rpl
 A=6  Z=3  AX=6  ZX=3  Aa=2  Ab=4  Za=1  Zb=2  mX=6.0151228874_u  mY=4.00260325413_u  ma=2.01410177812_u  mb='ⒸmHe'
 @ Expecting [ N=3 Δm=0.02401 81572 6 u Q=22.37276 21509 MeV ΔKtot=22.37276 21509 MeV AY=4 ZY=2 ]
-'ROOT(ⒺGeneral Nuclear Reaction;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺNucReact;[N;Δm;Q;ΔKtot;AY;ZY];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
+
+#### Fission
 
 #### Fission Reaction
 
@@ -2862,13 +3205,13 @@ A=6  Z=3  AX=6  ZX=3  Aa=2  Ab=4  Za=1  Zb=2  mX=6.0151228874_u  mY=4.0026032541
 ```rpl
 A=235  Z=92  AX=235  ZX=92  AY2=94  ZY2=38  mX=235.043924_u  mY1=139.9216458_u  mY2=93.915361_u  nn=2
 @ Expecting [ N=143 Δm=0.19825 22839 44 u Q=184.67075 332 MeV ΔKtot=184.67075 332 MeV AY1=140 ZY1=54 ]
-'ROOT(ⒺFission Reaction;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺFission;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 * **Example 2** For the fission reaction: n + Pu239 → Xe134 + Zr103 + 3n (represented as n + X → Y1 + Y2 + `nn`*n where `nn` is the number of produced neutrons), to calculate `[N;Δm_u;Q_MeV;ΔKtot_MeV;AY1;ZY1]` (Number of neutron of Pu239; Mass default; Reaction energy; Variation of total kinetic energy; Mass number & Proton number of one of the two products of fission, Xe134) from 10 known variables:
 ```rpl
 A=239  Z=94  AX=239  ZX=94  AY2=103  ZY2=40  mX=239.052157_u  mY1=133.90539466_u  mY2=102.926597_u  nn=3
 @ Expecting [ N=145 Δm=0.20283 55078 88 u Q=188.93999 7545 MeV ΔKtot=188.93999 7545 MeV AY1=134 ZY1=54 ]
-'ROOT(ⒺFission Reaction;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
+'ROOT(ⒺFission;[N;Δm;Q;ΔKtot;AY1;ZY1];[1;1_u;1_MeV;1_MeV;1;1])'
 ```
 
 

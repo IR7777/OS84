@@ -10,30 +10,25 @@ Here are the main menus in DB48X, in alphabetical order.
 
 ## MainMenu
 
-The *Main menu* gives access to _all_ the functions in your calculator, sorted
-by cathegory. It includes the following submenus:
+Open MAIN with the blue shift plane and the gear key (A). The standard
+three-row menu is arranged as follows:
 
-* [Math](#MathMenu): Mathematical operations
-* [Symb](#SymbolicMenu): Symbolic operations
-* [Units](#UnitsMenu): Unit conversions
-* [System](#SystemMenu): System configuration
-* [Prog](#ProggramMenu): Programming
-* [Vars](#VariablesMenu): User variables
+* Unshifted F1–F6: Help, Math, Prog, Plot, Solve, Modes.
+* Yellow F1–F6: Cat, Real, Matrix, Symb, Stack, UI.
+* Blue F1–F6: Lib, Eqns, Const, Time, I/O, Chars.
+
+For the full hierarchy and exact positions, see MainMenu Reference.
 
 
 ## MathMenu
 
-The *Math menu* gives access to mathematical functions like [SIN](#sin) in your
-calculator. It includes the following submenus:
+Open MTH (E) without shift. The standard menu has:
 
-* [Arith](#ArithmeticMenu): Arithmetic functions
-* [Base](#BaseMenu): Based numbers
-* [Trans](#TranscendentalMenu): Transcendental functions
-* [Stats](#StatisticsMenu): Statistics
-* [Lists](#ListsMenu): List operations
-* [Matrix](#MatrixMenu): Matrices and vectors
-* [Solve](#SolverMenu): Numerical solver
+* Unshifted: Real, Cmplx, Trig, Powers, Matrix, Ranges.
+* Yellow: Hyper, Proba, Stats, Solver, Const, Eqns.
+* Blue: Signal, Bases, Angles, Poly, Symb, Frac.
 
+See MathMenu Reference for the full menu tree.
 
 ## VariablesMenu
 

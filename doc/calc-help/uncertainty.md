@@ -865,7 +865,7 @@ the formula written out.
 
 ```rpl
 15±σ0.1_cm 'L' Sto  '60…80_°' →Num 'θmax' Sto
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁσROOT
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁσROOT
 @ Expecting { ω:8.08564 57173 6±σ0.02695 21524 66 r/s Treal:0.85638 34442 86±σ1.45730 83375 9⁳⁻² s T:0.77707 89775 87±σ2.59026 32600 6⁳⁻³ s f:1.28687 04840 1±σ4.28956 82919 4⁳⁻³ Hz }
 ```
 
@@ -876,7 +876,7 @@ period only 0.40°: to know the amplitude better, measure the length better.
 
 ```rpl
 15±σ0.1_cm 'L' Sto  0.8564±σ0.001_s 'Treal' Sto
-'ROOT(ⒺSimple Pendulum;[ω;θmax;T;f];[1_(r/s);50_°;1_s;1_Hz])' ⓁσROOT 2 Get
+'ROOT(ⒺSimPend;[ω;θmax;T;f];[1_(r/s);50_°;1_s;1_Hz])' ⓁσROOT 2 Get
 @ Expecting θmax:70.00668 81164±σ1.22184 90395 5 °
 ```
 
@@ -889,7 +889,7 @@ a better clock.
 
 ```rpl
 0_V 'Vi' Sto  10±σ0.02_V 'Vf' Sto  100±5%_Ω 'R' Sto  2±σ0.01_ms 't' Sto  3.30±σ0.02_V 'V' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁσROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁσROOT
 @ Expecting { C:49.94037 53622±σ1.51471 94838 9 μF }
 ```
 
@@ -902,7 +902,7 @@ and applies to the next calls: purge it when done.
 ```rpl
 0_V 'Vi' Sto  10±σ0.02_V 'Vf' Sto  100±1%_Ω 'R' Sto  2±σ0.01_ms 't' Sto  3.30±σ0.02_V 'V' Sto
 { { Vf V 0.9 } } 'ρij' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁσROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁσROOT
 'ρij' Purge
 @ Expecting { C:49.94037 53622±σ0.46565 38593 03 μF }
 ```
@@ -949,7 +949,7 @@ the amplitude.
 
 ```rpl
 15_cm 'L' Sto  '60…80_°' →Num 'θmax' Sto
-'ROOT(ⒺSimple Pendulum;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁΔROOT
+'ROOT(ⒺSimPend;[ω;Treal;T;f];[1_(r/s);1_s;1_s;1_Hz])' ⓁΔROOT
 @ Expecting { ω:8.08564 57173 6…8.08564 57173 6 r/s Treal:0.83393 48521 94…0.88361 42622 96 s T:0.77707 89775 87…0.77707 89775 87 s f:1.28687 04840 1…1.28687 04840 1 Hz }
 ```
 
@@ -959,7 +959,7 @@ capacitance is guaranteed within the range found.
 
 ```rpl
 0_V 'Vi' Sto  10±0.05_V 'Vf' Sto  100±5%_Ω 'R' Sto  2_ms 't' Sto  '3.28…3.32_V' →Num 'V' Sto
-'ROOT(ⒺRC Transient;[C];[10_μF])' ⓁΔROOT
+'ROOT(ⒺRCtrans;[C];[10_μF])' ⓁΔROOT
 @ Expecting { C:46.91904 5145…53.28814 92172 μF }
 ```
 
@@ -970,7 +970,7 @@ largest range is 1 243 ft. The tag warns of it.
 
 ```rpl
 0_ft 'x0' Sto  0_ft 'y0' Sto  200_ft/s 'v0' Sto  10_s 't' Sto  '35…65_°' →Num 'θ0' Sto
-'ROOT(ⒺProjectile Motion;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])' ⓁΔROOT 1 Get
+'ROOT(ⒺProjectile;[R;vcx;vcy;x;y;hmax;tf];[1_ft;1_ft/s;1_ft/s;1_ft;1_ft;1_ft;1_s])' ⓁΔROOT 1 Get
 @ Expecting R (inner extremum?):952.37556 6631…1 224.35042 8 ft
 ```
 

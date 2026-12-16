@@ -63,24 +63,32 @@ is subject to `CommandDisplayMode` and not `NamesDisplayMode`.
 Append a row to `ΣData`. Enter the first row as a number (one column) or
 vector (multiple columns). Later rows can use a vector or the established
 number of stack values in column order. The STAT Σ+ key commits a vector
-editor directly. Invalid rows leave the data and stack unchanged.
+editor directly. Invalid rows leave the data and stack unchanged. For an example, enter [ 1 2 ] then Σ+, then 3 ENTER 4 followed by Σ+; the second row is [ 3 4 ].
 
 ## Σ-
 
-Remove the last data entered in the statistics array, and pushes it on the stack.
+Remove the last row in the statistics array and push the row vector onto the stack.
+
+## RecallΣ
 
 ## RecallΣ (RCLΣ)
 
-Recall statistics data and puts it on the stack
+Recall the statistics array onto the stack. Alias: RclΣ.
+
+## StoreΣ
 
 ## StoreΣ (STOΣ)
 
 Stores an array from the stack as statistics data in the `ΣData` variable.
+The command also accepts a text or symbol reference. Alias: StoΣ.
+
+## ClearΣ
 
 ## ClearΣ (CLΣ)
 
-Clear statistics data. The STAT ClrΣ and StoΣ keys also reset the fit and
-columns to linear, X=1, Y=2. Programmatic commands preserve the parameters.
+Clear statistics data. Alias: ClΣ. The STAT ClrΣ and StoΣ keys also reset
+the model, coefficients and columns to linear, zero coefficients, X=1, Y=2.
+Programmatic commands preserve the parameters.
 
 ## Average
 
@@ -94,11 +102,11 @@ Compute the median of the values in the statistics data array `ΣData`.
 
 ## MinΣ
 
-Compute the smallest of the values in the statistics data array `ΣData`.
+Compute the minimum per column of ΣData (scalar for one column, vector for multiple columns). STAT Min is not arithmetic Min.
 
 ## MaxΣ
 
-Compute the largest of the values in the statistics data array `ΣData`.
+Compute the maximum per column of ΣData (scalar for one column, vector for multiple columns). STAT Max is not arithmetic Max.
 
 ## ΣSize
 
@@ -199,38 +207,62 @@ LogFit requires x>0, ExpFit y>0, PwrFit both. Linear fit accepts signed data.
 
 ## Intercept
 
-Return the intercept value last computed by `LinearRegression`
+STAT b refits current data and returns the intercept. Programmed `Intercept`
+returns the saved intercept.
 
 This is a DB48X extension, not present on HP calculators
 
 ## Slope
 
-Return the slope value last computed by `LinearRegression`
+STAT m refits current data and returns the slope. Programmed `Slope`
+returns the saved slope.
 
 This is a DB48X extension, not present on HP calculators
 
 ## BestFit
 
-Select the best linear regression mode based on current data, i.e. the
-eligible model with the largest absolute correlation on its fitted scale.
-Models with invalid logarithm domains are skipped.
+Select the eligible regression model with the largest absolute correlation
+on its fitted scale. Models with invalid logarithm domains are skipped.
+The STAT BestFit key returns the fitted expression; programmed BestFit
+selects the model and saves its coefficients without pushing a result.
 
 ## LinearFit
 
-Select linear fit, i.e. try to model data with a linear equation `y = a*x+b`.
+STAT LinFit fits `y = m*x+b` and returns one fitted expression.
+Programmed `LinearFit` selects the model without returning a fitted expression.
 
 ## ExponentialFit
 
-Select exponential fit, i.e. try to model data with an equation `y = b*exp(a*x)`
+STAT ExpFit fits `y = b*exp(m*x)` and returns one fitted expression.
+Y values must be positive. Programmed `ExponentialFit` selects the model.
 
 ## LogarithmicFit
 
-Select logarithmic fit, i.e. try to model data with an equation `y = a*ln(x)+b`.
+STAT LogFit fits `y = m*ln(x)+b` and returns one fitted expression.
+X values must be positive. Programmed `LogarithmicFit` selects the model.
 
 ## PowerFit
 
-Select power fit, i.e. try to model data with an equation `y = x^a * b`.
+STAT PwrFit fits `y = b*x^m` and returns one fitted expression.
+X and Y values must be positive. Programmed `PowerFit` selects the model.
 
+
+## RegressionFormula
+
+STAT Equation refits the selected model to the current X/Y columns and
+returns one algebraic expression in x with decimal coefficients. It does
+not store that expression in EQ. Programmed `ΣLine` uses the saved model
+and coefficients without refitting.
+
+## PredictX
+
+STAT x̂ takes a Y value from level 1, refits the selected model and replaces
+that value with the predicted X. Programmed `PredX` uses the saved coefficients.
+
+## PredictY
+
+STAT ŷ takes an X value from level 1, refits the selected model and replaces
+that value with the predicted Y. Programmed `PredY` uses the saved coefficients.
 
 ## FrequencyBins
 
@@ -280,11 +312,11 @@ PopCov: selected-column covariance, divisor n.
 
 ## StatsScatter
 
-STAT Scatter: auto-range selected columns, disconnected visible markers.
+STAT Scatter: auto-range selected columns, disconnected visible markers. No stack input is needed. The automatically chosen ranges are saved in PPAR.
 
 ## StatsFitPlot
 
-FitPlot: scatter plus selected regression curve. Neither changes LineWidth.
+FitPlot: scatter plus a freshly fitted curve for the selected model. No stack input is needed. Neither changes LineWidth.
 
 ## StatsJoinPlot
 

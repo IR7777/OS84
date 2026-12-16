@@ -311,7 +311,7 @@ Large numbers are automatically formatted with separators for readability. The n
 
 ### Built-in functions: example of 1/x
 
-Many mathematical functions work on integers. Type _2_, _ENTER_, then _1/x_ (🟨 _F1_) to get `¹/₂` (1/2). This maintains exact arithmetic by creating fractions rather than decimal approximations.
+Many mathematical functions work on integers. Type _2_, _ENTER_, then the unshifted _1/x_ (B) key to get `¹/₂` (1/2). This maintains exact arithmetic by creating fractions rather than decimal approximations.
 
 
 ## Using the shift key
@@ -324,11 +324,11 @@ The primary function is accessed without pressing the shift key. For example, th
 
 ### First shifted function: y^x and square
 
-Press the shift key once (🟨) to access the first shifted function. For example, with the _1/x_ key, pressing 🟨 _1/x_ gives you the power function (y^x). Type _2_, _ENTER_, _3_, then 🟨 _1/x_ to compute 2^3 = 8.
+Select the yellow shift plane for yellow legends: yellow B (1/x) computes the exponential, and yellow C (√x) squares. For a general power, use the unshifted y^x key (D): type 2 ENTER 3, then D to compute 8.
 
 ### Second shifted function: Help
 
-Press the shift key twice (🟦) to access the second shifted function. With the _1/x_ key, pressing 🟦 _1/x_ provides help about the reciprocal function. This is a quick way to get context-sensitive help for any function.
+Select the blue shift plane for blue legends: blue B (1/x) computes the natural logarithm. Blue + opens Help; hold a function key to request its own help topic.
 
 ### The shift annunciator
 
@@ -499,7 +499,7 @@ DB48X provides a comprehensive set of scientific functions for mathematical calc
 
 ### Square and power
 
-Use _x²_ (🟨 _C_) to square a number. Type _5_, _ENTER_, then _x²_ to get 25. For other powers, use _↑_ (🟨 _1/x_). Type _2_, _ENTER_, _3_, _↑_ to compute 2^3 = 8.
+Use _x²_ (🟨 _C_) to square a number. Type _5_, _ENTER_, then _x²_ to get 25. For other powers, use the unshifted y^x key (D). Type _2_, _ENTER_, _3_, _↑_ to compute 2^3 = 8.
 
 ### Square root and xroot
 
@@ -1155,7 +1155,7 @@ The variables menu provides quick access to all your stored variables and progra
 
 ### Showing the variables menu
 
-Press _VARS_ (🟨 _F5_) to display the variables menu. This shows all your stored variables and programs in an organized list.
+Press the unshifted VAR key (H) to display the variables menu. This shows all your stored variables and programs in an organized list.
 
 ### Evaluating a variable with F1
 
@@ -1188,7 +1188,7 @@ As you add more variables and programs, they may exceed the space available on a
 
 ### Going from 6 to 7 entries
 
-When you have more than 6 entries in a menu, the display automatically shows navigation options to access additional entries.
+In the standard three-row layout, up to 18 entries fit without navigation. Longer menus reserve F6 for navigation and use 15 entries per page. Flat menus use a single row.
 
 ### No next key, using F6 and shift F6 for next and previous
 
@@ -1213,7 +1213,7 @@ You can load a previously saved state file to restore your calculator to a previ
 
 ### Merging states
 
-The merge state function allows you to combine the contents of a saved state file with your current state, adding new variables and programs without overwriting existing ones.
+Merge state evaluates the selected state into the current state rather than clearing the current workspace first. Existing names may be affected by the loaded state; save your current state before merging.
 
 ### Returning to the calculator
 
@@ -1242,7 +1242,7 @@ Parametric functions allow you to plot curves defined by x and y as functions of
 
 ### Drawing two functions on the same screen
 
-You can plot multiple functions simultaneously on the same graph, making it easy to compare different functions or see their relationships.
+PLOT Draw retains each distinct current EQ and redraws the retained curves on common axes when the scale changes. PLOT > Types plots the top stack object using the selected type and retains the plot in normal interactive use. Use CLR > ClrPlot to clear retained curves without changing EQ or stack.
 
 ### Changing line width
 
@@ -1250,7 +1250,7 @@ The line width can be adjusted to make plots more visible or to distinguish betw
 
 ### Changing line pattern
 
-Different line patterns (solid, dashed, dotted) can be used to distinguish between multiple functions plotted on the same screen.
+PLOT > Options > Lines controls curve filling; LineWdth controls stroke width. STAT Scatter, FitPlot and JoinPts have their own marker/line behavior.
 
 ## Plotting data
 

@@ -7,6 +7,7 @@ DB48X supports multiple plotting modes:
 * **Function** - Standard y=f(x) plots
 * **Polar** - Polar coordinate plots
 * **Parametric** - Parametric curve plots
+* **Truth** - Plot the truth or intensity of an expression
 * **Scatter** - Scatter plots from data
 * **Bar** - Bar charts from data
 * **Histogram** - Histogram plots for frequency distributions
@@ -17,6 +18,25 @@ DB48X supports multiple plotting modes:
 Clear the retained plot set without changing the current screen or menu.
 The stack, EQ, plot parameters and independent Pict data are preserved.
 The next intentional Draw begins with a fresh retained plot canvas.
+
+## PlotBitmap
+
+Internal name for the retained plot state stored in HOME. The command pushes
+that name object, not a bitmap image. Use ClrPlot for ordinary plot clearing.
+
+## PlotGeometry
+
+Legacy internal retained-plot geometry name. The command pushes that name
+object. It is preserved for compatibility; ClrPlot removes the legacy entry.
+
+## DrawRetained
+
+PLOT Draw adds the current EQ (or the selected native statistical plot data)
+to the retained plot set and displays the curves on common axes. Identical entries are not duplicated. Previously retained entries are
+replayed if the scale changes. It does not replace EQ.
+PLOT > Types takes its input from level 1, unlike Draw, and retains the result on the ordinary display. A failed managed plot restores the input. Programmed plot commands retain their original stack-driven behavior.
+Use ClrPlot to clear retained entries. In an explicit graphics target or
+when user display is disabled, the command uses the ordinary plot path.
 
 ## PlotMin
 
@@ -157,6 +177,8 @@ the current directory as well as the parents from any `PlotParameters` value:
 
 ## FunctionPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Plot a function in the form y=f(x). The function is taken from the stack.
 
 ```rpl
@@ -167,6 +189,8 @@ Plot a function in the form y=f(x). The function is taken from the stack.
 
 ## PolarPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Plot a function in polar coordinates, where r=f(θ).
 
 ```rpl
@@ -176,6 +200,8 @@ Plot a function in polar coordinates, where r=f(θ).
 
 
 ## ParametricPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Plot a parametric curve where x and y are both functions of a parameter.
 
@@ -190,6 +216,8 @@ position along the y axis.
 ```
 
 ## TruthPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Plot a curve where an expression in `x` and `y` is tested.
 
@@ -287,6 +315,8 @@ colours.
 
 ## ScatterPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Create a scatter plot from the first two columns of a matrix, the first column
 representing the horizontal axis, the second column representing the vertical
 axis.
@@ -307,6 +337,8 @@ ScatterPlot
 
 ## BarPlot
 
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
+
 Create a bar chart from a vector of values.
 
 The size of the vector defines the number of bars being displayed.
@@ -325,6 +357,8 @@ axis is set by `StatsPlotBins`.
 
 
 ## HistogramPlot
+
+The PLOT > Types softkey takes the input from level 1 and normally retains the plot. The programmed command uses the original plotting path.
 
 Create a histogram from a data vector on the stack.
 
@@ -347,3 +381,45 @@ HistogramPlot
 
 When `Res` is at the default value `0`, the number of bins along the X and Y
 axis is set by `StatsPlotBins`.
+
+## Resolution
+
+PLOT > Options > Res takes a real number from level 1 and stores the sampling
+resolution in PPAR. Zero selects automatic resolution.
+
+## PlotCenter
+
+PLOT > Options > Center takes a complex coordinate and centers the current
+X and Y ranges on its real and imaginary parts without changing their spans.
+
+## PlotScale
+
+PLOT > Options > Scale takes two real scale factors: X at level 2 and Y at
+level 1. Each current range is scaled about its center. Factors greater than
+one widen the corresponding visible range.
+
+## LineWidth
+
+Set the stroke width used by plotting and graphics, from 0 to 255.
+
+## CurveFilling
+
+PLOT > Options > Lines enables filling between curve samples. This setting
+also affects the subdivision rendering of truth plots. NoCurveFilling
+disables it. Statistical Scatter uses disconnected markers; JoinPts connects
+points regardless of this general setting.
+
+## DrawPlotAxes
+
+PLOT > Options > Axes enables the automatic axes on a new plot canvas.
+NoPlotAxes disables automatic axes. DrAxes draws axes explicitly.
+
+## DrawAxes
+
+Draw the axes with the current plot parameters and display the graphics.
+This is the DrAxes key in PLOT > Options.
+
+## PlotRefreshRate
+
+Set the plot drawing refresh interval in milliseconds (50 to 1000000,
+default 500). The setting is in Modes > UI, not PLOT > Options.

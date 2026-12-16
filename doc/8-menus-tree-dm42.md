@@ -8,6 +8,7 @@ Soft-menu hierarchy of the DB48X calculator for dm42 keyboard
 
 Buttons are shown as they appear on the calculator screen:
 **6 columns** (F1–F6) and **3 rows** per page.
+This reference describes the standard three-row layout and default DB48X keymap; labels and dynamic menus can vary with settings or custom bindings.
 
 **Legend**
 
@@ -15,12 +16,12 @@ Buttons are shown as they appear on the calculator screen:
 |:------|:--------|
 | \[Menu\] | Opens a sub-menu (defined in this document) |
 | [Command](#add) | Executes a command — link leads to the reference doc |
-| Command | Command with no documentation entry found |
+| Command | No unambiguous source-identity topic link generated |
 | _Unimplemented_ | Not yet implemented |
 | `text` | Inserts literal text in the command line |
-| 🟨 KEY | Press the yellow shift key once, then KEY |
-| 🟦 KEY | Press the yellow shift key twice, then KEY |
-| ▶ Fn | Navigate to next page, then press Fn |
+| 🟨 KEY | Select the yellow shift plane, then press KEY |
+| 🟦 KEY | Select the blue shift plane, then press KEY |
+| ▶ Fn | Press unshifted F6 (next page), then select the indicated key |
 
 ---
 
@@ -32,12 +33,14 @@ Buttons are shown as they appear on the calculator screen:
 - [ArithmeticMenu](#arithmeticmenu)
 - [BasesMenu](#basesmenu)
 - [CalculationMenu](#calculationmenu)
+- [Catalog](#catalog-reference)
 - [CharactersMenu](#charactersmenu-reference)
 - [CircularMenu](#circularmenu)
 - [ClearThingsMenu](#clearthingsmenu)
 - [CompareMenu](#comparemenu)
 - [ComplexMenu](#complexmenu)
 - [ConstantsMenu](#constantsmenu-reference)
+- [CustomMenu](#custommenu-reference)
 - [DateMenu](#datemenu-reference)
 - [DebugMenu](#debugmenu-reference)
 - [DifferentialSolverMenu](#differentialsolvermenu)
@@ -46,6 +49,7 @@ Buttons are shown as they appear on the calculator screen:
 - [EquationsMenu](#equationsmenu)
 - [ExpLogIdentitiesMenu](#explogidentitiesmenu)
 - [FilesMenu](#filesmenu)
+- [FinanceSolverMenu](#financesolvermenu-reference)
 - [FlagsMenu](#flagsmenu)
 - [FractionsMenu](#fractionsmenu)
 - [GraphicsMenu](#graphicsmenu)
@@ -68,8 +72,11 @@ Buttons are shown as they appear on the calculator screen:
 - [ObjectMenu](#objectmenu)
 - [PartsMenu](#partsmenu)
 - [PlotMenu](#plotmenu)
+- [PlotOptionsMenu](#plotoptionsmenu)
+- [PlotTypesMenu](#plottypesmenu)
 - [PolynomialsMenu](#polynomialsmenu)
 - [PolynomialSolverMenu](#polynomialsolvermenu)
+- [PowerMenu](#powermenu)
 - [PowersMenu](#powersmenu)
 - [PrintingMenu](#printingmenu)
 - [ProbabilitiesMenu](#probabilitiesmenu)
@@ -79,6 +86,7 @@ Buttons are shown as they appear on the calculator screen:
 - [SeparatorModesMenu](#separatormodesmenu-reference)
 - [SignalProcessingMenu](#signalprocessingmenu)
 - [SolverMenu](#solvermenu)
+- [SolvingMenu](#solvingmenu)
 - [StackMenu](#stackmenu)
 - [StatisticsMenu](#statisticsmenu)
 - [SymbolicMenu](#symbolicmenu)
@@ -86,11 +94,13 @@ Buttons are shown as they appear on the calculator screen:
 - [TestsMenu](#testsmenu)
 - [TextMenu](#textmenu)
 - [TimeMenu](#timemenu-reference)
+- [ToolsMenu](#toolsmenu-reference)
 - [TrigIdentitiesMenu](#trigidentitiesmenu)
 - [UnitsConversionsMenu](#unitsconversionsmenu)
 - [UnitsMenu](#unitsmenu)
 - [UserInterfaceModesMenu](#userinterfacemodesmenu)
 - [UserModeMenu](#usermodemenu-reference)
+- [VariablesMenu](#variablesmenu-reference)
 - [VectorMenu](#vectormenu)
 
 ---
@@ -112,8 +122,8 @@ Access: 🟦 D (LOG); [SymbolicMenu](#symbolicmenu) F6
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Ⓓ](#algebraconfiguration) | [ⓧ](#algebravariable) | [Stoⓧ](#storealgebravariable) | [Final](#finalalgebraresults) | &Wild | \[[Symb](#symbolicmenu)\] |
-| [∂](#derivative) | ∫ | ∑ | ∏ | _∆_ | [→Qπ](#q-1) |
-| [↓Match](#match-1) | [↑Match](#match) | [Isolate](#isolate) | Apply | Subst | [\|](#where) |
+| [∂](#derivative) | ∫ | ∑ | ∏ | _∆_ | [→Qπ](#→qπ) |
+| [↓Match](#↓match) | [↑Match](#↑match) | [Isolate](#isolate) | Apply | Subst | [\|](#where) |
 
 ### AnglesMenu
 
@@ -121,9 +131,9 @@ Access: 🟦 L (TAN); [ComplexMenu](#complexmenu) 🟦 F5; [MathMenu](#mathmenu-
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [→DMS](#dms) | [DMS→](#dms-1) | [DMS+](#dms-2) | [DMS-](#dms-) | [Hypot](#hypot) | [Atan2](#atan2) |
-| →Deg | →Rad | →Grad | →πr | [→Polar](#topolar) | [→Rect](#torectangular) |
-| Deg | Rad | Grad | [πr](#piradians) | [D→R](#dr) | [R→D](#rd) |
+| [→DMS](#→dms) | [DMS→](#dms→) | [DMS+](#dms+) | [DMS-](#dms-) | [Hypot](#hypot) | [Atan2](#atan2) |
+| [→Deg](#→degrees) | [→Rad](#→radians) | [→Grad](#→grads) | [→πr](#→piradians) | [→Polar](#topolar) | [→Rect](#torectangular) |
+| [Deg](#degrees) | [Rad](#radians) | [Grad](#grads) | [πr](#piradians) | [D→R](#d→r) | [R→D](#r→d) |
 
 ### ArithmeticMenu
 
@@ -145,9 +155,9 @@ Access: 🟨 T (4); [MathMenu](#mathmenu-reference) 🟦 F2; [ProgramMenu](#prog
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [WordSize](#wordsize) | [NAnd](#nand) | [NOr](#nor) | [Implies](#implies) | [Excludes](#excludes) |   |
-| [Base](#base) | Bin | Oct | Dec | Hex | ◀ |
-| `#` | [And](#and) | [Or](#or) | [Xor](#xor) | [Not](#not) | ▶ |
+| [WordSize](#wordsize) | [nand](#nand) | [nor](#nor) | [implies](#implies) | [excludes](#excludes) |   |
+| [Base](#base) | [Bin](#binary) | [Oct](#octal) | [Dec](#decimal) | [Hex](#hexadecimal) | ◀ |
+| `#` | [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | ▶ |
 
 **Page 2**
 
@@ -182,7 +192,7 @@ Access: 🟦 K (COS); [MathMenu](#mathmenu-reference) F3; [RealMenu](#realmenu) 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-| [sec](#sec) | [csc](#csc) | [cot](#cot) | [sec⁻¹](#sec-1) | [csc⁻¹](#csc-1) | [cot⁻¹](#cot-1) |
+| [sec](#sec) | [csc](#csc) | [cot](#cot) | [sec⁻¹](#sec⁻¹) | [csc⁻¹](#csc⁻¹) | [cot⁻¹](#cot⁻¹) |
 | [sin](#sin) | [cos](#cos) | [tan](#tan) | [sin⁻¹](#asin) | [cos⁻¹](#acos) | [tan⁻¹](#atan) |
 
 ### ClearThingsMenu
@@ -192,8 +202,8 @@ Access: 🟨 (⌫)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   |   |
-| [Stack](#clearstack) | [Purge](#purge) | Stats | [Mem](#availablememory) | Error | [LCD](#clearlcd) |
+| [ClrPlot](#clrplot) |   |   |   |   |   |
+| [Stack](#clearstack) | [Purge](#purge) | [Stats](#clearΣ) | [Mem](#availablememory) | Error | [LCD](#clearlcd) |
 
 ### CompareMenu
 
@@ -202,8 +212,8 @@ Access: [ProgramMenu](#programmenu) 🟨 F3; [TestsMenu](#testsmenu) 🟦 F4
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [true](#true) | [false](#false) | \[[Tests](#testsmenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |   |
-| [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | [==](#-2) | _Unimplemented_ |
-| [<](#-3) | [=](#) | [>](#-5) | [≤](#-4) | [≠](#-1) | [≥](#-6) |
+| [and](#and) | [or](#or) | [xor](#xor) | [not](#not) | [==](#==) | _Unimplemented_ |
+| [<](#<) | [=](#=) | [>](#>) | [≤](#≤) | [≠](#≠) | [≥](#≥) |
 
 ### ComplexMenu
 
@@ -225,7 +235,7 @@ Access: [AlarmMenu](#alarmmenu) 🟨 F3; [TimeMenu](#timemenu-reference) 🟦 F4
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 | [→Time](#settime) | [→Date](#setdate) | [JDN](#juliandaynumber) | [JDN→](#datefromjuliandaynumber) | \[[Time](#timemenu-reference)\] | \[[Alarms](#alarmmenu)\] |
-| `_date` | `_d` | [Date](#date-1) | [Dt+Tm](#datetime) | ∆Date | [Date+](#date) |
+| `_date` | `_d` | [Date](#date) | [Dt+Tm](#datetime) | [∆Date](#ddays) | [Date+](#date+) |
 
 ### DebugMenu Reference
 
@@ -237,7 +247,7 @@ Access: 🟦 X (1); [ProgramMenu](#programmenu) 🟦 F2
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Run](#run) | [ErrDbg](#debugonerror) | \[[Prog](#programmenu)\] | Record | WSLog | DumpSome |
 | [Halt](#halt) | [Step↑](#stepout) | DoErr | ErrMsg | ErrNum | ClrErr |
-| [Debug](#debug) | [Step](#step) | [Over](#over) | [Steps](#multiplesteps) | [Continue](#continue) | [Kill](#kill) |
+| [Debug](#debug) | [Step](#singlestep) | [Over](#stepover) | [Steps](#multiplesteps) | [Continue](#continue) | [Kill](#kill) |
 
 ### DifferentialSolverMenu
 
@@ -259,7 +269,7 @@ Access: 🟨 O (EEX); [MathModesMenu](#mathmodesmenu-reference) 🟦 F6; [ModesM
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [1 1/2](#mixedfractions) | [3/2](#improperfractions) | [1/3](#bigfractions) | [¹/₃](#smallfractions) | \[[UI](#userinterfacemodesmenu)\] | \[[Math](#mathmodesmenu-reference)\] |
 | [MantissaSpacing](#mantissaspacing) | [FractionSpacing](#fractionspacing) | [BasedSpacing](#basedspacing) | [StandardExponent](#standardexponent) | [MinimumSignificantDigits](#minimumsignificantdigits) | \[[Seps](#separatormodesmenu-reference)\] |
-| Std | Fix | Sci | Eng | Sig | [Precision](#precision) |
+| [Std](#standarddisplay) | [Fix](#fixeddisplay) | [Sci](#scientificdisplay) | [Eng](#engineeringdisplay) | [Sig](#significantdisplay) | [Precision](#precision) |
 
 ### EditMenu
 
@@ -268,7 +278,7 @@ Access: 🟦 (▼)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | Stack | Hist↑ | Hist↓ |   |   |   |
-| Csr⇄Sel | \|← | →\| | Replace | [Copy](#copy) | Clear |
+| Csr⇄Sel | \|← | →\| | Replace | [Copy](#editorcopy) | Clear |
 | Select | ←Word | Word→ | [Search](#editorsearch) | [Cut](#editorcut) | [Paste](#editorpaste) |
 
 ### ExpLogIdentitiesMenu
@@ -307,23 +317,23 @@ Access: 🟦 I (R↓); [MathMenu](#mathmenu-reference) 🟦 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Frac→](#explode) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) | FractionIterations | FractionLargestPrime | FractionDigits |
-| [%Total](#percenttotal) | [%Chg](#percentchange) | [DMS+](#dms-2) | [DMS-](#dms-) | [→HMS](#hms) | [HMS→](#hms-1) |
-| `/` | [%](#percent) | [→DMS](#dms) | [DMS→](#dms-1) | [→Num](#num) | →Frac |
+| [Frac→](#explode) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) | [FractionIterations](#→qiterations) | [FractionLargestPrime](#→qπmaxprime) | [FractionDigits](#→qdigits) |
+| [%Total](#percenttotal) | [%Chg](#percentchange) | [DMS+](#dms+) | [DMS-](#dms-) | [→HMS](#→hms) | [HMS→](#hms→) |
+| `/` | [%](#percent) | [→DMS](#→dms) | [DMS→](#dms→) | [→Num](#→num) | [→Frac](#→q) |
 
 ### GraphicsMenu
 
 Access: 🟦 (.)
 
-*4 pages · 59 items total*
+*4 pages · 55 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | PixOn | PixOff | [Pix?](#pixtest) | [PixCol?](#pixcolor) | _Arc_ |   |
-| [RGB](#rgb) | [Gray](#gray) | Foregnd | Bckgnd | LnWidth | ◀ |
-| [Line](#drawline) | Rect | RndRect | Ellipse | Circle | ▶ |
+| [RGB](#rgb) | [Gray](#gray) | Foregnd | Bckgnd | [LnWidth](#linewidth) | ◀ |
+| [Line](#drawline) | [Rect](#graphics-rectangle-operation) | [RndRect](#drawroundedrectangle) | [Ellipse](#graphics-ellipse-operation) | [Circle](#graphics-circle-operation) | ▶ |
 
 **Page 2**
 
@@ -345,9 +355,9 @@ Access: 🟦 (.)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [BlankPixmap](#blankpixmap) | _Unimplemented_ | [GraphicPicture](#pict) | \[[Plot](#plotmenu)\] |   |   |
-| _Unimplemented_ | [→Grob](#togrob) | [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | ◀ |
-| [LCD→](#fromlcd) | [→LCD](#tolcd) | [→Bitmap](#tobitmap) | [→HPGrob](#tohpgrob) | [→Pixmap](#topixmap) | ▶ |
+|   |   |   |   |   |   |
+| [Blank](#blankgraphic) | [BlBitmap](#blankbitmap) | [BlGrob](#blankgrob) | [Pict](#pict) | \[[Plot](#plotmenu)\] | ◀ |
+| [LCD→](#fromlcd) | [→LCD](#tolcd) | [→Bitmap](#tobitmap) | [→HPGrob](#tohpgrob) | [→Grob](#togrob) | ▶ |
 
 ### HyperbolicMenu
 
@@ -356,7 +366,7 @@ Access: 🟦 J (SIN); [MathMenu](#mathmenu-reference) 🟨 F1; [PowersMenu](#pow
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-| [csch](#csch) | [sech](#sech) | [coth](#coth) | [csch⁻¹](#csch-1) | [sech⁻¹](#sech-1) | [coth⁻¹](#coth-1) |
+| [csch](#csch) | [sech](#sech) | [coth](#coth) | [csch⁻¹](#csch⁻¹) | [sech⁻¹](#sech⁻¹) | [coth⁻¹](#coth⁻¹) |
 | [sinh](#sinh) | [cosh](#cosh) | [tanh](#tanh) | [sinh⁻¹](#asinh) | [cosh⁻¹](#acosh) | [tanh⁻¹](#atanh) |
 
 ### IntegrationMenu
@@ -401,7 +411,7 @@ Access: 🟨 (-); [ProgramMenu](#programmenu) 🟦 F4
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Sort](#sort) | [RSort](#reversesort) | [Map](#map) | [Reduce](#reduce) | [Filter](#filter) |   |
 | [QSort](#quicksort) | [RQSort](#reversequicksort) | [∑List](#listsum) | [∏List](#listproduct) | [∆List](#listdifferences) | ◀ |
-| [→List](#list) | [List→](#list-1) | [Size](#size) | [Head](#head) | [Tail](#tail) | ▶ |
+| [→List](#→list) | [List→](#list→) | [Size](#size) | [Head](#head) | [Tail](#tail) | ▶ |
 
 **Page 2**
 
@@ -419,7 +429,7 @@ Access: 🟦 Y (2); [CompareMenu](#comparemenu) 🟦 F4; [FlagsMenu](#flagsmenu)
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 | \[[Compare](#testsmenu)\] | \[[Prog](#programmenu)\] | _Label_ | _Goto_ | _Gosub_ | _Return_ |
-| [Start](#start) | StStep | [For](#for) | ForStep | [Until](#until) | [While](#while) |
+| Start | StStep | For | ForStep | Until | While |
 
 ### MainMenu Reference
 
@@ -430,7 +440,7 @@ Access: 🟦 A (Σ+)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Lib](#library-reference)\] | \[[Eqns](#equationsmenu)\] | \[[Const](#constantsmenu-reference)\] | \[[Time](#timemenu-reference)\] | \[[I/O](#iomenu)\] | \[[Chars](#charactersmenu-reference)\] |
-| [Cat](#catalog) | \[[Real](#realmenu)\] | \[[Matrix](#matrixmenu)\] | \[[Symb](#symbolicmenu)\] | \[[Stack](#stackmenu)\] | \[[UI](#userinterfacemodesmenu)\] |
+| \[[Cat](#catalog-reference)\] | \[[Real](#realmenu)\] | \[[Matrix](#matrixmenu)\] | \[[Symb](#symbolicmenu)\] | \[[Stack](#stackmenu)\] | \[[UI](#userinterfacemodesmenu)\] |
 | Help | \[[Math](#mathmenu-reference)\] | \[[Prog](#programmenu)\] | \[[Plot](#plotmenu)\] | \[[Solve](#solvermenu)\] | \[[Modes](#modesmenu-reference)\] |
 
 ### MathMenu Reference
@@ -454,7 +464,7 @@ Access: [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F6; [ModesMenu](#mo
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | Lazy | Lossy | [LinFitΣ](#linearfitsums) | x·y | [Angles](#setangleunits) | \[[Disp](#displaymodesmenu-reference)\] |
-| [MaxNumberBits](#maxnumberbits) | [MaxRewrites](#maxrewrites) | FractionIterations | FractionDigits | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) |
+| [MaxNumberBits](#maxnumberbits) | [MaxRewrites](#maxrewrites) | [FractionIterations](#→qiterations) | [FractionDigits](#→qdigits) | [1 1/2](#mixedfractions) | [¹/₃](#smallfractions) |
 | [Sym](#symbolicresults) | [Simpl](#autosimplify) | 0^0=1 | HwFP | Auto ℂ | Princ |
 
 ### MatrixMenu
@@ -468,8 +478,8 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [RowNrm](#rownorm) | [ColNrm](#columnnorm) | _CondNum_ | [Size](#size) | \[[Vector](#vectormenu)\] |   |
-| [Det](#determinant) | [Norm](#norm) | [→Array](#array) | [Array→](#array-1) | [Random](#random) | ◀ |
-| `[]` | [Idnty](#identitymatrix) | [Const](#constantarray) | Transp | TrConj | ▶ |
+| [Det](#determinant) | [Norm](#norm) | [→Array](#→array) | [Array→](#array→) | [Random](#randommatrix) | ◀ |
+| `[]` | [Idnty](#identitymatrix) | [Const](#constantarray) | [Transp](#tran) | [TrConj](#trn) | ▶ |
 
 **Page 2**
 
@@ -477,7 +487,7 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | _SVD_ | _SVL_ | _Diag→_ | _→Diag_ | _SpecRad_ |   |
 | [LU](#lu) | _LQ_ | _QR_ | _Schur_ | _Cholesky_ | ◀ |
-| [Col+](#col) | [Col-](#col-) | →Col | Col→ | ColSwp | ▶ |
+| [Col+](#col+) | [Col-](#col-) | [→Col](#→columns) | [Col→](#columns→) | [ColSwp](#cswp) | ▶ |
 
 **Page 3**
 
@@ -485,20 +495,20 @@ Access: 🟦 R (9); [MainMenu](#mainmenu-reference) 🟨 F3; [MathMenu](#mathmen
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-| [Row+](#row) | [Row-](#row-) | →Row | Row→ | RowSwp | ▶ |
+| [Row+](#row+) | [Row-](#row-) | [→Row](#→rows) | [Row→](#rows→) | [RowSwp](#rswp) | ▶ |
 
 ### MemoryMenu
 
 Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 
-*3 pages · 35 items total*
+*3 pages · 36 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Free](#freememory) | [TVars](#typedvariables) | [PgAll](#purgeall) | CurDir | [GCStats](#garbagecollectorstatistics) |   |
-| [Avail](#availablememory) | [Vars](#variables) | [Home](#homedirectory) | [Path](#directorypath) | [GC](#garbagecollect) | ◀ |
+| [Avail](#availablememory) | Vars | [Home](#homedirectory) | [Path](#directorypath) | [GC](#garbagecollect) | ◀ |
 | [Store](#store) | [Recall](#recall) | [Purge](#purge) | [CrDir](#createdirectory) | [UpDir](#updirectory) | ▶ |
 
 **Page 2**
@@ -506,16 +516,16 @@ Access: 🟨 H (RCL); [ProgramMenu](#programmenu) 🟨 F1
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Bytes](#bytes) | System | [RunStats](#runtimestatistics) | GC Clr | RT Clr |   |
-| [Recall](#recall) | Recall+ | Recall- | Recall× | Recall÷ | ◀ |
-| [Store](#store) | Store+ | Store- | Store× | Store÷ | ▶ |
+| [Recall](#recall) | [Recall+](#rcl+) | [Recall-](#rcl-) | [Recall×](#rcl×) | [Recall÷](#rcl÷) | ◀ |
+| [Store](#store) | [Store+](#sto+) | [Store-](#sto-) | [Store×](#sto×) | [Store÷](#sto÷) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| `Ⓥ` | [▶](#copy) | Clone | [Incr](#increment) | [Decr](#decrement) | ▶ |
+| \[[Power](#powermenu)\] |   |   |   |   | ◀ |
+| `Ⓥ` | [▶](#copy) | [Clone](#newob) | [Incr](#increment) | [Decr](#decrement) | ▶ |
 
 ### ModesMenu Reference
 
@@ -526,8 +536,8 @@ Access: 🟨 N (+/-); [FlagsMenu](#flagsmenu) 🟦 F3; [MainMenu](#mainmenu-refe
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Modes](#modes) | [Reset](#resetmodes) | [System](#systemsetup) |   |   |   |
-| Grad | \[[Angles](#anglesmenu)\] | Beep | Flash | \[[Display](#displaymodesmenu-reference)\] | \[[Seps](#separatormodesmenu-reference)\] |
-| Deg | Rad | [n×π](#piradians) | \[[Math](#mathmodesmenu-reference)\] | \[[User](#usermodemenu-reference)\] | \[[UI](#userinterfacemodesmenu)\] |
+| [Grads](#grads) | \[[Angles](#anglesmenu)\] | Beep | Flash | \[[Display](#displaymodesmenu-reference)\] | \[[Seps](#separatormodesmenu-reference)\] |
+| [Deg](#degrees) | [Rad](#radians) | [n×π](#piradians) | \[[Math](#mathmodesmenu-reference)\] | \[[User](#usermodemenu-reference)\] | \[[UI](#userinterfacemodesmenu)\] |
 
 ### MultiSolverMenu
 
@@ -545,9 +555,9 @@ Access: 🟦 W (×)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| →Int | [IsPrime](#isprime) | [NextPr](#nextpr) | [PrevPr](#prevpr) | [GCD](#gcd) | [LCM](#lcm) |
-| [→Num](#num) | [→Q](#q) | [→Qπ](#q-1) | R#Seed | [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |
-| Σ | ∏ | QuoRem | [Factors](#factors) | Ran# | [Random](#random) |
+| [→Int](#→integer) | [IsPrime](#isprime) | [NextPr](#nextpr) | [PrevPr](#prevpr) | [GCD](#gcd) | [LCM](#lcm) |
+| [→Num](#→num) | [→Q](#→q) | [→Qπ](#→qπ) | [R#Seed](#rdz) | [RandomGeneratorBits](#randomgeneratorbits) | [RandomGeneratorOrder](#randomgeneratororder) |
+| Σ | ∏ | [QuoRem](#quotientremainder) | [Factors](#factors) | [Ran#](#rand) | [Random](#random) |
 
 ### NumericalSolverMenu
 
@@ -563,9 +573,9 @@ Access: [ListMenu](#listmenu) ▶ 🟦 F5; [ProgramMenu](#programmenu) 🟦 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Eval](#evaluate) | [Run](#run) | Clone | [DTag](#deletetag) | [Tag→](#tag-1) | \[[Tools](#toolsmenu)\] |
-| [→List](#list) | [→Text](#totext) | [→Tag](#tag) | [→Graph](#togrob) | [→Prog](#program) | [→Array](#array) |
-| [Bytes](#bytes) | [Type](#type) | [TypeName](#typename) | [Obj→](#explode) | [→Num](#num) | →Frac |
+| [Eval](#evaluate) | [Run](#run) | [Clone](#newob) | [DTag](#deletetag) | [Tag→](#tag→) | \[[Tools](#toolsmenu-reference)\] |
+| [→List](#→list) | [→Text](#totext) | [→Tag](#→tag) | [→Graph](#togrob) | [→Prog](#→program) | [→Array](#→array) |
+| [Bytes](#bytes) | [Type](#type) | [TypeName](#typename) | [Obj→](#explode) | [→Num](#→num) | [→Frac](#→q) |
 
 ### PartsMenu
 
@@ -577,47 +587,55 @@ Access: 🟦 E (LN); [RealMenu](#realmenu) 🟦 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| R→I | →ℚ | →ℚπ | [→Decimal](#decimal) | [SignificantDigits](#sigdig) |   |
-| Truncate | [Mantissa](#mant) | [Exponent](#xpon) | [ceil](#ceil) | [floor](#floor) | ◀ |
-| [abs](#abs) | [sign](#sign) | [IntegerPart](#intpart) | [FractionalPart](#fracpart) | Round | ▶ |
+| [R→I](#→integer) | [→ℚ](#→q) | [→ℚπ](#→qπ) | [→Decimal](#→num) | [SignificantDigits](#sigdig) |   |
+| [Truncate](#trnc) | [Mantissa](#mant) | [Exponent](#xpon) | [ceil](#ceil) | [floor](#floor) | ◀ |
+| [abs](#abs) | [sign](#sign) | [IntegerPart](#intpart) | [FractionalPart](#fracpart) | [Round](#rnd) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [→2D](#to2dvector) | [→3D](#to3dvector) | [→Rectangular](#torectangular) | [→Cylindrical](#tocylindrical) | [→Spherical](#tospherical) |   |
-| [Object→](#explode) | [Range→](#fromrange) | [List→](#list-1) | Arry→ | [Vector→](#fromvector) | ◀ |
+| [Object→](#explode) | [Range→](#fromrange) | [List→](#list→) | [Arry→](#array→) | [Vector→](#fromvector) | ◀ |
 | [re](#re) | [im](#im) | [arg](#arg) | [Size](#size) | [Get](#get) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Tag→](#tag-1) | [→Tag](#tag) | [DeleteTag](#deletetag) | [Polynomial→](#frompolynomial) | [→Polynomial](#topolynomial) |   |
-| [StdRnd](#standardround) | [RelRnd](#relativeround) | [→StdUnc](#us) | [→RelUnc](#ur) | [PrcRnd](#precisionround) | ◀ |
+| [Tag→](#tag→) | [→Tag](#→tag) | [DeleteTag](#deletetag) | [Polynomial→](#frompolynomial) | [→Polynomial](#topolynomial) |   |
+| [StdRnd](#standardround) | [RelRnd](#relativeround) | [→StdUnc](#→us) | [→RelUnc](#→ur) | [PrcRnd](#precisionround) | ◀ |
 | [CstName](#constantname) | [CstValue](#constantvalue) | CstRng | [StdUnc](#standarduncertainty) | [RelUnc](#relativeuncertainty) | ▶ |
 
 ### PlotMenu
 
-Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟦 F4; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
-
-*2 pages · 20 items total*
-
-**Page 1**
-
-| F1 | F2 | F3 | F4 | F5 | F6 |
-|:--:|:--:|:--:|:--:|:--:|:--:|
-| Lines | Axes | [StatsPlotBins](#statsplotbins) | [XYPlotBins](#xyplotbins) | PlotRefreshRate |   |
-| Foregnd | Backgnd | LineWdth | [Xrange](#xrange) | [Yrange](#yrange) | ◀ |
-| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Scatter](#scatterplot) | [Truth](#truthplot) | ▶ |
-
-**Page 2**
+Access: 🟦 O (EEX); [GraphicsMenu](#graphicsmenu) ▶×3 🟨 F5; [MainMenu](#mainmenu-reference) F4; [SolverMenu](#solvermenu) 🟦 F3; [StatisticsMenu](#statisticsmenu) ▶×2 🟦 F5; [SymbolicMenu](#symbolicmenu) 🟨 F6
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
-|   |   |   |   |   | ◀ |
-| [Bar](#barplot) | [Histogrm](#histogramplot) | [Clear](#clearlcd) | Freeze | DrAxes | ▶ |
+|   |   |   |   |   |   |
+| [Draw](#drawretained) | [Xrange](#xrange) | [Yrange](#yrange) | \[[Types](#plottypesmenu)\] | \[[Options](#plotoptionsmenu)\] |   |
+
+### PlotOptionsMenu
+
+Access: [PlotMenu](#plotmenu) F5
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Lines](#curvefilling) | [Axes](#drawplotaxes) | [DrAxes](#drawaxes) | [StatsBins](#statsplotbins) | [XYBins](#xyplotbins) |   |
+| [Indep](#indep) | [Depnd](#depnd) | [Res](#resolution) | [Center](#plotcenter) | [Scale](#plotscale) | [LineWdth](#linewidth) |
+
+### PlotTypesMenu
+
+Access: [PlotMenu](#plotmenu) F4
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Histogrm](#histogramplot) |   |   |   |   |   |
+| [Function](#functionplot) | [Polar](#polarplot) | [Param](#parametricplot) | [Truth](#truthplot) | [Scatter](#scatterplot) | [Bar](#barplot) |
 
 ### PolynomialsMenu
 
@@ -630,7 +648,7 @@ Access: 🟦 Q (8); [MathMenu](#mathmenu-reference) 🟦 F4; [SymbolicMenu](#sym
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Zeros](#zeros) | [MRoot](#multipleequationssolver) | \[[MSolvr](#solvermenu)\] | [Solve](#root) | [TVMRoot](#tvmroot) |   |
-| [PRoot](#proot) | [Obj→](#explode) | Display | QuoRem | [Root](#root) | ◀ |
+| [PRoot](#proot) | [Obj→](#explode) | Display | [QuoRem](#quotientremainder) | [Root](#root) | ◀ |
 | `Ⓟ''` | [→Poly](#topolynomial) | [Poly→](#frompolynomial) | [PEval](#peval) | [PCoef](#pcoef) | ▶ |
 
 **Page 2**
@@ -651,13 +669,23 @@ Access: [SolverMenu](#solvermenu) 🟨 F5
 |   |   |   |   |   |   |
 | [Eq](#equation) | [Indep](#indep) | [Root](#root) | \[[SolverMenu](#solvermenu)\] |   |   |
 
+### PowerMenu
+
+Access: [MemoryMenu](#memorymenu) ▶×2 🟨 F1
+
+| F1 | F2 | F3 | F4 | F5 | F6 |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+|   |   |   |   |   |   |
+| [Reset](#powerreset) |   |   |   |   |   |
+| [Stats](#powerview) | [Diag](#powerdiag) | [Hist](#powerhistory) | [Save](#powersave) | [Raw](#powerstats) | Back |
+
 ### PowersMenu
 
 Access: 🟨 E (LN); [MathMenu](#mathmenu-reference) F4; [RealMenu](#realmenu) 🟦 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [pow](#pow) | [xroot](#xroot) | FstSet | LstSet | popcnt | \[[Hyper](#hyperbolicmenu)\] |
+| [↑](#pow) | [xroot](#xroot) | FstSet | LstSet | popcnt | \[[Hyper](#hyperbolicmenu)\] |
 | [exp2](#exp2) | log2 | [expm1](#expm1) | [ln1p](#ln1p) | x³ | [∛](#cbrt) |
 | [exp](#exp) | [ln](#ln) | [exp10](#exp10) | [log10](#log10) | [x²](#sq) | [√](#sqrt) |
 
@@ -680,8 +708,8 @@ Access: 🟨 W (×); [MathMenu](#mathmenu-reference) 🟨 F2; [RealMenu](#realme
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | _Normal_ | _Student_ | _Chi²_ | _F-Distr_ | _FFT_ |   |
-| Γ | ln(Γ) | erf | erfc | RSeed | ◀ |
-| Comb | Perm | x! | Ran# | [Random](#random) | ▶ |
+| Γ | ln(Γ) | erf | erfc | [RSeed](#rdz) | ◀ |
+| Comb | Perm | [x!](#factorial) | [Ran#](#rand) | [Random](#random) | ▶ |
 
 **Page 2**
 
@@ -708,7 +736,7 @@ Access: [MathMenu](#mathmenu-reference) F6
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [Size](#size) |   |   |   |   |   |
-| [→Range](#range) | [→∆Range](#range-1) | [→%Range](#range-2) | [→σRange](#range-3) | [∪](#rangeunion) | [∩](#rangeintersect) |
+| [→Range](#→range) | [→∆Range](#→∆range) | [→%Range](#→%range) | [→σRange](#→σrange) | [∪](#rangeunion) | [∩](#rangeintersect) |
 | `…` | `±` | `±%` | `±σ` | [Range→](#fromrange) | `ρ` |
 
 ### RealMenu
@@ -719,7 +747,7 @@ Access: 🟦 G (STO); [MainMenu](#mainmenu-reference) 🟨 F2; [MathMenu](#mathm
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Trig](#circularmenu)\] | \[[Hyper](#hyperbolicmenu)\] | \[[Powers](#powersmenu)\] | \[[Prob](#probabilitiesmenu)\] | \[[Angles](#anglesmenu)\] | \[[Parts](#partsmenu)\] |
 | [Ceil](#ceil) | [Floor](#floor) | rem | [%](#percent) | [%Chg](#percentchange) | [%Total](#percenttotal) |
-| [Min](#min) | [Max](#max) | [mod](#mod) | [abs](#abs) | [→Num](#num) | [→Q](#q) |
+| [Min](#min) | [Max](#max) | [mod](#mod) | [abs](#abs) | [→Num](#→num) | [→Q](#→q) |
 
 ### SeparatorModesMenu Reference
 
@@ -730,8 +758,8 @@ Access: [DisplayModesMenu](#displaymodesmenu-reference) 🟨 F6; [ModesMenu](#mo
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [1.2x10³²](#fancyexponent) | [1.2E32](#classicexponent) | [1.0→1.](#trailingdecimal) | [1→1.0](#showasdecimal) | Fixed0 |   |
-| #1 000 | #1.000 | #1'000 | #1_000 | \[[Disp](#displaymodesmenu-reference)\] | \[[Modes](#modesmenu-reference)\] |
-| [1 000](#numberspaces) | [1.000,](#numberdotorcomma) | [1'000](#numberticks) | [1_000](#numberunderscore) | [2.3](#decimaldot) | [2,3](#decimalcomma) |
+| #1 000 | #1.000 / #1,000 | #1'000 | #1_000 | \[[Disp](#displaymodesmenu-reference)\] | \[[Modes](#modesmenu-reference)\] |
+| [1 000](#numberspaces) | [1.000, / 1,000.](#numberdotorcomma) | [1'000](#numberticks) | [1_000](#numberunderscore) | [2.3](#decimaldot) | [2,3](#decimalcomma) |
 
 ### SignalProcessingMenu
 
@@ -749,7 +777,7 @@ Access: 🟨 P (7); [DifferentialSolverMenu](#differentialsolvermenu) F4; [Linea
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| \[[Multi](#multisolvermenu)\] | \[[Finance](#financesolvermenu)\] | \[[Plot](#plotmenu)\] | \[[Eqns](#equationsmenu)\] | [SolverImprecision](#solverimprecision) | [SolverIterations](#solveriterations) |
+| \[[Multi](#multisolvermenu)\] | \[[Finance](#financesolvermenu-reference)\] | \[[Plot](#plotmenu)\] | \[[Eqns](#equationsmenu)\] | SolverImprecision | [SolverIterations](#solveriterations) |
 | [▶Eq](#steq) | [Stoⓧ](#storealgebravariable) | \[[Symb](#symbolicsolvermenu)\] | \[[Diff](#differentialsolvermenu)\] | \[[Poly](#polynomialsolvermenu)\] | \[[Linear](#linearsolvermenu)\] |
 | [Eq▶](#rceq) | [ⓧ](#algebravariable) | [Root](#root) | [EvalEq](#evaleq) | [NxtEq](#nexteq) | \[[Solve](#solvingmenu)\] |
 
@@ -785,26 +813,25 @@ Access: 🟨 S (÷); [MathMenu](#mathmenu-reference) 🟨 F3
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Σx² | Σy² | Min | Max | Σxy |  |
-| Σx | Σy | s | σ | ClrΣ | ◀ |
-| Σ+ | Σ− | n | x̄,ȳ | Med | ▶ |
+| [Σx²](#Σx²) | [Σy²](#Σy²) | [Min](#minΣ) | [Max](#maxΣ) | [Σxy](#Σxy) |   |
+| [Σx](#Σx) | [Σy](#Σy) | [s](#standarddeviation) | [σ](#populationstandarddeviation) | [ClrΣ](#clearΣ) | ◀ |
+| [Σ+](#Σ+) | [Σ−](#Σ-) | [n](#Σsize) | [x̄,ȳ](#average) | [Med](#median) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Scatter | FitPlot | Equation | m | b |  |
-| r | x̂ | ŷ | sCOV | σCOV | ◀ |
-| LinFit | LogFit | ExpFit | PwrFit | BestFit | ▶ |
+| [Scatter](#statsscatter) | [FitPlot](#statsfitplot) | [Equation](#regressionformula) | [m](#slope) | [b](#intercept) |   |
+| [r](#correlation) | [x̂](#predictx) | [ŷ](#predicty) | [sCOV](#covariance) | [σCOV](#populationcovariance) | ◀ |
+| [LinFit](#linearfit) | [LogFit](#logarithmicfit) | [ExpFit](#exponentialfit) | [PwrFit](#powerfit) | [BestFit](#bestfit) | ▶ |
 
 **Page 3**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| RawΣ | Bins | JoinPts | Prob | Plot |  |
-| s² | σ² | R² | Cols | Coeffs | ◀ |
-| StoΣ | RclΣ | Σ | XCol | YCol | ▶ |
-
+| [RawΣ](#linearfitsums) | [Bins](#frequencybins) | [JoinPts](#statsjoinplot) | \[[Prob](#probabilitiesmenu)\] | \[[Plot](#plotmenu)\] |   |
+| [s²](#variance) | [σ²](#populationvariance) | [R²](#rsquared) | [Cols](#datacolumns) | [Coeffs](#linearregression) | ◀ |
+| [StoΣ](#storeΣ) | [RclΣ](#recallΣ) | [Σ](#Σtotal) | [XCol](#independentcolumn) | [YCol](#dependentcolumn) | ▶ |
 
 ### SymbolicMenu
 
@@ -814,7 +841,7 @@ Access: 🟦 P (7); [AlgebraMenu](#algebramenu) 🟦 F6; [ArithmeticMenu](#arith
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | \[[Integ](#integrationmenu)\] | \[[DSolve](#differentialsolvermenu)\] | [Simplify](#autosimplify) | [KeepAll](#noautosimplify) |   |   |
 | \[[Arith](#arithmeticmenu)\] | \[[Calc](#calculationmenu)\] | \[[Trig](#trigidentitiesmenu)\] | \[[Exp/Ln](#explogidentitiesmenu)\] | \[[Poly](#polynomialsmenu)\] | \[[Graph](#plotmenu)\] |
-| Collect | Expand | Simplify | [→Poly](#topolynomial) | [→Prog](#program) | \[[Algbra](#algebramenu)\] |
+| Collect | Expand | Simplify | [→Poly](#topolynomial) | [→Prog](#→program) | \[[Algbra](#algebramenu)\] |
 
 ### SymbolicSolverMenu
 
@@ -832,9 +859,9 @@ Access: 🟦 Z (3); [CompareMenu](#comparemenu) 🟦 F3; [FlagsMenu](#flagsmenu)
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [Case](#case) | Then | When | \[[Compare](#comparemenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |
-| IfThen | IfElse | [IfErr](#iferr) | IfErrElse | [IFT](#ift) | [IFTE](#ifte) |
-| [<](#-3) | [=](#) | [>](#-5) | [≤](#-4) | [≠](#-1) | [≥](#-6) |
+| Case | Then | When | \[[Compare](#comparemenu)\] | \[[Loops](#loopsmenu)\] | \[[Prog](#programmenu)\] |
+| [IfThen](#if) | [IfElse](#if) | IfErr | IfErrElse | [IFT](#ift) | [IFTE](#ifte) |
+| [<](#<) | [=](#=) | [>](#>) | [≤](#≤) | [≠](#≠) | [≥](#≥) |
 
 ### TextMenu
 
@@ -843,8 +870,8 @@ Access: 🟦 T (4)
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [T→Real](#compiletoreal) | [T→Expr](#compiletoexpression) | [T→Int](#compiletointeger) | [T→Pos](#compiletopositive) |   |   |
-| [T→Code](#textcode) | [Code→T](#codetext) | [Extract](#extract) | [T→Obj](#compiletoobject) | [T→Alg](#compiletoalgebraic) | [T→Num](#compiletonumber) |
-| [→Text](#totext) | [Text→](#compile) | [Length](#size) | [Append](#add) | [Repeat](#repeat) | [C→Code](#charcode) |
+| [T→Code](#text→code) | [Code→T](#code→text) | [Extract](#extract) | [T→Obj](#compiletoobject) | [T→Alg](#compiletoalgebraic) | [T→Num](#compiletonumber) |
+| [→Text](#totext) | [Text→](#compile) | [Length](#size) | [Append](#add) | [Repeat](#multiply) | [C→Code](#char→code) |
 
 ### TimeMenu Reference
 
@@ -856,7 +883,7 @@ Access: 🟦 V (6); [AlarmMenu](#alarmmenu) 🟨 F2; [DateMenu](#datemenu-refere
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | [→Time](#settime) | [→Date](#setdate) | _ClkAdj_ | \[[Dates](#datemenu-reference)\] | \[[Alarms](#alarmmenu)\] |   |
 | Chrono | [Ticks](#ticks) | [Dt+Tm](#datetime) | [T→Str](#totext) | [Wait](#wait) | [TEval](#teval) |
-| _hms | [Time](#time) | [→HMS](#hms) | [HMS→](#hms-1) | [HMS+](#hms-2) | [HMS-](#hms-) |
+| _hms | [Time](#time) | [→HMS](#→hms) | [HMS→](#hms→) | [HMS+](#hms+) | [HMS-](#hms-) |
 
 ### TrigIdentitiesMenu
 
@@ -880,13 +907,13 @@ Access: 🟦 U (5)
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | µ (-6) | n (-9) | p (-12) | T (+12) | P (+15) |   |
 | m (-3) | c (-2) | k (+3) | M (+6) | G (+9) | ◀ |
-| [Convert](#convert) | [Base](#base) | [Value](#unitvalue) | [Factor](#factorunit) | [→Unit](#unit) | ▶ |
+| [Convert](#convert) | [Base](#baseunits) | [Value](#unitvalue) | [Factor](#factorunit) | [→Unit](#→unit) | ▶ |
 
 **Page 2**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Ki | Mi | Gi | Ti | [Pi](#pi) |   |
+| Ki | Mi | Gi | Ti | Pi |   |
 | y (-24) | z (-21) | a (-18) | Z (+21) | Y (+24) | ◀ |
 | f (-15) | d (-1) | da (+1) | h (+2) | E (+18) | ▶ |
 
@@ -902,13 +929,13 @@ Access: 🟦 U (5)
 
 Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [MainMenu](#mainmenu-reference) 🟨 F6; [ModesMenu](#modesmenu-reference) F6
 
-*4 pages · 47 items total*
+*4 pages · 48 items total*
 
 **Page 1**
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [3-lines](#threerowsmenus) | [1-line](#singlerowmenus) | [Flat](#flatmenus) | [Round](#roundedmenus) | \[[Hide](#hideemptymenu)\] |   |
+| [3-lines](#threerowsmenus) | [1-line](#singlerowmenus) | [Flat](#flatmenus) | [Round](#roundedmenus) | [Hide](#hideemptymenu) |   |
 | ResultFont | StackFont | EditorFont | MultilineEditorFont | [CursorBlinkRate](#cursorblinkrate) | ◀ |
 | [GrRes](#graphicresultdisplay) | [GrStk](#graphicstackdisplay) | Beep | Flash | \[[User](#usermodemenu-reference)\] | ▶ |
 
@@ -916,7 +943,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Fixed0 | VProg | BusyIndicatorRefresh | \[[ExitMenu](#exitclearsmenu)\] | [ListEval](#listasprogram) |   |
+| Fixed0 | VProg | BusyIndicatorRefresh | [ExitMenu](#exitclearsmenu) | [ListEval](#listasprogram) |   |
 | [EditorWrapColumn](#editorwrapcolumn) | [TabWidth](#tabwidth) | [MaximumShowWidth](#maximumshowwidth) | [MaximumShowHeight](#maximumshowheight) | ErrorBeepFrequency | ◀ |
 | [cmd](#lowercase) | [CMD](#uppercase) | [Cmd](#capitalized) | [Command](#longform) | ErrorBeepDuration | ▶ |
 
@@ -924,9 +951,9 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 
 | F1 | F2 | F3 | F4 | F5 | F6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| [TextRenderingSizeLimit](#textrenderingsizelimit) | [GraphRenderingSizeLimit](#graphrenderingsizelimit) | PlotRefreshRate | AllVars | [SIPrefixCycle](#unitssiprefixcycle) |   |
+| [TextRenderingSizeLimit](#textrenderingsizelimit) | [GraphRenderingSizeLimit](#graphrenderingsizelimit) | [PlotRefreshRate](#plotrefreshrate) | AllVars | [SIPrefixCycle](#unitssiprefixcycle) |   |
 | [ResultGraphingTimeLimit](#resultgraphingtimelimit) | [StackGraphingTimeLimit](#stackgraphingtimelimit) | [GraphingTimeLimit](#graphingtimelimit) | [ShowTimeLimit](#showtimelimit) | [MinimumBatteryVoltage](#minimumbatteryvoltage) | ◀ |
-| [Units](#showbuiltinunits) | Const | [Eqns](#eqns) | [Libs](#libs) | Chars | ▶ |
+| [Units](#showbuiltinunits) | Const | Eqns | Libs | Chars | ▶ |
 
 **Page 4**
 
@@ -934,7 +961,7 @@ Access: 🟦 N (+/-); [DisplayModesMenu](#displaymodesmenu-reference) 🟦 F5; [
 |:--:|:--:|:--:|:--:|:--:|:--:|
 |   |   |   |   |   |   |
 |   |   |   |   |   | ◀ |
-|   |   |   |   |   | ▶ |
+|   |   | [Static](#staticmenulabels) |   |   | ▶ |
 
 ### UserModeMenu Reference
 
@@ -958,29 +985,80 @@ Access: [MatrixMenu](#matrixmenu) 🟦 F5
 | [→Vec2](#to2dvector) | [→Vec3](#to3dvector) | [Vec→](#fromvector) | [→Cylind](#tocylindrical) | \[[Complex](#complexmenu)\] | \[[Matrix](#matrixmenu)\] |
 | [Norm](#norm) | [Dot](#dot) | [Cross](#cross) | [→Rect](#torectangular) | [→Polar](#topolar) | [→Spher](#tospherical) |
 
+### Catalog Reference
+
+See also: [Catalog](#catalog) user documentation
+
+Access: 🟨 (+); [MainMenu](#mainmenu-reference) 🟨 F1
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
 ### CharactersMenu Reference
 
 See also: [CharactersMenu](#charactersmenu) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟦 F (XEQ); [MainMenu](#mainmenu-reference) 🟦 F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### ConstantsMenu Reference
 
 See also: [ConstantsMenu](#constantsmenu) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟨 I (R↓); [MainMenu](#mainmenu-reference) 🟦 F3; [MathMenu](#mathmenu-reference) 🟨 F5
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### CustomMenu Reference
+
+See also: [CustomMenu](#custommenu) user documentation
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### EquationsMenu
 
-_Content loaded dynamically at runtime._
+Access: 🟨 F (XEQ); [MainMenu](#mainmenu-reference) 🟦 F2; [MathMenu](#mathmenu-reference) 🟨 F6; [SolverMenu](#solvermenu) 🟦 F4
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### FinanceSolverMenu Reference
+
+See also: [FinanceSolverMenu](#financesolvermenu) user documentation
+
+Access: 🟦 S (÷); [SolverMenu](#solvermenu) 🟦 F2
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### Library Reference
 
 See also: [Library](#library) user documentation
 
-_Content loaded dynamically at runtime._
+Access: 🟦 H (RCL); [MainMenu](#mainmenu-reference) 🟦 F1
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### SolvingMenu
+
+Access: [SolverMenu](#solvermenu) F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### ToolsMenu Reference
+
+See also: [ToolsMenu](#toolsmenu) user documentation
+
+Access: A (Σ+); [ObjectMenu](#objectmenu) 🟦 F6
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
 
 ### UnitsMenu
 
-_Content loaded dynamically at runtime._
+Access: 🟨 U (5)
 
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._
+
+### VariablesMenu Reference
+
+See also: [VariablesMenu](#variablesmenu) user documentation
+
+_Content selected or populated dynamically at runtime; fixed key positions are not asserted._

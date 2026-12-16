@@ -9,7 +9,7 @@ The OS84 built-in catalog contains nominal values only. The Name and Value
 softkeys are the two logical action levels. The former Range level is not
 available. Published uncertainty evidence is maintained separately. Numerical
 values shown as **OS84 nominal value** below supersede numerical examples in
-upstream explanatory text. The independent range and uncertainty arithmetic
+upstream explanatory text. The scientific derivations and reference uncertainties describe the source quantities, not runtime formulas or metadata. The independent range and uncertainty arithmetic
 commands remain available for user-supplied data.
 
 ## Configuration file
@@ -1396,8 +1396,7 @@ It is measured by radio tracking of spacecraft (Mariner 10, MESSENGER). [Referen
 Mercury mass
 
 Mercury's mass, derived from the gravitational parameter `GM☿` and the measured
-gravitational constant `G` as `GM☿/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM☿/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req☿ constant
 
@@ -1525,8 +1524,7 @@ Venus's gravitational parameter, measured by radio tracking of spacecraft
 Venus mass
 
 Venus's mass, derived from the gravitational parameter `GM♀` and the measured
-gravitational constant `G` as `GM♀/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♀/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♀ constant
 
@@ -1656,8 +1654,7 @@ value defined by the IAU (2015). [Particle Data Group 2023](#particle-data-group
 Earth mass
 
 Earth's mass, derived from the gravitational parameter `GM♁` and the measured
-gravitational constant `G` as `GM♁/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♁/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
 
 ### Req♁ constant
 
@@ -1880,8 +1877,7 @@ and spacecraft radio tracking. [Reference 4](#reference-4)
 Moon mass
 
 The Moon's mass, derived from the gravitational parameter `GM☽` and the measured
-gravitational constant `G` as `GM☽/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM☽/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req☽ constant
 
@@ -2010,8 +2006,7 @@ its moons Phobos and Deimos, measured by spacecraft radio tracking. [Reference 4
 Mars mass
 
 Mars's mass, derived from the gravitational parameter `GM♂` and the measured
-gravitational constant `G` as `GM♂/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♂/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♂ constant
 
@@ -2137,8 +2132,7 @@ An exact nominal value defined by the IAU (2015). [Particle Data Group 2023](#pa
 Jupiter mass
 
 Jupiter's mass, derived from the gravitational parameter `GM♃` and the measured
-gravitational constant `G` as `GM♃/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♃/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Particle Data Group 2023](#particle-data-group-2023) [Reference 5](#reference-5)
 
 ### Req♃ constant
 
@@ -2255,8 +2249,7 @@ tracking of the Cassini spacecraft. [Reference 4](#reference-4)
 Saturn mass
 
 Saturn's mass, derived from the gravitational parameter `GM♄` and the measured
-gravitational constant `G` as `GM♄/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♄/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♄ constant
 
@@ -2372,8 +2365,7 @@ Measured. Uranus system gravitational parameter, measured by Voyager
 Uranus mass
 
 Uranus's mass, derived from the gravitational parameter `GM⛢` and the measured
-gravitational constant `G` as `GM⛢/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM⛢/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req⛢ constant
 
@@ -2490,8 +2482,7 @@ Measured. Neptune system gravitational parameter, measured by Voyager
 Neptune mass
 
 Neptune's mass, derived from the gravitational parameter `GM♆` and the measured
-gravitational constant `G` as `GM♆/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♆/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♆ constant
 
@@ -2618,8 +2609,7 @@ radio tracking. [Reference 4](#reference-4)
 Pluto mass
 
 Pluto's mass, derived from the gravitational parameter `GM♇` and the measured
-gravitational constant `G` as `GM♇/G`. The relative uncertainty is carried as
-`ⓇG` (the dominant term), so the mass self-corrects whenever `G` is updated. [Reference 4](#reference-4) [Reference 5](#reference-5)
+gravitational constant `G` as `GM♇/G`. OS84 stores a fixed nominal value; it does not recompute the mass or expose built-in uncertainty metadata when G changes. [Reference 4](#reference-4) [Reference 5](#reference-5)
 
 ### Req♇ constant
 

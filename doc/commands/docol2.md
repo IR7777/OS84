@@ -2,8 +2,9 @@
 
 ## If
 
-The `if` statement provides conditional structurs that let a program make
-decisions. It comes in two forms:
+The Tests menu IfThen and IfElse keys insert compound program structures
+with the cursor in the condition. These differ from the stack commands IFT
+and IFTE. The `if` statement comes in two forms:
 
 * `if` *condition* `then` *true-clause* `end`: This evaluates *condition* and,
   if true, evaluates *true-clause*.
